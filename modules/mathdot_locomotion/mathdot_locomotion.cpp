@@ -53,11 +53,21 @@ void MathdotLocomotion3D::_bind_methods(){
  ClassDB::bind_method(D_METHOD("get_stop_progress"),&MathdotLocomotion3D::get_stop_progress);
  ClassDB::bind_method(D_METHOD("get_stop_prediction_error"),&MathdotLocomotion3D::get_stop_prediction_error);
  ClassDB::bind_method(D_METHOD("get_path_error"),&MathdotLocomotion3D::get_path_error);
+ ClassDB::bind_method(D_METHOD("set_motion_table","table"),&MathdotLocomotion3D::set_motion_table);
+ ClassDB::bind_method(D_METHOD("set_motion_matching_enabled","enabled"),&MathdotLocomotion3D::set_motion_matching_enabled);
+ ClassDB::bind_method(D_METHOD("is_motion_matching_enabled"),&MathdotLocomotion3D::is_motion_matching_enabled);
+ ClassDB::bind_method(D_METHOD("is_motion_match_pending"),&MathdotLocomotion3D::is_motion_match_pending);
+ ClassDB::bind_method(D_METHOD("invalidate_motion_match"),&MathdotLocomotion3D::invalidate_motion_match);
+ ClassDB::bind_method(D_METHOD("build_motion_query","actual_velocity","future_world_offsets"),&MathdotLocomotion3D::build_motion_query);
+ ClassDB::bind_method(D_METHOD("can_keep_motion_contacts","world_velocity","remaining_seconds","margin"),&MathdotLocomotion3D::can_keep_motion_contacts,DEFVAL(0.03));
+ ClassDB::bind_method(D_METHOD("request_motion_match","query","weights","current_clip","now","generation","interruptible","clip_finished","max_cost","required_contacts"),&MathdotLocomotion3D::request_motion_match,DEFVAL(true),DEFVAL(false),DEFVAL(64.0),DEFVAL(-1));
+ ClassDB::bind_method(D_METHOD("poll_motion_match","now","generation","current_clip","current_clip_time","interruptible","clip_finished"),&MathdotLocomotion3D::poll_motion_match,DEFVAL(true),DEFVAL(false));
+ ClassDB::bind_method(D_METHOD("get_motion_match_error"),&MathdotLocomotion3D::get_motion_match_error);
 }
 bool MathdotLocomotion3D::fail(const String &p_message){last_error=p_message;return false;}
-void MathdotLocomotion3D::invalidate(){channels.clear();incoming.clear();outgoing.clear();gait_configured=false;gait_enabled=false;path_enabled=false;reset_path();reset_gait();}
+void MathdotLocomotion3D::invalidate(){matching_enabled=false;invalidate_motion_match();channels.clear();incoming.clear();outgoing.clear();gait_configured=false;gait_enabled=false;path_enabled=false;reset_path();reset_gait();}
 void MathdotLocomotion3D::_skeleton_changed(Skeleton3D *,Skeleton3D *){invalidate();}
-void MathdotLocomotion3D::_set_active(bool p_active){if(!p_active){reset_history();reset_gait();reset_path();}}
+void MathdotLocomotion3D::_set_active(bool p_active){if(!p_active){invalidate_motion_match();reset_history();reset_gait();reset_path();}}
 bool MathdotLocomotion3D::configure(const PackedStringArray &p_bones){
  Skeleton3D *sk=get_skeleton();
  if(!sk||p_bones.size()<1||p_bones.size()>256)return fail("Attach to a Skeleton3D and choose 1–256 visual bones.");
@@ -71,7 +81,7 @@ bool MathdotLocomotion3D::configure(const PackedStringArray &p_bones){
  channels.swap(next);incoming.resize(channels.size());outgoing.resize(channels.size());
  layout_version=sk->get_version();last_error="";return true;
 }
-void MathdotLocomotion3D::reset_history(){for(auto &ch:channels)ch.state.reset();}
+void MathdotLocomotion3D::reset_history(){for(auto &ch:channels)ch.state.reset();invalidate_motion_match();}
 bool MathdotLocomotion3D::is_transitioning() const {for(const auto &ch:channels)if(ch.state.stage)return true;return false;}
 bool MathdotLocomotion3D::begin_transition(double p_seconds){
  if(channels.empty()||!active||!Math::is_equal_approx(influence,real_t(1.0))||p_seconds<.04||p_seconds>2||!std::isfinite(p_seconds))return fail("Require configured, active, influence 1 and duration .04–2s.");
@@ -113,6 +123,7 @@ void MathdotLocomotion3D::_process_modification(double p_delta){
  }
  last_error="";
  if(gait_enabled&&gait_configured&&p_delta>0)process_gait(sk,p_delta);
+ if(matching_enabled&&gait_enabled&&gait_configured&&p_delta>0)cache_motion_pose(sk,p_delta);
 }
 
 
@@ -128,7 +139,7 @@ void MathdotLocomotion3D::clear_gait_contacts(){
 void MathdotLocomotion3D::reset_gait(){clear_gait_contacts();current_yaw=0;gait_stride={};gait_error="";}
 void MathdotLocomotion3D::set_gait_enabled(bool p_enabled){
  if(p_enabled&&!gait_configured){gait_error="Configure gait first.";return;}
- gait_enabled=p_enabled;reset_gait();if(!p_enabled){path_enabled=false;reset_path();}
+ gait_enabled=p_enabled;reset_gait();if(!p_enabled){matching_enabled=false;invalidate_motion_match();}if(!p_enabled){path_enabled=false;reset_path();}
 }
 bool MathdotLocomotion3D::configure_gait(const PackedStringArray &p_bones){
  Skeleton3D *sk=get_skeleton();
@@ -284,6 +295,7 @@ void MathdotLocomotion3D::set_path_enabled(bool p_enabled){
  path_enabled=p_enabled;reset_path();
 }
 void MathdotLocomotion3D::reset_path(){
+ invalidate_motion_match();
  double l=path_plan.phase_l,r=path_plan.phase_r,ll=path_plan.land_l,rr=path_plan.land_r;path_plan=md_loco::PathPlan{};path_plan.phase_l=l;path_plan.phase_r=r;path_plan.land_l=ll;path_plan.land_r=rr;
  path_seen_step=-1;path_swing_initialized=false;stop_sample_set=false;path_error="";
 }
@@ -309,4 +321,117 @@ String MathdotLocomotion3D::get_path_clip() const{
 }
 Vector3 MathdotLocomotion3D::get_predicted_stop() const{return gv(path_plan.stop_target);}
 double MathdotLocomotion3D::get_stop_prediction_error() const{return path_plan.has_stop?md_loco::planar(cv(path_position)-path_plan.stop_target).len():0;}
+
+
+MathdotLocomotion3D::~MathdotLocomotion3D(){
+ // The worker owns immutable numeric data; only destruction may wait for a bounded in-flight job.
+ if(match_task!=WorkerThreadPool::INVALID_TASK_ID&&WorkerThreadPool::get_singleton())WorkerThreadPool::get_singleton()->wait_for_task_completion(match_task);
+}
+void MathdotLocomotion3D::run_match(void *p_data){
+ auto *w=static_cast<MatchWork*>(p_data);
+ w->result=w->index->search(w->query,w->weights,w->required_contacts);
+}
+void MathdotLocomotion3D::invalidate_motion_match(){++match_epoch;match_samples=0;last_match_row=-1;last_match_switch=-1e10;}
+void MathdotLocomotion3D::set_motion_table(const Ref<MathdotMotionMatchTable> &p_table){
+ motion_table=p_table;matching_enabled=false;invalidate_motion_match();match_error="";
+}
+void MathdotLocomotion3D::set_motion_matching_enabled(bool p_enabled){
+ if(p_enabled&&(motion_table.is_null()||!motion_table->get_index()||!gait_configured||!gait_enabled)){match_error="Configure a shared table and enable gait first.";return;}
+ matching_enabled=p_enabled;invalidate_motion_match();match_error="";
+}
+bool MathdotLocomotion3D::can_match_clip(const String &p_clip,bool p_interruptible,bool p_finished) const{
+ return p_interruptible&&(p_finished||motion_table.is_null()||!motion_table->is_protected_clip(p_clip));
+}
+void MathdotLocomotion3D::cache_motion_pose(Skeleton3D *p_sk,double p_delta){
+ if(p_delta<=1e-6||pelvis<0||pelvis>=p_sk->get_bone_count()||legs[0].foot<0||legs[1].foot<0||legs[0].foot>=p_sk->get_bone_count()||legs[1].foot>=p_sk->get_bone_count())return;
+ Vector3 hip=p_sk->get_bone_global_pose(pelvis).origin;
+ std::array<Vector3,3> positions={hip-p_sk->get_bone_global_rest(pelvis).origin,p_sk->get_bone_global_pose(legs[0].foot).origin-hip,p_sk->get_bone_global_pose(legs[1].foot).origin-hip};
+ for(int i=0;i<3;++i){
+  if(!positions[i].is_finite()){match_samples=0;return;}
+  for(int d=0;d<3;++d){
+   int j=i*3+d;double x=positions[i][d];
+   match_pose[9+j]=match_samples?(x-match_pose[j])/p_delta:0;
+   match_pose[j]=x;
+  }
+ }
+ match_samples=std::min(2,match_samples+1);
+}
+PackedFloat32Array MathdotLocomotion3D::build_motion_query(const Vector3 &p_actual_velocity,const PackedVector3Array &p_future_world_offsets) const{
+ PackedFloat32Array empty;
+ Skeleton3D *sk=get_skeleton();
+ if(!matching_enabled||match_samples<2||!sk||!p_actual_velocity.is_finite()||p_future_world_offsets.size()!=3||std::abs(sk->get_global_transform().basis.determinant())<1e-8)return empty;
+ auto f=match_pose;
+ Basis inverse=sk->get_global_transform().basis.inverse();
+ Vector3 root_rate=inverse.xform(p_actual_velocity);
+ f[9]+=root_rate.x;f[10]+=root_rate.y;f[11]+=root_rate.z;
+ for(int i=0;i<3;++i){
+  if(!p_future_world_offsets[i].is_finite())return empty;
+  Vector3 v=inverse.xform(p_future_world_offsets[i]);f[18+2*i]=v.x;f[19+2*i]=v.z;
+ }
+ PackedFloat32Array out;out.resize(md_motion::DIM);
+ for(int j=0;j<md_motion::DIM;++j){if(!std::isfinite(f[j])||std::abs(f[j])>1e4)return empty;out.set(j,float(f[j]));}
+ return out;
+}
+bool MathdotLocomotion3D::request_motion_match(const PackedFloat32Array &p_query,const Vector3 &p_weights,const String &p_current_clip,double p_now,int64_t p_generation,bool p_interruptible,bool p_clip_finished,double p_max_cost,int p_required_contacts){
+ if(!matching_enabled||!gait_enabled||motion_table.is_null()||!motion_table->get_index()||(path_enabled&&path_plan.mode!=md_loco::PATH_CRUISE)){match_error="Motion matching disabled or fallback path action active.";return false;}
+ if(!can_match_clip(p_current_clip,p_interruptible,p_clip_finished)){++match_epoch;match_error="Current clip is protected until completion.";return false;}
+ if(is_motion_match_pending()){match_error="Previous worker request pending; poll first.";return false;}
+ if(p_query.size()!=md_motion::DIM||!p_weights.is_finite()||!std::isfinite(p_now)||p_now<0||!std::isfinite(p_max_cost)||p_max_cost<0||p_max_cost>1e12||p_required_contacts< -1||p_required_contacts>3){match_error="Invalid query/time/maximum cost.";return false;}
+ md_motion::Feature q;for(int d=0;d<md_motion::DIM;++d){double x=p_query[d];if(!std::isfinite(x)||std::abs(x)>1e4){match_error="Invalid feature.";return false;}q[d]=x;}
+ md_motion::GroupWeights weights={double(p_weights.x),double(p_weights.y),double(p_weights.z)};
+ if(!md_motion::Index::valid_weights(weights)){match_error="Weights must lie in [0,100].";return false;}
+ WorkerThreadPool *pool=WorkerThreadPool::get_singleton();if(!pool){match_error="Worker pool unavailable.";return false;}
+ match_work.index=motion_table->get_index();match_work.query=q;match_work.weights=weights;match_work.required_contacts=p_required_contacts;
+ request_epoch=match_epoch;request_generation=p_generation;request_clip=p_current_clip;request_now=p_now;request_max_cost=p_max_cost;
+ request_path_revision=path_plan.revision;match_path_enabled=path_enabled;
+ match_task=pool->add_native_task(&MathdotLocomotion3D::run_match,&match_work,false,"Mathdot motion matching");
+ if(!is_motion_match_pending()){match_work.index.reset();match_error="Worker request failed.";return false;}
+ match_error="";return true;
+}
+Dictionary MathdotLocomotion3D::poll_motion_match(double p_now,int64_t p_generation,const String &p_current_clip,double p_current_clip_time,bool p_interruptible,bool p_clip_finished){
+ Dictionary result;
+ result["status"]="idle";
+ if(!is_motion_match_pending())return result;
+ WorkerThreadPool *pool=WorkerThreadPool::get_singleton();
+ if(!pool||!pool->is_task_completed(match_task)){result["status"]="pending";return result;}
+ pool->wait_for_task_completion(match_task);match_task=WorkerThreadPool::INVALID_TASK_ID;
+ md_motion::Result found=match_work.result;match_work.index.reset();
+ result["nodes"]=found.nodes;result["rows"]=found.rows;
+ if(!matching_enabled||!gait_enabled||motion_table.is_null()||request_epoch!=match_epoch||request_generation!=p_generation||request_clip!=p_current_clip||(match_work.required_contacts>=0&&get_locked_mask()!=match_work.required_contacts)||!std::isfinite(p_now)||p_now<request_now||p_now-request_now>.25||!std::isfinite(p_current_clip_time)||p_current_clip_time<0||match_path_enabled!=path_enabled||(path_enabled&&(path_plan.mode!=md_loco::PATH_CRUISE||path_plan.revision!=request_path_revision))){
+  result["status"]="stale";match_error="Search result out of date.";return result;
+ }
+ if(!can_match_clip(p_current_clip,p_interruptible,p_clip_finished)){result["status"]="protected";match_error="Clip became protected.";return result;}
+ result["age"]=p_now-request_now;
+ if(found.row<0){result["status"]="no_match";match_error="No eligible row.";return result;}
+ result["row"]=found.row;result["cost"]=found.cost;
+ if(found.cost>request_max_cost){result["status"]="infeasible";match_error="Best row exceeds configured cost threshold.";return result;}
+ String selected=motion_table->get_clip(found.row);double target_time=motion_table->get_time(found.row),duration=motion_table->get_duration(found.row);
+ result["clip"]=selected;result["time"]=target_time;
+ double delta=std::abs(target_time-p_current_clip_time);
+ if((motion_table->get_flags(found.row)&4)&&duration>0){delta=std::fmod(delta,duration);delta=std::min(delta,duration-delta);}
+ if(selected==p_current_clip&&(delta<=.08||last_match_row==found.row)){result["status"]="continue";match_error="";return result;}
+ if(p_now-last_match_switch<.12){result["status"]="cooldown";match_error="";return result;}
+ last_match_switch=p_now;last_match_row=found.row;
+ result["status"]="switch";match_error="";return result;
+}
+
+
+bool MathdotLocomotion3D::can_keep_motion_contacts(const Vector3 &p_world_velocity,const PackedFloat32Array &p_remaining_seconds,double p_margin) const{
+ Skeleton3D *sk=get_skeleton();
+ if(!gait_enabled||!gait_configured||!sk||p_remaining_seconds.size()!=2||!p_world_velocity.is_finite()||!std::isfinite(p_margin)||p_margin<0||p_margin>.15)return false;
+ Transform3D parent=sk->get_global_transform()*sk->get_bone_global_pose(pelvis);
+ if(std::abs(parent.basis.determinant())<1e-8)return false;
+ Transform3D inverse=parent.affine_inverse();
+ for(int i=0;i<2;++i){
+  const Leg &leg=legs[i];if(!leg.locked)continue;
+  double t=p_remaining_seconds[i];if(!std::isfinite(t)||t<0||t>2)return false;
+  Vector3 hs=sk->get_bone_pose_scale(leg.hip),ks=sk->get_bone_pose_scale(leg.knee);
+  if(!uniform_positive(hs)||!uniform_positive(ks))return false;
+  double limit=sk->get_bone_pose_position(leg.knee).length()*hs.x+sk->get_bone_pose_position(leg.foot).length()*hs.x*ks.x-p_margin;
+  Vector3 origin=sk->get_bone_pose_position(leg.hip);
+  Vector3 a=inverse.xform(leg.lock_world)-origin,b=inverse.xform(leg.lock_world-p_world_velocity*t)-origin;
+  if(std::max(a.length(),b.length())>limit)return false;
+ }
+ return true;
+}
 

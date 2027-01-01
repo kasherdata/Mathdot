@@ -4,7 +4,7 @@
   Visual animation pose inertialization across abrupt clip switches.
  </brief_description>
  <description>
-  Add as the first locomotion modifier under a Skeleton3D, preceding foot planting and body reactions. Configure the visual bones, including the animated visual root bone if desired. Call begin_transition just before switching the target AnimationPlayer or AnimationTree state with zero ordinary blend duration. No gameplay node transform, root motion controller, collision, animation playback speed or position is written. Part two adds optional planar gait adaptation and persistent world-space ankle locks. Part three predicts visual starts, stops and turn steps, and offers clip/phase advice without changing gameplay motion or querying the ground.
+  Add as the first locomotion modifier under a Skeleton3D, preceding foot planting and body reactions. Configure the visual bones, including the animated visual root bone if desired. Call begin_transition just before switching the target AnimationPlayer or AnimationTree state with zero ordinary blend duration. No gameplay node transform, root motion controller, collision, animation playback speed or position is written. Part two adds optional planar gait adaptation and persistent world-space ankle locks. Part three predicts visual starts, stops and turn steps, and offers clip/phase advice without changing gameplay motion or querying the ground. Part four provides optional immutable feature-table matching on a worker with game-controlled application of the result.
  </description>
  <methods>
   <method name="configure">
@@ -84,6 +84,16 @@
   <method name="get_stop_progress" qualifiers="const"><return type="float" /><description>Normalized braking progress during active stop.</description></method>
   <method name="get_stop_prediction_error" qualifiers="const"><return type="float" /><description>Current horizontal deviation from last predicted stop. Never feeds game movement.</description></method>
   <method name="get_path_error" qualifiers="const"><return type="String" /><description>Latest planner diagnostic.</description></method>
+  <method name="set_motion_table"><return type="void" /><param index="0" name="table" type="MathdotMotionMatchTable" /><description>Set a shared immutable motion feature table.</description></method>
+  <method name="set_motion_matching_enabled"><return type="void" /><param index="0" name="enabled" type="bool" /><description>Enable optional motion matching for this character.</description></method>
+  <method name="is_motion_matching_enabled" qualifiers="const"><return type="bool" /><description>Whether matching is enabled.</description></method>
+  <method name="is_motion_match_pending" qualifiers="const"><return type="bool" /><description>Whether a worker job is outstanding.</description></method>
+  <method name="invalidate_motion_match"><return type="void" /><description>Invalidate the current selection epoch.</description></method>
+  <method name="build_motion_query" qualifiers="const"><return type="PackedFloat32Array" /><param index="0" name="actual_velocity" type="Vector3" /><param index="1" name="future_world_offsets" type="PackedVector3Array" /><description>Build a query from cached visual rig pose and three game-provided offsets.</description></method>
+  <method name="can_keep_motion_contacts" qualifiers="const"><return type="bool" /><param index="0" name="world_velocity" type="Vector3" /><param index="1" name="remaining_seconds" type="PackedFloat32Array" /><param index="2" name="margin" type="float" default="0.03" /><description>Conservative linear reach estimate for retained contacts, not a future-pose guarantee.</description></method>
+  <method name="request_motion_match"><return type="bool" /><param index="0" name="query" type="PackedFloat32Array" /><param index="1" name="weights" type="Vector3" /><param index="2" name="current_clip" type="String" /><param index="3" name="now" type="float" /><param index="4" name="generation" type="int" /><param index="5" name="interruptible" type="bool" default="true" /><param index="6" name="clip_finished" type="bool" default="false" /><param index="7" name="max_cost" type="float" default="64.0" /><param index="8" name="required_contacts" type="int" default="-1" /><description>Submit a bounded numeric-only worker query with optional exact contact mask.</description></method>
+  <method name="poll_motion_match"><return type="Dictionary" /><param index="0" name="now" type="float" /><param index="1" name="generation" type="int" /><param index="2" name="current_clip" type="String" /><param index="3" name="current_clip_time" type="float" /><param index="4" name="interruptible" type="bool" default="true" /><param index="5" name="clip_finished" type="bool" default="false" /><description>Poll selection without waiting for incomplete worker. Caller validates and applies single clip switch after inertial transition request.</description></method>
+  <method name="get_motion_match_error" qualifiers="const"><return type="String" /><description>Latest matching diagnostic.</description></method>
  </methods>
 </class>
 

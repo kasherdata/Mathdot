@@ -7,4 +7,4 @@ renderer/rendering_method="gl_compatibility"
 
 
 [editor_plugins]
-enabled=PackedStringArray("res://addons/mathdot_locomotion_contacts/plugin.cfg")
+enabled=PackedStringArray("res://addons/mathdot_locomotion_contacts/plugin.cfg", "res://addons/mathdot_motion_table/plugin.cfg")

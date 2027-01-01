@@ -4,6 +4,8 @@
 #include "inertial_core.h"
 #include "gait_core.h"
 #include "path_core.h"
+#include "mathdot_motion_table.h"
+#include "core/object/worker_thread_pool.h"
 #include <array>
 #include <vector>
 
@@ -36,6 +38,19 @@ class MathdotLocomotion3D : public SkeletonModifier3D {
  bool path_swing_initialized=false, stop_sample_set=false;
  double stop_sample_progress=0;
  String path_error;
+ Ref<MathdotMotionMatchTable> motion_table;
+ struct MatchWork {std::shared_ptr<const md_motion::Index> index;md_motion::Feature query{};md_motion::GroupWeights weights{};int required_contacts=-1;md_motion::Result result;} match_work;
+ WorkerThreadPool::TaskID match_task=WorkerThreadPool::INVALID_TASK_ID;
+ bool matching_enabled=false, match_path_enabled=false;
+ uint64_t match_epoch=0, request_epoch=0;
+ int64_t request_generation=0;
+ int request_path_revision=0,last_match_row=-1,match_samples=0;
+ double request_now=0,request_max_cost=64,last_match_switch=-1e10;
+ String request_clip,match_error;
+ md_motion::Feature match_pose{};
+ static void run_match(void *p_data);
+ void cache_motion_pose(Skeleton3D *p_sk,double p_delta);
+ bool can_match_clip(const String &p_clip,bool p_interruptible,bool p_finished) const;
  void process_gait(Skeleton3D *p_sk,double p_delta);
  bool solve_leg_pose(Skeleton3D *p_sk,Leg &p_leg,const Vector3 &p_target,const Quaternion &p_rotation,bool &r_feasible);
  void clear_gait_contacts();
@@ -90,6 +105,17 @@ public:
  double get_stop_progress() const{return path_plan.stop_progress();}
  double get_stop_prediction_error() const;
  String get_path_error() const{return path_error;}
+ ~MathdotLocomotion3D();
+ void set_motion_table(const Ref<MathdotMotionMatchTable> &p_table);
+ void set_motion_matching_enabled(bool p_enabled);
+ bool is_motion_matching_enabled() const{return matching_enabled;}
+ bool is_motion_match_pending() const{return match_task!=WorkerThreadPool::INVALID_TASK_ID;}
+ void invalidate_motion_match();
+ PackedFloat32Array build_motion_query(const Vector3 &p_actual_velocity,const PackedVector3Array &p_future_world_offsets) const;
+ bool can_keep_motion_contacts(const Vector3 &p_world_velocity,const PackedFloat32Array &p_remaining_seconds,double p_margin=.03) const;
+ bool request_motion_match(const PackedFloat32Array &p_query,const Vector3 &p_weights,const String &p_current_clip,double p_now,int64_t p_generation,bool p_interruptible=true,bool p_clip_finished=false,double p_max_cost=64,int p_required_contacts=-1);
+ Dictionary poll_motion_match(double p_now,int64_t p_generation,const String &p_current_clip,double p_current_clip_time,bool p_interruptible=true,bool p_clip_finished=false);
+ String get_motion_match_error() const{return match_error;}
  bool has_process() const override{return !channels.empty();}
 };
 

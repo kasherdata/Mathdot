@@ -34,3 +34,27 @@ func land_phase(side:int)->float:
  for i in flags.size():
   if flags[i]&bit:return float(i)/flags.size()
  return -1.0
+
+func remaining_contact(side:int,time:float)->float:
+ if side<0 or side>1 or flags.is_empty() or duration<=0:return 0.0
+ var t:=fposmod(time,duration) if looping else clampf(time,0,duration)
+ var step:=duration/flags.size()
+ var index:=mini(flags.size()-1,int(floor(t/step)))
+ var bit:=1<<side
+ var count:=0
+ while count<flags.size():
+  var j:=index+count
+  if not looping and j>=flags.size():break
+  if not flags[j%flags.size()]&bit:break
+  count+=1
+ return maxf(0,count*step-(t-index*step))
+func nearest_phase(mask:int,phase:float)->float:
+ var best:=-1.0
+ var distance:=INF
+ for i in flags.size():
+  if flags[i]!=mask:continue
+  var p:=float(i)/flags.size()
+  var d:=absf(p-phase)
+  if looping:d=minf(d,1-d)
+  if d<distance:distance=d;best=p
+ return best

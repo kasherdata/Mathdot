@@ -20,8 +20,8 @@ static func library()->AnimationLibrary:
      stop.track_set_key_value(tr,k,v+STOP_OFFSET*(t*t*(3-2*t)))
   lib.add_animation("stop_"+side,stop)
  return lib
-static func add_actor(parent:Node,reference:bool,tree_mode:bool,lib:AnimationLibrary,mesh:ArrayMesh=null,skin:Skin=null)->Dictionary:
- var r:=F.add_rig(parent,reference,tree_mode,lib,mesh,skin,PackedStringArray(F.NAMES),true,true)
+static func add_actor(parent:Node,reference:bool,tree_mode:bool,lib:AnimationLibrary,mesh:ArrayMesh=null,skin:Skin=null,motion_mode:bool=false)->Dictionary:
+ var r:=F.add_rig(parent,reference,tree_mode,lib,mesh,skin,PackedStringArray(F.NAMES),true,true,motion_mode)
  if r.is_empty():return r
  if not r.mod.call("configure_gait",PackedStringArray(G.GAIT_NAMES)):return {}
  r.mod.call("set_path_enabled",true)

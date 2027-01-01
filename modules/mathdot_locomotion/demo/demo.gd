@@ -10,6 +10,11 @@ var shot_idx := 0
 var is_reference := false
 func _ready() -> void:
  var args := OS.get_cmdline_user_args()
+ if "--match" in args:
+  var child:=preload("res://motion_demo.gd").new()
+  add_child(child)
+  set_process(false)
+  return
  if "--path" in args:
   var child:=preload("res://path_demo.gd").new()
   add_child(child)

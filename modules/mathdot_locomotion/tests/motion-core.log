@@ -1,0 +1,11 @@
+structured 16000 rows actors=1 index batch ms/frame 0.008837 brute one query 0.843517 checksum 3.69570
+structured 16000 rows actors=10 index batch ms/frame 0.032402 brute one query 0.843517 checksum 22.17421
+structured 16000 rows actors=50 index batch ms/frame 0.228783 brute one query 0.843517 checksum 114.56675
+structured mean visited rows 20.520 of16000
+random 16000 rows actors=1 index batch ms/frame 0.035524 brute one query 0.816454 checksum 3.79069
+random 16000 rows actors=10 index batch ms/frame 0.096641 brute one query 0.816454 checksum 22.74416
+random 16000 rows actors=50 index batch ms/frame 0.740247 brute one query 0.816454 checksum 117.51152
+random mean visited rows 114.690 of16000
+unrelated 16000-row queries mean visited 15092.47 /16000, measured combined index+brute ms/query 5.378672
+exact queries 8000 cost discrepancy 0 visited rows 2304589 complete rows 13093763
+CHECKS 16119 FAILURES 0

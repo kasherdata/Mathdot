@@ -1,7 +1,7 @@
 @tool
 extends RefCounted
 const Contacts=preload("res://foot_contacts.gd")
-static func bake(sk:Skeleton3D,clip:Animation,track_root:String,feet_names:PackedStringArray,nominal_speed:float,rate:float=120.0,height_tol:float=0.045,speed_tol:float=0.25,in_place:bool=true)->Resource:
+static func bake(sk:Skeleton3D,clip:Animation,track_root:String,feet_names:PackedStringArray,nominal_speed:float,rate:float=120.0,height_tol:float=0.045,speed_tol:float=0.25,in_place:bool=true,nominal_direction:Vector3=Vector3.FORWARD)->Resource:
  if sk==null or clip==null or feet_names.size()!=2 or rate<15 or rate>240 or clip.length<=0 or clip.length>120 or nominal_speed<0 or nominal_speed>20:return null
  var foot_ids:=PackedInt32Array()
  for n in feet_names:
@@ -59,7 +59,7 @@ static func bake(sk:Skeleton3D,clip:Animation,track_root:String,feet_names:Packe
    var b:=posmod(frame+1,count) if looping else mini(count-1,frame+1)
    var span:=2*dt if looping else maxf(dt,(b-a)*dt)
    var v:Vector3=(positions[side][b]-positions[side][a])/span
-   if in_place:v+=Vector3.FORWARD*nominal_speed
+   if in_place:v+=nominal_direction.normalized()*nominal_speed
    if positions[side][frame].y-lowest[side]<=height_tol and v.length()<=speed_tol:flags[frame]|=1<<side
  var raw:=flags.duplicate()
  if count>2:
@@ -76,8 +76,8 @@ static func bake(sk:Skeleton3D,clip:Animation,track_root:String,feet_names:Packe
  result.feet=feet_names
  result.flags=flags
  return result
-static func bake_and_save(sk:Skeleton3D,clip:Animation,track_root:String,feet_names:PackedStringArray,nominal_speed:float,path:String,rate:float=120.0,height_tol:float=0.045,speed_tol:float=0.25,in_place:bool=true)->int:
- var result:=bake(sk,clip,track_root,feet_names,nominal_speed,rate,height_tol,speed_tol,in_place)
+static func bake_and_save(sk:Skeleton3D,clip:Animation,track_root:String,feet_names:PackedStringArray,nominal_speed:float,path:String,rate:float=120.0,height_tol:float=0.045,speed_tol:float=0.25,in_place:bool=true,nominal_direction:Vector3=Vector3.FORWARD)->int:
+ var result:=bake(sk,clip,track_root,feet_names,nominal_speed,rate,height_tol,speed_tol,in_place,nominal_direction)
  if result==null:return ERR_INVALID_DATA
  return ResourceSaver.save(result,path)
 
