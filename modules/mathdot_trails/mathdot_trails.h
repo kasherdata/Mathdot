@@ -19,8 +19,8 @@ public:
 class MathdotWeaponTrail3D : public Node3D {
 	GDCLASS(MathdotWeaponTrail3D, Node3D);
 	NodePath blade_base, blade_tip;
-	bool enabled = true;
-	double lifetime = 0.35, sample_rate = 240, width = 1, elapsed = 0;
+	bool enabled = true, emitting = true;
+	double lifetime = 0.35, sample_rate = 240, width = 1, end_width = 1, elapsed = 0;
 	Color color = Color(0.65, 0.9, 1, 0.8);
 	mathdot_trails::History history;
 	std::vector<mathdot_trails::Edge> edges;
@@ -37,12 +37,16 @@ public:
 	NodePath get_blade_tip() const { return blade_tip; }
 	void set_enabled(bool v);
 	bool is_enabled() const { return enabled; }
+	void set_emitting(bool v);
+	bool is_emitting() const { return emitting; }
 	void set_lifetime(double v);
 	double get_lifetime() const { return lifetime; }
 	void set_sample_rate(double v);
 	double get_sample_rate() const { return sample_rate; }
 	void set_width(double v);
 	double get_width() const { return width; }
+	void set_end_width(double v);
+	double get_end_width() const { return end_width; }
 	void set_color(Color v) { color=v; }
 	Color get_color() const { return color; }
 	void clear();

@@ -9,7 +9,9 @@ Add `MathdotWeaponTrail3D` to a scene and assign its `blade_base` and
 `blade_tip` NodePaths to the two blade marker nodes. They are sampled once per
 process frame, in world space. Adjust `width` (scale of marker separation),
 `lifetime` in seconds, `sample_rate` (fixed reconstruction Hz), `color`,
-and `enabled`. Disabling clears history. External animation/testing systems
+and `enabled`. Disabling clears history at once. To end a swing, turn off
+`emitting`: the drawn part fades out, and the next swing starts a new ribbon.
+`end_width` narrows (or widens) the ribbon as it ages. External animation/testing systems
 may instead call `sample_blade(base_world, tip_world, monotonic_time_seconds)`
 with processing disabled. `clear()` resets the clock/history when changing
 the time domain. Marker order must remain consistent (base/tip, never swap).
@@ -41,7 +43,7 @@ Both use the same triangle ribbon generator and reuse a capacity-grown
 ArrayMesh and its GPU vertex/attribute regions. Only growth creates a mesh
 resource, not normal updates. Unused triangle tails degenerate, disappear,
 and are hidden when empty. An active AABB follows geometry and position
-buffers are transformed into owner-local coordinates. Upload is 16 bytes
+buffers are in world space; the internal mesh ignores its owner's transform. Upload is 16 bytes
 per rewritten vertex (12 float32 position bytes + 4 RGBA8 bytes); capacity
 grows geometrically and unused old positions are overwritten only as needed.
 CPU scratch and GPU driver copies/queues still cost time. Lightning branch

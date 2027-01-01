@@ -24,6 +24,11 @@ void MathdotRibbonBuffer::upload(Node3D *owner,const std::vector<Vertex> &vertic
 	if(!instance) {
 		instance=memnew(MeshInstance3D);
 		owner->add_child(instance,false,Node::INTERNAL_MODE_BACK);
+		// The ribbon is made in world space. If it followed its owner, physics interpolation
+		// would shift it and temporal smoothing would see motion where there is none.
+		instance->set_as_top_level(true);
+		instance->set_global_transform(Transform3D());
+		instance->set_physics_interpolation_mode(Node::PHYSICS_INTERPOLATION_MODE_OFF);
 		instance->set_cast_shadows_setting(GeometryInstance3D::SHADOW_CASTING_SETTING_OFF);
 		material.instantiate();
 		material->set_shading_mode(BaseMaterial3D::SHADING_MODE_UNSHADED);
@@ -62,10 +67,9 @@ void MathdotRibbonBuffer::upload(Node3D *owner,const std::vector<Vertex> &vertic
 	positions.resize(changed*stride);
 	attributes.resize(changed*attribute_stride);
 	uint8_t *pv=positions.ptrw(),*pa=attributes.ptrw();
-	const Transform3D inverse=owner->get_global_transform().affine_inverse();
 	AABB box;
 	for(int i=0;i<changed;++i) {
-		Vector3 p=i<count?inverse.xform(gv(vertices[i].pos)):Vector3();
+		Vector3 p=i<count?gv(vertices[i].pos):Vector3();
 		if(i<count) { if(i==0) box=AABB(p,Vector3());else box.expand_to(p); }
 		encode_float(float(p.x),pv+i*stride);
 		encode_float(float(p.y),pv+i*stride+4);
@@ -95,19 +99,25 @@ void MathdotWeaponTrail3D::_bind_methods() {
 	TRAIL_BIND(MathdotWeaponTrail3D,lifetime,FLOAT,PROPERTY_HINT_RANGE,"0.02,2,0.01,suffix:s");
 	TRAIL_BIND(MathdotWeaponTrail3D,sample_rate,FLOAT,PROPERTY_HINT_RANGE,"30,480,1,suffix:Hz");
 	TRAIL_BIND(MathdotWeaponTrail3D,width,FLOAT,PROPERTY_HINT_RANGE,"0,3,0.01");
+	TRAIL_BIND(MathdotWeaponTrail3D,end_width,FLOAT,PROPERTY_HINT_RANGE,"0,3,0.01");
 	TRAIL_BIND(MathdotWeaponTrail3D,color,COLOR,PROPERTY_HINT_NONE,"");
+	ClassDB::bind_method(D_METHOD("set_emitting","value"),&MathdotWeaponTrail3D::set_emitting);
+	ClassDB::bind_method(D_METHOD("is_emitting"),&MathdotWeaponTrail3D::is_emitting);
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL,"emitting"),"set_emitting","is_emitting");
 	ClassDB::bind_method(D_METHOD("clear"),&MathdotWeaponTrail3D::clear);
 	ClassDB::bind_method(D_METHOD("sample_blade","base","tip","time_seconds"),&MathdotWeaponTrail3D::sample_blade);
 	ClassDB::bind_method(D_METHOD("get_sampled_edges"),&MathdotWeaponTrail3D::get_sampled_edges);
 	ClassDB::bind_method(D_METHOD("get_ribbon_vertices"),&MathdotWeaponTrail3D::get_ribbon_vertices);
 }
 void MathdotWeaponTrail3D::set_enabled(bool v) {enabled=v;if(!v)clear();}
+void MathdotWeaponTrail3D::set_emitting(bool v) {if(emitting&&!v)history.finish(1./sample_rate);emitting=v;}
+void MathdotWeaponTrail3D::set_end_width(double v) {if(std::isfinite(v))end_width=CLAMP(v,0.,3.);}
 void MathdotWeaponTrail3D::set_lifetime(double v) {if(std::isfinite(v))lifetime=CLAMP(v,0.02,2.0);}
 void MathdotWeaponTrail3D::set_sample_rate(double v) {if(std::isfinite(v)){sample_rate=CLAMP(v,30.,480.);clear();}}
 void MathdotWeaponTrail3D::set_width(double v) {if(std::isfinite(v))width=CLAMP(v,0.,3.);}
 void MathdotWeaponTrail3D::clear() {elapsed=0;history.clear();edges.clear();triangles.clear();buffer.upload(this,triangles,color);}
 void MathdotWeaponTrail3D::sample_blade(Vector3 base,Vector3 tip,double time_seconds) {
-	if(!enabled||!std::isfinite(time_seconds)||!base.is_finite()||!tip.is_finite()) return;
+	if(!enabled||!emitting||!std::isfinite(time_seconds)||!base.is_finite()||!tip.is_finite()) return;
 	history.push({mv(base),mv(tip),time_seconds},1./sample_rate,lifetime);
 	elapsed=std::max(elapsed,time_seconds);
 	refresh();
@@ -115,7 +125,7 @@ void MathdotWeaponTrail3D::sample_blade(Vector3 base,Vector3 tip,double time_sec
 void MathdotWeaponTrail3D::refresh() {
 	history.get(elapsed,1./sample_rate,lifetime,edges);
 	triangles.clear();
-	ribbon(edges,elapsed,lifetime,triangles,true,width);
+	ribbon(edges,elapsed,lifetime,triangles,true,width,1.,end_width,1.5/sample_rate);
 	buffer.upload(this,triangles,color);
 }
 PackedVector3Array MathdotWeaponTrail3D::get_sampled_edges() const {
@@ -130,7 +140,7 @@ void MathdotWeaponTrail3D::_notification(int p_what) {
 		elapsed+=get_process_delta_time();
 		Node3D *a=blade_base.is_empty()?nullptr:Object::cast_to<Node3D>(get_node_or_null(blade_base));
 		Node3D *b=blade_tip.is_empty()?nullptr:Object::cast_to<Node3D>(get_node_or_null(blade_tip));
-		if(a&&b) sample_blade(a->get_global_position(),b->get_global_position(),elapsed);
+		if(emitting&&a&&b) sample_blade(a->get_global_position(),b->get_global_position(),elapsed);
 		else refresh();
 	}
 }

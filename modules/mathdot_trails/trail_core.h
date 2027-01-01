@@ -50,6 +50,16 @@ class History {
 public:
 	History() { samples.reserve(2048); }
 	void clear() { count=0; next=0; samples.clear(); }
+	// Ends the swing: what was drawn stays and fades, and the next push starts a new ribbon.
+	void finish(double step) {
+		if(count>=2) {
+			const Edge a=frames[count-2],b=frames[count-1],p=count==3?frames[0]:a;
+			for(int i=0;next<b.time-step*1e-7&&i<2048;++i,next+=step)
+				if(next>a.time) samples.push_back(interpolate(p,a,b,b,next));
+			if(samples.empty()||b.time>samples.back().time) samples.push_back(b);
+		}
+		count=0;
+	}
 	void prune(double cutoff) {
 		auto it=std::lower_bound(samples.begin(),samples.end(),cutoff,[](const Edge &a,double b){return a.time<b;});
 		samples.erase(samples.begin(),it);
@@ -84,10 +94,12 @@ public:
 // Shared triangle ribbon topology for blade and lightning. Break when edges
 // reverse (>90 degrees ambiguity) rather than creating a bow-tie quad.
 // Non-additive blending avoids additive brightness spikes at crossings.
-inline void ribbon(const std::vector<Edge> &edges,double now,double lifetime,std::vector<Vertex> &out,bool timed=true,double scale=1,double opacity=1) {
-	auto scaled=[&](const Edge &v) { V3 c=(v.a+v.b)*0.5, h=(v.b-v.a)*(0.5*scale); return Edge{c-h,c+h,v.time}; };
+// Samples further apart in time than max_gap belong to different swings.
+inline void ribbon(const std::vector<Edge> &edges,double now,double lifetime,std::vector<Vertex> &out,bool timed=true,double scale=1,double opacity=1,double end_scale=1,double max_gap=1e30) {
+	auto scaled=[&](const Edge &v) { const double age=timed?std::clamp((now-v.time)/lifetime,0.,1.):0.; V3 c=(v.a+v.b)*0.5, h=(v.b-v.a)*(0.5*scale*(1+(end_scale-1)*age)); return Edge{c-h,c+h,v.time}; };
 	auto alpha=[&](const Edge &e) {return opacity*(timed?std::clamp(1-(now-e.time)/lifetime,0.,1.):1.);};
 	for(size_t i=1;i<edges.size();++i) {
+		if(edges[i].time-edges[i-1].time>max_gap) continue;
 		Edge a=scaled(edges[i-1]), b=scaled(edges[i]);
 		const V3 wa=a.b-a.a,wb=b.b-b.a;
 		if(wa.length()<1e-8||wb.length()<1e-8||wa.dot(wb)<=0) continue;

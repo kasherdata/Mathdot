@@ -49,6 +49,18 @@ func _run() -> void:
 	var p := blade(1.025)
 	a.sample_blade(p[0],p[1],1.025)
 	check(a.get_child(0,true).mesh == before_mesh,"mesh recreated despite capacity")
+	# Ending a swing keeps what was drawn, and a new swing isn't joined to it.
+	a.set_emitting(false)
+	var kept: int = a.get_ribbon_vertices().size()
+	check(kept > 0, "ending the swing erased it")
+	a.set_emitting(true)
+	for i in range(3):
+		p = blade(1.1+i/30.0)
+		a.sample_blade(p[0]+Vector3.UP*5.0,p[1]+Vector3.UP*5.0,1.1+i/30.0)
+	var all: PackedVector3Array = a.get_ribbon_vertices()
+	check(all.size() > kept, "new swing missing")
+	for i in range(0,all.size(),3):
+		check(absf(all[i].y-all[i+1].y) < 1.0 and absf(all[i].y-all[i+2].y) < 1.0, "two swings joined")
 	a.clear()
 	check(a.get_ribbon_vertices().is_empty(),"clear should erase trail")
 	var bolt: Node3D = ClassDB.instantiate("MathdotLightning3D")
