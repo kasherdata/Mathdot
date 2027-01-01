@@ -4,7 +4,7 @@
   Visual animation pose inertialization across abrupt clip switches.
  </brief_description>
  <description>
-  Add as the first locomotion modifier under a Skeleton3D, preceding foot planting and body reactions. Configure the visual bones, including the animated visual root bone if desired. Call begin_transition just before switching the target AnimationPlayer or AnimationTree state with zero ordinary blend duration. No gameplay node transform, root motion controller, collision, animation playback speed or position is written. Part one implements only pose transition smoothing.
+  Add as the first locomotion modifier under a Skeleton3D, preceding foot planting and body reactions. Configure the visual bones, including the animated visual root bone if desired. Call begin_transition just before switching the target AnimationPlayer or AnimationTree state with zero ordinary blend duration. No gameplay node transform, root motion controller, collision, animation playback speed or position is written. Part two adds optional planar gait adaptation and persistent world-space ankle locks; no ground query or game motion is performed.
  </description>
  <methods>
   <method name="configure">
@@ -37,6 +37,31 @@
    <return type="int" />
    <description>Number of configured bone channels.</description>
   </method>
+
+  <method name="configure_gait">
+   <return type="bool" /><param index="0" name="bones" type="PackedStringArray" />
+   <description>Configure ordered pelvis, direct spine, left thigh/shin/foot, right thigh/shin/foot. Enables the gait adapter. Requires existing visual configuration.</description>
+  </method>
+  <method name="set_gait_motion">
+   <return type="bool" /><param index="0" name="world_velocity" type="Vector3" /><param index="1" name="nominal_speed" type="float" /><param index="2" name="left_contact" type="bool" /><param index="3" name="right_contact" type="bool" />
+   <description>Supply actual gameplay velocity, authored nominal clip speed and sampled contact bits. Use the returned recommended playback rate with the original animation driver. Does not move the gameplay node.</description>
+  </method>
+  <method name="set_leg_poles">
+   <return type="bool" /><param index="0" name="left" type="Vector3" /><param index="1" name="right" type="Vector3" />
+   <description>Set anatomical knee bend directions in the pelvis frame.</description>
+  </method>
+  <method name="set_gait_enabled"><return type="void" /><param index="0" name="enabled" type="bool" /><description>Explicit opt-in or distant-character bypass. Resets locks.</description></method>
+  <method name="is_gait_enabled" qualifiers="const"><return type="bool" /><description>Whether gait is active.</description></method>
+  <method name="reset_gait"><return type="void" /><description>Clear retained contacts and gait yaw; call on a teleport.</description></method>
+  <method name="get_stride_scale" qualifiers="const"><return type="float" /><description>Recommended longitudinal stride multiplier.</description></method>
+  <method name="get_playback_rate" qualifiers="const"><return type="float" /><description>Recommended animation playback multiplier; apply with the existing driver.</description></method>
+  <method name="get_gait_speed_limited" qualifiers="const"><return type="bool" /><description>Requested speed is outside the bounded stride/rate interval of the clip.</description></method>
+  <method name="get_direction_weights" qualifiers="const"><return type="Vector3" /><description>Continuous forward, lateral and backward weights.</description></method>
+  <method name="get_pelvis_yaw" qualifiers="const"><return type="float" /><description>Current visual pelvis yaw in radians.</description></method>
+  <method name="get_locked_mask" qualifiers="const"><return type="int" /><description>Bit zero is the left foot, bit one the right foot.</description></method>
+  <method name="get_unreachable_mask" qualifiers="const"><return type="int" /><description>Contact bits whose retained targets cannot be reached; targets remain locked.</description></method>
+  <method name="get_lock_target" qualifiers="const"><return type="Vector3" /><param index="0" name="side" type="int" /><description>Retained world-space ankle target for side zero or one; valid while its lock bit is set.</description></method>
+  <method name="get_gait_error" qualifiers="const"><return type="String" /><description>Latest gait error or warning.</description></method>
  </methods>
 </class>
 

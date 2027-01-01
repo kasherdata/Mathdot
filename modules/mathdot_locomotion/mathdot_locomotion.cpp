@@ -17,11 +17,26 @@ void MathdotLocomotion3D::_bind_methods(){
  ClassDB::bind_method(D_METHOD("is_configured"),&MathdotLocomotion3D::is_configured);
  ClassDB::bind_method(D_METHOD("is_transitioning"),&MathdotLocomotion3D::is_transitioning);
  ClassDB::bind_method(D_METHOD("get_channel_count"),&MathdotLocomotion3D::get_channel_count);
+ ClassDB::bind_method(D_METHOD("configure_gait","bones"),&MathdotLocomotion3D::configure_gait);
+ ClassDB::bind_method(D_METHOD("set_gait_motion","world_velocity","nominal_speed","left_contact","right_contact"),&MathdotLocomotion3D::set_gait_motion);
+ ClassDB::bind_method(D_METHOD("set_leg_poles","left","right"),&MathdotLocomotion3D::set_leg_poles);
+ ClassDB::bind_method(D_METHOD("set_gait_enabled","enabled"),&MathdotLocomotion3D::set_gait_enabled);
+ ClassDB::bind_method(D_METHOD("is_gait_enabled"),&MathdotLocomotion3D::is_gait_enabled);
+ ClassDB::bind_method(D_METHOD("reset_gait"),&MathdotLocomotion3D::reset_gait);
+ ClassDB::bind_method(D_METHOD("get_stride_scale"),&MathdotLocomotion3D::get_stride_scale);
+ ClassDB::bind_method(D_METHOD("get_playback_rate"),&MathdotLocomotion3D::get_playback_rate);
+ ClassDB::bind_method(D_METHOD("get_gait_speed_limited"),&MathdotLocomotion3D::get_gait_speed_limited);
+ ClassDB::bind_method(D_METHOD("get_direction_weights"),&MathdotLocomotion3D::get_direction_weights);
+ ClassDB::bind_method(D_METHOD("get_pelvis_yaw"),&MathdotLocomotion3D::get_pelvis_yaw);
+ ClassDB::bind_method(D_METHOD("get_locked_mask"),&MathdotLocomotion3D::get_locked_mask);
+ ClassDB::bind_method(D_METHOD("get_unreachable_mask"),&MathdotLocomotion3D::get_unreachable_mask);
+ ClassDB::bind_method(D_METHOD("get_lock_target","side"),&MathdotLocomotion3D::get_lock_target);
+ ClassDB::bind_method(D_METHOD("get_gait_error"),&MathdotLocomotion3D::get_gait_error);
 }
 bool MathdotLocomotion3D::fail(const String &p_message){last_error=p_message;return false;}
-void MathdotLocomotion3D::invalidate(){channels.clear();incoming.clear();outgoing.clear();}
+void MathdotLocomotion3D::invalidate(){channels.clear();incoming.clear();outgoing.clear();gait_configured=false;gait_enabled=false;reset_gait();}
 void MathdotLocomotion3D::_skeleton_changed(Skeleton3D *,Skeleton3D *){invalidate();}
-void MathdotLocomotion3D::_set_active(bool p_active){if(!p_active)reset_history();}
+void MathdotLocomotion3D::_set_active(bool p_active){if(!p_active){reset_history();reset_gait();}}
 bool MathdotLocomotion3D::configure(const PackedStringArray &p_bones){
  Skeleton3D *sk=get_skeleton();
  if(!sk||p_bones.size()<1||p_bones.size()>256)return fail("Attach to a Skeleton3D and choose 1–256 visual bones.");
@@ -47,7 +62,7 @@ void MathdotLocomotion3D::_process_modification(double p_delta){
  Skeleton3D *sk=get_skeleton();if(channels.empty()||!sk)return;
  if(sk->get_version()!=layout_version){invalidate();fail("Skeleton layout changed; configure again.");return;}
  if(!Math::is_equal_approx(influence,real_t(1.0))){reset_history();fail("Inertialization requires influence 1.");return;}
- if(!std::isfinite(p_delta)||p_delta<0||p_delta>.25){reset_history();fail("Delta invalid or above .25s; history reset.");return;}
+ if(!std::isfinite(p_delta)||p_delta<0||p_delta>.25){reset_history();reset_gait();fail("Delta invalid or above .25s; history reset.");return;}
  // Zero delta often occurs during editor/property updates. Do not consume transitions or history.
  for(size_t i=0;i<channels.size();++i){
   auto &ch=channels[i];
@@ -76,5 +91,135 @@ void MathdotLocomotion3D::_process_modification(double p_delta){
   sk->set_bone_pose_scale(b,Vector3(std::exp(p.logscale.x),std::exp(p.logscale.y),std::exp(p.logscale.z)));
  }
  last_error="";
+ if(gait_enabled&&gait_configured&&p_delta>0)process_gait(sk,p_delta);
+}
+
+
+// Part 2: visual planar gait adaptation; no ground collision or movement controller integration.
+static Quaternion orthogonal_rotation(const Basis &p_basis){return p_basis.orthonormalized().get_rotation_quaternion();}
+static bool uniform_positive(const Vector3 &v){
+ return v.is_finite()&&v.x>1e-5&&std::abs(v.x-v.y)<=v.x*1e-4&&std::abs(v.x-v.z)<=v.x*1e-4;
+}
+void MathdotLocomotion3D::clear_gait_contacts(){
+ for(auto &leg:legs){leg.contact=false;leg.locked=false;leg.releasing=false;leg.release_elapsed=0;}
+ unreachable_mask=0;
+}
+void MathdotLocomotion3D::reset_gait(){clear_gait_contacts();current_yaw=0;gait_stride={};gait_error="";}
+void MathdotLocomotion3D::set_gait_enabled(bool p_enabled){
+ if(p_enabled&&!gait_configured){gait_error="Configure gait first.";return;}
+ gait_enabled=p_enabled;reset_gait();
+}
+bool MathdotLocomotion3D::configure_gait(const PackedStringArray &p_bones){
+ Skeleton3D *sk=get_skeleton();
+ if(!sk||channels.empty()||p_bones.size()!=8){gait_error="Require configured visual node and pelvis, spine, left thigh/shin/foot, right thigh/shin/foot.";return false;}
+ std::array<int,8> indices;
+ for(int i=0;i<8;++i){indices[i]=sk->find_bone(p_bones[i]);if(indices[i]<0||!sk->is_bone_enabled(indices[i])){gait_error="Invalid gait bone.";return false;}for(int j=0;j<i;++j)if(indices[i]==indices[j]){gait_error="Duplicate gait bone.";return false;}}
+ if(sk->get_bone_parent(indices[1])!=indices[0]||sk->get_bone_parent(indices[2])!=indices[0]||sk->get_bone_parent(indices[3])!=indices[2]||sk->get_bone_parent(indices[4])!=indices[3]||sk->get_bone_parent(indices[5])!=indices[0]||sk->get_bone_parent(indices[6])!=indices[5]||sk->get_bone_parent(indices[7])!=indices[6]){
+  gait_error="Require direct pelvis/spine and direct two-segment leg chains.";return false;
+ }
+ pelvis=indices[0];spine=indices[1];
+ for(int i=0;i<2;++i){legs[i].hip=indices[2+3*i];legs[i].knee=indices[3+3*i];legs[i].foot=indices[4+3*i];}
+ gait_configured=true;gait_enabled=true;reset_gait();return true;
+}
+bool MathdotLocomotion3D::set_leg_poles(const Vector3 &p_left,const Vector3 &p_right){
+ if(!p_left.is_finite()||!p_right.is_finite()||p_left.length()<1e-5||p_right.length()<1e-5){gait_error="Invalid leg pole.";return false;}
+ legs[0].pole=p_left.normalized();legs[1].pole=p_right.normalized();gait_error="";return true;
+}
+bool MathdotLocomotion3D::set_gait_motion(const Vector3 &p_world_velocity,double p_nominal_speed,bool p_left_contact,bool p_right_contact){
+ Skeleton3D *sk=get_skeleton();
+ if(!sk||!gait_configured||!gait_enabled||!p_world_velocity.is_finite()||!std::isfinite(p_nominal_speed)||p_nominal_speed<0||p_nominal_speed>20||p_world_velocity.length()>50||std::abs(sk->get_global_transform().basis.determinant())<1e-8){
+  gait_error="Gait disabled or invalid movement/skeleton transform.";return false;
+ }
+ Vector3 world=p_world_velocity;world.y=0;
+ Vector3 local=sk->get_global_transform().basis.inverse().xform(world);local.y=0;
+ if(local.length()>1e-6)motion_direction=local.normalized();
+ gait_stride=md_loco::stride(world.length(),p_nominal_speed);
+ legs[0].contact=p_left_contact;legs[1].contact=p_right_contact;
+ gait_error="";return true;
+}
+Vector3 MathdotLocomotion3D::get_direction_weights() const{return gv(md_loco::direction_weights(cv(motion_direction)));}
+int MathdotLocomotion3D::get_locked_mask() const{return (legs[0].locked?1:0)|(legs[1].locked?2:0);}
+Vector3 MathdotLocomotion3D::get_lock_target(int p_side) const{return p_side>=0&&p_side<2?legs[p_side].lock_world:Vector3();}
+bool MathdotLocomotion3D::solve_leg_pose(Skeleton3D *p_sk,Leg &p_leg,const Vector3 &p_target,const Quaternion &p_rotation,bool &r_feasible){
+ Transform3D parent=p_sk->get_bone_global_pose(pelvis);
+ Vector3 hip_scale=p_sk->get_bone_pose_scale(p_leg.hip),knee_scale=p_sk->get_bone_pose_scale(p_leg.knee);
+ if(!uniform_positive(hip_scale)||!uniform_positive(knee_scale)||std::abs(parent.basis.determinant())<1e-8)return false;
+ Vector3 hip=p_sk->get_bone_pose_position(p_leg.hip);
+ Vector3 thigh=p_sk->get_bone_pose_position(p_leg.knee);
+ Vector3 shin=p_sk->get_bone_pose_position(p_leg.foot);
+ Quaternion old_hip=p_sk->get_bone_pose_rotation(p_leg.hip);
+ Quaternion old_knee=p_sk->get_bone_pose_rotation(p_leg.knee);
+ Vector3 current=hip+old_hip.xform(thigh*hip_scale.x);
+ Vector3 target=parent.affine_inverse().xform(p_target);
+ double l1=thigh.length()*hip_scale.x,l2=shin.length()*hip_scale.x*knee_scale.x;
+ auto result=md_loco::solve_leg(cv(hip),cv(current),cv(target),cv(p_leg.pole),l1,l2);
+ if(!result.valid)return false;
+ Quaternion hip_new=(Quaternion((current-hip).normalized(),(gv(result.knee)-hip).normalized())*old_hip).normalized();
+ // Desired lower segment is expressed in new thigh coordinates.
+ Vector3 lower=hip_new.inverse().xform(gv(result.foot-result.knee));
+ Quaternion knee_new=(Quaternion(old_knee.xform(shin).normalized(),lower.normalized())*old_knee).normalized();
+ p_sk->set_bone_pose_rotation(p_leg.hip,hip_new);
+ p_sk->set_bone_pose_rotation(p_leg.knee,knee_new);
+ Quaternion knee_global=orthogonal_rotation(p_sk->get_bone_global_pose(p_leg.knee).basis);
+ p_sk->set_bone_pose_rotation(p_leg.foot,(knee_global.inverse()*p_rotation).normalized());
+ r_feasible=result.feasible;
+ return true;
+}
+void MathdotLocomotion3D::process_gait(Skeleton3D *p_sk,double p_delta){
+ if(pelvis<0||spine<0||pelvis>=p_sk->get_bone_count()||spine>=p_sk->get_bone_count()||p_sk->get_bone_parent(spine)!=pelvis){gait_error="Gait layout changed.";gait_enabled=false;clear_gait_contacts();return;}
+ for(const auto &leg:legs)if(p_sk->get_bone_parent(leg.hip)!=pelvis||p_sk->get_bone_parent(leg.knee)!=leg.hip||p_sk->get_bone_parent(leg.foot)!=leg.knee||!p_sk->is_bone_enabled(leg.hip)||!p_sk->is_bone_enabled(leg.knee)||!p_sk->is_bone_enabled(leg.foot)){
+  gait_error="Gait chain changed.";gait_enabled=false;clear_gait_contacts();return;
+ }
+ Transform3D world=p_sk->get_global_transform();
+ if(!world.is_finite()||world.basis.determinant()<1e-8){gait_error="Unsupported singular or reflected skeleton transform.";return;}
+ for(const auto &leg:legs)if(!uniform_positive(p_sk->get_bone_pose_scale(leg.hip))||!uniform_positive(p_sk->get_bone_pose_scale(leg.knee))){
+  gait_error="Gait requires positive uniform thigh/shin pose scale.";return;
+ }
+ const Quaternion world_q=orthogonal_rotation(world.basis);
+ double wanted=md_loco::pelvis_yaw(cv(motion_direction));
+ current_yaw+= (wanted-current_yaw)*(1-std::exp(-10*p_delta));
+ Quaternion yaw=Quaternion(Vector3(0,1,0),current_yaw);
+ Transform3D pelvis_pose=p_sk->get_bone_global_pose(pelvis);
+ Quaternion spine_q=orthogonal_rotation(p_sk->get_bone_global_pose(spine).basis);
+ std::array<Vector3,2> planned;
+ std::array<Quaternion,2> planned_q;
+ for(int i=0;i<2;++i){
+  Transform3D f=p_sk->get_bone_global_pose(legs[i].foot);
+  Vector3 neutral=pelvis_pose.origin+p_sk->get_bone_global_rest(legs[i].foot).origin-p_sk->get_bone_global_rest(pelvis).origin;
+  double longitudinal=neutral.z-f.origin.z;
+  planned[i]=Vector3(f.origin.x,f.origin.y,neutral.z)+motion_direction*(longitudinal*gait_stride.length);
+  planned_q[i]=(yaw*orthogonal_rotation(f.basis)).normalized();
+ }
+ int parent=p_sk->get_bone_parent(pelvis);
+ Quaternion parent_q=parent<0?Quaternion():orthogonal_rotation(p_sk->get_bone_global_pose(parent).basis);
+ Quaternion original=p_sk->get_bone_pose_rotation(pelvis);
+ p_sk->set_bone_pose_rotation(pelvis,(parent_q.inverse()*yaw*parent_q*original).normalized());
+ Quaternion after_pelvis=orthogonal_rotation(p_sk->get_bone_global_pose(pelvis).basis);
+ p_sk->set_bone_pose_rotation(spine,(after_pelvis.inverse()*spine_q).normalized());
+ unreachable_mask=0;
+ for(int i=0;i<2;++i){
+  auto &leg=legs[i];
+  Vector3 target_world=world.xform(planned[i]);
+  Quaternion desired=planned_q[i];
+  if(leg.contact&&!leg.locked){
+   leg.locked=true;leg.releasing=false;
+   leg.lock_world=target_world;
+   leg.lock_rotation=(world_q*desired).normalized();
+  }
+  if(!leg.contact&&leg.locked){
+   leg.locked=false;leg.releasing=true;leg.release_world=leg.lock_world;leg.release_elapsed=0;
+  }
+  if(leg.locked){target_world=leg.lock_world;desired=(world_q.inverse()*leg.lock_rotation).normalized();}
+  else if(leg.releasing){
+   leg.release_elapsed+=p_delta;
+   double s=std::clamp(leg.release_elapsed/.08,0.0,1.0);double w=s*s*(3-2*s);
+   target_world=leg.release_world.lerp(target_world,w);
+   desired=(world_q.inverse()*leg.lock_rotation).slerp(desired,w).normalized();
+   if(s>=1)leg.releasing=false;
+  }
+  bool feasible=false;
+  if(!solve_leg_pose(p_sk,leg,world.affine_inverse().xform(target_world),desired,feasible)||(!feasible&&leg.locked))unreachable_mask|=1<<i;
+ }
+ gait_error=unreachable_mask?"One or more legs could not reach their retained contact target.":String();
 }
 

@@ -69,7 +69,7 @@ static func build_mesh(sk: Skeleton3D) -> ArrayMesh:
   mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,output,[],{4.0:lod})
   mesh.surface_set_material(group, mat)
  return mesh
-static func add_rig(parent: Node,ref_mode: bool,tree_mode: bool,lib: AnimationLibrary,shared_mesh: ArrayMesh = null,shared_skin: Skin = null,bone_subset: PackedStringArray = PackedStringArray(NAMES)) -> Dictionary:
+static func add_rig(parent: Node,ref_mode: bool,tree_mode: bool,lib: AnimationLibrary,shared_mesh: ArrayMesh = null,shared_skin: Skin = null,bone_subset: PackedStringArray = PackedStringArray(NAMES), gait_mode: bool = false) -> Dictionary:
  var actor := Node3D.new()
  parent.add_child(actor)
  var sk := Skeleton3D.new()
@@ -104,7 +104,7 @@ static func add_rig(parent: Node,ref_mode: bool,tree_mode: bool,lib: AnimationLi
   tree.active = true
   playback = tree.get("parameters/playback")
  var mod: SkeletonModifier3D
- if ref_mode: mod = Reference.new()
+ if ref_mode: mod = preload("res://gait_reference.gd").new() if gait_mode else Reference.new()
  else:
   if not ClassDB.class_exists("MathdotLocomotion3D"):
    actor.queue_free()

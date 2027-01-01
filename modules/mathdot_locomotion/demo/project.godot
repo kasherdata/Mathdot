@@ -5,3 +5,6 @@ run/main_scene="res://demo.tscn"
 [rendering]
 renderer/rendering_method="gl_compatibility"
 
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/mathdot_locomotion_contacts/plugin.cfg")
