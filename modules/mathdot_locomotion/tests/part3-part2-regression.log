@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BAKED clip=idle samples=120 left/right=(120, 120)
+BAKED clip=walk samples=108 left/right=(49, 49)
+BAKED clip=run samples=78 left/right=(26, 26)
+BAKED clip=sprint samples=58 left/right=(16, 16)
+CONTINUOUS TURN max yaw step 0.01884960126028 rad
+CROWD 1 reference gait callback ms/frame 0.080375 wall 13.751575
+CROWD 10 reference gait callback ms/frame 0.2693 wall 13.697775
+CROWD 50 reference gait callback ms/frame 1.570025 wall 13.904375
+MEASURED 12380 max actual drift 0.00026439063367 m, target error 0.00026438501664 m; ordinary max drift 1.17879295349121 m; upper angle 0.00000027939677 rad; unreachable fixture count 0
+CHECKS 86745 FAILURES 0

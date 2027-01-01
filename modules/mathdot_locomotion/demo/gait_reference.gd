@@ -114,12 +114,18 @@ static func solve_pose(sk:Skeleton3D,pelvis:int,l:Dictionary,target:Vector3,rota
  sk.set_bone_pose_rotation(l.knee,q)
  sk.set_bone_pose_rotation(l.foot,(sk.get_bone_global_pose(l.knee).basis.orthonormalized().get_rotation_quaternion().inverse()*rotation).normalized())
  return result.reachable
+func _path_pre(_sk:Skeleton3D)->void:pass
+func _path_setup(_sk:Skeleton3D,_world:Transform3D,_pelvis_pose:Transform3D,_rotations:Array[Quaternion])->void:pass
+func _path_adjust(_side:int,l:Dictionary,target:Vector3,desired:Quaternion,_world_q:Quaternion)->Dictionary:
+ return {"contact":l.contact,"swing":false,"target":target,"desired":desired}
+func _path_after(_side:int,_actual:Vector3)->void:pass
 func _process_modification_with_delta(dt:float)->void:
  super(dt)
  last_gait_usec=0
  if not enabled or dt<=0 or legs.size()!=2:return
  var began:=Time.get_ticks_usec()
  var sk:=get_skeleton()
+ _path_pre(sk)
  var pelvis:int=g[0]
  var spine:int=g[1]
  var world:=sk.global_transform
@@ -142,19 +148,24 @@ func _process_modification_with_delta(dt:float)->void:
  sk.set_bone_pose_rotation(pelvis,(pq.inverse()*yaw*pq*sk.get_bone_pose_rotation(pelvis)).normalized())
  var after:=sk.get_bone_global_pose(pelvis).basis.orthonormalized().get_rotation_quaternion()
  sk.set_bone_pose_rotation(spine,(after.inverse()*spine_q).normalized())
+ _path_setup(sk,world,pelvis_pose,rotations)
  unreachable=0
  for side in 2:
   var l:=legs[side]
   var target:=world*planned[side]
   var desired:=rotations[side]
-  if l.contact and not l.locked:
+  var override:=_path_adjust(side,l,target,desired,world_q)
+  target=override.target
+  desired=override.desired
+  var contact:bool=override.contact
+  if contact and not l.locked:
    l.locked=true
    l.releasing=false
    l.target=target
    l.rotation=(world_q*desired).normalized()
-  if not l.contact and l.locked:
+  if not contact and l.locked:
    l.locked=false
-   l.releasing=true
+   l.releasing=not override.swing
    l.release=l.target
    l.release_elapsed=0.0
   if l.locked:
@@ -169,6 +180,7 @@ func _process_modification_with_delta(dt:float)->void:
    if s>=1:l.releasing=false
   var feasible:=solve_pose(sk,pelvis,l,world.affine_inverse()*target,desired)
   if not feasible and l.locked:unreachable|=1<<side
+  _path_after(side,world*sk.get_bone_global_pose(l.foot).origin)
  gait_error="retained contact unreachable" if unreachable else ""
  last_gait_usec=Time.get_ticks_usec()-began
 

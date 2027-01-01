@@ -4,7 +4,7 @@
   Visual animation pose inertialization across abrupt clip switches.
  </brief_description>
  <description>
-  Add as the first locomotion modifier under a Skeleton3D, preceding foot planting and body reactions. Configure the visual bones, including the animated visual root bone if desired. Call begin_transition just before switching the target AnimationPlayer or AnimationTree state with zero ordinary blend duration. No gameplay node transform, root motion controller, collision, animation playback speed or position is written. Part two adds optional planar gait adaptation and persistent world-space ankle locks; no ground query or game motion is performed.
+  Add as the first locomotion modifier under a Skeleton3D, preceding foot planting and body reactions. Configure the visual bones, including the animated visual root bone if desired. Call begin_transition just before switching the target AnimationPlayer or AnimationTree state with zero ordinary blend duration. No gameplay node transform, root motion controller, collision, animation playback speed or position is written. Part two adds optional planar gait adaptation and persistent world-space ankle locks. Part three predicts visual starts, stops and turn steps, and offers clip/phase advice without changing gameplay motion or querying the ground.
  </description>
  <methods>
   <method name="configure">
@@ -62,6 +62,28 @@
   <method name="get_unreachable_mask" qualifiers="const"><return type="int" /><description>Contact bits whose retained targets cannot be reached; targets remain locked.</description></method>
   <method name="get_lock_target" qualifiers="const"><return type="Vector3" /><param index="0" name="side" type="int" /><description>Retained world-space ankle target for side zero or one; valid while its lock bit is set.</description></method>
   <method name="get_gait_error" qualifiers="const"><return type="String" /><description>Latest gait error or warning.</description></method>
+
+  <method name="set_path_enabled"><return type="void" /><param index="0" name="enabled" type="bool" /><description>Enable optional visual path planning after configuring gait; disable for distant actors.</description></method>
+  <method name="is_path_enabled" qualifiers="const"><return type="bool" /><description>Whether path planning is enabled.</description></method>
+  <method name="reset_path"><return type="void" /><description>Discard current plan and reset clip revision; caller must reset cached revision.</description></method>
+  <method name="set_path_phase_hints"><return type="bool" /><param index="0" name="left_free" type="float" /><param index="1" name="right_free" type="float" /><param index="2" name="left_land" type="float" default="0.0" /><param index="3" name="right_land" type="float" default="0.5" /><description>Author normalized free-foot and landing phase hints from contact metadata, all in [0,1).</description></method>
+  <method name="set_path_motion"><return type="bool" /><param index="0" name="game_position" type="Vector3" /><param index="1" name="world_velocity" type="Vector3" /><param index="2" name="world_intent" type="Vector3" /><param index="3" name="world_facing" type="Vector3" /><param index="4" name="delta" type="float" /><param index="5" name="available_clips" type="int" default="0" /><param index="6" name="braking" type="float" default="8.0" /><description>Feed already-authoritative game motion. Optional mask bits correspond to start L/R, stop L/R and turn L/R clips. Braking is positive m/s². The node returns visual advice, never moves the game position.</description></method>
+  <method name="set_stop_clip_sample"><return type="bool" /><param index="0" name="progress" type="float" /><param index="1" name="authored_end_offset" type="Vector3" /><description>During a stop give actual normalized clip progress and bounded local pelvis end offset; cancels horizontal offset at clip endpoint, leaving game movement authoritative.</description></method>
+  <method name="get_path_clip" qualifiers="const"><return type="String" /><description>Requested single visual clip name (map to authored asset).</description></method>
+  <method name="get_path_revision" qualifiers="const"><return type="int" /><description>Changes when a new clip or phase is requested.</description></method>
+  <method name="get_path_mode" qualifiers="const"><return type="int" /><description>0 idle, 1 cruise, 2 start or redirect, 3 stop, 4 turn in place.</description></method>
+  <method name="get_path_phase" qualifiers="const"><return type="float" /><description>Requested normalized clip phase.</description></method>
+  <method name="is_special_path_clip" qualifiers="const"><return type="bool" /><description>Whether an optional authored clip is requested.</description></method>
+  <method name="get_path_step_foot" qualifiers="const"><return type="int" /><description>Planned swing side zero left or one right; -1 when no step.</description></method>
+  <method name="get_path_step_serial" qualifiers="const"><return type="int" /><description>Changes on each explicit planned footstep.</description></method>
+  <method name="get_path_step_progress" qualifiers="const"><return type="float" /><description>Normalized explicit step progress.</description></method>
+  <method name="get_path_step_duration" qualifiers="const"><return type="float" /><description>Explicit step duration in seconds.</description></method>
+  <method name="get_path_step_target" qualifiers="const"><return type="Vector3" /><description>World-space planned landing point, valid during an explicit step after modifier update.</description></method>
+  <method name="get_predicted_stop" qualifiers="const"><return type="Vector3" /><description>Frozen constant-deceleration predicted stop position.</description></method>
+  <method name="get_stop_duration" qualifiers="const"><return type="float" /><description>Predicted braking clip duration in seconds.</description></method>
+  <method name="get_stop_progress" qualifiers="const"><return type="float" /><description>Normalized braking progress during active stop.</description></method>
+  <method name="get_stop_prediction_error" qualifiers="const"><return type="float" /><description>Current horizontal deviation from last predicted stop. Never feeds game movement.</description></method>
+  <method name="get_path_error" qualifiers="const"><return type="String" /><description>Latest planner diagnostic.</description></method>
  </methods>
 </class>
 

@@ -1,6 +1,6 @@
 # Part 2 — visual stride, direction and foot locks
 
-**Graphical screenshots and linked native-engine execution not run.** This cloud has no permitted virtual display (earlier Xvfb socket bind denied). Both native translation units compile, the exact native numerical core executes, and the actual stock Godot scene/AnimationPlayer/AnimationTree headless reference and contact-baker save/reload execute. No claim of GPU timing, game-foot quality or native ClassDB acceptance. This is incremental part 2 of the **same** MathdotLocomotion3D node and branch; part 1 remains available. Parts 3 (starts/stops/turn-in-place) and 4 (motion matching) are not implemented yet.
+**Graphical screenshots and linked native-engine execution not run.** This cloud has no permitted virtual display (earlier Xvfb socket bind denied). Both native translation units compile, the exact native numerical core executes, and the actual stock Godot scene/AnimationPlayer/AnimationTree headless reference and contact-baker save/reload execute. No claim of GPU timing, game-foot quality or native ClassDB acceptance. This is incremental part 2 of the **same** MathdotLocomotion3D node and branch; part 1 remains available. The same module now has the follow-up [Part 3 path planner](PART3.md); Part 4 motion matching remains future work. This page records the Part 2 evidence independently.
 
 ## Setup and API
 

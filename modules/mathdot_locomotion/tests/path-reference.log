@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+IMPOSSIBLE explicit retained miss 2.28941202163696 m
+CROWD 1 script driver plus enqueue ms/frame 0.21658333333333 wall 13.7771458333333
+CROWD 10 script driver plus enqueue ms/frame 0.66604166666667 wall 14.156875
+CROWD 50 script driver plus enqueue ms/frame 2.2710625 wall 16.16175
+EVENTS starts=72 turn steps=48 stops=48 special=84 fallback=60
+MISSES by mode {  } times {  } max retained target change 0.0 max planted orientation delta 0.00000055810477 rad
+MEASURED feasible contacts=8872 max feasible ankle error 0.00023587247415 m; unreachable samples 0 max miss 0.0 m; stop prediction 0.00000190734863 m; stop root horizontal 0.0 m; lift 0.15210257470608 m
+CHECKS 51452 FAILURES 0

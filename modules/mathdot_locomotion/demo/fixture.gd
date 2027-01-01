@@ -69,7 +69,7 @@ static func build_mesh(sk: Skeleton3D) -> ArrayMesh:
   mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,output,[],{4.0:lod})
   mesh.surface_set_material(group, mat)
  return mesh
-static func add_rig(parent: Node,ref_mode: bool,tree_mode: bool,lib: AnimationLibrary,shared_mesh: ArrayMesh = null,shared_skin: Skin = null,bone_subset: PackedStringArray = PackedStringArray(NAMES), gait_mode: bool = false) -> Dictionary:
+static func add_rig(parent: Node,ref_mode: bool,tree_mode: bool,lib: AnimationLibrary,shared_mesh: ArrayMesh = null,shared_skin: Skin = null,bone_subset: PackedStringArray = PackedStringArray(NAMES), gait_mode: bool = false, path_mode: bool = false) -> Dictionary:
  var actor := Node3D.new()
  parent.add_child(actor)
  var sk := Skeleton3D.new()
@@ -96,7 +96,7 @@ static func add_rig(parent: Node,ref_mode: bool,tree_mode: bool,lib: AnimationLi
   tree.root_node = NodePath("..")
   tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
   var machine := AnimationNodeStateMachine.new()
-  for name_value in CLIPS:
+  for name_value in lib.get_animation_list():
    var node := AnimationNodeAnimation.new()
    node.animation = name_value
    machine.add_node(name_value,node)
@@ -104,7 +104,7 @@ static func add_rig(parent: Node,ref_mode: bool,tree_mode: bool,lib: AnimationLi
   tree.active = true
   playback = tree.get("parameters/playback")
  var mod: SkeletonModifier3D
- if ref_mode: mod = preload("res://gait_reference.gd").new() if gait_mode else Reference.new()
+ if ref_mode: mod = preload("res://path_reference.gd").new() if path_mode else preload("res://gait_reference.gd").new() if gait_mode else Reference.new()
  else:
   if not ClassDB.class_exists("MathdotLocomotion3D"):
    actor.queue_free()

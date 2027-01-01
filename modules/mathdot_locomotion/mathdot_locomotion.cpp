@@ -32,11 +32,32 @@ void MathdotLocomotion3D::_bind_methods(){
  ClassDB::bind_method(D_METHOD("get_unreachable_mask"),&MathdotLocomotion3D::get_unreachable_mask);
  ClassDB::bind_method(D_METHOD("get_lock_target","side"),&MathdotLocomotion3D::get_lock_target);
  ClassDB::bind_method(D_METHOD("get_gait_error"),&MathdotLocomotion3D::get_gait_error);
+ ClassDB::bind_method(D_METHOD("set_path_enabled","enabled"),&MathdotLocomotion3D::set_path_enabled);
+ ClassDB::bind_method(D_METHOD("is_path_enabled"),&MathdotLocomotion3D::is_path_enabled);
+ ClassDB::bind_method(D_METHOD("reset_path"),&MathdotLocomotion3D::reset_path);
+ ClassDB::bind_method(D_METHOD("set_path_phase_hints","left_free","right_free","left_land","right_land"),&MathdotLocomotion3D::set_path_phase_hints,DEFVAL(0.0),DEFVAL(0.5));
+ ClassDB::bind_method(D_METHOD("set_path_motion","game_position","world_velocity","world_intent","world_facing","delta","available_clips","braking"),&MathdotLocomotion3D::set_path_motion,DEFVAL(0),DEFVAL(8.0));
+ ClassDB::bind_method(D_METHOD("set_stop_clip_sample","progress","authored_end_offset"),&MathdotLocomotion3D::set_stop_clip_sample);
+ ClassDB::bind_method(D_METHOD("get_path_clip"),&MathdotLocomotion3D::get_path_clip);
+ ClassDB::bind_method(D_METHOD("get_path_revision"),&MathdotLocomotion3D::get_path_revision);
+ ClassDB::bind_method(D_METHOD("get_path_mode"),&MathdotLocomotion3D::get_path_mode);
+ ClassDB::bind_method(D_METHOD("get_path_phase"),&MathdotLocomotion3D::get_path_phase);
+ ClassDB::bind_method(D_METHOD("is_special_path_clip"),&MathdotLocomotion3D::is_special_path_clip);
+ ClassDB::bind_method(D_METHOD("get_path_step_foot"),&MathdotLocomotion3D::get_path_step_foot);
+ ClassDB::bind_method(D_METHOD("get_path_step_serial"),&MathdotLocomotion3D::get_path_step_serial);
+ ClassDB::bind_method(D_METHOD("get_path_step_progress"),&MathdotLocomotion3D::get_path_step_progress);
+ ClassDB::bind_method(D_METHOD("get_path_step_duration"),&MathdotLocomotion3D::get_path_step_duration);
+ ClassDB::bind_method(D_METHOD("get_path_step_target"),&MathdotLocomotion3D::get_path_step_target);
+ ClassDB::bind_method(D_METHOD("get_predicted_stop"),&MathdotLocomotion3D::get_predicted_stop);
+ ClassDB::bind_method(D_METHOD("get_stop_duration"),&MathdotLocomotion3D::get_stop_duration);
+ ClassDB::bind_method(D_METHOD("get_stop_progress"),&MathdotLocomotion3D::get_stop_progress);
+ ClassDB::bind_method(D_METHOD("get_stop_prediction_error"),&MathdotLocomotion3D::get_stop_prediction_error);
+ ClassDB::bind_method(D_METHOD("get_path_error"),&MathdotLocomotion3D::get_path_error);
 }
 bool MathdotLocomotion3D::fail(const String &p_message){last_error=p_message;return false;}
-void MathdotLocomotion3D::invalidate(){channels.clear();incoming.clear();outgoing.clear();gait_configured=false;gait_enabled=false;reset_gait();}
+void MathdotLocomotion3D::invalidate(){channels.clear();incoming.clear();outgoing.clear();gait_configured=false;gait_enabled=false;path_enabled=false;reset_path();reset_gait();}
 void MathdotLocomotion3D::_skeleton_changed(Skeleton3D *,Skeleton3D *){invalidate();}
-void MathdotLocomotion3D::_set_active(bool p_active){if(!p_active){reset_history();reset_gait();}}
+void MathdotLocomotion3D::_set_active(bool p_active){if(!p_active){reset_history();reset_gait();reset_path();}}
 bool MathdotLocomotion3D::configure(const PackedStringArray &p_bones){
  Skeleton3D *sk=get_skeleton();
  if(!sk||p_bones.size()<1||p_bones.size()>256)return fail("Attach to a Skeleton3D and choose 1–256 visual bones.");
@@ -107,7 +128,7 @@ void MathdotLocomotion3D::clear_gait_contacts(){
 void MathdotLocomotion3D::reset_gait(){clear_gait_contacts();current_yaw=0;gait_stride={};gait_error="";}
 void MathdotLocomotion3D::set_gait_enabled(bool p_enabled){
  if(p_enabled&&!gait_configured){gait_error="Configure gait first.";return;}
- gait_enabled=p_enabled;reset_gait();
+ gait_enabled=p_enabled;reset_gait();if(!p_enabled){path_enabled=false;reset_path();}
 }
 bool MathdotLocomotion3D::configure_gait(const PackedStringArray &p_bones){
  Skeleton3D *sk=get_skeleton();
@@ -119,7 +140,7 @@ bool MathdotLocomotion3D::configure_gait(const PackedStringArray &p_bones){
  }
  pelvis=indices[0];spine=indices[1];
  for(int i=0;i<2;++i){legs[i].hip=indices[2+3*i];legs[i].knee=indices[3+3*i];legs[i].foot=indices[4+3*i];}
- gait_configured=true;gait_enabled=true;reset_gait();return true;
+ gait_configured=true;gait_enabled=true;reset_gait();reset_path();return true;
 }
 bool MathdotLocomotion3D::set_leg_poles(const Vector3 &p_left,const Vector3 &p_right){
  if(!p_left.is_finite()||!p_right.is_finite()||p_left.length()<1e-5||p_right.length()<1e-5){gait_error="Invalid leg pole.";return false;}
@@ -176,6 +197,11 @@ void MathdotLocomotion3D::process_gait(Skeleton3D *p_sk,double p_delta){
   gait_error="Gait requires positive uniform thigh/shin pose scale.";return;
  }
  const Quaternion world_q=orthogonal_rotation(world.basis);
+ // Local horizontal cancellation is authored explicitly; only the visual pelvis is moved.
+ if(path_enabled&&path_plan.mode==md_loco::PATH_STOP&&stop_sample_set){
+  Vector3 p=p_sk->get_bone_pose_position(pelvis);
+  p_sk->set_bone_pose_position(pelvis,p-stop_end_offset*md_loco::smooth(stop_sample_progress));
+ }
  double wanted=md_loco::pelvis_yaw(cv(motion_direction));
  current_yaw+= (wanted-current_yaw)*(1-std::exp(-10*p_delta));
  Quaternion yaw=Quaternion(Vector3(0,1,0),current_yaw);
@@ -196,18 +222,46 @@ void MathdotLocomotion3D::process_gait(Skeleton3D *p_sk,double p_delta){
  p_sk->set_bone_pose_rotation(pelvis,(parent_q.inverse()*yaw*parent_q*original).normalized());
  Quaternion after_pelvis=orthogonal_rotation(p_sk->get_bone_global_pose(pelvis).basis);
  p_sk->set_bone_pose_rotation(spine,(after_pelvis.inverse()*spine_q).normalized());
+ bool stepping=path_enabled&&get_path_step_foot()>=0;
+ int free_side=stepping?path_plan.free_side:-1;
+ double step_progress=stepping?path_plan.progress():0;
+ if(stepping&&path_seen_step!=path_plan.step_serial){
+  auto &sleg=legs[free_side];
+  Transform3D f=p_sk->get_bone_global_pose(sleg.foot);
+  Vector3 neutral=pelvis_pose.origin+p_sk->get_bone_global_rest(sleg.foot).origin-p_sk->get_bone_global_rest(pelvis).origin;
+  neutral.y=f.origin.y;
+  path_start=sleg.locked?sleg.lock_world:(path_swing_initialized&&path_seen_step>=0?path_last:world.xform(f.origin));
+  path_goal=world.xform(neutral);
+  if(path_plan.mode==md_loco::PATH_START)path_goal+=gv(path_plan.step_direction)*std::min(.95,md_loco::planar(cv(path_intent)).len()*path_plan.duration+std::clamp(md_loco::planar(cv(path_intent)).len()*.22,.12,.36));
+  if(path_plan.mode==md_loco::PATH_STOP)path_goal+=gv(md_loco::planar(path_plan.stop_target-cv(path_position)));
+  path_goal.y=path_start.y;
+  path_start_rotation=sleg.locked?sleg.lock_rotation:(world_q*orthogonal_rotation(f.basis)).normalized();
+  path_goal_rotation=(world_q*planned_q[free_side]).normalized();
+  path_seen_step=path_plan.step_serial;path_swing_initialized=true;
+ }
+ if(!stepping)path_swing_initialized=false;
  unreachable_mask=0;
  for(int i=0;i<2;++i){
   auto &leg=legs[i];
   Vector3 target_world=world.xform(planned[i]);
   Quaternion desired=planned_q[i];
-  if(leg.contact&&!leg.locked){
+  bool contact=leg.contact;
+  bool planned_swing=stepping&&i==free_side;
+  if(stepping)contact=!planned_swing||step_progress>=1;
+  if(planned_swing){
+   double w=md_loco::smooth(step_progress);
+   target_world=path_start.lerp(path_goal,w)+Vector3(0,std::sin(md_loco::PI*step_progress)*.12,0);
+   desired=(world_q.inverse()*path_start_rotation.slerp(path_goal_rotation,w)).normalized();
+   path_last=target_world;
+   if(!contact){leg.locked=false;leg.releasing=false;}
+  }
+  if(contact&&!leg.locked){
    leg.locked=true;leg.releasing=false;
    leg.lock_world=target_world;
    leg.lock_rotation=(world_q*desired).normalized();
   }
-  if(!leg.contact&&leg.locked){
-   leg.locked=false;leg.releasing=true;leg.release_world=leg.lock_world;leg.release_elapsed=0;
+  if(!contact&&leg.locked){
+   leg.locked=false;leg.releasing=!planned_swing;leg.release_world=leg.lock_world;leg.release_elapsed=0;
   }
   if(leg.locked){target_world=leg.lock_world;desired=(world_q.inverse()*leg.lock_rotation).normalized();}
   else if(leg.releasing){
@@ -219,7 +273,40 @@ void MathdotLocomotion3D::process_gait(Skeleton3D *p_sk,double p_delta){
   }
   bool feasible=false;
   if(!solve_leg_pose(p_sk,leg,world.affine_inverse().xform(target_world),desired,feasible)||(!feasible&&leg.locked))unreachable_mask|=1<<i;
+  if(planned_swing)path_last=world.xform(p_sk->get_bone_global_pose(leg.foot).origin);
  }
  gait_error=unreachable_mask?"One or more legs could not reach their retained contact target.":String();
 }
+
+
+void MathdotLocomotion3D::set_path_enabled(bool p_enabled){
+ if(p_enabled&&(!gait_configured||!gait_enabled)){path_error="Configure and enable gait before path planning.";return;}
+ path_enabled=p_enabled;reset_path();
+}
+void MathdotLocomotion3D::reset_path(){
+ double l=path_plan.phase_l,r=path_plan.phase_r,ll=path_plan.land_l,rr=path_plan.land_r;path_plan=md_loco::PathPlan{};path_plan.phase_l=l;path_plan.phase_r=r;path_plan.land_l=ll;path_plan.land_r=rr;
+ path_seen_step=-1;path_swing_initialized=false;stop_sample_set=false;path_error="";
+}
+bool MathdotLocomotion3D::set_path_phase_hints(double p_left_free,double p_right_free,double p_left_land,double p_right_land){
+ if(!std::isfinite(p_left_free)||!std::isfinite(p_right_free)||p_left_free<0||p_left_free>=1||p_right_free<0||p_right_free>=1||!std::isfinite(p_left_land)||!std::isfinite(p_right_land)||p_left_land<0||p_left_land>=1||p_right_land<0||p_right_land>=1){path_error="Phase hints must be in [0,1).";return false;}
+ path_plan.phase_l=p_left_free;path_plan.phase_r=p_right_free;path_plan.land_l=p_left_land;path_plan.land_r=p_right_land;return true;
+}
+bool MathdotLocomotion3D::set_path_motion(const Vector3 &p_game_position,const Vector3 &p_world_velocity,const Vector3 &p_world_intent,const Vector3 &p_world_facing,double p_delta,int p_available_clips,double p_braking){
+ if(!path_enabled||!gait_enabled||!path_plan.update(cv(p_game_position),cv(p_world_velocity),cv(p_world_intent),cv(p_world_facing),p_delta,get_locked_mask(),p_available_clips,p_braking)){
+  path_error="Path planner disabled or invalid motion/availability/braking/delta.";return false;
+ }
+ path_position=p_game_position;path_velocity=p_world_velocity;path_intent=p_world_intent;
+ stop_sample_set=false;path_error="";return true;
+}
+bool MathdotLocomotion3D::set_stop_clip_sample(double p_progress,const Vector3 &p_authored_end_offset){
+ if(!path_enabled||path_plan.mode!=md_loco::PATH_STOP||!std::isfinite(p_progress)||p_progress<0||p_progress>1||!p_authored_end_offset.is_finite()||p_authored_end_offset.length()>1.0){
+  path_error="Only an active stop accepts clip progress and a bounded local end offset.";return false;
+ }
+ stop_sample_progress=p_progress;stop_end_offset=Vector3(p_authored_end_offset.x,0,p_authored_end_offset.z);stop_sample_set=true;return true;
+}
+String MathdotLocomotion3D::get_path_clip() const{
+ static const char *names[]={"idle","walk","run","sprint","start_l","start_r","stop_l","stop_r","turn_l","turn_r"};return String(names[path_plan.clip]);
+}
+Vector3 MathdotLocomotion3D::get_predicted_stop() const{return gv(path_plan.stop_target);}
+double MathdotLocomotion3D::get_stop_prediction_error() const{return path_plan.has_stop?md_loco::planar(cv(path_position)-path_plan.stop_target).len():0;}
 

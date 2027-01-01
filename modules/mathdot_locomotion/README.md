@@ -1,8 +1,8 @@
-# Mathdot Locomotion 3D — Parts 1 and 2
+# Mathdot Locomotion 3D — Parts 1–3
 
 **Graphical screenshots and linked native Godot execution not run.** This cloud has no permitted display; the previous Xvfb/Mesa local/unix display-socket attempt failed. No screenshot is fabricated. Both native translation units compiled without diagnostics against the pinned Mathdot engine headers; the independent C++ core and actual stock Godot headless AnimationPlayer/AnimationTree integration ran, the latter with an explicitly selected script oracle. Native ClassDB execution, real renderer images, actual game animation and Windows Vulkan/D3D12 acceptance are still outstanding.
 
-Parts 1 and 2 are implemented on one node. See [Part 2: stride, direction and foot locks](PART2.md) for the editor contact baker, test results and gait demo commands. Parts 3 and 4 remain future work. The rest of this page records Part 1 independently.
+Parts 1–3 are implemented on one node. See [Part 3: responsive starts, stops and turns](PART3.md) for the path planner, stop alignment and step diagnostics. See [Part 2: stride, direction and foot locks](PART2.md) for the editor contact baker, test results and gait demo commands. Part 4 motion matching remains future work. The rest of this page records Part 1 independently.
 
 ## Install / use
 
@@ -52,7 +52,7 @@ Build Mathdot normally with this module; the fixtures require no existing projec
     GODOT --path modules/mathdot_locomotion/demo --rendering-method forward_plus --rendering-driver vulkan --fixed-fps 60 --max-fps 60 -- --once --shots=/absolute/existing/output
     GODOT --path modules/mathdot_locomotion/demo --rendering-method forward_plus --rendering-driver d3d12 --fixed-fps 60 --max-fps 60 -- --once --shots=/absolute/existing/output
 
-The demo at ~14m looks at ordinary hard switching (left) and a modifier (right). Arrow keys select movement/attack/hit clips, or the deterministic path switches every half second. `--close` selects the closer camera. Capture output dirs must exist; the demo requests genuine viewport PNGs after rendered frames, no artificial image. Native benchmark and screenshot should run before merging; compare against ordinary cross-fade as well as hard switching in actual game footage. Part 2 adds directional steering and foot contacts; subsequent parts will add transition path planning, predicted-path debug and motion selection. No visually noticeable claim yet.
+The demo at ~14m looks at ordinary hard switching (left) and a modifier (right). Arrow keys select movement/attack/hit clips, or the deterministic path switches every half second. `--close` selects the closer camera. Capture output dirs must exist; the demo requests genuine viewport PNGs after rendered frames, no artificial image. Native benchmark and screenshot should run before merging; compare against ordinary cross-fade as well as hard switching in actual game footage. Parts 2 and 3 add directional steering, foot contacts, transition path planning and predicted-path debug. Part 4 will add motion selection. No visually noticeable claim yet.
 
 Stock Godot fallback, only for verifying actual scene and mathematical reference behavior:
 

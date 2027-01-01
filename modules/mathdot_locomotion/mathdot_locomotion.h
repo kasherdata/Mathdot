@@ -3,6 +3,7 @@
 #include "scene/3d/skeleton_modifier_3d.h"
 #include "inertial_core.h"
 #include "gait_core.h"
+#include "path_core.h"
 #include <array>
 #include <vector>
 
@@ -27,6 +28,14 @@ class MathdotLocomotion3D : public SkeletonModifier3D {
  md_loco::Stride gait_stride;
  double current_yaw=0;
  String gait_error;
+ md_loco::PathPlan path_plan;
+ bool path_enabled=false;
+ int path_seen_step=-1;
+ Vector3 path_start, path_goal, path_last, path_position, path_velocity, path_intent, stop_end_offset;
+ Quaternion path_start_rotation, path_goal_rotation;
+ bool path_swing_initialized=false, stop_sample_set=false;
+ double stop_sample_progress=0;
+ String path_error;
  void process_gait(Skeleton3D *p_sk,double p_delta);
  bool solve_leg_pose(Skeleton3D *p_sk,Leg &p_leg,const Vector3 &p_target,const Quaternion &p_rotation,bool &r_feasible);
  void clear_gait_contacts();
@@ -60,6 +69,27 @@ public:
  int get_unreachable_mask() const{return unreachable_mask;}
  Vector3 get_lock_target(int p_side) const;
  String get_gait_error() const{return gait_error;}
+ void set_path_enabled(bool p_enabled);
+ bool is_path_enabled() const{return path_enabled;}
+ void reset_path();
+ bool set_path_phase_hints(double p_left_free,double p_right_free,double p_left_land=0,double p_right_land=.5);
+ bool set_path_motion(const Vector3 &p_game_position,const Vector3 &p_world_velocity,const Vector3 &p_world_intent,const Vector3 &p_world_facing,double p_delta,int p_available_clips=0,double p_braking=8.0);
+ bool set_stop_clip_sample(double p_progress,const Vector3 &p_authored_end_offset);
+ String get_path_clip() const;
+ int get_path_revision() const{return path_plan.revision;}
+ int get_path_mode() const{return path_plan.mode;}
+ double get_path_phase() const{return path_plan.phase;}
+ bool is_special_path_clip() const{return path_plan.special;}
+ int get_path_step_foot() const{return path_plan.mode==md_loco::PATH_START||path_plan.mode==md_loco::PATH_TURN||path_plan.mode==md_loco::PATH_STOP?path_plan.free_side:-1;}
+ int get_path_step_serial() const{return path_plan.step_serial;}
+ double get_path_step_progress() const{return path_plan.progress();}
+ double get_path_step_duration() const{return path_plan.duration;}
+ Vector3 get_path_step_target() const{return path_goal;}
+ Vector3 get_predicted_stop() const;
+ double get_stop_duration() const{return path_plan.stop_duration;}
+ double get_stop_progress() const{return path_plan.stop_progress();}
+ double get_stop_prediction_error() const;
+ String get_path_error() const{return path_error;}
  bool has_process() const override{return !channels.empty();}
 };
 
