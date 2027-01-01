@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotCharacterImport" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>Offline helper for bounded skin influence reduction.</brief_description>
+	<description>Projects normalized nonnegative influences to at most eight nonzero weights with minimum squared weight error. This does not minimize arbitrary animated displacement error.</description>
+	<tutorials></tutorials>
+	<methods>
+		<method name="reduce_influences" qualifiers="const">
+			<return type="Dictionary" />
+			<param index="0" name="bones" type="PackedInt32Array" />
+			<param index="1" name="weights" type="PackedFloat32Array" />
+			<param index="2" name="cap" type="int" default="8" />
+			<description>Returns ok, retained bones, weights, discarded mass and squared weight error. Invalid and empty input returns ok false.</description>
+		</method>
+	</methods>
+</class>
+
