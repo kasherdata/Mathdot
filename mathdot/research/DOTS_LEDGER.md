@@ -46,3 +46,34 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - **Test:** Six worker-calculated synthetic studies, root reproduced 16,388 polynomial samples and all 256 R8 classifier codes.
 - **Numbers:** Ordinary cached prefix/suffix radius 2.58× paper global bound; ordinary Chebyshev 3.7–3.8× lower RMS than delayed truncation; variance classifier exactly redundant; 64-pole MFS only 1.07% near-boundary error reduction with severe coefficient cancellation.
 - **Result: REJECT/HOLD.** Ordinary methods dominate or offer a more robust baseline. No native renderer/time/visible evidence. Retain selected regression controls only.
+
+
+## 2027-01-01 — [Shaded-detail texture-page residency](shaded-page-residency/README.md)
+- **Idea:** Prioritize texture pages by lighting-sensitive material detail rather than raw map errors.
+- **Test:** Six real CC0 material sets, CPU analytical Lambert and GGX; 96 pages, 24 fine, 24 frames, max two swaps/frame.
+- **Numbers:** Scalar trace RMS .019096/.018919 vs raw .021272/.021135 (~10% lower); directional .018981/.018793, but twice the replacement rate.
+- **Result: HOLD, test scalar in streaming job.** Calculated material error; no native visual or GPU timing.
+
+## 2027-01-01 — [Shared Gaussian material compression](gaussian-texture-compression-screen/README.md)
+- **Idea:** Shared Gaussian mip representation with ordinary compressed-page fallback and residual-bound gate.
+- **Test:** Primary paper metrics and calculated complete-storage budget; no new fitted asset test.
+- **Numbers:** Paper 43.11 vs 41.10 dB at .299 vs .407 bits/texel-channel; FLIP worsens .0247 vs .0214. Estimated 679 KB gap for 2048² nine-channel pyramid before tile indices and caches.
+- **Result: HOLD.** Need same full VRAM budget, actual decoder and visible material comparisons.
+
+## 2027-01-01 — [Relative swept hair bounds](relative-swept-hair-bounds/README.md)
+- **Idea:** Use same-time relative endpoint hulls to reject collision-free hair sweeps.
+- **Test:** 6,000 synthetic linear moving segment/capsule pairs; independent worker sweep; conventional independent swept AABB and sampled exact distances.
+- **Numbers:** Root 502 ordinary clear vs 1,415 relative clear; zero sampled false clears; 3,976 sampled hits. Constructed 1.5 mm mid-step penetration despite endpoints clear.
+- **Result: HOLD.** Linear/control-point assumptions only; compare ordinary relative CCD and actual native guide timings/quality.
+
+## 2027-01-01 — [Additional Riemann-related source screen](riemann-2027-01-01-source-screen/README.md)
+- **Idea:** Extract usable formulas from selected OpenAI and Anthropic-related primary passages, not verify whole proofs.
+- **Test:** Selected pinned TeX/Lean ranges; worker synthetic orientation and Gaussian approximation controls.
+- **Numbers:** 10,000 band pairs; slope rejects 103 of 1,833 AABB false positives, ordinary exact oriented SAT rejects all. Gaussian six-term max error 3.379e-5 at sigma 1, ordinary fast Gaussian transform equivalent.
+- **Result: HOLD/REJECT general transfer.** No native or visible result; not exhaustive.
+
+## 2027-01-01 — [GLn targeted source screen](gln-2027-01-01-source-screen/README.md)
+- **Idea:** Translate selected modular identities and finite tails into bounded periodic filtering.
+- **Test:** 3,300 returned Challenge lines and 593 returned lines in seven targeted modules; worker 1,024 points × seven widths.
+- **Numbers:** Dual/direct terms 1,1,1,2,3,3,1 vs direct 31,15,9,5,3,3,1; max observed error 6.975e-6.
+- **Result: HOLD.** Existing Jacobi/Poisson evaluation; no deduplicated intake-count or proof-verification claim.

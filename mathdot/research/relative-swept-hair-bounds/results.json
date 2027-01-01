@@ -1,0 +1,34 @@
+{
+  "scope": "linear endpoint motion, capsule axis, no actual solver/rotation/body mesh, dense sampled check not exact CCD",
+  "cases": 6000,
+  "independent_clear": 502,
+  "relative_clear": 1415,
+  "sampled_hits": 3976,
+  "false_clear_relative_sampled": 0,
+  "bins": [
+    {
+      "relative_motion_max_m": 0.003,
+      "independent_clear": 242,
+      "relative_clear": 722,
+      "sample_hits": 1179
+    },
+    {
+      "relative_motion_max_m": 0.025,
+      "independent_clear": 190,
+      "relative_clear": 499,
+      "sample_hits": 1293
+    },
+    {
+      "relative_motion_max_m": 0.09,
+      "independent_clear": 70,
+      "relative_clear": 194,
+      "sample_hits": 1504
+    }
+  ],
+  "constructed_case": {
+    "endpoint_distance_mm": 124.66354719804824,
+    "mid_distance_mm": 121.0,
+    "target_radius_mm": 122.5,
+    "illustrative_existing_inflated_radius_mm": 123.53999999999999
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "provenance": "Poly Haven CC0 six actual maps, CPU analytical shading and synthetic projected page weights",
+  "names": [
+    "cobblestone_floor_01",
+    "wood_inlaid_stone_wall",
+    "wood_plank_wall",
+    "clay_roof_tiles_02",
+    "rough_plaster_brick_04",
+    "rock_3"
+  ],
+  "pages": 96,
+  "resident": 24,
+  "pagesize": 64,
+  "frames": 24,
+  "linear_light_rms": {
+    "lambert": {
+      "uniform": 0.024370642050775944,
+      "luma": 0.020992563169118596,
+      "raw": 0.021245887777470048,
+      "trace": 0.019070167472225782,
+      "directional": 0.018952888056904142,
+      "oracle": 0.01892921975995656
+    },
+    "ggx": {
+      "uniform": 0.023964469908505846,
+      "luma": 0.020618340354145368,
+      "raw": 0.02111498541690145,
+      "trace": 0.018889151127389606,
+      "directional": 0.018755168559850488,
+      "oracle": 0.01872573902722178
+    }
+  },
+  "bounded_rms": {
+    "lambert": {
+      "uniform": 0.025049137049664785,
+      "luma": 0.02088978516038817,
+      "raw": 0.02127241550937865,
+      "trace": 0.019095753304701795,
+      "directional": 0.01898061540783213,
+      "oracle": 0.018956805265989966
+    },
+    "ggx": {
+      "uniform": 0.02463106496348753,
+      "luma": 0.020522632612658492,
+      "raw": 0.02113548434863522,
+      "trace": 0.018918813811375973,
+      "directional": 0.018793077954736174,
+      "oracle": 0.018762093590309167
+    }
+  },
+  "bounded_mean_replacements": {
+    "lambert": {
+      "uniform": 1.9130434782608696,
+      "luma": 1.7391304347826086,
+      "raw": 0.5652173913043478,
+      "trace": 0.8260869565217391,
+      "directional": 1.6521739130434783,
+      "oracle": 1.391304347826087
+    },
+    "ggx": {
+      "uniform": 1.9130434782608696,
+      "luma": 1.7391304347826086,
+      "raw": 0.5652173913043478,
+      "trace": 0.8260869565217391,
+      "directional": 1.6521739130434783,
+      "oracle": 1.565217391304348
+    }
+  },
+  "avg_page_swaps_unbounded": {
+    "uniform": 4.0,
+    "luma": 2.130434782608696,
+    "raw": 0.6956521739130435,
+    "trace": 0.9565217391304348,
+    "directional": 3.391304347826087,
+    "oracle": 2.6956521739130435
+  },
+  "best_display_frame": 14
+}
