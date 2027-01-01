@@ -299,3 +299,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - 10 further windows1710 lines; illustrative unstable amplification9.6e10 avoided by ordinary two-endpoint solve, no live guarantee. HOLD source-only.
 ## 2027-01-01 — [GLn bilinear geometry chart bounds](gln-bilinear-chart-qa/README.md)
 - +12 distinct actual1269 selected lines, no canonical count increment. Ordinary Jacobian/SVD angular/stretch cert for explicit bilinear surface, cannot infer arbitrary interior. HOLD no renderer.
+
+## 2027-01-01 — [Google P2 next32 point/sampling/film source screens](google-p2-point-thinfilm-32/README.md)
+- +32 proposed3385/11003,31351 primary+1244 support. Ordinary GPU point kd-tree and thin-film FFT IMEX specialist, no FPS claim. HOLD.
+## 2027-01-01 — [GRH Lib angular spectrum composition](grh-lib-wave-phase/README.md)
+- +8 proposed100/495,2040 selected lines. Standard homogeneous phase multipliers and optical Nyquist condition, ordinary angular spectrum. REJECT new engine.
+## 2027-01-01 — [OpenAI Dec31 positive bandlimited AA constraint](openai-dec31-positive-bandlimited-aa/README.md)
+- 2107 selected source lines. Positive filter cannot have exact flat passband around zero unless delta; finite taps break ideal stopband. Ordinary filter tradeoff HOLD.
+## 2027-01-01 — [GLn diffusion 12 source screens](gln-diffusion-12/README.md)
+- 12 distinct files1200 lines, no canonical increment. Ordinary positive conservative graph diffusion stronger, nonlocal jumps require measured topology. HOLD.
