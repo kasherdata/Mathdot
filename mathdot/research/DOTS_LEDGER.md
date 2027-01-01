@@ -431,3 +431,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [Gaussian phase grain: strong ordinary baseline](gaussian-phase-ordinary-baseline/README.md)
 - 1152 calculated scalar samples; matched ordinary EWA max.155 code, ordinary box max2.821 vs analytic Gaussian max22.682 with rectangular target. HOLD conditional procedural Gaussian authoring, no native/visibility.
+
+## 2027-01-01 — [GRH Lib: symmetry-weighted quadrature](grh-lib-orbit-weighted-quadrature/README.md)
+- +8 proposed238/495,1696 lines; calculated 49→10 symmetric samples only with full integrand invariant, unweighted orbit bias .1898. Ordinary weighted quadrature HOLD.
+
+## 2027-01-01 — [Google P2: thin film ripple dynamics](google-p2-thin-film-ripple-32/README.md)
+- +32 proposed3929/11003,26412 lines; calculated peak ripple amplitude×1.7046 under illustrative dimensionless parameters, explicit dt≤3.75e−5. Ordinary wetness/IMEX HOLD, no visible or native result.
+
+## 2027-01-01 — [GLn: stale polynomial jets and geometry derivatives](gln-stale-polynomial-jet/README.md)
+- +12 explicit845 lines canonical unchanged; calculated normal RMS2.341° stale Taylor vs .394° ordinary Hermite. HOLD, ordinary local refresh.
