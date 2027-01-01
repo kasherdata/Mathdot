@@ -62,6 +62,7 @@ constexpr float TOUCH_MARGIN = 0.04f; // Meters.
 // Flesh pressed for longer than TOUCH_KEEP_TIME resists like 50 instead of TOUCH_SQUEEZE. More, or sooner, and it swings by itself.
 constexpr float TOUCH_KEEP = 1.5f;
 constexpr float TOUCH_KEEP_TIME = 0.2f; // Seconds.
+constexpr float MUSCLE_HOLD = 9000.0f; // Newtons per meter and kilogram, for a fully tense muscle: alone, it would swing 15 times a second.
 constexpr float FLAT_PRESS = 4.0f; // Large cells sink into a flat surface with less, and hover before it with more.
 
 template <typename T>
@@ -113,6 +114,7 @@ bool MathdotFleshSolver::_create_cage(int p_cage) {
 	Cage &cage = cages[p_cage];
 	const uint32_t points = setup.point_cells.size() / (8 * sizeof(uint32_t));
 	const uint32_t cells = setup.stiffness.size() / sizeof(float);
+	cage.points = points;
 	const auto empty = [&](uint32_t p_size) {
 		Vector<uint8_t> zero;
 		zero.resize_initialized(p_size);
@@ -126,19 +128,22 @@ bool MathdotFleshSolver::_create_cage(int p_cage) {
 	cage.buffers[BUFFER_STIFFNESS] = filled(setup.stiffness);
 	cage.buffers[BUFFER_MOTIONS] = empty(points * 2 * vec4_size);
 	cage.buffers[BUFFER_FORCES] = empty(cells * 24 * sizeof(float));
-	cage.buffers[BUFFER_SHOWN] = empty(points * vec4_size);
+	cage.buffers[BUFFER_SHOWN] = empty((points + MathdotFleshMuscles::MAX_MUSCLES) * vec4_size); // The muscles come last.
 	cage.buffers[BUFFER_PULLS] = empty(points * vec4_size);
 	cage.buffers[BUFFER_WALLS] = empty(points * 3 * vec4_size);
 	cage.buffers[BUFFER_LASTS] = empty(points * 2 * vec4_size);
 	cage.buffers[BUFFER_TURN] = turn;
 	cage.buffers[BUFFER_PRESSURES] = empty(cells * sizeof(float));
+	cage.buffers[BUFFER_POINT_MUSCLES] = setup.point_muscles.is_empty() ? empty(vec4_size) : filled(setup.point_muscles);
 	if (p_cage == CAGE_BODY) {
 		cage.buffers[BUFFER_BONES] = empty(setup.bone_count * 48);
 		cage.buffers[BUFFER_SHAPES] = empty(MAX_SHAPES * SHAPE_FLOATS * sizeof(float));
+		cage.buffers[BUFFER_MUSCLES] = empty(MathdotFleshMuscles::MAX_MUSCLES * vec4_size);
 	} else {
 		const uint32_t blocks = (points + 63) / 64 + (cells + 63) / 64;
 		cage.buffers[BUFFER_BONES] = cages[CAGE_BODY].buffers[BUFFER_BONES];
 		cage.buffers[BUFFER_SHAPES] = cages[CAGE_BODY].buffers[BUFFER_SHAPES];
+		cage.buffers[BUFFER_MUSCLES] = cages[CAGE_BODY].buffers[BUFFER_MUSCLES];
 		cage.buffers[BUFFER_GUIDE_MOTIONS] = cages[CAGE_BODY].buffers[BUFFER_MOTIONS];
 		cage.buffers[BUFFER_LINKS] = filled(setup.links);
 		cage.buffers[BUFFER_GUIDES] = empty(points * vec4_size);
@@ -154,7 +159,7 @@ bool MathdotFleshSolver::_create_cage(int p_cage) {
 		}
 		return sum;
 	};
-	const uint32_t prepare = bits({ BUFFER_POINTS, BUFFER_BONES, BUFFER_SHAPES, BUFFER_MOTIONS, BUFFER_PULLS, BUFFER_WALLS, BUFFER_LASTS, BUFFER_TURN });
+	const uint32_t prepare = bits({ BUFFER_POINTS, BUFFER_BONES, BUFFER_SHAPES, BUFFER_MOTIONS, BUFFER_PULLS, BUFFER_WALLS, BUFFER_LASTS, BUFFER_TURN, BUFFER_POINT_MUSCLES, BUFFER_MUSCLES });
 	const uint32_t cell = bits({ BUFFER_CELL_POINTS, BUFFER_STIFFNESS, BUFFER_MOTIONS, BUFFER_FORCES, BUFFER_PRESSURES });
 	const uint32_t point = bits({ BUFFER_POINT_CELLS, BUFFER_MOTIONS, BUFFER_FORCES, BUFFER_PULLS, BUFFER_WALLS });
 	const uint32_t show = bits({ BUFFER_MOTIONS, BUFFER_SHOWN, BUFFER_TURN });
@@ -194,7 +199,7 @@ RID MathdotFleshSolver::_get_shown() const {
 	return cages[cages[CAGE_TOUCH].ready ? CAGE_TOUCH : CAGE_BODY].buffers[BUFFER_SHOWN];
 }
 
-void MathdotFleshSolver::step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector2i &p_steps, bool p_save) {
+void MathdotFleshSolver::step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps, bool p_save) {
 	const Cage &whole = cages[CAGE_BODY];
 	const Cage &patch = cages[CAGE_TOUCH];
 	if (!whole.ready) {
@@ -204,6 +209,11 @@ void MathdotFleshSolver::step(const Vector<uint8_t> &p_push, const Vector<uint8_
 	rd->buffer_update(whole.buffers[BUFFER_BONES], 0, p_bones.size(), p_bones.ptr());
 	if (!p_shapes.is_empty()) {
 		rd->buffer_update(whole.buffers[BUFFER_SHAPES], 0, p_shapes.size(), p_shapes.ptr());
+	}
+	if (!p_muscles.is_empty()) {
+		rd->buffer_update(whole.buffers[BUFFER_MUSCLES], 0, p_muscles.size(), p_muscles.ptr());
+		const Cage &drawn = patch.ready ? patch : whole;
+		rd->buffer_update(drawn.buffers[BUFFER_SHOWN], drawn.points * 4 * sizeof(float), p_muscles.size(), p_muscles.ptr());
 	}
 	const Push *push = reinterpret_cast<const Push *>(p_push.ptr());
 	rd->draw_command_begin_label("Mathdot Flesh");
@@ -288,7 +298,7 @@ void MathdotFleshSolver::free_all() {
 	for (int i = 0; i < CAGE_MAX; i++) {
 		for (int b = 0; b < BUFFER_MAX; b++) {
 			RID &buffer = cages[i].buffers[b];
-			const bool shared = b == BUFFER_TURN || (i == CAGE_TOUCH && (b == BUFFER_BONES || b == BUFFER_SHAPES || b == BUFFER_GUIDE_MOTIONS));
+			const bool shared = b == BUFFER_TURN || (i == CAGE_TOUCH && (b == BUFFER_BONES || b == BUFFER_SHAPES || b == BUFFER_MUSCLES || b == BUFFER_GUIDE_MOTIONS));
 			if (buffer.is_valid() && !shared) {
 				rd->free_rid(buffer); // Takes its sets along.
 			}
@@ -350,7 +360,7 @@ void MathdotFlesh3D::_find_meshes(Node *p_node, const Skeleton3D *p_skeleton, Lo
 namespace {
 
 // Bind pose of each bind of a mesh, and its bone.
-void get_binds(const MeshInstance3D *p_mesh, const Skeleton3D *p_skeleton, LocalVector<int> &r_bones, LocalVector<Transform3D> &r_to_rest) {
+void get_binds(const MeshInstance3D *p_mesh, const Skeleton3D *p_skeleton, const Basis &p_front, LocalVector<int> &r_bones, LocalVector<Transform3D> &r_to_rest) {
 	const Ref<SkinReference> reference = p_mesh->get_skin_reference();
 	if (reference.is_null() || reference->get_skin().is_null()) {
 		return;
@@ -360,7 +370,7 @@ void get_binds(const MeshInstance3D *p_mesh, const Skeleton3D *p_skeleton, Local
 		const StringName name = skin->get_bind_name(i);
 		const int bone = CLAMP(name != StringName() ? p_skeleton->find_bone(name) : skin->get_bind_bone(i), 0, p_skeleton->get_bone_count() - 1);
 		r_bones.push_back(bone);
-		r_to_rest.push_back(p_skeleton->get_bone_global_rest(bone) * skin->get_bind_pose(i));
+		r_to_rest.push_back(Transform3D(p_front, Vector3()) * p_skeleton->get_bone_global_rest(bone) * skin->get_bind_pose(i));
 	}
 }
 
@@ -416,6 +426,21 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 	r_setup.point_cells = as_bytes(point_cells.ptr(), point_cells.size());
 	r_setup.cell_points = as_bytes(cell_points.ptr(), cell_points.size());
 	r_setup.bone_count = p_body.bones.size();
+	if (has_muscles) {
+		LocalVector<uint32_t> mine;
+		mine.resize_initialized(p_body.points.size() * 4);
+		LocalVector<MathdotFleshMuscles::Influence> influences;
+		for (uint32_t i = 0; i < p_body.moving_points; i++) {
+			anatomy.give(p_body.points[i].at, Vector3(), influences);
+			for (uint32_t k = 0; k < influences.size(); k++) {
+				const MathdotFleshMuscles::Influence &one = influences[k];
+				const uint32_t share = CLAMP(int(Math::round(one.share * 4095.0f)), 1, 4095);
+				const uint32_t height = CLAMP(int(Math::round((one.height * p_scale / 0.064f + 0.5f) * 4095.0f)), 0, 4095);
+				mine[i * 4 + k] = one.muscle | share << 8 | height << 20;
+			}
+		}
+		r_setup.point_muscles = as_bytes(mine.ptr(), mine.size());
+	}
 }
 
 void MathdotFlesh3D::_build() {
@@ -448,13 +473,17 @@ void MathdotFlesh3D::_build() {
 		body.bones.push_back(bone);
 	}
 	body.name_parts(bone_parts);
+	front = body.find_front();
+	for (MathdotFleshBody::Bone &bone : body.bones) {
+		bone.rest = front.xform(bone.rest);
+	}
 
 	LocalVector<MathdotFleshBody::Skin> skin;
 	LocalVector<uint32_t> triangles;
 	for (const MeshInstance3D *mesh : found) {
 		LocalVector<int> bind_bones;
 		LocalVector<Transform3D> to_rest;
-		get_binds(mesh, skeleton, bind_bones, to_rest);
+		get_binds(mesh, skeleton, front, bind_bones, to_rest);
 		if (bind_bones.is_empty()) {
 			continue;
 		}
@@ -521,6 +550,15 @@ void MathdotFlesh3D::_build() {
 		}
 	}
 	built_scale = scale;
+	has_muscles = false;
+	if (muscles > 0.0f) {
+		const String missing = anatomy.build(body, skin, scale);
+		has_muscles = missing.is_empty();
+		_give_tensions();
+		if (!has_muscles) {
+			WARN_PRINT("MathdotFlesh3D works without muscles: " + missing);
+		}
+	}
 
 	skeleton_id = skeleton->get_instance_id();
 	pose.resize(body.bones.size());
@@ -528,7 +566,7 @@ void MathdotFlesh3D::_build() {
 	last_heads.resize(body.bones.size());
 	for (uint32_t i = 0; i < pose.size(); i++) {
 		pose[i] = skeleton->get_bone_global_pose(i);
-		rest_inverse[i] = skeleton->get_bone_global_rest(i).affine_inverse();
+		rest_inverse[i] = skeleton->get_bone_global_rest(i).affine_inverse() * Transform3D(front.inverse(), Vector3());
 	}
 
 	solver.instantiate();
@@ -787,12 +825,12 @@ void MathdotFlesh3D::_set_base(const MeshInstance3D *p_mesh, const Ref<Mesh> &p_
 bool MathdotFlesh3D::_give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skeleton) {
 	LocalVector<int> bind_bones;
 	LocalVector<Transform3D> to_rest;
-	get_binds(p_mesh, p_skeleton, bind_bones, to_rest);
+	get_binds(p_mesh, p_skeleton, front, bind_bones, to_rest);
 	Ref<Mesh> mesh = p_mesh->get_mesh();
 	if (bind_bones.is_empty()) {
 		return false;
 	}
-	if (!touch_body.points.is_empty() && touch_skin_size > 0.0f && mesh->get_blend_shape_count() == 0) {
+	if ((has_muscles || !touch_body.points.is_empty()) && touch_skin_size > 0.0f && mesh->get_blend_shape_count() == 0) {
 		// Dents can't be seen in skin whose triangles are as large as the dents.
 		LocalVector<LocalVector<bool>> moves;
 		moves.resize(mesh->get_surface_count());
@@ -839,9 +877,16 @@ bool MathdotFlesh3D::_give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skel
 		const int each = bones.size() / at.size();
 		LocalVector<uint32_t> starts;
 		LocalVector<uint32_t> entries;
+		LocalVector<uint32_t> muscle_starts;
+		LocalVector<uint32_t> muscle_entries;
+		LocalVector<MathdotFleshMuscles::Influence> influences;
+		const Vector<Vector3> normals = arrays[Mesh::ARRAY_NORMAL];
+		const float muscle_move = 0.064f / built_scale; // The largest that fits, for each whole that a muscle thickens by.
+		const float muscle_slope = 4.0f;
 		const float slope_scale = 1.0f / cage.cell_size;
 		for (int i = 0; i < at.size(); i++) {
 			starts.push_back(entries.size() / 2);
+			muscle_starts.push_back(muscle_entries.size() / 3);
 			Vector3 rest;
 			float sum = 0.0f;
 			for (int b = 0; b < each; b++) {
@@ -851,7 +896,23 @@ bool MathdotFlesh3D::_give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skel
 					sum += weights[i * each + b];
 				}
 			}
-			cage.follow(sum > 0.0f ? rest / sum : at[i], follow);
+			rest = sum > 0.0f ? rest / sum : at[i];
+			if (has_muscles && i < normals.size()) {
+				const auto pack = [](const Vector3 &p_way, float p_most) {
+					uint32_t packed = 0;
+					for (int k = 0; k < 3; k++) {
+						packed |= uint32_t(CLAMP(int(Math::round((p_way[k] / p_most + 1.0f) * 511.0f)), 0, 1022)) << (k * 10);
+					}
+					return packed;
+				};
+				anatomy.give(rest, turn.xform(normals[i]).normalized(), influences);
+				for (const MathdotFleshMuscles::Influence &one : influences) {
+					muscle_entries.push_back(cage.points.size() + one.muscle);
+					muscle_entries.push_back(pack(one.move, muscle_move));
+					muscle_entries.push_back(pack(one.slope, muscle_slope));
+				}
+			}
+			cage.follow(rest, follow);
 			// Where bone holds all points around, there is nothing to add.
 			bool moves = false;
 			for (const MathdotFleshBody::Follow &one : follow) {
@@ -871,7 +932,8 @@ bool MathdotFlesh3D::_give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skel
 			}
 		}
 		starts.push_back(entries.size() / 2);
-		if (entries.is_empty()) {
+		muscle_starts.push_back(muscle_entries.size() / 3);
+		if (entries.is_empty() && muscle_entries.is_empty()) {
 			continue;
 		}
 		LocalVector<uint32_t> data;
@@ -881,6 +943,9 @@ bool MathdotFlesh3D::_give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skel
 		data[0] = at.size();
 		numbers[1] = slope_scale;
 		numbers[2] = to_mesh;
+		data[3] = muscle_entries.is_empty() ? 0 : starts.size() + entries.size(); // Where the muscles start.
+		numbers[11] = muscle_move;
+		numbers[15] = muscle_slope;
 		for (int row = 0; row < 3; row++) {
 			for (int column = 0; column < 3; column++) {
 				numbers[4 + row * 4 + column] = turn.rows[row][column];
@@ -891,6 +956,14 @@ bool MathdotFlesh3D::_give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skel
 		}
 		for (const uint32_t one : entries) {
 			data.push_back(one);
+		}
+		if (!muscle_entries.is_empty()) {
+			for (const uint32_t one : muscle_starts) {
+				data.push_back(one);
+			}
+			for (const uint32_t one : muscle_entries) {
+				data.push_back(one);
+			}
 		}
 		RS::get_singleton()->mesh_surface_set_flesh(mesh->get_rid(), s, as_bytes(data.ptr(), data.size()));
 		any = true;
@@ -938,7 +1011,7 @@ float MathdotFlesh3D::_get_sight(const Skeleton3D *p_skeleton) const {
 	if (!camera) {
 		return 1.0f;
 	}
-	const Vector3 middle = p_skeleton->get_global_transform().xform(body.points[body.points.size() / 2].at);
+	const Vector3 middle = p_skeleton->get_global_transform().xform(front.xform_inv(body.points[body.points.size() / 2].at));
 	const float radius = body.height * built_scale;
 	const float distance = camera->get_global_position().distance_to(middle);
 	if (distance > radius * 2.0f) {
@@ -1028,6 +1101,28 @@ void MathdotFlesh3D::_before_draw() {
 	}
 	origin = to_world.origin;
 
+	LocalVector<float> muscle_numbers;
+	if (has_muscles) {
+		LocalVector<Transform3D> moves;
+		for (uint32_t i = 0; i < pose.size(); i++) {
+			moves.push_back(Transform3D(to_world.basis, to_world.origin) * pose[i] * rest_inverse[i]);
+		}
+		MathdotFleshMuscles::Settings settings;
+		settings.amount = muscles;
+		settings.effort = muscle_effort;
+		settings.load[0] = load[0];
+		settings.load[1] = load[1];
+		settings.strength = muscle_strength;
+		settings.automatic = muscles_automatic ? 1.0f : 0.0f;
+		anatomy.update(moves, passed, settings, restart || jumped);
+		for (const MathdotFleshMuscles::Muscle &muscle : anatomy.muscles) {
+			muscle_numbers.push_back(muscle.thicker * MIN(sight, strength));
+			muscle_numbers.push_back(muscle.tension * muscle_firmness * MUSCLE_HOLD);
+			muscle_numbers.push_back(muscle.tension);
+			muscle_numbers.push_back(0.0f);
+		}
+	}
+
 	LocalVector<float> shapes;
 	const auto add_shape = [&](const float(&p_shape)[MathdotFleshSolver::SHAPE_FLOATS]) {
 		if (shapes.size() < MathdotFleshSolver::MAX_SHAPES * MathdotFleshSolver::SHAPE_FLOATS) {
@@ -1107,7 +1202,7 @@ void MathdotFlesh3D::_before_draw() {
 	push.point_count = body.moving_points;
 	push.cell_count = body.moving_cells;
 	push.shape_count = shapes.size() / MathdotFleshSolver::SHAPE_FLOATS;
-	push.flags = (restart ? 1 : 0) | (jumped ? 2 : 0);
+	push.flags = (restart ? 1 : 0) | (jumped ? 2 : 0) | (has_muscles ? 4 : 0);
 	push.cell_size = body.cell_size * built_scale;
 	push.squeeze = SQUEEZE;
 	push.lag = LAG * damping;
@@ -1138,7 +1233,7 @@ void MathdotFlesh3D::_before_draw() {
 		pushes[1].cell_size = touch_body.cell_size * built_scale;
 		last_steps[1] = _get_steps(1, frame, pushes[1]);
 	}
-	RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::step).bind(as_bytes(pushes, 2), as_bytes(matrices.ptr(), matrices.size()), as_bytes(shapes.ptr(), shapes.size()), Vector2i(last_steps[0], last_steps[1]), saving));
+	RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::step).bind(as_bytes(pushes, 2), as_bytes(matrices.ptr(), matrices.size()), as_bytes(shapes.ptr(), shapes.size()), as_bytes(muscle_numbers.ptr(), muscle_numbers.size()), Vector2i(last_steps[0], last_steps[1]), saving));
 	PackedInt64Array instances;
 	for (const ObjectID id : meshes) {
 		const MeshInstance3D *mesh = ObjectDB::get_instance<MeshInstance3D>(id);
@@ -1236,6 +1331,63 @@ void MathdotFlesh3D::set_touch_cell_size(float p_size) {
 	rebuild();
 }
 
+void MathdotFlesh3D::set_muscles(float p_amount) {
+	const bool other = (p_amount > 0.0f) != (muscles > 0.0f);
+	muscles = CLAMP(p_amount, 0.0f, 4.0f);
+	if (other) {
+		rebuild();
+	}
+}
+
+void MathdotFlesh3D::set_muscle_tension(const String &p_muscle, float p_tension) {
+	const float tension = p_tension < 0.0f ? -1.0f : MIN(p_tension, 1.0f);
+	const bool one_side = p_muscle.ends_with("_left") || p_muscle.ends_with("_right");
+	const String name = one_side ? p_muscle.substr(0, p_muscle.rfind_char('_')) : p_muscle;
+	ERR_FAIL_COND_MSG(!MathdotFleshMuscles::is_known(name), vformat("There is no muscle \"%s\".", p_muscle));
+	if (!p_muscle.ends_with("_right")) {
+		own_tensions[name + "_left"] = tension;
+	}
+	if (!p_muscle.ends_with("_left")) {
+		own_tensions[name + "_right"] = tension;
+	}
+	_give_tensions();
+}
+
+void MathdotFlesh3D::_give_tensions() {
+	for (MathdotFleshMuscles::Muscle &muscle : anatomy.muscles) {
+		const float *own = own_tensions.getptr(muscle.name);
+		muscle.own = own ? *own : -1.0f;
+	}
+}
+
+Dictionary MathdotFlesh3D::get_muscle_ways() const {
+	Dictionary ways;
+	for (uint32_t i = 0; i < anatomy.muscles.size(); i++) {
+		PackedVector3Array way;
+		for (const Vector3 &at : anatomy.get_way(i)) {
+			way.push_back(front.xform_inv(at));
+		}
+		ways[anatomy.muscles[i].name] = way;
+	}
+	return ways;
+}
+
+Dictionary MathdotFlesh3D::get_muscle_tensions() const {
+	Dictionary tensions;
+	for (const MathdotFleshMuscles::Muscle &muscle : anatomy.muscles) {
+		tensions[muscle.name] = muscle.tension;
+	}
+	return tensions;
+}
+
+Dictionary MathdotFlesh3D::get_muscle_shapes() const {
+	Dictionary shapes;
+	for (const MathdotFleshMuscles::Muscle &muscle : anatomy.muscles) {
+		shapes[muscle.name] = Vector2(muscle.length, muscle.thicker);
+	}
+	return shapes;
+}
+
 void MathdotFlesh3D::set_touch_skin_size(float p_size) {
 	touch_skin_size = MAX(p_size, 0.0f);
 	rebuild();
@@ -1296,10 +1448,10 @@ PackedVector3Array MathdotFlesh3D::get_saved_moves() const {
 	PackedVector3Array moves;
 	if (solver.is_valid()) {
 		const Vector<float> saved = solver->get_saved();
-		moves.resize(saved.size() / 4);
+		moves.resize(MIN(saved.size() / 4, int(_get_finest().points.size())));
 		Vector3 *to = moves.ptrw();
 		for (int i = 0; i < moves.size(); i++) {
-			to[i] = Vector3(saved[i * 4], saved[i * 4 + 1], saved[i * 4 + 2]);
+			to[i] = front.xform_inv(Vector3(saved[i * 4], saved[i * 4 + 1], saved[i * 4 + 2]));
 		}
 	}
 	return moves;
@@ -1308,7 +1460,7 @@ PackedVector3Array MathdotFlesh3D::get_saved_moves() const {
 PackedVector3Array MathdotFlesh3D::get_cage_points() const {
 	PackedVector3Array points;
 	for (const MathdotFleshBody::Point &point : _get_finest().points) {
-		points.push_back(point.at);
+		points.push_back(front.xform_inv(point.at));
 	}
 	return points;
 }
@@ -1353,6 +1505,21 @@ void MathdotFlesh3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("is_touching_itself"), &MathdotFlesh3D::is_touching_itself);
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "touch_itself"), "set_touch_itself", "is_touching_itself");
 	BIND_PROPERTY(Variant::ARRAY, colliders, PROPERTY_HINT_TYPE_STRING, vformat("%d/%d:%s", Variant::NODE_PATH, PROPERTY_HINT_NODE_PATH_VALID_TYPES, "CollisionShape3D"));
+
+	ADD_GROUP("Muscles", "");
+	BIND_PROPERTY(Variant::FLOAT, muscles, PROPERTY_HINT_RANGE, "0,2,0.01,or_greater");
+	BIND_PROPERTY(Variant::FLOAT, muscle_firmness, PROPERTY_HINT_RANGE, "0,4,0.01");
+	BIND_PROPERTY(Variant::FLOAT, muscle_effort, PROPERTY_HINT_RANGE, "0,1,0.01");
+	BIND_PROPERTY(Variant::FLOAT, muscle_strength, PROPERTY_HINT_RANGE, "0.1,10,0.01,exp");
+	ClassDB::bind_method(D_METHOD("set_muscles_automatic", "automatic"), &MathdotFlesh3D::set_muscles_automatic);
+	ClassDB::bind_method(D_METHOD("are_muscles_automatic"), &MathdotFlesh3D::are_muscles_automatic);
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "muscles_automatic"), "set_muscles_automatic", "are_muscles_automatic");
+	BIND_PROPERTY(Variant::FLOAT, load_left, PROPERTY_HINT_RANGE, "0,50,0.1,or_greater,suffix:kg");
+	BIND_PROPERTY(Variant::FLOAT, load_right, PROPERTY_HINT_RANGE, "0,50,0.1,or_greater,suffix:kg");
+	ClassDB::bind_method(D_METHOD("set_muscle_tension", "muscle", "tension"), &MathdotFlesh3D::set_muscle_tension);
+	ClassDB::bind_method(D_METHOD("get_muscle_tensions"), &MathdotFlesh3D::get_muscle_tensions);
+	ClassDB::bind_method(D_METHOD("get_muscle_shapes"), &MathdotFlesh3D::get_muscle_shapes);
+	ClassDB::bind_method(D_METHOD("get_muscle_ways"), &MathdotFlesh3D::get_muscle_ways);
 
 	ADD_GROUP("Cage", "");
 	BIND_PROPERTY(Variant::FLOAT, cell_size, PROPERTY_HINT_RANGE, "0,0.1,0.001,suffix:m");

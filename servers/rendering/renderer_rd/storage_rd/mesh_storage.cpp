@@ -770,7 +770,13 @@ void MeshStorage::mesh_surface_set_flesh(RID p_mesh, int p_surface, const Vector
 		ERR_FAIL_COND(p_data.size() % 4 != 0 || (uint64_t)p_data.size() < (uint64_t(s->vertex_count) + 17) * 4);
 		const uint32_t *data = reinterpret_cast<const uint32_t *>(p_data.ptr());
 		ERR_FAIL_COND(data[0] != s->vertex_count);
-		ERR_FAIL_COND((uint64_t)p_data.size() != (uint64_t(s->vertex_count) + 17 + uint64_t(data[16 + s->vertex_count]) * 2) * 4);
+		uint64_t numbers = uint64_t(s->vertex_count) + 1 + uint64_t(data[16 + s->vertex_count]) * 2;
+		if (data[3] != 0) {
+			// Then the same for the muscles, with three numbers for each entry.
+			ERR_FAIL_COND(data[3] != numbers || (uint64_t)p_data.size() < (16 + numbers + s->vertex_count + 1) * 4);
+			numbers += uint64_t(s->vertex_count) + 1 + uint64_t(data[16 + numbers + s->vertex_count]) * 3;
+		}
+		ERR_FAIL_COND((uint64_t)p_data.size() != (16 + numbers) * 4);
 		s->flesh_buffer = RD::get_singleton()->storage_buffer_create(p_data.size(), p_data);
 	}
 	for (MeshInstance *mi : mesh->instances) {

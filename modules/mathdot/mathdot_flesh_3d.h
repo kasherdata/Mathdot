@@ -31,6 +31,7 @@
 #pragma once
 
 #include "mathdot_flesh_body.h"
+#include "mathdot_flesh_muscles.h"
 
 #include "scene/3d/node_3d.h"
 #include "scene/resources/mesh.h"
@@ -76,6 +77,7 @@ public:
 		Vector<uint8_t> point_cells;
 		Vector<uint8_t> cell_points;
 		Vector<uint8_t> stiffness;
+		Vector<uint8_t> point_muscles; // Empty without muscles.
 		Vector<uint8_t> links; // How the points of the second cage go along with the first one.
 		uint32_t bone_count = 0;
 	};
@@ -119,6 +121,8 @@ private:
 		BUFFER_COUNTS,
 		BUFFER_TURN, // Shared by all figures.
 		BUFFER_PRESSURES,
+		BUFFER_POINT_MUSCLES,
+		BUFFER_MUSCLES,
 		BUFFER_MAX };
 
 	// Shared by all figures.
@@ -129,6 +133,7 @@ private:
 
 	struct Cage {
 		RID buffers[BUFFER_MAX];
+		uint32_t points = 0;
 		bool ready = false;
 	};
 	Cage cages[CAGE_MAX];
@@ -148,7 +153,8 @@ public:
 	void create(const Ref<RefCounted> &p_setup);
 	void set_stiffness(const Vector<uint8_t> &p_stiffness, int p_cage);
 	// p_push holds one Push for each cage.
-	void step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector2i &p_steps, bool p_save);
+	// p_muscles holds four numbers for each: how much thicker, how firm, and two that are free.
+	void step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps, bool p_save);
 	void show(const PackedInt64Array &p_instances);
 	void free_all();
 	Vector<float> get_saved();
@@ -177,18 +183,29 @@ class MathdotFlesh3D : public Node {
 	float fade_begin = 8.0f;
 	float fade_end = 12.0f;
 	float teleport_distance = 1.0f;
+	float muscles = 0.0f;
+	float muscle_firmness = 1.0f;
+	float muscle_effort = 0.0f;
+	float muscle_strength = 1.0f;
+	bool muscles_automatic = true;
+	float load[2] = {};
 	TypedArray<NodePath> colliders;
 	TypedArray<NodePath> leave_out;
 	Dictionary bone_parts;
 
 	MathdotFleshBody body;
 	MathdotFleshBody touch_body; // Empty without fine cells.
+	HashMap<String, float> own_tensions; // Set from outside.
+	void _give_tensions();
+	MathdotFleshMuscles anatomy;
+	bool has_muscles = false; // Built with them.
 	Ref<MathdotFleshSolver> solver;
 	ObjectID skeleton_id;
 	LocalVector<ObjectID> meshes;
 	LocalVector<Ref<Mesh>> fine_skins; // Drawn instead of the figure's own.
 	LocalVector<Transform3D> pose; // Bones after all modifiers, in the space of the skeleton.
-	LocalVector<Transform3D> rest_inverse;
+	Basis front; // Turns the figure at rest so that it looks along positive Z. Flesh is counted in that space.
+	LocalVector<Transform3D> rest_inverse; // From there to each bone.
 	LocalVector<Vector3> last_heads;
 	Vector3 origin;
 	float built_scale = 1.0f;
@@ -268,6 +285,26 @@ public:
 	TypedArray<NodePath> get_leave_out() const { return leave_out; }
 	void set_bone_parts(const Dictionary &p_parts);
 	Dictionary get_bone_parts() const { return bone_parts; }
+
+	void set_muscles(float p_amount);
+	float get_muscles() const { return muscles; }
+	void set_muscle_firmness(float p_firmness) { muscle_firmness = CLAMP(p_firmness, 0.0f, 4.0f); }
+	float get_muscle_firmness() const { return muscle_firmness; }
+	void set_muscle_effort(float p_effort) { muscle_effort = CLAMP(p_effort, 0.0f, 1.0f); }
+	float get_muscle_effort() const { return muscle_effort; }
+	void set_muscle_strength(float p_strength) { muscle_strength = CLAMP(p_strength, 0.1f, 10.0f); }
+	float get_muscle_strength() const { return muscle_strength; }
+	void set_muscles_automatic(bool p_automatic) { muscles_automatic = p_automatic; }
+	bool are_muscles_automatic() const { return muscles_automatic; }
+	void set_load_left(float p_kilograms) { load[0] = MAX(p_kilograms, 0.0f); }
+	float get_load_left() const { return load[0]; }
+	void set_load_right(float p_kilograms) { load[1] = MAX(p_kilograms, 0.0f); }
+	float get_load_right() const { return load[1]; }
+	// Without "_left" or "_right", both sides. Negative: works by itself again.
+	void set_muscle_tension(const String &p_muscle, float p_tension);
+	Dictionary get_muscle_tensions() const;
+	Dictionary get_muscle_shapes() const;
+	Dictionary get_muscle_ways() const;
 
 	void reset();
 	void rebuild();

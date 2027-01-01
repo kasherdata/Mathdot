@@ -2,7 +2,7 @@ extends Node3D
 ## A clothed figure that shakes an arm, gestures, stomps, stops, leans on a table, presses a forearm and sits down.
 ##
 ## clip=NAME      shake, gesture, stomp, stop, lean, press or sit
-## figure=woman_fitted  the same figure in a fitted shirt, seen from head to hips, with clip=walk, run, stomp, stop, fold, bow or rest (the chest on a table)
+## figure=woman_fitted  the same figure in a fitted shirt, seen from head to hips, with clip=walk, run, stomp, stop, fold, bow, rest (the chest on a table), curl (two weights of 10 kg) or squat
 ## show=both      both (stiff on the left, soft on the right), soft, stiff, or off (the node is there, but not active)
 ## third=softer   a third picture beside them: softer (softness 1.7, give soft=1 to the other) or fine (cells of half the size)
 ## cam=NAME       auto (default), body, arm, belly, legs, face, press2 (the hand from the other side)
@@ -11,6 +11,7 @@ extends Node3D
 ## cell=X         size of the cage's cells in meters (0 is automatic). steps=X more steps
 ## fine=X         size of the cells where something touches, for example 0.0084. awake=1 prints how many of them work
 ## skin=X         longest edge of the skin with fine cells, 0.005 if left out. 0 leaves it as it is
+## muscles=X      how far muscles bulge, 1 is true to life. Off if left out. say=1 prints their tension, length and thickness
 ## soft=X         softness, 1.7 if left out. gravity=X, damping=X
 ## moves=FILE     writes how far the cage has moved in each frame
 ## hop=SECONDS    the figure is moved 3 m aside at that time. pause=SECONDS stops the tree for a second
@@ -47,6 +48,8 @@ const VIEWS := {
 	"bow": [Vector3(2.75, 1.22, 0.85), Vector3(0, 1.12, 0.20), 25.0],
 	"rest": [Vector3(2.1, 1.12, 0.62), Vector3(0, 0.98, 0.20), 23.0],
 	"sit": [Vector3(1.8, 0.75, 0.9), Vector3(0, 0.58, -0.12), 34.0],
+	"curl": [Vector3(1.9, 1.35, 1.0), Vector3(0.2, 1.15, 0.08), 20.0],
+	"squat": [Vector3(1.9, 0.9, 2.2), Vector3(0, 0.62, 0.0), 30.0],
 	"arm": [Vector3(0.6, 1.33, 1.7), Vector3(0.33, 1.26, 0.05), 11.5],
 	"face": [Vector3(0.25, 1.5, 0.75), Vector3(0, 1.47, 0.05), 28.0],
 }
@@ -128,6 +131,10 @@ func add_figure(at: Vector3, soft: bool, label := "") -> void:
 			flesh.cell_size = 0.0126
 			flesh.steps_scale = 1.2
 		flesh.touch_itself = value("touch", "1") == "1"
+		flesh.muscles = float(value("muscles", "0"))
+		if clip == "curl":
+			flesh.load_left = 10.0
+			flesh.load_right = 10.0
 		flesh.set_saving(args.has("moves") or args.has("awake"))
 	var shape: CollisionShape3D
 	if clip == "lean":
@@ -247,7 +254,7 @@ func _ready() -> void:
 
 func place_eyes() -> void:
 	var cam := value("cam", "auto")
-	var view: Array = VIEWS[("upper" if value("figure", "woman") == "woman_fitted" and clip not in ["rest", "bow"] else clip) if cam == "auto" else cam]
+	var view: Array = VIEWS[("upper" if value("figure", "woman") == "woman_fitted" and clip not in ["rest", "bow", "curl", "squat"] else clip) if cam == "auto" else cam]
 	for figure in figures:
 		if not figure.has("eye"):
 			continue
@@ -291,6 +298,14 @@ func _process(delta: float) -> void:
 						print(limb)
 	if velocity and time >= float(value("from", "0")):
 		print("%.3f s: %.1f pixels in all, at most %.2f" % [time, velocity.last.x, velocity.last.y])
+	if value("say", "0") == "1" and frame % 15 == 0:
+		var tensions: Dictionary = figures[-1].flesh.get_muscle_tensions()
+		var shapes: Dictionary = figures[-1].flesh.get_muscle_shapes()
+		var line := "%.2f s:" % time
+		for muscle: String in tensions:
+			if muscle.ends_with("_left"):
+				line += " %s %.2f %.2f %+.2f," % [muscle.trim_suffix("_left"), tensions[muscle], shapes[muscle].x, shapes[muscle].y]
+		print(line)
 	if value("awake", "0") == "1" and frame % 6 == 0:
 		print("%.2f s: %d fine cells work" % [time, figures[-1].flesh.get_info().touch_cells_awake])
 	if moves and frame > 1:

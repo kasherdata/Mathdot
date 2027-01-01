@@ -196,6 +196,18 @@ layout(set = 0, binding = 19, std430) buffer restrict Pressures {
 pressures;
 #endif
 
+#ifdef MODE_PREPARE
+layout(set = 0, binding = 20, std430) buffer restrict readonly PointMuscles {
+	uvec4 data[]; // Up to four for each point. 8 bits: which muscle. 12: how much of it is there. 12: how far it lifts the skin, from -32 to 32 mm for each whole it thickens by.
+}
+point_muscles;
+
+layout(set = 0, binding = 21, std430) buffer restrict readonly Muscles {
+	vec4 data[]; // x: how much thicker than at rest. y: how firmly it holds, for each kilogram.
+}
+muscles;
+#endif
+
 layout(push_constant, std430) uniform Params {
 	uint point_count;
 	uint cell_count;
@@ -231,6 +243,7 @@ params;
 #define FLAG_RESTART 1u // Forget everything.
 #define PRESS 28.0
 #define FLAG_JUMPED 2u // Moved to another place, which is not a movement.
+#define FLAG_MUSCLES 4u
 #define AWAKE_TIME 0.5 // Seconds, for a dent to come out.
 #define CLOSER 0.008 // The body's own limbs wake flesh if they are this much closer than at rest.
 #define FIRM 4e5 // Held by bone like this, flesh hardly moves. As in MathdotFlesh3D.
@@ -315,6 +328,17 @@ void main() {
 	vec3 change = restart || jumped || last.speed.w == 0.0 ? vec3(0.0) : (speed - last.speed.xyz) / params.frame_time;
 	vec3 pull = (params.gravity - change) * turn - params.rest_gravity;
 	float awake_time = max(last.at.w - params.frame_time, 0.0);
+	float outside = p.outside;
+	float hold = p.hold;
+	if ((params.flags & FLAG_MUSCLES) != 0) {
+		// A tense muscle keeps its flesh in place, and carries the skin farther out.
+		uvec4 mine = point_muscles.data[n];
+		for (int i = 0; i < 4 && mine[i] != 0; i++) {
+			vec4 muscle = muscles.data[mine[i] & 0xFF];
+			outside -= (float(mine[i] >> 20) / 4095.0 - 0.5) * 0.064 * muscle.x;
+			hold += float(mine[i] >> 8 & 0xFFF) / 4095.0 * muscle.y;
+		}
+	}
 
 	vec4 planes[3];
 	for (int i = 0; i < 3; i++) {
@@ -420,7 +444,7 @@ void main() {
 				awake_time = AWAKE_TIME;
 			}
 #endif
-			float gap = out_way.w + push_less + p.outside;
+			float gap = out_way.w + push_less + outside;
 			if (p.near_skin != 0 && gap < 0.03 && gap > -0.12) {
 				vec3 normal = out_way.xyz * turn;
 				float way = dot(normal, m.moved.xyz) - gap;
@@ -435,7 +459,7 @@ void main() {
 		}
 	}
 	lasts.data[n] = Last(vec4(at, awake_time), vec4(speed, restart ? 0.0 : 1.0));
-	m.speed.w = p.hold;
+	m.speed.w = hold;
 	m.moved.w = planes[0].w > -1e9 ? TOUCHED : FREE;
 	pulls.data[n] = vec4(pull, p.inverse_mass);
 #ifdef PATCH

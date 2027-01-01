@@ -129,6 +129,8 @@ public:
 	static Part part_of(const String &p_name, int &r_side);
 	static float get_default_stiffness(Part p_part);
 	void name_parts(const Dictionary &p_own);
+	// The turn, in steps of 90 degrees, after which the figure looks along positive Z. Judged by its feet.
+	Basis find_front() const;
 	// An empty text, or what is wrong.
 	String build(const LocalVector<Skin> &p_skin, const LocalVector<uint32_t> &p_triangles, float p_cell_size);
 	// Puts neighbors side by side, and what bone holds more firmly than this (for each kilogram) at the end.

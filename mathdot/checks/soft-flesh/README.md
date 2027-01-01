@@ -11,7 +11,7 @@ var flesh := MathdotFlesh3D.new()
 $Character/Skeleton3D.add_child(flesh)
 ```
 
-That is all for a humanoid with the usual bone names (Godot, Unreal, Mixamo, Rigify, MakeHuman). The rest pose has to stand upright and look along positive Z.
+That is all for a humanoid with the usual bone names (Godot, Unreal, Mixamo, Rigify, MakeHuman). The rest pose has to stand upright along Y. Which way it looks is found out by its feet.
 
 | To do | Set |
 | --- | --- |
@@ -19,6 +19,7 @@ That is all for a humanoid with the usual bone names (Godot, Unreal, Mixamo, Rig
 | Let a table, a chair or a hand of someone else press in | Put its `CollisionShape3D` nodes into `colliders` |
 | Keep armor, long hair or a wide skirt stiff | List those meshes in `leave_out` |
 | Flesh that lies on a table or presses against glass, close to the camera | Both: the surface in `colliders` and `touch_cell_size = 0.0084` |
+| Muscles that bulge and get firm | `muscles = 1`, and the kilograms in the hands in `load_left` and `load_right`. See [muscles](#muscles) |
 | A flat, muscular or tightly bound chest | `softness_chest = 0.3` to `0.5`. See [the chest](#the-chest) |
 | Many characters, or small ones on the screen | `cell_size = 0.05`, `touch_itself = false` |
 | A close view of a hand that presses into skin | `touch_cell_size = 0.0084`: fine cells that work only where something touches, so that the skin dents and rises between the fingers. Without them, the flesh gives way but shows hardly any dent. `0.0126` is cheaper and rises less |
@@ -172,6 +173,38 @@ With the chest on a table (`clip=rest`), where the bones would put it 27 mm deep
 
 An upper arm that swings forward used to crease the armpit, because skinning folds it already and the rounded shape for the arm pressed a second time. That shape now starts lower. Arms folded in front press the chest in, but the reference knows no arms, so that one is checked by eye only.
 
+## Muscles
+
+With `muscles = 1`, 32 muscles on each side lie below the skin: arms, shoulders, chest, back, belly, seat and legs. Nothing in the model is needed for it, only the usual bone names. Each frame, on the processor:
+
+1. **How hard each muscle pulls.** The weight and the acceleration of each limb, what the hands hold, and the push of the ground at the standing foot give the turning force at every joint (inverse dynamics). Of all the ways to produce it, the one with the smallest sum of squared tensions is taken, for a whole arm or leg at once, because many muscles cross two joints. Muscles can only pull, and are weaker when they are short. Tension rises in 0.04 s and falls in 0.09 s.
+2. **How thick that makes it.** The fibers get shorter as the joint bends, and the muscle gets thicker by the power 0.6 of that. Full tension adds 18 % without any movement. Near its limit a muscle trembles a little.
+
+The graphics card then lifts the skin above the muscle, in the middle of it. At its ends, the skin sinks. Clothes above it go along. A tense muscle also holds its flesh still: a clenched arm doesn't wobble.
+
+| To do | Set |
+| --- | --- |
+| Muscles that are easier to see from a distance | `muscles` 1.5 to 2. 1 is true to life for a muscular person |
+| A stronger or weaker person | `muscle_strength`. 1 is an average grown man. Someone stronger tenses less for the same weight |
+| A heavy thing in one hand | `load_left`, `load_right` in kilograms |
+| A squeeze, a pose, a strained face-off | `set_muscle_tension("biceps", 1.0)`, and `-1` to give it back. Or `muscle_effort` for the whole body |
+| Breathing, sweat or sound that follow the effort | Read `get_muscle_tensions()` |
+
+What it is measured against:
+
+| | Published | Here |
+| --- | --- | --- |
+| Inner quadriceps at full tension, without movement | 17.5 to 19.5 % thicker ([PMC3872419](https://pmc.ncbi.nlm.nih.gov/articles/PMC3872419/)) | 18 %, set to it |
+| Volume of a muscle that shortens | the same within 2 % ([Frontiers 2024](https://doi.org/10.3389/fbioe.2024.1388907)) | what the middle gains, the ends lose, but not exactly |
+| Elbow flexors when they tense | thicker, and a little narrower (MRI, J Physiol Anthropol 30(4), 169) | thicker, same width |
+| 10 kg held with the elbow at 90°, average man | roughly half of his strength | 0.35 to 0.95 is what the test allows |
+
+Forces are from published models of the shoulder ([Seth et al. 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6856649/)), the forearm (Garner and Pandy) and the leg (Rajagopal et al. 2016). The places of the muscles follow any atlas of anatomy and were set by eye. `get_muscle_ways()` returns them as lines to look at.
+
+It costs about 0.1 ms on the processor for each figure on the cloud machine, and 3 to 4 seconds more at the start for a model with 300,000 points, so build it before the view opens. The time on a graphics card isn't measured.
+
+Not right yet: widths don't change, muscles don't press on each other, and the elbow's own fold hides part of a strongly bent biceps. Thighs get thinner in a deep squat, because their fibers are stretched then, even though they work hard.
+
 ## Limits, honestly
 
 - Left and right of the chest have no skin of their own between them. They press on each other through the filling, and don't slide.
@@ -182,7 +215,7 @@ An upper arm that swings forward used to crease the armpit, because skinning fol
 - Meshes with blend shapes (most faces) keep their own triangles.
 - Flesh gives way but never pushes back. The arm bones don't stop at a table, so the animation has to put them there.
 - Touch uses rounded limbs instead of the exact skin. A finger leaves a dent of its own only with `touch_cell_size`, because the usual cells are 2.5 cm wide. A few millimeters of overlap remain.
-- Skin doesn't wrinkle or slide over muscle, and muscles don't bulge when they tense.
+- Skin doesn't wrinkle, and slides over muscle only a little. Muscles bulge only with `muscles` above 0.
 - Clothes move with the flesh below as if sewn to it. For loose cloth use a cloth simulation on top.
 - The thickness of flesh is guessed from the bones and the outline of the body. People with an unusual build may need `bone_parts` or softness per part.
 - Two characters that touch: list a few capsules of the other one in `colliders`.
@@ -199,6 +232,7 @@ g++ -O3 -fno-math-errno -fopenmp reference/tissue.cpp -o WORK/tissue
 ./shot.sh ENGINE show=soft clip=press to=3 moves=WORK/press.mv && python reference/gap.py project/woman.glb press WORK/press.mv 1.4
 ./shot.sh ENGINE show=soft clip=press fine=0.0084 awake=1     # how many fine cells work
 python figure/build_figure.py MPFB_FOLDER project/woman_fitted.glb fitted && python figure/add_motions.py project/woman_fitted.glb upper
+./shot.sh ENGINE figure=woman_fitted clip=curl muscles=1 say=1 film=/tmp/film     # or clip=squat
 ./shot.sh ENGINE figure=ball fine=0.0084 moves=WORK/ball.mv && python reference/ball.py WORK WORK/ball.mv     # needs gmsh
 ./shot.sh ENGINE show=soft soft=1 figure=woman_fitted fine=0.0084 clip=rest to=5 moves=WORK/rest.mv && python reference/chest.py project/woman_fitted.glb - WORK rest WORK/rest.mv
 ```

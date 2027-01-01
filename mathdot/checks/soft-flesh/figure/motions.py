@@ -190,9 +190,29 @@ def rest():
 	return 5.0, pose
 
 
+def curl():
+	"""Curls two weights up, holds them, and lets them down slowly."""
+	k = curve([(0, 0), (0.5, 0), (1.5, 1), (2.3, 1), (3.6, 0), (4, 0)])
+	def pose(t):
+		bend = np.radians(12 + 113 * k(t))
+		upper, ahead = np.array([0.16, -1, 0.06]), np.array([0.12, 0.06, 1.0])
+		return {"arm " + s: (np.tile(upper, (len(t), 1)), np.cos(bend) * upper + np.sin(bend) * ahead) for s in ("Left", "Right")}
+	return 4.0, pose
+
+
+def squat():
+	"""Goes down with the arms held out, stays there for a moment, and comes up."""
+	k = curve([(0, 0), (0.3, 0), (1.5, 1), (2.0, 1), (3.3, 0), (4, 0)])
+	def pose(t):
+		o, w = 0 * k(t), k(t)
+		arm = (np.array(HANG_U) * (1 - w) + w * np.array([0.2, 0.05, 1]), np.array(HANG_F) * (1 - w) + w * np.array([0.05, 0.1, 1]))
+		return {"hips": np.concatenate([o, -0.34 * w, -0.20 * w], 1), "lean": np.concatenate([0.62 * w, o, o], 1), "arm Left": arm, "arm Right": arm}
+	return 4.0, pose
+
+
 TABLE, STOOL, DESK = 0.93, 0.44, 0.772  # Heights of their tops.
 CLIPS = {"shake": shake, "gesture": gesture, "stomp": stomp, "stop": stop, "lean": lean, "press": press, "sit": sit}
-UPPER = {"walk": walk, "run": run, "stomp": stomp, "stop": stop, "fold": fold, "bow": bow, "rest": rest}  # For the figure in the fitted shirt.
+UPPER = {"walk": walk, "run": run, "stomp": stomp, "stop": stop, "fold": fold, "bow": bow, "rest": rest, "curl": curl, "squat": squat}  # For the figure in the fitted shirt.
 ALL = CLIPS | UPPER
 
 

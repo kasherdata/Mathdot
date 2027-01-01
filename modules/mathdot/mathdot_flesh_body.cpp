@@ -184,11 +184,40 @@ void MathdotFleshBody::name_parts(const Dictionary &p_own) {
 		bone.part = part;
 		bone.side = side;
 	}
+	// Names with plain numbers don't tell how many bones a spine has. Then the last one below the neck is the chest.
+	const int neck = _find(PART_NECK, 0) >= 0 ? _find(PART_NECK, 0) : _find(PART_HEAD, 0);
+	if (neck >= 0 && bones[neck].parent >= 0 && _find(PART_CHEST, 0) < 0) {
+		Bone &last = bones[bones[neck].parent];
+		if ((last.part == PART_BELLY || last.part == PART_RIBS) && !p_own.has(last.name)) {
+			last.part = PART_CHEST;
+			if (last.parent >= 0 && bones[last.parent].part == PART_BELLY && !p_own.has(bones[last.parent].name)) {
+				bones[last.parent].part = PART_RIBS;
+			}
+		}
+	}
+}
+
+Basis MathdotFleshBody::find_front() const {
+	Vector3 way;
+	for (const Bone &toe : bones) {
+		if (toe.part != PART_FIRM || toe.parent < 0) {
+			continue;
+		}
+		const Bone &foot = bones[toe.parent];
+		if (foot.part == PART_FIRM && foot.parent >= 0 && bones[foot.parent].part == PART_CALF) {
+			way += toe.rest - foot.rest;
+		}
+	}
+	if (way.x * way.x + way.z * way.z < 1e-12f) {
+		return Basis();
+	}
+	const float angle = Math::round(Math::atan2(-way.x, way.z) / (Math::PI * 0.5f)) * (Math::PI * 0.5f);
+	return Basis(Vector3(0, 1, 0), angle);
 }
 
 int MathdotFleshBody::_find(Part p_part, int p_side) const {
 	for (uint32_t i = 0; i < bones.size(); i++) {
-		if (bones[i].part == p_part && (p_side == 0 || bones[i].side == p_side)) {
+		if (bones[i].part == p_part && bones[i].side == p_side) {
 			return i;
 		}
 	}

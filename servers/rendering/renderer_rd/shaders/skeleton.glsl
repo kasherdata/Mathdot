@@ -42,8 +42,8 @@ layout(set = 3, binding = 0, std430) buffer restrict readonly FleshData {
 	uint vertex_count;
 	float slope_scale;
 	float to_mesh; // Units of the mesh in one unit of the skeleton.
-	uint pad;
-	vec4 turn[3]; // Rows of the turn from the mesh to the skeleton at rest.
+	uint muscles; // Where the muscles start in data, or 0.
+	vec4 turn[3]; // Rows of the turn from the mesh to the skeleton at rest. In w: nothing, then how large the packed numbers of the muscles are.
 	uint data[]; // Where the entries of each point start (and end), then the entries.
 }
 flesh;
@@ -379,6 +379,24 @@ void main() {
 
 #ifdef MODE_FLESH
 	{
+		if (flesh.muscles != 0) {
+			// Tense muscles lift the skin above them.
+			mat3 to_rest = transpose(mat3(flesh.turn[0].xyz, flesh.turn[1].xyz, flesh.turn[2].xyz));
+			vec3 lift = vec3(0.0);
+			vec3 slope = vec3(0.0);
+			uint muscle_end = flesh.data[flesh.muscles + index + 1];
+			for (uint i = flesh.data[flesh.muscles + index]; i < muscle_end; i++) {
+				uint at = flesh.muscles + flesh.vertex_count + 1 + i * 3;
+				float thicker = flesh_cage.data[flesh.data[at]].x;
+				uint move = flesh.data[at + 1];
+				uint tilt = flesh.data[at + 2];
+				lift += (vec3(uvec3(move, move >> 10, move >> 20) & uvec3(1023)) / 511.0 - 1.0) * thicker;
+				slope += (vec3(uvec3(tilt, tilt >> 10, tilt >> 20) & uvec3(1023)) / 511.0 - 1.0) * thicker;
+			}
+			vertex += ((lift * flesh.turn[1].w) * to_rest) * flesh.to_mesh;
+			normal = normalize(normal - (slope * flesh.turn[2].w) * to_rest);
+			tangent.xyz = normalize(tangent.xyz - normal * dot(normal, tangent.xyz) + vec3(1e-9));
+		}
 		vec3 flesh_move = vec3(0.0);
 		vec3 slope_x = vec3(0.0); // How the movement changes along each axis.
 		vec3 slope_y = vec3(0.0);

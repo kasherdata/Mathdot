@@ -10,7 +10,7 @@
 		var flesh = MathdotFlesh3D.new()
 		$Character/Skeleton3D.add_child(flesh)
 		[/codeblock]
-		When the scene starts, it finds all meshes on the skeleton and works out by the names of the bones where flesh is thick and where bone lies under the skin. It knows Godot's humanoid names and the usual names from Unreal, Mixamo, Rigify and MakeHuman. For other skeletons, set [member bone_parts]. The character has to stand upright and look along positive Z in its rest pose. Hands, feet, joints, the skull and the shins stay firm.
+		When the scene starts, it finds all meshes on the skeleton and works out by the names of the bones where flesh is thick and where bone lies under the skin. It knows Godot's humanoid names and the usual names from Unreal, Mixamo, Rigify and MakeHuman. For other skeletons, set [member bone_parts]. The character has to stand upright along positive Y in its rest pose. Which way it looks is found out by its feet. Hands, feet, joints, the skull and the shins stay firm.
 		The work happens on the graphics card. It costs nothing while the character is out of sight or farther away than [member fade_end]. For characters that are small on the screen, larger cells are enough: with a [member cell_size] of [code]0.05[/code] there is about a tenth of the work.
 		Touch between body parts uses rounded shapes in place of the exact skin. For touch with the world, list shapes in [member colliders]. The flesh gives way, but never pushes back: neither the bones nor other bodies feel it.
 		[b]Note:[/b] Needs the Forward+ or Mobile renderer. A mesh can be used by several characters if their [member cell_size], skeletons and [member leave_out] are the same.
@@ -29,6 +29,24 @@
 			<return type="Dictionary" />
 			<description>
 				Returns what the node has made and does: [code]ready[/code], [code]cells[/code], [code]points[/code], [code]cell_size[/code], [code]steps[/code] in the last frame, [code]build_msec[/code] at the start, [code]frame_msec[/code] on the processor, [code]shown[/code], and [code]limbs[/code], the rounded shapes for touch.
+			</description>
+		</method>
+		<method name="get_muscle_shapes" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+				Returns for the name of each muscle a [Vector2]: the length of its fibers compared with rest, and how much thicker it is than at rest ([code]0.5[/code] is half as thick again).
+			</description>
+		</method>
+		<method name="get_muscle_tensions" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+				Returns how hard each muscle pulls at the moment, from [code]0.0[/code] to [code]1.0[/code]. The names end in [code]_left[/code] or [code]_right[/code]. Use it for everything that should go along with effort, such as breathing, sweat or sound.
+			</description>
+		</method>
+		<method name="get_muscle_ways" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+				Returns for the name of each muscle the line along which its soft part lies below the skin, at rest, in the space of the skeleton. Draw these lines to see whether the muscles of an unusual figure are where they belong.
 			</description>
 		</method>
 		<method name="get_part_softness" qualifiers="const">
@@ -60,6 +78,18 @@
 			<return type="void" />
 			<description>
 				Lets the flesh settle at once, as if the character had always stood like this. Call this after a cut to another pose.
+			</description>
+		</method>
+		<method name="set_muscle_tension">
+			<return type="void" />
+			<param index="0" name="muscle" type="String" />
+			<param index="1" name="tension" type="float" />
+			<description>
+				Sets how hard a muscle pulls, from [code]0.0[/code] to [code]1.0[/code], in place of what the movement asks for. A negative number gives it back to the movement. The name can end in [code]_left[/code] or [code]_right[/code], otherwise it means both sides. Can be called at any time, also from an animation's method track. For the squeeze at the top of a curl, or a pose:
+				[codeblock]
+				$Flesh.set_muscle_tension("biceps", 1.0)
+				[/codeblock]
+				The names: [code]biceps[/code], [code]brachialis[/code], [code]triceps_long[/code], [code]triceps_side[/code], [code]brachioradialis[/code], [code]forearm_flexors[/code], [code]forearm_extensors[/code], [code]deltoid_front[/code], [code]deltoid_side[/code], [code]deltoid_back[/code], [code]chest_upper[/code], [code]chest_lower[/code], [code]trapezius_upper[/code], [code]trapezius_middle[/code], [code]trapezius_lower[/code], [code]latissimus[/code], [code]infraspinatus[/code], [code]erector_spinae[/code], [code]abdominals[/code], [code]obliques[/code], [code]gluteus_large[/code], [code]gluteus_middle[/code], [code]quadriceps_middle[/code], [code]quadriceps_outer[/code], [code]quadriceps_inner[/code], [code]adductors[/code], [code]hamstring_outer[/code], [code]hamstring_inner[/code], [code]calf_inner[/code], [code]calf_outer[/code], [code]soleus[/code], [code]shin[/code].
 			</description>
 		</method>
 		<method name="set_part_softness">
@@ -111,6 +141,28 @@
 		</member>
 		<member name="limit" type="float" setter="set_limit" getter="get_limit" default="0.12">
 			The farthest that flesh can move, in meters.
+		</member>
+		<member name="load_left" type="float" setter="set_load_left" getter="get_load_left" default="0.0">
+			Weight of what the left hand holds, in kilograms. The muscles tense accordingly.
+		</member>
+		<member name="load_right" type="float" setter="set_load_right" getter="get_load_right" default="0.0">
+			Weight of what the right hand holds, in kilograms.
+		</member>
+		<member name="muscle_effort" type="float" setter="set_muscle_effort" getter="get_muscle_effort" default="0.0">
+			The least tension of all muscles, for someone who braces or strains.
+		</member>
+		<member name="muscle_firmness" type="float" setter="set_muscle_firmness" getter="get_muscle_firmness" default="1.0">
+			How much a tense muscle holds the flesh above it still.
+		</member>
+		<member name="muscle_strength" type="float" setter="set_muscle_strength" getter="get_muscle_strength" default="1.0">
+			Strength of the character, compared with an average grown man. The stronger, the less tension the same movement takes.
+		</member>
+		<member name="muscles" type="float" setter="set_muscles" getter="get_muscles" default="0.0">
+			How far muscles bulge when they shorten and tense. At [code]1.0[/code], it is true to life for a muscular person. [code]1.5[/code] to [code]2.0[/code] exaggerates. At [code]0.0[/code] there are no muscles, and it costs nothing. Changing it to or from [code]0.0[/code] builds the cage anew.
+			There are 32 muscles on each side. How hard each one pulls is worked out in each frame from the pose, the movement, the weight of the body and [member load_left] and [member load_right].
+		</member>
+		<member name="muscles_automatic" type="bool" setter="set_muscles_automatic" getter="are_muscles_automatic" default="true">
+			If [code]false[/code], muscles tense only by [method set_muscle_tension] and [member muscle_effort]. They still get thicker when a joint shortens them.
 		</member>
 		<member name="skeleton" type="NodePath" setter="set_skeleton" getter="get_skeleton" default="NodePath(&quot;..&quot;)">
 			The character's [Skeleton3D].

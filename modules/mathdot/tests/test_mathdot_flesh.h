@@ -32,6 +32,7 @@
 
 #include "../mathdot_flesh_3d.h"
 #include "../mathdot_flesh_body.h"
+#include "../mathdot_flesh_muscles.h"
 
 #include "tests/test_macros.h"
 
@@ -346,6 +347,194 @@ TEST_CASE("[SceneTree][MathdotFlesh] Finer skin has no gaps and the same shape")
 	}
 	for (int i = 0; i < weights.size(); i += 4) {
 		CHECK(weights[i] + weights[i + 1] + weights[i + 2] + weights[i + 3] == doctest::Approx(1.0).epsilon(0.001));
+	}
+}
+
+// A whole figure with arms hanging down, tubes for limbs, 1.7 m high. p_turn turns all of it.
+static MathdotFleshBody make_figure(LocalVector<MathdotFleshBody::Skin> &r_skin, float p_scale = 1.0f, const Basis &p_turn = Basis()) {
+	MathdotFleshBody body;
+	const struct {
+		const char *name;
+		int parent;
+		Vector3 at;
+		float radius; // Of the tube from here to its first child, or 0.
+	} bones[] = {
+		{ "Hips", -1, Vector3(0, 0.95, 0), 0.13 }, // 0
+		{ "Spine", 0, Vector3(0, 1.05, 0), 0.12 },
+		{ "Chest", 1, Vector3(0, 1.17, 0), 0.13 },
+		{ "UpperChest", 2, Vector3(0, 1.28, 0), 0.13 },
+		{ "Neck", 3, Vector3(0, 1.45, 0), 0.055 },
+		{ "Head", 4, Vector3(0, 1.55, 0), 0 }, // 5
+		{ "LeftShoulder", 3, Vector3(0.04, 1.40, 0), 0 },
+		{ "LeftUpperArm", 6, Vector3(0.18, 1.40, 0), 0.05 },
+		{ "LeftLowerArm", 7, Vector3(0.18, 1.12, 0), 0.04 },
+		{ "LeftHand", 8, Vector3(0.18, 0.87, 0), 0 },
+		{ "RightShoulder", 3, Vector3(-0.04, 1.40, 0), 0 }, // 10
+		{ "RightUpperArm", 10, Vector3(-0.18, 1.40, 0), 0.05 },
+		{ "RightLowerArm", 11, Vector3(-0.18, 1.12, 0), 0.04 },
+		{ "RightHand", 12, Vector3(-0.18, 0.87, 0), 0 },
+		{ "LeftUpperLeg", 0, Vector3(0.09, 0.90, 0), 0.085 }, // 14
+		{ "LeftLowerLeg", 14, Vector3(0.09, 0.49, 0), 0.055 },
+		{ "LeftFoot", 15, Vector3(0.09, 0.08, 0), 0 },
+		{ "LeftToes", 16, Vector3(0.09, 0.02, 0.13), 0 },
+		{ "RightUpperLeg", 0, Vector3(-0.09, 0.90, 0), 0.085 }, // 18
+		{ "RightLowerLeg", 18, Vector3(-0.09, 0.49, 0), 0.055 },
+		{ "RightFoot", 19, Vector3(-0.09, 0.08, 0), 0 },
+		{ "RightToes", 20, Vector3(-0.09, 0.02, 0.13), 0 },
+	};
+	LocalVector<uint32_t> triangles;
+	for (uint32_t b = 0; b < std_size(bones); b++) {
+		MathdotFleshBody::Bone bone;
+		bone.name = bones[b].name;
+		bone.parent = bones[b].parent;
+		bone.rest = p_turn.xform(bones[b].at) * p_scale;
+		body.bones.push_back(bone);
+		if (bones[b].radius == 0.0f) {
+			continue;
+		}
+		const Vector3 from = bones[b].at;
+		const Vector3 to = bones[b + 1].at;
+		const uint32_t first = r_skin.size();
+		for (int row = 0; row <= 12; row++) {
+			for (int i = 0; i < 24; i++) {
+				const float angle = Math::TAU * i / 24;
+				MathdotFleshBody::Skin one;
+				one.at = p_turn.xform(from.lerp(to, row / 12.0f) + Vector3(Math::cos(angle), 0, Math::sin(angle)) * bones[b].radius) * p_scale;
+				one.bones[0] = b;
+				one.weights[0] = 1.0f;
+				r_skin.push_back(one);
+				if (row < 12) {
+					const uint32_t a = first + row * 24 + i;
+					const uint32_t c = first + row * 24 + (i + 1) % 24;
+					for (const uint32_t v : { a, a + 24, c, c, a + 24, c + 24 }) {
+						triangles.push_back(v);
+					}
+				}
+			}
+		}
+		for (int end = 0; end < 2; end++) {
+			for (uint32_t i = 1; i < 23; i++) {
+				for (const uint32_t v : { 0u, i, i + 1 }) {
+					triangles.push_back(first + end * 12 * 24 + v);
+				}
+			}
+		}
+	}
+	body.name_parts(Dictionary());
+	const Basis front = body.find_front();
+	for (MathdotFleshBody::Bone &bone : body.bones) {
+		bone.rest = front.xform(bone.rest);
+	}
+	for (MathdotFleshBody::Skin &one : r_skin) {
+		one.at = front.xform(one.at);
+	}
+	CHECK(body.build(r_skin, triangles, 0.05f * p_scale).is_empty());
+	return body;
+}
+
+// Both elbows bent forward by an angle, in meters.
+static LocalVector<Transform3D> bend_elbows(const MathdotFleshBody &p_body, float p_angle, float p_scale = 1.0f) {
+	LocalVector<Transform3D> moves;
+	for (uint32_t i = 0; i < p_body.bones.size(); i++) {
+		Transform3D move;
+		const int low = i == 8 || i == 9 ? 8 : (i == 12 || i == 13 ? 12 : -1);
+		if (low >= 0) {
+			const Vector3 at = p_body.bones[low].rest;
+			move = Transform3D(Basis(), at) * Transform3D(Basis(Vector3(1, 0, 0), -p_angle), Vector3()) * Transform3D(Basis(), -at);
+		}
+		moves.push_back(Transform3D(Basis::from_scale(Vector3(1, 1, 1) * p_scale), Vector3()) * move);
+	}
+	return moves;
+}
+
+static MathdotFleshMuscles::Muscle get_muscle(const MathdotFleshMuscles &p_muscles, const String &p_name) {
+	for (const MathdotFleshMuscles::Muscle &muscle : p_muscles.muscles) {
+		if (muscle.name == p_name) {
+			return muscle;
+		}
+	}
+	FAIL("This muscle is missing.");
+	return MathdotFleshMuscles::Muscle();
+}
+
+TEST_CASE("[MathdotFlesh] Muscles tense by what the body holds, and get thicker") {
+	for (const float scale : { 1.0f, 100.0f }) {
+		LocalVector<MathdotFleshBody::Skin> skin;
+		const MathdotFleshBody body = make_figure(skin, scale);
+		MathdotFleshMuscles muscles;
+		CHECK(muscles.build(body, skin, 1.0f / scale).is_empty());
+		CHECK(muscles.muscles.size() == 64);
+		const auto hold = [&](float p_angle, const MathdotFleshMuscles::Settings &p_settings) {
+			for (int i = 0; i < 60; i++) {
+				muscles.update(bend_elbows(body, p_angle, 1.0f / scale), 1.0f / 60.0f, p_settings, i == 0);
+			}
+		};
+		MathdotFleshMuscles::Settings settings;
+		hold(0.0f, settings);
+		CHECK(get_muscle(muscles, "biceps_left").tension < 0.1f);
+		CHECK(Math::abs(get_muscle(muscles, "biceps_left").thicker) < 0.03f);
+		settings.load[0] = 10.0f;
+		hold(Math::PI * 0.5f, settings);
+		const MathdotFleshMuscles::Muscle loaded = get_muscle(muscles, "biceps_left");
+		const MathdotFleshMuscles::Muscle empty = get_muscle(muscles, "biceps_right");
+		// 10 kg at 25 to 32 cm is about half of what an average man can hold.
+		CHECK(loaded.tension > 0.35f);
+		CHECK(loaded.tension < 0.95f);
+		CHECK(empty.tension < 0.25f);
+		CHECK(get_muscle(muscles, "triceps_side_left").tension < 0.05f);
+		CHECK(loaded.length < 0.8f);
+		CHECK(loaded.thicker > 0.25f);
+		CHECK(loaded.thicker > empty.thicker + 0.05f);
+		CHECK(get_muscle(muscles, "triceps_side_left").thicker < 0.0f);
+		// A stronger person needs less.
+		settings.strength = 2.0f;
+		hold(Math::PI * 0.5f, settings);
+		CHECK(get_muscle(muscles, "biceps_left").tension < loaded.tension * 0.7f);
+		// What the game sets counts more.
+		for (MathdotFleshMuscles::Muscle &muscle : muscles.muscles) {
+			muscle.own = muscle.name == "triceps_side_left" ? 1.0f : -1.0f;
+		}
+		hold(0.0f, MathdotFleshMuscles::Settings());
+		CHECK(get_muscle(muscles, "triceps_side_left").tension > 0.99f);
+		CHECK(get_muscle(muscles, "triceps_side_right").tension < 0.1f);
+	}
+	CHECK(MathdotFleshMuscles::is_known("biceps"));
+	CHECK_FALSE(MathdotFleshMuscles::is_known("biceps_left"));
+}
+
+TEST_CASE("[MathdotFlesh] A tense biceps lifts the skin in front of it, and nothing behind") {
+	LocalVector<MathdotFleshBody::Skin> skin;
+	const MathdotFleshBody body = make_figure(skin);
+	MathdotFleshMuscles muscles;
+	CHECK(muscles.build(body, skin, 1.0f).is_empty());
+	const auto lift = [&](const Vector3 &p_at, const Vector3 &p_normal) {
+		LocalVector<MathdotFleshMuscles::Influence> influences;
+		muscles.give(p_at, p_normal, influences);
+		Vector3 move;
+		for (const MathdotFleshMuscles::Influence &one : influences) {
+			if (muscles.muscles[one.muscle].name == "biceps_left") {
+				move += one.move;
+			}
+		}
+		return move;
+	};
+	const Vector3 middle = lift(Vector3(0.18, 1.265, 0.05), Vector3(0, 0, 1));
+	CHECK(middle.z > 0.015f);
+	CHECK(middle.z < 0.045f);
+	CHECK(lift(Vector3(0.18, 1.265, -0.05), Vector3(0, 0, -1)).length() < 1e-4f);
+	CHECK(lift(Vector3(-0.18, 1.265, 0.05), Vector3(0, 0, 1)).length() < 1e-4f); // The other arm.
+	// What the middle gains, the lower end loses.
+	CHECK(lift(Vector3(0.18, 1.17, 0.05), Vector3(0, 0, 1)).z < 0.001f);
+	// The back of a shirt goes along with the skin below it.
+	CHECK(lift(Vector3(0.18, 1.265, 0.051), Vector3(0, 0, -1)).distance_to(middle) < 0.001f);
+}
+
+TEST_CASE("[MathdotFlesh] Finds out which way a figure looks") {
+	for (int quarter = 0; quarter < 4; quarter++) {
+		LocalVector<MathdotFleshBody::Skin> skin;
+		const MathdotFleshBody body = make_figure(skin, 1.0f, Basis(Vector3(0, 1, 0), quarter * Math::PI * 0.5f));
+		CHECK((body.bones[17].rest - body.bones[16].rest).z > 0.12f);
+		CHECK(body.bones[7].rest.x > 0.17f); // Its left is on the left.
 	}
 }
 
