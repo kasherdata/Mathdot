@@ -1,12 +1,9 @@
 extends RefCounted
-const Reference = preload("res://reaction_reference.gd")
 const Plant = preload("res://plant_fixture.gd")
+# Largest turns in degrees; a lean comes on top for the trunk and the head.
+const LIMIT = [50, 50, 30, 60, 30, 30, 60, 60, 60, 60]
 const REACT = ["spine", "chest", "neck", "head", "shoulder_l", "shoulder_r", "upperarm_l", "upperarm_r", "forearm_l", "forearm_r"]
 const PROTECTED = ["pelvis", "foot_l", "foot_r"]
-const OFFSET = [16, 21, 12, 17, 12, 12, 21, 21, 15, 15]
-const TOTAL = [45, 55, 50, 65, 55, 55, 110, 110, 115, 115]
-const HIT = [0.8, 1.0, 0.65, 0.8, 0.9, 0.9, 1.0, 1.0, 0.55, 0.55]
-const LEAN = [0.55, 0.4, 0.2, 0.1, 0.04, 0.04, 0.04, 0.04, 0, 0]
 
 static func bone(sk: Skeleton3D, label: String, parent: int, pos: Vector3) -> int:
 	var b := sk.add_bone(label)
@@ -15,10 +12,7 @@ static func bone(sk: Skeleton3D, label: String, parent: int, pos: Vector3) -> in
 	sk.set_bone_pose_position(b, pos)
 	return b
 
-static func configure(mod: SkeletonModifier3D) -> bool:
-	return mod.call("configure", PackedStringArray(REACT), PackedStringArray(PROTECTED), PackedFloat32Array(OFFSET), PackedFloat32Array(TOTAL), PackedFloat32Array(HIT), PackedFloat32Array(LEAN))
-
-static func add_rig(parent: Node, use_reference: bool, mesh_enabled: bool = true, scale_value: Vector3 = Vector3.ONE, shared: Array[Material] = []) -> Dictionary:
+static func add_rig(parent: Node, mesh_enabled: bool = true, scale_value: Vector3 = Vector3.ONE, shared: Array[Material] = []) -> Dictionary:
 	var rig := Node3D.new()
 	parent.add_child(rig)
 	rig.scale = scale_value
@@ -52,18 +46,12 @@ static func add_rig(parent: Node, use_reference: bool, mesh_enabled: bool = true
 	plant.feet = PackedInt32Array([id.foot_l, id.foot_r])
 	sk.add_child(plant)
 	var mod: SkeletonModifier3D
-	if use_reference:
-		mod = Reference.new()
-	else:
-		if not ClassDB.class_exists("MathdotBodyReactions3D"):
-			rig.queue_free()
-			return {}
-		mod = ClassDB.instantiate("MathdotBodyReactions3D") as SkeletonModifier3D
-	sk.add_child(mod)
-	if not configure(mod):
-		push_error(mod.call("get_last_error"))
+	if not ClassDB.class_exists("MathdotBodyReactions3D"):
+		push_error("This needs a Mathdot build with the body reactions module.")
 		rig.queue_free()
 		return {}
+	mod = ClassDB.instantiate("MathdotBodyReactions3D") as SkeletonModifier3D
+	sk.add_child(mod) # after the foot modifier; the bones are found by themselves
 	var mesh_instance: MeshInstance3D
 	if mesh_enabled:
 		var materials: Array[Material] = shared

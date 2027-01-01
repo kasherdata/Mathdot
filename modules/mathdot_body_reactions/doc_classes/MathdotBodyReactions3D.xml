@@ -1,78 +1,74 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <class name="MathdotBodyReactions3D" inherits="SkeletonModifier3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
 	<brief_description>
-		Adds bounded upper-body hit reactions and movement lean after existing animation and foot-placement modifiers.
+		Flinching from blows and leaning into curves, on top of any animation.
 	</brief_description>
 	<description>
-		Configure explicit reaction bones and protected pelvis/foot bones. The modifier writes only local rotations of selected bones, excluding protected bones and their ancestors. Add incoming world-space hits and feed movement acceleration and turning from gameplay. No lower-body solver or root motion is provided. Add this child after existing foot-placement modifiers.
+		Turns the bones above the hips only. Place it after modifiers that plant the feet.
 	</description>
+	<tutorials>
+	</tutorials>
 	<methods>
-		<method name="configure">
-			<return type="bool" />
-			<param index="0" name="reaction_bones" type="PackedStringArray" />
-			<param index="1" name="protected_bones" type="PackedStringArray" />
-			<param index="2" name="offset_degrees" type="PackedFloat32Array" />
-			<param index="3" name="total_degrees" type="PackedFloat32Array" />
-			<param index="4" name="hit_weights" type="PackedFloat32Array" />
-			<param index="5" name="lean_weights" type="PackedFloat32Array" />
-			<description>
-				Configures one to twelve reaction bones with matching additive and rest-relative total angle bounds and per-bone hit and lean weights. Provide distinct protected names including the pelvis and both feet. Invalid configuration is refused without replacing the previous one.
-			</description>
-		</method>
 		<method name="add_hit">
 			<return type="bool" />
-			<param index="0" name="world_place" type="Vector3" />
-			<param index="1" name="world_direction" type="Vector3" />
-			<param index="2" name="strength" type="float" />
-			<param index="3" name="radius" type="float" default="0.8" />
+			<param index="0" name="place" type="Vector3" />
+			<param index="1" name="direction" type="Vector3" />
+			<param index="2" name="strength" type="float" default="1.0" />
 			<description>
-				Queues a hit with nonzero incoming direction, normalized strength from zero to one, and world radius from 0.05 to 5 meters. Returns false for invalid data or a full queue. At most four commands per update are consumed in order.
-			</description>
-		</method>
-		<method name="set_motion">
-			<return type="bool" />
-			<param index="0" name="world_velocity" type="Vector3" />
-			<param index="1" name="world_acceleration" type="Vector3" />
-			<param index="2" name="yaw_radians_per_second" type="float" />
-			<description>
-				Sets world-space movement and angular velocity used for lean. Supply zero when stopping. Rejects nonfinite or unreasonably large values.
+				Strikes the body at a place, in a direction, both in world coordinates. Returns [code]false[/code] if nothing can react.
 			</description>
 		</method>
 		<method name="clear_reactions">
 			<return type="void" />
 			<description>
-				Resets queued hits and lean and spring states, without changing the input animation.
+				Puts the body back at once.
 			</description>
 		</method>
-		<method name="is_configured" qualifiers="const">
+		<method name="get_reacting_bones">
+			<return type="PackedStringArray" />
+			<description>
+				The bones that move, as found in this skeleton.
+			</description>
+		</method>
+		<method name="is_at_rest" qualifiers="const">
 			<return type="bool" />
 			<description>
-				Returns whether a valid configuration is currently stored.
+				[code]true[/code] while nothing is added to the animation.
 			</description>
 		</method>
-		<method name="get_last_error" qualifiers="const">
-			<return type="String" />
+		<method name="set_motion">
+			<return type="void" />
+			<param index="0" name="acceleration" type="Vector3" />
+			<param index="1" name="turning" type="float" />
 			<description>
-				Returns a diagnostic for the last refusal or invalid configuration.
-			</description>
-		</method>
-		<method name="get_pending_hits" qualifiers="const">
-			<return type="int" />
-			<description>
-				Returns the number of queued hits awaiting a modifier update.
-			</description>
-		</method>
-		<method name="get_last_consumed_hits" qualifiers="const">
-			<return type="int" />
-			<description>
-				Returns the number of hits consumed in the last nonempty batch.
-			</description>
-		</method>
-		<method name="get_last_effective_hits" qualifiers="const">
-			<return type="int" />
-			<description>
-				Returns how many consumed hits had positive torque and weight at a configured bone in the last nonempty batch. Angular limits can still suppress the visible effect.
+				What to lean for, with [member follow_motion] off: acceleration in m/s² in world coordinates, and turning in radians per second.
 			</description>
 		</method>
 	</methods>
+	<members>
+		<member name="arm_strength" type="float" setter="set_arm_strength" getter="get_arm_strength" default="1.0">
+			How much the arms swing.
+		</member>
+		<member name="follow_motion" type="bool" setter="set_follow_motion" getter="is_following_motion" default="true">
+			If [code]true[/code], leaning follows the movement of the skeleton itself.
+		</member>
+		<member name="head_bone" type="String" setter="set_head_bone" getter="get_head_bone" default="&quot;&quot;">
+			Name of the head, if it isn't found by itself.
+		</member>
+		<member name="hit_strength" type="float" setter="set_hit_strength" getter="get_hit_strength" default="1.0">
+			Scales every blow.
+		</member>
+		<member name="lean_strength" type="float" setter="set_lean_strength" getter="get_lean_strength" default="1.0">
+			How much the body leans into curves, starts and stops. 0 turns it off.
+		</member>
+		<member name="left_hand_bone" type="String" setter="set_left_hand_bone" getter="get_left_hand_bone" default="&quot;&quot;">
+			Name of the left hand, if it isn't found by itself.
+		</member>
+		<member name="right_hand_bone" type="String" setter="set_right_hand_bone" getter="get_right_hand_bone" default="&quot;&quot;">
+			Name of the right hand, if it isn't found by itself.
+		</member>
+		<member name="still_bones" type="PackedStringArray" setter="set_still_bones" getter="get_still_bones" default="PackedStringArray()">
+			More bones that must not move, with everything that carries them. Feet are found by themselves.
+		</member>
+	</members>
 </class>

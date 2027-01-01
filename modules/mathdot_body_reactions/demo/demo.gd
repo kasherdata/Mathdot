@@ -9,21 +9,18 @@ var hit_count := 0
 var shot_index := 0
 var shots := ""
 var label: Label
-var reference := false
 var stop_after := false
 var camera: Camera3D
 var finished := false
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
-	reference = "--reference" in args
 	stop_after = "--once" in args
 	for arg in args:
 		if arg.begins_with("--shots="): shots = arg.substr(8)
-	actor = Fixture.add_rig(self,reference)
-	control = Fixture.add_rig(self,reference)
+	actor = Fixture.add_rig(self)
+	control = Fixture.add_rig(self)
 	if actor.is_empty() or control.is_empty():
-		push_error("Native module absent; stock-only demo requires --reference")
 		get_tree().quit(2)
 		return
 	control.mod.active = false
@@ -75,25 +72,28 @@ func _process(delta: float) -> void:
 	var turn := 0.35*sin(time*2.1) if mode==1 else 0.0
 	actor.rig.rotation.y = turn
 	control.rig.rotation.y = turn
-	actor.mod.call("set_motion",Vector3(0,0,-3) if mode==1 else Vector3.ZERO,Vector3(4*cos(time*2.1),0,0) if mode==1 else Vector3.ZERO,0.75*cos(time*2.1) if mode==1 else 0.0)
+	# The movement of the character itself makes it lean; nothing to call.
+	var sway := Vector3(1.2*sin(time*2.1),0,0) if mode==1 else Vector3.ZERO
+	actor.rig.position = Vector3(1.1,0,0)+sway
+	control.rig.position = Vector3(-1.1,0,0)+sway
 	if next_hit < 4 and phase >= 0.2+next_hit*0.45:
 		var dirs := [Vector3.RIGHT,Vector3.LEFT,Vector3.FORWARD,Vector3.BACK]
 		var d: Vector3 = dirs[next_hit]
-		var p: Vector3 = actor.rig.global_transform * Vector3(0,1.48,0)
-		if not actor.mod.call("add_hit",p-d*0.28,d,1.0,0.8):
-			push_error(actor.mod.call("get_last_error"))
+		var p: Vector3 = actor.rig.global_transform * Vector3(0.1 if next_hit > 1 else 0.0,1.4,0)
+		if not actor.mod.call("add_hit",p-d*0.15,d,1.0):
+			push_error("Hit refused")
 		else:
 			hit_count += 1
 		next_hit += 1
 	actor.sk.advance(delta)
 	control.sk.advance(delta)
-	label.text = "LEFT: same animation + planted feet   RIGHT: additive body reactions\n%s | hits %d" % [["standing","running and leaning","attacking"][mode],hit_count]
+	label.text = "LEFT: same animation + planted feet   RIGHT: with body reactions\n%s | hits %d" % [["standing","running and leaning","attacking"][mode],hit_count]
 	if not shots.is_empty() and shot_index < 3 and time > [1.55,3.75,5.95][shot_index]:
 		shot_index += 1
 		capture(shot_index)
 	if time > 6.55:
 		finished = true
-		print("DEMO reference=",reference," accepted_hits=",hit_count," modes=3 shots=",shot_index)
+		print("DEMO accepted_hits=",hit_count," modes=3 shots=",shot_index)
 		if stop_after:
 			get_tree().quit(0 if hit_count == 12 else 1)
 

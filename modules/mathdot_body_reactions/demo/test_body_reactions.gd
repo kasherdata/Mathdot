@@ -1,175 +1,200 @@
 extends SceneTree
+# GODOT --headless --path . --script res://test_body_reactions.gd
 const Fixture = preload("res://fixture.gd")
 var checks := 0
 var failures := 0
-var reference := false
-var previous := {}
-var output := {}
-var visible_changes := 0
-var max_offset := 0.0
-var max_foot_drift := 0.0
+var before := {}
+var after := {}
+var largest := 0.0
+var foot_drift := 0.0
 
 func _initialize() -> void:
-	reference = "--reference" in OS.get_cmdline_user_args()
-	call_deferred("run")
+	run.call_deferred()
+	OS.low_processor_usage_mode = false
 
 func check(ok: bool, label: String) -> void:
 	checks += 1
 	if not ok:
 		failures += 1
-		printerr("FAIL: ", label)
-
-func angle(a: Quaternion, b: Quaternion) -> float:
-	return 2.0 * acos(clampf(absf(a.normalized().dot(b.normalized())), 0.0, 1.0))
+		if failures < 30:
+			printerr("FAIL: ", label)
 
 func snapshot(r: Dictionary) -> Dictionary:
-	var sk: Skeleton3D = r.sk
-	var q: Array[Quaternion] = []
-	var xforms: Array[Transform3D] = []
-	var pos: Array[Vector3] = []
-	var scale_values: Array[Vector3] = []
-	for i in sk.get_bone_count():
-		q.append(sk.get_bone_pose_rotation(i))
-		pos.append(sk.get_bone_pose_position(i))
-		scale_values.append(sk.get_bone_pose_scale(i))
-		xforms.append(sk.get_bone_global_pose(i))
-	return {"q":q,"x":xforms,"pos":pos,"s":scale_values}
+	var out := {"q": [], "x": [], "p": []}
+	for i in r.sk.get_bone_count():
+		out.q.append(r.sk.get_bone_pose_rotation(i))
+		out.p.append(r.sk.get_bone_pose_position(i))
+		out.x.append(r.sk.get_bone_global_pose(i))
+	return out
 
-func capture_before(r: Dictionary) -> void:
-	previous = snapshot(r)
+func step(r: Dictionary, seconds: float) -> void:
+	r.sk.advance(seconds)
+	await process_frame
 
-func capture_after(r: Dictionary) -> void:
-	output = snapshot(r)
+func top(r: Dictionary, bone := "head") -> Vector3:
+	return after.x[r.id[bone]].origin - before.x[r.id[bone]].origin
 
-func inspect_pose(r: Dictionary, label: String) -> void:
-	check(not previous.is_empty() and not output.is_empty(), label + " actual modifier callbacks")
-	if previous.is_empty() or output.is_empty(): return
-	for name_value in Fixture.PROTECTED:
+func inspect(r: Dictionary, label: String) -> void:
+	for name_value in Fixture.PROTECTED + ["thigh_l", "shin_r"]:
 		var i: int = r.id[name_value]
-		var before: Transform3D = previous.x[i]
-		var after: Transform3D = output.x[i]
-		var drift := before.origin.distance_to(after.origin)
-		max_foot_drift = maxf(max_foot_drift, drift)
-		check(before.is_equal_approx(after), label + " protected global transform " + name_value)
-	for b in r.sk.get_bone_count():
-		check(previous.pos[b] == output.pos[b] and previous.s[b] == output.s[b], label + " local position/scale unchanged")
+		foot_drift = maxf(foot_drift, before.x[i].origin.distance_to(after.x[i].origin))
+		check(before.x[i].is_equal_approx(after.x[i]), label + " still: " + name_value)
+	for i in r.sk.get_bone_count():
+		check(before.p[i] == after.p[i] and after.q[i].is_finite() and after.q[i].is_normalized(), label + " only turns")
 	for i in Fixture.REACT.size():
 		var b: int = r.id[Fixture.REACT[i]]
-		var offset := angle(previous.q[b], output.q[b])
-		max_offset = maxf(max_offset, rad_to_deg(offset))
-		if offset > 0.01: visible_changes += 1
-		check(offset <= deg_to_rad(Fixture.OFFSET[i]) + 0.002, label + " additive cone")
-		var rest: Quaternion = r.sk.get_bone_rest(b).basis.get_rotation_quaternion()
-		var base_angle := angle(previous.q[b], rest)
-		var final_angle := angle(output.q[b], rest)
-		check(final_angle <= maxf(base_angle,deg_to_rad(Fixture.TOTAL[i])) + 0.002, label + " total cone")
+		var angle := rad_to_deg(before.q[b].angle_to(after.q[b]))
+		largest = maxf(largest, angle)
+		check(angle <= Fixture.LIMIT[i] + 0.1, "%s limit of %s: %.1f" % [label, Fixture.REACT[i], angle])
 
-func settle(r: Dictionary, dt: float) -> void:
-	r.sk.advance(dt)
-	await process_frame
-	await process_frame
+func rig(scale := Vector3.ONE) -> Dictionary:
+	var r := Fixture.add_rig(root, true, scale)
+	if r.is_empty():
+		quit(2)
+		return r
+	r.plant.modification_processed.connect(func(): before = snapshot(r))
+	r.mod.modification_processed.connect(func(): after = snapshot(r))
+	return r
 
 func run() -> void:
-	var r := Fixture.add_rig(root, reference, true, Vector3(1.25,0.9,1.1))
+	var r := rig(Vector3(1.25, 0.9, 1.1))
 	if r.is_empty():
-		printerr("Native module missing. --reference is stock-only.")
-		quit(2)
 		return
-	r.plant.modification_processed.connect(capture_before.bind(r))
-	r.mod.modification_processed.connect(capture_after.bind(r))
-	check(r.mesh.mesh.get_surface_count() == 3 and r.mesh.skin.get_bind_count() == r.sk.get_bone_count(), "actual three-surface skinned mesh and binds")
-	check(r.mod.call("is_configured"), "configured")
-	for surface in r.mesh.mesh.get_surface_count():
-		check(r.mesh.mesh.get("_surfaces")[surface].has("lods"),"actual mesh LOD preserved")
-	check(r.mod.call("add_hit",Vector3(100,100,100),Vector3.BACK,1.0,0.8),"out-of-range input queued")
-	await settle(r,1.0/60)
-	check(r.mod.call("get_last_consumed_hits")==1 and r.mod.call("get_last_effective_hits")==0,"remote hit explicitly measured zero influence")
-	check(not r.mod.call("add_hit",Vector3.ZERO,Vector3.ZERO,1.0), "zero direction refusal")
-	check(not r.mod.call("set_motion",Vector3.ZERO,Vector3.ZERO,100.0), "invalid yaw refusal")
-	check(not r.mod.call("configure",PackedStringArray(["pelvis"]),PackedStringArray(Fixture.PROTECTED),PackedFloat32Array([15]),PackedFloat32Array([35]),PackedFloat32Array([1]),PackedFloat32Array([1])), "protected pelvis refusal")
-	check(r.mod.call("is_configured"),"failed config atomic")
-	var dirs := [Vector3.RIGHT,Vector3.LEFT,Vector3.FORWARD,Vector3.BACK]
+	check(r.mod.get_reacting_bones().size() == Fixture.REACT.size(), "finds every joint")
+	for b in Fixture.REACT:
+		check(r.mod.get_reacting_bones().has(b), "finds " + b)
+	var dirs := [Vector3.RIGHT, Vector3.LEFT, Vector3.FORWARD, Vector3.BACK]
+	# The body gives way in the direction of the blow, in every animation.
 	for mode in 3:
-		r.mod.call("clear_reactions")
-		var stage_changes := visible_changes
-		for f in 60:
-			Fixture.pose(r, f/60.0, mode)
-			r.mod.call("set_motion",Vector3(0,0,-3),Vector3(2,0,0) if f < 30 else Vector3.ZERO, 1.0 if f < 30 else 0.0)
-			if f % 15 == 0:
-				var d: Vector3 = dirs[f/15]
-				var pivot: Vector3 = r.sk.global_transform * r.sk.get_bone_global_pose(r.id.chest).origin
-				check(r.mod.call("add_hit",pivot-d*0.28,d,0.9,0.8), "four-side hit queued")
-			previous = {}
-			output = {}
-			await settle(r,1.0/60.0)
-			inspect_pose(r,"mode %d frame %d" % [mode,f])
-		check(visible_changes > stage_changes,"each mode has actual reactions")
-	# Ten hits in one second overlay the attack and lean simultaneously.
-	r.mod.call("clear_reactions")
-	for f in 60:
-		Fixture.pose(r,f/60.0,2)
-		if f % 6 == 0:
-			var p: Vector3 = r.sk.global_transform * r.sk.get_bone_global_pose(r.id.chest).origin
-			check(r.mod.call("add_hit",p+Vector3(0.15,0.2,0),Vector3.LEFT,1.0,0.8),"stacked hit")
-		r.mod.call("set_motion",Vector3(0,0,-5),Vector3(6,0,0),2.0)
-		await settle(r,1.0/60.0)
-		inspect_pose(r,"ten-hit burst")
-	# No correction of an authored pose outside the optional total cone.
-	Fixture.pose(r,0,0)
-	r.sk.set_bone_pose_rotation(r.id.chest,Quaternion(Vector3.UP,deg_to_rad(75)))
-	await settle(r,1.0/60)
-	check(angle(previous.q[r.id.chest],output.q[r.id.chest]) < 0.001,"out-of-cone base pose unmodified")
-	# Clear, then confirm actual return to baseline before any new event.
-	r.mod.call("clear_reactions")
-	Fixture.pose(r,0,0)
-	await settle(r,1.0/60)
-	for name_value in Fixture.REACT:
-		check(angle(previous.q[r.id[name_value]],output.q[r.id[name_value]]) < 0.002,"clear returns to incoming pose")
-	for i in 16: check(r.mod.call("add_hit",Vector3(0,1.4,0),Vector3.BACK,0.2,0.8),"queue accepts bounded slot")
-	check(not r.mod.call("add_hit",Vector3(0,1.4,0),Vector3.BACK,0.2,0.8) and r.mod.call("get_pending_hits")==16,"queue overflow explicit")
-	await settle(r,1.0/60)
-	check(r.mod.call("get_pending_hits")==12 and r.mod.call("get_last_consumed_hits")==4,"burst work spread over updates")
-	for i in 3: await settle(r,1.0/60)
-	check(r.mod.call("get_pending_hits")==0,"backlog drains without silent discard")
-	r.mod.call("clear_reactions")
-	# Topology changes without version bump must invalidate even after success.
-	r.sk.set_bone_parent(r.id.foot_l,r.id.chest)
-	await settle(r,1.0/60)
-	check(not r.mod.call("is_configured"),"changed protected ancestry invalidates")
+		for d: Vector3 in dirs:
+			r.mod.clear_reactions()
+			Fixture.pose(r, 0.3, mode)
+			await step(r, 1.0 / 60)
+			check(r.mod.add_hit(r.sk.global_transform * Vector3(0, 1.35, 0) - d * 0.15, d, 1.0), "hit taken")
+			var most := 0.0
+			for f in 120:
+				Fixture.pose(r, 0.3, mode)
+				await step(r, 1.0 / 60)
+				inspect(r, "mode %d" % mode)
+				most = maxf(most, (r.sk.global_basis * top(r)).dot(d))
+			check(most > 0.05 and most < 0.4, "head goes with the blow: %.3f" % most)
+			check(top(r).length() < 0.01, "settled after two seconds: %.4f" % top(r).length())
+	# Ten heavy blows in a second, on top of an attack.
+	r.mod.clear_reactions()
+	for f in 120:
+		Fixture.pose(r, f / 60.0, 2)
+		if f < 60 and f % 6 == 0:
+			r.mod.add_hit(r.sk.global_transform * Vector3(0.1, 1.4, 0.1), Vector3.LEFT, 3.0)
+		await step(r, 1.0 / 60)
+		inspect(r, "ten blows")
+	for f in 240:
+		Fixture.pose(r, 0, 0)
+		await step(r, 1.0 / 60)
+	check(r.mod.is_at_rest() and top(r) == Vector3.ZERO, "comes to rest")
+	check(not r.mod.add_hit(Vector3.ZERO, Vector3.ZERO), "no direction, no hit")
+	# 20, 30, 60 and 120 pictures a second move alike.
+	var ends := []
+	for rate in [20, 30, 60, 120]:
+		r.mod.clear_reactions()
+		Fixture.pose(r, 0, 0)
+		r.mod.add_hit(r.sk.global_transform * Vector3(0.1, 1.4, 0.15), Vector3.FORWARD, 1.0)
+		for f in rate / 5:
+			Fixture.pose(r, 0, 0)
+			await step(r, 1.0 / rate)
+		ends.append(top(r))
+	var apart := 0.0
+	for e in ends:
+		apart = maxf(apart, e.distance_to(ends[2]))
+	check(apart < 0.002, "frame rates apart: %.5f" % apart)
 	r.rig.queue_free()
 	await process_frame
-	# Fifty simultaneous skeletons with one shared skin/mesh, independent reactions.
-	var crowd: Array[Dictionary] = []
-	var common := Fixture.add_rig(root,reference,true)
-	var mesh: Mesh = common.mesh.mesh
-	var skin: Skin = common.mesh.skin
-	for i in 50:
-		var actor := Fixture.add_rig(root,reference,false)
-		actor.rig.position = Vector3((i % 10)*2.0,0,(i/10)*2.0)
-		var instance := MeshInstance3D.new()
-		actor.rig.add_child(instance)
-		instance.mesh = mesh
-		instance.skin = skin
-		instance.skeleton = instance.get_path_to(actor.sk)
-		crowd.append(actor)
-	var start := Time.get_ticks_usec()
-	var submission_usec := 0
-	for f in 15:
-		var begin := Time.get_ticks_usec()
-		for actor in crowd:
-			Fixture.pose(actor,f/60.0,1)
-			actor.mod.call("set_motion",Vector3(0,0,-4),Vector3(4,0,0),0.7)
-			if f % 6 == 0:
-				check(actor.mod.call("add_hit",actor.rig.global_position+Vector3(0,1.4,0.2),Vector3.FORWARD,1.0,0.8),"crowd hit admitted")
-			actor.sk.advance(1.0/60)
-		submission_usec += Time.get_ticks_usec()-begin
-		await process_frame
-		await process_frame
-	for actor in crowd:
-		check(actor.mod.call("get_pending_hits")==0 and actor.mod.call("is_configured"),"crowd queue drained")
-		actor.rig.queue_free()
-	common.rig.queue_free()
+
+	# Leaning follows the movement of the node itself.
+	r = rig()
+	var speed := 0.0
+	var forward := 0.0
+	var back := 0.0
+	for f in 180:
+		speed = move_toward(speed, 5.0 if f < 90 else 0.0, 10.0 / 60)
+		r.rig.position.z += speed / 60
+		Fixture.pose(r, 0, 0)
+		await step(r, 1.0 / 60)
+		forward = maxf(forward, top(r).z)
+		back = minf(back, top(r).z)
+		inspect(r, "start and stop")
+	check(forward > 0.02 and back < -0.02, "leans into the start %.3f and the stop %.3f" % [forward, back])
+	var yaw := 0.0
+	for f in 90:
+		yaw += 2.5 / 60
+		r.rig.rotation.y = yaw
+		r.rig.position += Vector3(sin(yaw), 0, cos(yaw)) * 4.0 / 60
+		Fixture.pose(r, 0, 0)
+		await step(r, 1.0 / 60)
+		inspect(r, "curve")
+	check(top(r).x > 0.03, "leans into the curve %.3f" % top(r).x)
+	for f in 120:
+		Fixture.pose(r, 0, 0)
+		await step(r, 1.0 / 60)
+	r.rig.position += Vector3(40, 0, 5)
+	Fixture.pose(r, 0, 0)
+	await step(r, 1.0 / 60)
+	check(top(r).length() < 0.001, "a teleport doesn't throw the body")
+	r.rig.queue_free()
 	await process_frame
-	print("BODY_REACTIONS reference=",reference," checks=",checks," failures=",failures," visible_offset_samples=",visible_changes," max_offset_deg=",max_offset," max_protected_origin_drift=",max_foot_drift)
-	print("CROWD 50 x15 submission+animation_us=",submission_usec," wall_ms=",(Time.get_ticks_usec()-start)/1000.0)
+
+	# Names of other skeletons.
+	for names in [
+		["Hips", "Spine", "Chest", "Neck", "Head", "LeftShoulder", "LeftUpperArm", "LeftLowerArm", "LeftHand", "LeftFoot", "RightShoulder", "RightUpperArm", "RightLowerArm", "RightHand", "RightFoot"],
+		["mixamorig_Hips", "mixamorig_Spine", "mixamorig_Spine1", "mixamorig_Neck", "mixamorig_Head", "mixamorig_LeftShoulder", "mixamorig_LeftArm", "mixamorig_LeftForeArm", "mixamorig_LeftHand", "mixamorig_LeftFoot", "mixamorig_RightShoulder", "mixamorig_RightArm", "mixamorig_RightForeArm", "mixamorig_RightHand", "mixamorig_RightFoot"],
+		["pelvis", "spine_01", "spine_02", "neck_01", "head", "clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "foot_l", "clavicle_r", "upperarm_r", "lowerarm_r", "hand_r", "foot_r"],
+		["hips", "spine", "chest", "neck", "head", "shoulder.L", "upper_arm.L", "forearm.L", "hand.L", "foot.L", "shoulder.R", "upper_arm.R", "forearm.R", "hand.R", "foot.R"],
+		["Bip01 Pelvis", "Bip01 Spine1", "Bip01 Spine2", "Bip01 Neck", "Bip01 Head", "Bip01 L Clavicle", "Bip01 L UpperArm", "Bip01 L Forearm", "Bip01 L Hand", "Bip01 L Foot", "Bip01 R Clavicle", "Bip01 R UpperArm", "Bip01 R Forearm", "Bip01 R Hand", "Bip01 R Foot"],
+	]:
+		var sk := Skeleton3D.new()
+		root.add_child(sk)
+		var place := [1.0, 1.15, 1.35, 1.5, 1.6]
+		for i in names.size():
+			var b := sk.add_bone(names[i])
+			var parent: int = [-1, 0, 1, 2, 3, 2, 5, 6, 7, 0, 2, 10, 11, 12, 0][i]
+			sk.set_bone_parent(b, parent)
+			var at := Vector3(0, place[mini(i, 4)], 0) if i < 5 else Vector3((1 if i < 10 else -1) * (0.1 if (i - 5) % 5 == 4 else 0.15 * ((i - 5) % 5 + 1)), 0.1 if (i - 5) % 5 == 4 else 1.45, 0)
+			sk.set_bone_rest(b, Transform3D(Basis(), at - (sk.get_bone_global_rest(parent).origin if parent >= 0 else Vector3.ZERO)))
+		sk.add_bone("ik_hand_l")
+		sk.add_bone("ik_hand_r")
+		sk.reset_bone_poses()
+		var m: SkeletonModifier3D = ClassDB.instantiate("MathdotBodyReactions3D")
+		sk.add_child(m)
+		var found: PackedStringArray = m.get_reacting_bones()
+		for i in names.size():
+			check(found.has(names[i]) == (i not in [0, 8, 9, 13, 14]), "right choice: " + names[i])
+		sk.queue_free()
+	await process_frame
+
+	# A crowd of fifty, all struck again and again.
+	var crowd := []
+	for i in 50:
+		var actor := Fixture.add_rig(root, false)
+		actor.rig.position = Vector3(i % 10, 0, i / 10) * 2.0
+		crowd.append(actor)
+	var times := []
+	for pass_index in 2:
+		for actor in crowd:
+			actor.mod.active = pass_index == 1
+		var spent := 0
+		for f in 60:
+			for actor in crowd:
+				Fixture.pose(actor, f / 60.0, 1)
+				if pass_index == 1 and f % 10 == 0:
+					check(actor.mod.add_hit(actor.rig.global_position + Vector3(0, 1.4, 0.2), Vector3.FORWARD), "crowd hit")
+			var begin := Time.get_ticks_usec()
+			for actor in crowd:
+				actor.sk.advance(1.0 / 60)
+			await process_frame # the modifiers run at the end of the frame
+			spent += Time.get_ticks_usec() - begin
+		times.append(spent / 60000.0)
+	for actor in crowd:
+		actor.rig.queue_free()
+	await process_frame
+	print("BODY_REACTIONS checks=%d failures=%d largest turn=%.1f degrees, feet moved %.6f m, frame rates apart %.6f m" % [checks, failures, largest, foot_drift, apart])
+	print("CROWD 50 struck characters: %.3f ms more a frame (%.3f without)" % [times[1] - times[0], times[0]])
 	quit(1 if failures else 0)
