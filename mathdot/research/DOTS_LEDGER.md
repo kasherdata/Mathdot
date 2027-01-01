@@ -512,3 +512,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [google-p2-weighted-proximal-root-32](google-p2-weighted-proximal-root-32/README.md)
 - +32 proposed4185/11003,26448 lines; calculated ordinary lower Newton 17629 root evaluations vs hybrid22223, REJECT hybrid.
+
+## 2027-01-01 — [gln-weak-coupling-banded-solve](gln-weak-coupling-banded-solve/README.md)
+- +12 explicit1428 lines canonical unchanged; calculated exact banded LU fewer terms than guarded correction, HOLD.
+
+## 2027-01-01 — [grh-lib-energy-polarization](grh-lib-energy-polarization/README.md)
+- +8 proposed310/495,2000 lines; calculated energy cancellation mitigated by ordinary central force derivative and offset removal; no novelty.
+
+## 2027-01-01 — [google-p2-triangular-fractal-coverage-32](google-p2-triangular-fractal-coverage-32/README.md)
+- +32 proposed4217/11003,30553 lines; calculated exact authored dyadic coverage; ordinary 1024² baked SAT strong at gameplay size, HOLD extreme zoom.
