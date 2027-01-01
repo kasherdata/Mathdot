@@ -144,6 +144,12 @@ TEST_CASE("[SceneTree][Mathdot][Advisor] Finds the conditions of a scene") {
 	ProjectSettings::get_singleton()->set_setting(method, "mobile");
 	CHECK_FALSE(fits(MathdotAdvisor::scan(root), ssil));
 
+	ProjectSettings::get_singleton()->set_setting(method, "forward_plus");
+	const String area = "rendering/mathdot/correct_area_light_angles";
+	CHECK_FALSE(fits(MathdotAdvisor::scan(root), area));
+	root->add_child(memnew(AreaLight3D));
+	CHECK(fits(MathdotAdvisor::scan(root), area));
+
 	ProjectSettings::get_singleton()->set_setting(method, method_before);
 	memdelete(root);
 }

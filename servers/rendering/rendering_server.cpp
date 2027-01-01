@@ -3745,6 +3745,7 @@ void RenderingServer::init() {
 	GLOBAL_DEF_RST("rendering/mathdot/speed/single_exponent_fog", false);
 
 	GLOBAL_DEF_RST("rendering/mathdot/correct_anisotropy_flow", false);
+	GLOBAL_DEF_RST("rendering/mathdot/correct_area_light_angles", false);
 	GLOBAL_DEF_RST("rendering/mathdot/correct_clearcoat_probes", false);
 	GLOBAL_DEF_RST("rendering/mathdot/correct_lamp_size_reflections", false);
 	GLOBAL_DEF_RST("rendering/mathdot/correct_cutout_coverage", false);

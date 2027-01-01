@@ -92,6 +92,7 @@ enum FeatureId {
 	DECAL_MIPMAPS,
 	FINAL_PICTURE,
 	HALF_SIZE_EFFECTS,
+	AREA_LIGHT_ANGLES,
 };
 
 struct Feature {
@@ -174,6 +175,10 @@ const Feature FEATURES[] = {
 			"Lamps with a size are mirrored in polished floors as big and as bright as a real glowing ball. Godot draws them twice as wide and far too bright.",
 			"Omni or spot lights have a light_size and shine on polished stone, metal or wet ground.",
 			"Dims such reflections: lamps that were tuned with the old ones need another look. A few more operations per pixel and lamp with a size." },
+	{ AREA_LIGHT_ANGLES, "rendering/mathdot/correct_area_light_angles", true, true, 1,
+			"Reflections of area lights sit where they belong and have the right width. Godot reads its table at an angle up to 4 degrees off.",
+			"AreaLight3D shines on polished floors, metal or wet ground.",
+			"Changes such reflections a little. A square root instead of an arc cosine." },
 	{ DECAL_MIPMAPS, "rendering/mathdot/correct_decal_mipmaps", true, true, 1,
 			"Decals and lamp pictures keep their brightness far away.",
 			"Decals or light projectors with fine, high-contrast pictures are seen from afar.",
@@ -306,6 +311,7 @@ struct Counts {
 	int stained_glass = 0;
 	int area_pictures = 0;
 	int volumetric_fog = 0;
+	int area_lights = 0;
 };
 
 void count_environment(const Ref<Environment> &p_environment, HashSet<ObjectID> &r_seen, Counts &r_counts) {
@@ -375,6 +381,7 @@ void count_nodes(Node *p_root, Counts &r_counts) {
 				}
 			}
 		} else if (AreaLight3D *area = Object::cast_to<AreaLight3D>(node)) {
+			r_counts.area_lights++;
 			r_counts.area_pictures += area->get_area_texture().is_valid();
 		} else if (Object::cast_to<OmniLight3D>(node) || Object::cast_to<SpotLight3D>(node)) {
 			r_counts.lamps++;
@@ -530,6 +537,10 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 			case LAMP_SIZE_REFLECTIONS: {
 				fits = counts.sized_lamps > 0;
 				found = vformat("%d lamps with a size", counts.sized_lamps);
+			} break;
+			case AREA_LIGHT_ANGLES: {
+				fits = counts.area_lights > 0;
+				found = vformat("%d area lights", counts.area_lights);
 			} break;
 			case DECAL_MIPMAPS: {
 				fits = counts.decals > 0 || counts.projectors > 0;
