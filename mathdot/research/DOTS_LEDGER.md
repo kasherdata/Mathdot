@@ -136,5 +136,5 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [Finite affine groove slope-band mass](finite-affine-groove-slope-bands/README.md)
 
-- **Idea, test, numbers and result:** 2400 calculated cases exact mass RMS6.745e−15 vs midpoint32² .008142/full cycle .130451,1.5 intervals mean; HOLD authored slope proxy, compare full-lighting native.
+- **Idea, test, numbers and result:** 2400 calculated cases exact mass RMS6.745e−15 vs midpoint32² .008142/full cycle .130451,1.5 intervals mean; FP32 stress max error1 without gate, ≥.001 admits3829/6000 with observed max .000901. HOLD authored slope proxy, compare full-lighting native.
 - **Scope:** Selected source screen/calculated CPU fixture, no proof verification or native visual/time claim.
