@@ -272,3 +272,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - Calculated noncommuting spring/damping h² correction. Ordinary symmetric split or exact damped exponential stronger, HOLD source-only.
 ## 2027-01-01 — [Actual harbor texture filtering baseline](harbor-real-texture-mips/README.md)
 - Nine hash-verified public inputs; CPU mip4 rock mean light bias −5.699%, existing linear-light albedo option corrects. Extra diffuse moment loses grazing, HOLD. Actual visible matched A/B required; no native/GPU claim.
+
+## 2027-01-01 — [Google P2 next sixteen approximation/sampling sources](google-p2-sampling-stability-next/README.md)
+- +16 proposed3289/11003,17456 lines. Conditional discrepancy, Jackson polynomial and resampling caution; HOLD ordinary-first source-only.
+## 2027-01-01 — [GRH Lib radial Fock optical lobes](grh-lib-fock-glare/README.md)
+- +6 proposed76/495,1365 selected lines. Calculated ring outer energy9.16% vs Gaussian1.83%; ordinary radial measured PSF stronger; REJECT new engine method.
+## 2027-01-01 — [OpenAI Gaussian packet overlap-add diagnostic](openai-dec31-packet-wola/README.md)
+- T*T partition of squared weights gives exact transparent reconstruction; ordinary weighted overlap-add. PSD not pointwise positive. HOLD source-only diagnostic.
+## 2027-01-01 — [GLn orthogonal-band peak bounds](gln-orthogonal-tail-peak/README.md)
+- Eight exact disjoint source modules1006 selected lines; no canonical increment with missing50. Ordinary Fourier energy does not bound narrow peak adequately; HOLD new renderer.
