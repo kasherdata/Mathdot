@@ -229,3 +229,14 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - Eight selected arithmetic-tensor windows; 480 calculated rotated rectangles, exact independent clipping agreement max4.13e−13, fewer counted segments for large footprints; ordinary mip already .001544 RMS at large footprints. HOLD explicit specialty, no new general AA claim.
 ## 2027-01-01 — [Google P2 eight screened-diffusion sources](google-p2-eight-screened-diffusion/README.md)
 - 3,201/11,003 selected-source IDs proposed following 3,193, no proof verification. 3,200 cluster calculations, ordinary Cartesian Taylor RMS .07534 vs quadratic angular .08033; small ratio<=.15 both 1280/1280 within1%. HOLD offline homogeneous specialty only.
+
+## 2027-01-01 — [GLn endpoint-constrained motion packets](gln-endpoint-constrained-motion-packet/README.md)
+- Six selected source modules597 returned lines; 240 calculated 1-second frozen scalar motion curves. Equal8-scalar endpoint-constrained hybrid74/240 ≤1mm vs four-knot Hermite38, ordinary 8-value cubic58, unrestricted Cheb91 (endpoint velocity errors); hybrid overall RMS19.18mm loses ordinary cubic10.19, no rapid/contact pass. HOLD guarded smooth authoring only, no canonical increment.
+## 2027-01-01 — [Dec31 finite-translation animated material recurrence](openai-dec31-material-recurrence/README.md)
+- Nine targeted source windows across two manuscripts; known exact analytic basis and ordinary FFT/PCA win their own domains. Degree9 recurrence in separately-rounded FP32 error .00609/15.81/1.596e18 at24/48/120Hz vs stable oscillator2.08e−7/2.60e−7/1.22e−6. REJECT unstable recurrence/general compression; no hardware/visual claim.
+## 2027-01-01 — [Google P2 and angular HDR declipping](google-p2-eight-hdr-declipping/README.md)
+- Eight new selected IDs, 3,209/11,003 proposed, 2,880 calculated known-lobe fits. Noiseless ordinary unsaturated LS5.29e−16 vs source512 .368; noisy LS .02288, constrained .02065, physical bracket .005353; wrong width poor across methods. REJECT as renderer upgrade.
+## 2027-01-01 — [Fabric yarn directional visibility](fabric-yarn-directional-visibility/README.md)
+- Cloth-specific extension of prior horizon study: 9,984 modeled queries; exact finite prefix direct match ≤4.8e−15, 8 moment knots lose equal-payload ordinary24 LUT every material; coarse yarn shadows plausible under low sun not actual game appearance. HOLD ordinary lookup A/B only.
+## 2027-01-01 — [Coherent wave space-time highlight moments](water-coherent-wave-glint-moments/README.md)
+- 27,648 calculated wave glints, independent moment RMS14.37→joint5.63 display codes, ordinary32 midpoint3.54/GL32 2.93, joint beats GL1/32 cases. HOLD coherent authoring specialist; no actual water BRDF/TAA/renderer or GPU claim.

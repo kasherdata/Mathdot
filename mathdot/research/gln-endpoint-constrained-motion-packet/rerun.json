@@ -1,0 +1,365 @@
+{
+  "summary": [
+    {
+      "kind": "broad",
+      "method": "cheb8",
+      "N": 48,
+      "meanRMSmm": 0.14730735288592017,
+      "maxErrorMm": 3.796314424883693,
+      "cert1mm": 43,
+      "maxEndpointVcm_s": 11.837599311361702,
+      "maxBoundExcessMm": 0.0020340041780443456
+    },
+    {
+      "kind": "broad",
+      "method": "cubic8",
+      "N": 48,
+      "meanRMSmm": 0.4041793823627225,
+      "maxErrorMm": 10.307630291435292,
+      "cert1mm": 34,
+      "maxEndpointVcm_s": 43.22820649270598,
+      "maxBoundExcessMm": 0.00687269032480925
+    },
+    {
+      "kind": "broad",
+      "method": "hermite4",
+      "N": 48,
+      "meanRMSmm": 1.5969987548623603,
+      "maxErrorMm": 26.675846671912307,
+      "cert1mm": 24,
+      "maxEndpointVcm_s": 1.1102230246251565e-13,
+      "maxBoundExcessMm": 0.007227863011927821
+    },
+    {
+      "kind": "broad",
+      "method": "hermiteCheb8",
+      "N": 48,
+      "meanRMSmm": 0.82190600596337,
+      "maxErrorMm": 25.825403671273868,
+      "cert1mm": 39,
+      "maxEndpointVcm_s": 5.995204332975845e-12,
+      "maxBoundExcessMm": 0.003469140035693846
+    },
+    {
+      "kind": "broad",
+      "method": "hermite4Cheb",
+      "N": 48,
+      "meanRMSmm": 4.670622066664003,
+      "maxErrorMm": 96.58939087028968,
+      "cert1mm": 16,
+      "maxEndpointVcm_s": 4.440892098500626e-14,
+      "maxBoundExcessMm": 0.009415295212769625
+    },
+    {
+      "kind": "broad",
+      "method": "hermite4Preset2bits",
+      "N": 48,
+      "meanRMSmm": 1.5700502964417102,
+      "maxErrorMm": 26.675846671912307,
+      "cert1mm": 24,
+      "maxEndpointVcm_s": 1.1102230246251565e-13,
+      "maxBoundExcessMm": 0.007227863011927821
+    },
+    {
+      "kind": "damped",
+      "method": "cheb8",
+      "N": 48,
+      "meanRMSmm": 0.06731430450948724,
+      "maxErrorMm": 0.778838437374002,
+      "cert1mm": 48,
+      "maxEndpointVcm_s": 3.920411883441055,
+      "maxBoundExcessMm": 0.00008522917082666708
+    },
+    {
+      "kind": "damped",
+      "method": "cubic8",
+      "N": 48,
+      "meanRMSmm": 0.4938354175191508,
+      "maxErrorMm": 7.871415269396512,
+      "cert1mm": 24,
+      "maxEndpointVcm_s": 40.09177889741251,
+      "maxBoundExcessMm": 0.009890048759486278
+    },
+    {
+      "kind": "damped",
+      "method": "hermite4",
+      "N": 48,
+      "meanRMSmm": 1.7112580535207578,
+      "maxErrorMm": 20.312795560424533,
+      "cert1mm": 14,
+      "maxEndpointVcm_s": 4.3368086899420177e-16,
+      "maxBoundExcessMm": 0.006186321863825561
+    },
+    {
+      "kind": "damped",
+      "method": "hermiteCheb8",
+      "N": 48,
+      "meanRMSmm": 0.48935071738181085,
+      "maxErrorMm": 6.8059064493136425,
+      "cert1mm": 35,
+      "maxEndpointVcm_s": 8.300584069913242e-12,
+      "maxBoundExcessMm": 0.0009506692145739432
+    },
+    {
+      "kind": "damped",
+      "method": "hermite4Cheb",
+      "N": 48,
+      "meanRMSmm": 0.991432882474219,
+      "maxErrorMm": 9.388543299248292,
+      "cert1mm": 15,
+      "maxEndpointVcm_s": 2.6020852139652106e-16,
+      "maxBoundExcessMm": 0.003445599515283261
+    },
+    {
+      "kind": "damped",
+      "method": "hermite4Preset2bits",
+      "N": 48,
+      "meanRMSmm": 0.518483136324942,
+      "maxErrorMm": 2.178381794214257,
+      "cert1mm": 22,
+      "maxEndpointVcm_s": 3.577867169202165e-15,
+      "maxBoundExcessMm": 0.0009555508681089071
+    },
+    {
+      "kind": "two_band",
+      "method": "cheb8",
+      "N": 48,
+      "meanRMSmm": 27.28185210292664,
+      "maxErrorMm": 118.54215887694103,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 200.6437059649142,
+      "maxBoundExcessMm": 0.11679137977191334
+    },
+    {
+      "kind": "two_band",
+      "method": "cubic8",
+      "N": 48,
+      "meanRMSmm": 23.294556729450463,
+      "maxErrorMm": 99.10004093251531,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 311.5463064587055,
+      "maxBoundExcessMm": 0.11780028868851877
+    },
+    {
+      "kind": "two_band",
+      "method": "hermite4",
+      "N": 48,
+      "meanRMSmm": 36.98982108965708,
+      "maxErrorMm": 147.59816057476715,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 1.7763568394002505e-13,
+      "maxBoundExcessMm": 0.13140925761764843
+    },
+    {
+      "kind": "two_band",
+      "method": "hermiteCheb8",
+      "N": 48,
+      "meanRMSmm": 43.99142071625696,
+      "maxErrorMm": 227.2470260255776,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 5.002387393204799e-11,
+      "maxBoundExcessMm": 0.11789241706181008
+    },
+    {
+      "kind": "two_band",
+      "method": "hermite4Cheb",
+      "N": 48,
+      "meanRMSmm": 38.37673451817188,
+      "maxErrorMm": 187.68101849747444,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 1.3322676295501878e-13,
+      "maxBoundExcessMm": 0.1081095809628424
+    },
+    {
+      "kind": "two_band",
+      "method": "hermite4Preset2bits",
+      "N": 48,
+      "meanRMSmm": 29.066557331828765,
+      "maxErrorMm": 140.3888555925796,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 1.3322676295501878e-13,
+      "maxBoundExcessMm": 0.13140925761764843
+    },
+    {
+      "kind": "rapid_ease",
+      "method": "cheb8",
+      "N": 48,
+      "meanRMSmm": 30.879160531774072,
+      "maxErrorMm": 258.03422108754035,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 224.40102445511846,
+      "maxBoundExcessMm": 0.7392068257358608
+    },
+    {
+      "kind": "rapid_ease",
+      "method": "cubic8",
+      "N": 48,
+      "meanRMSmm": 25.518151002904375,
+      "maxErrorMm": 223.8478581217532,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 391.21926518303457,
+      "maxBoundExcessMm": 0.6537588698921348
+    },
+    {
+      "kind": "rapid_ease",
+      "method": "hermite4",
+      "N": 48,
+      "meanRMSmm": 41.67413559376275,
+      "maxErrorMm": 296.22279585303534,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 2.0587998599107304e-13,
+      "maxBoundExcessMm": 0.4107467445536306
+    },
+    {
+      "kind": "rapid_ease",
+      "method": "hermiteCheb8",
+      "N": 48,
+      "meanRMSmm": 47.66624223021069,
+      "maxErrorMm": 320.07646843237205,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 2.746326468052733e-11,
+      "maxBoundExcessMm": 0.4112462163530506
+    },
+    {
+      "kind": "rapid_ease",
+      "method": "hermite4Cheb",
+      "N": 48,
+      "meanRMSmm": 60.77146826026439,
+      "maxErrorMm": 520.7003167472288,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 5.739054880213134e-13,
+      "maxBoundExcessMm": 0.502133472997407
+    },
+    {
+      "kind": "rapid_ease",
+      "method": "hermite4Preset2bits",
+      "N": 48,
+      "meanRMSmm": 31.22115661705295,
+      "maxErrorMm": 207.87956257913552,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 8.341360235994064e-14,
+      "maxBoundExcessMm": 0.5203659204188193
+    },
+    {
+      "kind": "contact_kink",
+      "method": "cheb8",
+      "N": 48,
+      "meanRMSmm": 1.761920797612113,
+      "maxErrorMm": 11.224411902693518,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 13.47243790271649,
+      "maxBoundExcessMm": 0.054384933694114415
+    },
+    {
+      "kind": "contact_kink",
+      "method": "cubic8",
+      "N": 48,
+      "meanRMSmm": 1.2527420551870787,
+      "maxErrorMm": 9.557918686010192,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 30.50476324451813,
+      "maxBoundExcessMm": 0.052290424768420066
+    },
+    {
+      "kind": "contact_kink",
+      "method": "hermite4",
+      "N": 48,
+      "meanRMSmm": 2.362744965945637,
+      "maxErrorMm": 18.460877018399916,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 1.942890293094024e-14,
+      "maxBoundExcessMm": 0.04940035946485698
+    },
+    {
+      "kind": "contact_kink",
+      "method": "hermiteCheb8",
+      "N": 48,
+      "meanRMSmm": 2.948987652869336,
+      "maxErrorMm": 17.813886424680852,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 2.5646151868841116e-12,
+      "maxBoundExcessMm": 0.056221537072631556
+    },
+    {
+      "kind": "contact_kink",
+      "method": "hermite4Cheb",
+      "N": 48,
+      "meanRMSmm": 3.242108417448946,
+      "maxErrorMm": 28.349814526111455,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 1.6653345369377348e-14,
+      "maxBoundExcessMm": 0.054626978768243864
+    },
+    {
+      "kind": "contact_kink",
+      "method": "hermite4Preset2bits",
+      "N": 48,
+      "meanRMSmm": 1.4318491760923449,
+      "maxErrorMm": 12.463042447462731,
+      "cert1mm": 0,
+      "maxEndpointVcm_s": 1.6653345369377348e-14,
+      "maxBoundExcessMm": 0.04940035946485698
+    },
+    {
+      "kind": "ALL",
+      "method": "cheb8",
+      "N": 240,
+      "meanRMSmm": 12.027511017941643,
+      "maxErrorMm": 258.03422108754035,
+      "cert1mm": 91,
+      "maxEndpointVcm_s": 224.40102445511846,
+      "maxBoundExcessMm": 0.7392068257358608
+    },
+    {
+      "kind": "ALL",
+      "method": "cubic8",
+      "N": 240,
+      "meanRMSmm": 10.192692917484765,
+      "maxErrorMm": 223.8478581217532,
+      "cert1mm": 58,
+      "maxEndpointVcm_s": 391.21926518303457,
+      "maxBoundExcessMm": 0.6537588698921348
+    },
+    {
+      "kind": "ALL",
+      "method": "hermite4",
+      "N": 240,
+      "meanRMSmm": 16.866991691549718,
+      "maxErrorMm": 296.22279585303534,
+      "cert1mm": 38,
+      "maxEndpointVcm_s": 2.0587998599107304e-13,
+      "maxBoundExcessMm": 0.4107467445536306
+    },
+    {
+      "kind": "ALL",
+      "method": "hermiteCheb8",
+      "N": 240,
+      "meanRMSmm": 19.183581464536456,
+      "maxErrorMm": 320.07646843237205,
+      "cert1mm": 74,
+      "maxEndpointVcm_s": 5.002387393204799e-11,
+      "maxBoundExcessMm": 0.4112462163530506
+    },
+    {
+      "kind": "ALL",
+      "method": "hermite4Cheb",
+      "N": 240,
+      "meanRMSmm": 21.61047322900471,
+      "maxErrorMm": 520.7003167472288,
+      "cert1mm": 31,
+      "maxEndpointVcm_s": 5.739054880213134e-13,
+      "maxBoundExcessMm": 0.502133472997407
+    },
+    {
+      "kind": "ALL",
+      "method": "hermite4Preset2bits",
+      "N": 240,
+      "meanRMSmm": 12.761619311548143,
+      "maxErrorMm": 207.87956257913552,
+      "cert1mm": 46,
+      "maxEndpointVcm_s": 1.3322676295501878e-13,
+      "maxBoundExcessMm": 0.5203659204188193
+    }
+  ],
+  "violations": 0
+}

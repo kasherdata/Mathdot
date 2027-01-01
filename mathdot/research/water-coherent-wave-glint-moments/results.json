@@ -1,0 +1,2155 @@
+{
+  "rows": [
+    {
+      "name": "coherent-packet",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.0007285497100265717,
+      "referenceMean": 0.2563497165005192,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.05495718809000397,
+          "codeRMS": 15.250172242396362,
+          "temporalRMS": 0.08118753517614416,
+          "fraction8": 0.4861111111111111,
+          "fraction32": 0.05555555555555555,
+          "maxCode": 62.969662926704174,
+          "mean": 0.2575885251014858
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.0748208696301077,
+          "codeRMS": 22.662336943141906,
+          "temporalRMS": 0.05408185908057581,
+          "fraction8": 0.6099537037037037,
+          "fraction32": 0.19212962962962962,
+          "maxCode": 58.08527423308101,
+          "mean": 0.25005917552209633
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.0060750390502535365,
+          "codeRMS": 1.4674712377441865,
+          "temporalRMS": 0.006762293732169979,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 6.5034868935673975,
+          "mean": 0.25537222966094864
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.003148815403082905,
+          "codeRMS": 1.1609719923320194,
+          "temporalRMS": 0.003874568631256409,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 4.947906295064871,
+          "mean": 0.25644742955644545
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.09550633511476603,
+          "codeRMS": 32.53779070012845,
+          "temporalRMS": 0.06394253523937676,
+          "fraction8": 0.7534722222222222,
+          "fraction32": 0.2662037037037037,
+          "maxCode": 100.51853181440369,
+          "mean": 0.25352309971952874
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.00008450696795183405,
+          "codeRMS": 0.03514089596668296,
+          "temporalRMS": 0.0001342242374004091,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 0.21608445851372518,
+          "mean": 0.2563497424166255
+        }
+      }
+    },
+    {
+      "name": "coherent-packet",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.0007285497100265717,
+      "referenceMean": 0.6524223592196636,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.02554210283628145,
+          "codeRMS": 4.223333589366132,
+          "temporalRMS": 0.026459861130614434,
+          "fraction8": 0.07523148148148148,
+          "fraction32": 0,
+          "maxCode": 14.361643208540924,
+          "mean": 0.653686052307188
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.0333951405738591,
+          "codeRMS": 4.545215931407119,
+          "temporalRMS": 0.024484319126726523,
+          "fraction8": 0.11921296296296297,
+          "fraction32": 0,
+          "maxCode": 11.988001669507849,
+          "mean": 0.6416247905989595
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.0006791871128955191,
+          "codeRMS": 0.09974795936307025,
+          "temporalRMS": 0.0006692982025830972,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 0.5244143136661072,
+          "mean": 0.6526630751296767
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.0019996779102001323,
+          "codeRMS": 0.3457503756698654,
+          "temporalRMS": 0.0018336015985139164,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 1.1535460937849868,
+          "mean": 0.6525209721865068
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.08409914291817293,
+          "codeRMS": 13.810715515962618,
+          "temporalRMS": 0.05177018667267597,
+          "fraction8": 0.5138888888888888,
+          "fraction32": 0.032407407407407406,
+          "maxCode": 46.16833512637792,
+          "mean": 0.6552036343517839
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.00002775613816630229,
+          "codeRMS": 0.003945298107812307,
+          "temporalRMS": 0.00003815049069005053,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 0.018341696794635376,
+          "mean": 0.6524221595667357
+        }
+      }
+    },
+    {
+      "name": "coherent-packet",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.002660313259112038,
+      "referenceMean": 0.21275506545104747,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.16049995479075974,
+          "codeRMS": 51.23875747686767,
+          "temporalRMS": 0.19508802924332397,
+          "fraction8": 0.8865740740740741,
+          "fraction32": 0.5254629629629629,
+          "maxCode": 120.57808166000386,
+          "mean": 0.21414233697935123
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.0919339291701456,
+          "codeRMS": 28.61032757694787,
+          "temporalRMS": 0.04975632771305293,
+          "fraction8": 0.7569444444444444,
+          "fraction32": 0.27314814814814814,
+          "maxCode": 79.3995347588184,
+          "mean": 0.23744654720328015
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.03145404610877101,
+          "codeRMS": 7.973302732987923,
+          "temporalRMS": 0.015767807244251836,
+          "fraction8": 0.26851851851851855,
+          "fraction32": 0,
+          "maxCode": 28.774678955660285,
+          "mean": 0.2123316098658636
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.00539169135509154,
+          "codeRMS": 2.529627574146418,
+          "temporalRMS": 0.0061199700031695815,
+          "fraction8": 0.02662037037037037,
+          "fraction32": 0,
+          "maxCode": 13.801748982819742,
+          "mean": 0.21266852344297502
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.05199376468291403,
+          "codeRMS": 16.05140270827431,
+          "temporalRMS": 0.030931154284532265,
+          "fraction8": 0.59375,
+          "fraction32": 0.059027777777777776,
+          "maxCode": 54.52149901604897,
+          "mean": 0.2149192487596855
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.0032713408516411376,
+          "codeRMS": 0.9025624029546679,
+          "temporalRMS": 0.006256915958091863,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 6.232531842984257,
+          "mean": 0.21275235004448648
+        }
+      }
+    },
+    {
+      "name": "coherent-packet",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.002660313259112038,
+      "referenceMean": 0.6055452490060411,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.1256854173582934,
+          "codeRMS": 23.377323185741435,
+          "temporalRMS": 0.1194745393559118,
+          "fraction8": 0.6550925925925926,
+          "fraction32": 0.16666666666666666,
+          "maxCode": 76.71120886541412,
+          "mean": 0.6058206246860735
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.07146563331270718,
+          "codeRMS": 10.153458232372467,
+          "temporalRMS": 0.04289719247710074,
+          "fraction8": 0.3900462962962963,
+          "fraction32": 0,
+          "maxCode": 28.036515301642208,
+          "mean": 0.586211597347557
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.01710049625307235,
+          "codeRMS": 2.8201357447456825,
+          "temporalRMS": 0.007846764195858535,
+          "fraction8": 0.037037037037037035,
+          "fraction32": 0,
+          "maxCode": 11.631037067754392,
+          "mean": 0.613419923887334
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.004448006541023079,
+          "codeRMS": 0.7874884657785315,
+          "temporalRMS": 0.003330300071005746,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 4.117914403517538,
+          "mean": 0.6055680796747829
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.055913191652606865,
+          "codeRMS": 8.944814415479918,
+          "temporalRMS": 0.03199911434596472,
+          "fraction8": 0.375,
+          "fraction32": 0,
+          "maxCode": 26.041992479545954,
+          "mean": 0.6095433795601723
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.000589423157894473,
+          "codeRMS": 0.09760951225591262,
+          "temporalRMS": 0.001042847526499187,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 0.6362841126486241,
+          "mean": 0.6055446311259189
+        }
+      }
+    },
+    {
+      "name": "coherent-packet",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.0020746648917810005,
+      "referenceMean": 0.2526175334005648,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.15462787405444522,
+          "codeRMS": 48.714693815741036,
+          "temporalRMS": 0.2194722534174793,
+          "fraction8": 0.8993055555555556,
+          "fraction32": 0.48148148148148145,
+          "maxCode": 119.14814685766727,
+          "mean": 0.25465575128896234
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.0961990801027097,
+          "codeRMS": 25.799028609325227,
+          "temporalRMS": 0.14455071270582204,
+          "fraction8": 0.7615740740740741,
+          "fraction32": 0.21296296296296297,
+          "maxCode": 76.38146878819529,
+          "mean": 0.24986415045404564
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.03175891267698246,
+          "codeRMS": 9.084765746271204,
+          "temporalRMS": 0.03897084944973204,
+          "fraction8": 0.3761574074074074,
+          "fraction32": 0,
+          "maxCode": 24.502506786422472,
+          "mean": 0.24528389108985818
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.01614149485319251,
+          "codeRMS": 9.012380072982271,
+          "temporalRMS": 0.029192785785770527,
+          "fraction8": 0.19328703703703703,
+          "fraction32": 0.005787037037037037,
+          "maxCode": 37.914521340403056,
+          "mean": 0.2524873800334325
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.10657261684434971,
+          "codeRMS": 34.63241146078851,
+          "temporalRMS": 0.17676663838110315,
+          "fraction8": 0.8009259259259259,
+          "fraction32": 0.2488425925925926,
+          "maxCode": 118.73351100749855,
+          "mean": 0.25435880352021756
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.021827553275188476,
+          "codeRMS": 6.720801003347277,
+          "temporalRMS": 0.028468081954408225,
+          "fraction8": 0.24305555555555555,
+          "fraction32": 0,
+          "maxCode": 21.7889813882117,
+          "mean": 0.2525309438773238
+        }
+      }
+    },
+    {
+      "name": "coherent-packet",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.0020746648917810005,
+      "referenceMean": 0.6114729656399712,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.11137805340964221,
+          "codeRMS": 23.65625802460935,
+          "temporalRMS": 0.16342519059583005,
+          "fraction8": 0.5671296296296297,
+          "fraction32": 0.17708333333333334,
+          "maxCode": 64.98729022316837,
+          "mean": 0.6113605539307166
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.06865717707512178,
+          "codeRMS": 9.571230119042415,
+          "temporalRMS": 0.08428640693895025,
+          "fraction8": 0.375,
+          "fraction32": 0,
+          "maxCode": 25.922870271735793,
+          "mean": 0.5902454384487418
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.011008706460753621,
+          "codeRMS": 1.819104200298949,
+          "temporalRMS": 0.009194837845381904,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 7.035792781810742,
+          "mean": 0.6144375872680343
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.013750244894778444,
+          "codeRMS": 3.562166664150785,
+          "temporalRMS": 0.024399958604101858,
+          "fraction8": 0.05439814814814815,
+          "fraction32": 0,
+          "maxCode": 19.210766322178536,
+          "mean": 0.6114115025053342
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.107927281405113,
+          "codeRMS": 20.05018394087131,
+          "temporalRMS": 0.19238083407709308,
+          "fraction8": 0.5983796296296297,
+          "fraction32": 0.11342592592592593,
+          "maxCode": 80.99573491504327,
+          "mean": 0.622091105332101
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.012476862560232026,
+          "codeRMS": 2.089191119408626,
+          "temporalRMS": 0.012976901146068698,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 7.9998597247833905,
+          "mean": 0.6114672521597272
+        }
+      }
+    },
+    {
+      "name": "coherent-packet",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.003095947537079476,
+      "referenceMean": 0.25754339112102803,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.1860843311616252,
+          "codeRMS": 62.6651704560001,
+          "temporalRMS": 0.2823151749880101,
+          "fraction8": 0.9085648148148148,
+          "fraction32": 0.6203703703703703,
+          "maxCode": 124.87025475966742,
+          "mean": 0.2547665233215791
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.08294358035624677,
+          "codeRMS": 19.75680187962821,
+          "temporalRMS": 0.11570586698257342,
+          "fraction8": 0.6921296296296297,
+          "fraction32": 0.10416666666666667,
+          "maxCode": 61.72043095340155,
+          "mean": 0.2460564836908958
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.03533302373012417,
+          "codeRMS": 8.215444090797142,
+          "temporalRMS": 0.03312848932585754,
+          "fraction8": 0.32407407407407407,
+          "fraction32": 0,
+          "maxCode": 24.503063278653034,
+          "mean": 0.2463848402547872
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.011006159730091966,
+          "codeRMS": 3.354441631336957,
+          "temporalRMS": 0.01957370875661462,
+          "fraction8": 0.03009259259259259,
+          "fraction32": 0,
+          "maxCode": 12.496015749251777,
+          "mean": 0.2575807120812802
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.06686082226045158,
+          "codeRMS": 17.553199407933267,
+          "temporalRMS": 0.11233258808185739,
+          "fraction8": 0.6805555555555556,
+          "fraction32": 0.056712962962962965,
+          "maxCode": 53.35442030709044,
+          "mean": 0.25957082541235726
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.0077896893944400265,
+          "codeRMS": 2.025095663366581,
+          "temporalRMS": 0.009928601309729826,
+          "fraction8": 0.0023148148148148147,
+          "fraction32": 0,
+          "maxCode": 8.57668438001954,
+          "mean": 0.2575588507004522
+        }
+      }
+    },
+    {
+      "name": "coherent-packet",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.003095947537079476,
+      "referenceMean": 0.6067183830991246,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.1642696932065831,
+          "codeRMS": 36.66051985985659,
+          "temporalRMS": 0.2691862328875529,
+          "fraction8": 0.7395833333333334,
+          "fraction32": 0.28587962962962965,
+          "maxCode": 107.97542943148665,
+          "mean": 0.6067008364298183
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.08097406720428595,
+          "codeRMS": 11.441213744149955,
+          "temporalRMS": 0.07286687708586907,
+          "fraction8": 0.5115740740740741,
+          "fraction32": 0,
+          "maxCode": 29.391303514180997,
+          "mean": 0.577691963200638
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.020411509799965102,
+          "codeRMS": 3.652586497183807,
+          "temporalRMS": 0.027312979693292133,
+          "fraction8": 0.05555555555555555,
+          "fraction32": 0,
+          "maxCode": 12.280563071144536,
+          "mean": 0.6128691314640214
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.01168151922719349,
+          "codeRMS": 2.068129216861777,
+          "temporalRMS": 0.02167890008399216,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 5.834383846394008,
+          "mean": 0.6067666123638377
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.07384723230271095,
+          "codeRMS": 12.552740085406667,
+          "temporalRMS": 0.13050067462855036,
+          "fraction8": 0.5277777777777778,
+          "fraction32": 0.0023148148148148147,
+          "maxCode": 34.234724882752104,
+          "mean": 0.6142243032009901
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.00400439570730615,
+          "codeRMS": 0.7380339025813664,
+          "temporalRMS": 0.004257299070930374,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 2.8061478527388677,
+          "mean": 0.6067301231382726
+        }
+      }
+    },
+    {
+      "name": "standing-pair",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.0005000036790996944,
+      "referenceMean": 0.2655977928395832,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.09769137948935243,
+          "codeRMS": 26.976648559104376,
+          "temporalRMS": 0.16869244173857237,
+          "fraction8": 0.6793981481481481,
+          "fraction32": 0.2326388888888889,
+          "maxCode": 83.84984184030323,
+          "mean": 0.2677139754177244
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.048277171780400696,
+          "codeRMS": 13.5617340200518,
+          "temporalRMS": 0.07579125979555047,
+          "fraction8": 0.4930555555555556,
+          "fraction32": 0.02199074074074074,
+          "maxCode": 41.056999790705824,
+          "mean": 0.2664490069306926
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.011814734337362607,
+          "codeRMS": 3.0012670057362723,
+          "temporalRMS": 0.017590080240874544,
+          "fraction8": 0.015046296296296295,
+          "fraction32": 0,
+          "maxCode": 9.539106210952859,
+          "mean": 0.26645502431142404
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.008761525624824507,
+          "codeRMS": 3.3735587304213084,
+          "temporalRMS": 0.015499312908981124,
+          "fraction8": 0.03819444444444445,
+          "fraction32": 0,
+          "maxCode": 10.545450441661849,
+          "mean": 0.2656373342216622
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.12540909741693596,
+          "codeRMS": 44.971914330411956,
+          "temporalRMS": 0.150309456062167,
+          "fraction8": 0.8252314814814815,
+          "fraction32": 0.39351851851851855,
+          "maxCode": 125.76942846195006,
+          "mean": 0.26947379425316303
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.0025445941688062006,
+          "codeRMS": 0.7932847319135725,
+          "temporalRMS": 0.0039313644930598956,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 3.05637630529259,
+          "mean": 0.26559410415091483
+        }
+      }
+    },
+    {
+      "name": "standing-pair",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.0005000036790996944,
+      "referenceMean": 0.5928370902736266,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.049349883602268385,
+          "codeRMS": 9.253773252766537,
+          "temporalRMS": 0.08258372847187974,
+          "fraction8": 0.3761574074074074,
+          "fraction32": 0,
+          "maxCode": 27.745112096464204,
+          "mean": 0.5936973348561122
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.02342513160721295,
+          "codeRMS": 3.5196881690871455,
+          "temporalRMS": 0.031108069709081546,
+          "fraction8": 0.024305555555555556,
+          "fraction32": 0,
+          "maxCode": 9.967776045624863,
+          "mean": 0.5923510732691126
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.00297516669484173,
+          "codeRMS": 0.4840656377167843,
+          "temporalRMS": 0.002856763625409058,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 1.8180931476261852,
+          "mean": 0.5936667857198812
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.005865801321793327,
+          "codeRMS": 1.1687881068917243,
+          "temporalRMS": 0.009399750194452432,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 3.2957590149016793,
+          "mean": 0.5929660180504767
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.13169418246241446,
+          "codeRMS": 27.53520276150218,
+          "temporalRMS": 0.14261719090123798,
+          "fraction8": 0.6898148148148148,
+          "fraction32": 0.19675925925925927,
+          "maxCode": 91.4873855345483,
+          "mean": 0.5983926996641292
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.0007172442490514811,
+          "codeRMS": 0.1169271549309806,
+          "temporalRMS": 0.0013388524886518165,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 0.2851731382499473,
+          "mean": 0.5928347547512389
+        }
+      }
+    },
+    {
+      "name": "standing-pair",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.0018441448249236958,
+      "referenceMean": 0.24105683622991464,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.1730837613439685,
+          "codeRMS": 53.565640776226225,
+          "temporalRMS": 0.29337977915872,
+          "fraction8": 0.8645833333333334,
+          "fraction32": 0.5231481481481481,
+          "maxCode": 124.90748723828123,
+          "mean": 0.2377537535567387
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.09148126258750479,
+          "codeRMS": 26.30329195548694,
+          "temporalRMS": 0.12191144639750831,
+          "fraction8": 0.7465277777777778,
+          "fraction32": 0.23032407407407407,
+          "maxCode": 75.09343186200724,
+          "mean": 0.24765451747544326
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.036020801124944504,
+          "codeRMS": 9.55002267638023,
+          "temporalRMS": 0.03954632476749226,
+          "fraction8": 0.36921296296296297,
+          "fraction32": 0,
+          "maxCode": 27.005646987285914,
+          "mean": 0.24390824697196103
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.0071721010913424876,
+          "codeRMS": 4.3166180574225095,
+          "temporalRMS": 0.011351552450153662,
+          "fraction8": 0.08333333333333333,
+          "fraction32": 0,
+          "maxCode": 17.856586183792945,
+          "mean": 0.2409965172919738
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.08751755960617255,
+          "codeRMS": 29.942488398838464,
+          "temporalRMS": 0.09619156462425761,
+          "fraction8": 0.7731481481481481,
+          "fraction32": 0.2175925925925926,
+          "maxCode": 96.35622440641319,
+          "mean": 0.24089423505736104
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.004901365175379163,
+          "codeRMS": 1.456732577766795,
+          "temporalRMS": 0.006986567816819842,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 6.323599166334441,
+          "mean": 0.24111244127923895
+        }
+      }
+    },
+    {
+      "name": "standing-pair",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.0018441448249236958,
+      "referenceMean": 0.5717287476787539,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.12330350291865468,
+          "codeRMS": 25.752082032434828,
+          "temporalRMS": 0.18620688290447637,
+          "fraction8": 0.6689814814814815,
+          "fraction32": 0.2349537037037037,
+          "maxCode": 71.05245583351875,
+          "mean": 0.5706295539432834
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.06423190266820707,
+          "codeRMS": 9.426681506902192,
+          "temporalRMS": 0.07321121647326338,
+          "fraction8": 0.3819444444444444,
+          "fraction32": 0,
+          "maxCode": 26.308871023964887,
+          "mean": 0.5693865688594064
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.015395469571431088,
+          "codeRMS": 2.4517404780505037,
+          "temporalRMS": 0.012333564891311636,
+          "fraction8": 0.010416666666666666,
+          "fraction32": 0,
+          "maxCode": 10.087179960847166,
+          "mean": 0.5769553218208159
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.005685934931846101,
+          "codeRMS": 1.522673812682843,
+          "temporalRMS": 0.007168712814912148,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 6.460061573700751,
+          "mean": 0.5717624241232971
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.10288434554517593,
+          "codeRMS": 19.90871962708648,
+          "temporalRMS": 0.10073738801351623,
+          "fraction8": 0.6597222222222222,
+          "fraction32": 0.09375,
+          "maxCode": 68.36875860876438,
+          "mean": 0.5762774912269227
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.0004677155666249009,
+          "codeRMS": 0.07862996886589825,
+          "temporalRMS": 0.0008678645593209904,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 0.2544017080737587,
+          "mean": 0.571728463900683
+        }
+      }
+    },
+    {
+      "name": "standing-pair",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.0011094846248715898,
+      "referenceMean": 0.24731429012762532,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.13366618136654534,
+          "codeRMS": 40.689110686526575,
+          "temporalRMS": 0.1932753028412929,
+          "fraction8": 0.8078703703703703,
+          "fraction32": 0.3784722222222222,
+          "maxCode": 111.35145398620988,
+          "mean": 0.24636333012235329
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.08021379563627463,
+          "codeRMS": 22.602385336766616,
+          "temporalRMS": 0.10415926745075008,
+          "fraction8": 0.7025462962962963,
+          "fraction32": 0.16203703703703703,
+          "maxCode": 66.60974984804642,
+          "mean": 0.25006065443590786
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.027064413077030173,
+          "codeRMS": 6.967232064623913,
+          "temporalRMS": 0.037909698895419404,
+          "fraction8": 0.26157407407407407,
+          "fraction32": 0,
+          "maxCode": 19.055257036757613,
+          "mean": 0.2503474952208236
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.013727112819106591,
+          "codeRMS": 7.191420447037795,
+          "temporalRMS": 0.023586184510804232,
+          "fraction8": 0.1863425925925926,
+          "fraction32": 0,
+          "maxCode": 27.156363623222095,
+          "mean": 0.24718452083046466
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.11521888209264919,
+          "codeRMS": 43.31221962877533,
+          "temporalRMS": 0.15586027789480333,
+          "fraction8": 0.8194444444444444,
+          "fraction32": 0.36689814814814814,
+          "maxCode": 148.3559726120737,
+          "mean": 0.2511310919322521
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.013609439020494347,
+          "codeRMS": 4.293732259457914,
+          "temporalRMS": 0.01675646808079388,
+          "fraction8": 0.08796296296296297,
+          "fraction32": 0,
+          "maxCode": 14.531538272778313,
+          "mean": 0.24707810052283186
+        }
+      }
+    },
+    {
+      "name": "standing-pair",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.0011094846248715898,
+      "referenceMean": 0.581262113220174,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.08354014502679193,
+          "codeRMS": 16.487890119488917,
+          "temporalRMS": 0.142808118492092,
+          "fraction8": 0.5428240740740741,
+          "fraction32": 0.05555555555555555,
+          "maxCode": 46.892816980918695,
+          "mean": 0.5807686838305829
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.04669611315643745,
+          "codeRMS": 6.805957043613289,
+          "temporalRMS": 0.06091518108541374,
+          "fraction8": 0.2523148148148148,
+          "fraction32": 0,
+          "maxCode": 16.496121782878916,
+          "mean": 0.5810586068148785
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.009818715202432417,
+          "codeRMS": 1.5251151272811265,
+          "temporalRMS": 0.009872440742137476,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 5.49118925780049,
+          "mean": 0.5848512189279129
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.01148996550585842,
+          "codeRMS": 2.6189678385829875,
+          "temporalRMS": 0.02089510957013658,
+          "fraction8": 0.003472222222222222,
+          "fraction32": 0,
+          "maxCode": 9.026691482804035,
+          "mean": 0.5813616459819915
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.13118457518478152,
+          "codeRMS": 27.303317232637745,
+          "temporalRMS": 0.18073991182278384,
+          "fraction8": 0.6504629629629629,
+          "fraction32": 0.16898148148148148,
+          "maxCode": 119.35247059635134,
+          "mean": 0.5854951694295759
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.005424748389250168,
+          "codeRMS": 0.9090359427364502,
+          "temporalRMS": 0.0074715387238668335,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 2.722282573248127,
+          "mean": 0.581357408424916
+        }
+      }
+    },
+    {
+      "name": "standing-pair",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.002133822403466833,
+      "referenceMean": 0.2479148622073451,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.1833274463469318,
+          "codeRMS": 57.121293414720085,
+          "temporalRMS": 0.2828782828670978,
+          "fraction8": 0.8969907407407407,
+          "fraction32": 0.6099537037037037,
+          "maxCode": 124.1245280410061,
+          "mean": 0.24842033676235875
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.09709779026795483,
+          "codeRMS": 26.580591734726575,
+          "temporalRMS": 0.12306313257894097,
+          "fraction8": 0.7905092592592593,
+          "fraction32": 0.2361111111111111,
+          "maxCode": 76.77243212539601,
+          "mean": 0.25670596227971754
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.04063494186009992,
+          "codeRMS": 10.98612792185245,
+          "temporalRMS": 0.044735591225527685,
+          "fraction8": 0.42824074074074076,
+          "fraction32": 0,
+          "maxCode": 29.90924943021353,
+          "mean": 0.2506401904316268
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.010610086490580008,
+          "codeRMS": 5.892248949050715,
+          "temporalRMS": 0.017792235882765444,
+          "fraction8": 0.10532407407407407,
+          "fraction32": 0,
+          "maxCode": 29.70508117468059,
+          "mean": 0.2479076212372242
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.09207216155037541,
+          "codeRMS": 29.063369197195634,
+          "temporalRMS": 0.12051836429503614,
+          "fraction8": 0.7731481481481481,
+          "fraction32": 0.21643518518518517,
+          "maxCode": 108.64939582507486,
+          "mean": 0.2472273729092153
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.01235121064479073,
+          "codeRMS": 3.5076233776979358,
+          "temporalRMS": 0.016234213670264775,
+          "fraction8": 0.061342592592592594,
+          "fraction32": 0,
+          "maxCode": 15.153842458241817,
+          "mean": 0.2486462763803114
+        }
+      }
+    },
+    {
+      "name": "standing-pair",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.002133822403466833,
+      "referenceMean": 0.577124725085418,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.1343704572367329,
+          "codeRMS": 28.979810717168633,
+          "temporalRMS": 0.22910121953624987,
+          "fraction8": 0.6886574074074074,
+          "fraction32": 0.25925925925925924,
+          "maxCode": 77.68221628736252,
+          "mean": 0.5763955462634501
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.0694458852448976,
+          "codeRMS": 10.001154976146113,
+          "temporalRMS": 0.08303259501851462,
+          "fraction8": 0.39814814814814814,
+          "fraction32": 0,
+          "maxCode": 27.7413420656989,
+          "mean": 0.5749624852833184
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.02006555580456752,
+          "codeRMS": 3.2976531793578103,
+          "temporalRMS": 0.016496955763006343,
+          "fraction8": 0.047453703703703706,
+          "fraction32": 0,
+          "maxCode": 12.499936084845194,
+          "mean": 0.5847091802248073
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.00880181331977827,
+          "codeRMS": 2.11853185779005,
+          "temporalRMS": 0.014736403175394226,
+          "fraction8": 0.01273148148148148,
+          "fraction32": 0,
+          "maxCode": 10.111707016802814,
+          "mean": 0.5771974224709837
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.11429753339348601,
+          "codeRMS": 21.48642480559813,
+          "temporalRMS": 0.14818131948096597,
+          "fraction8": 0.6504629629629629,
+          "fraction32": 0.12037037037037036,
+          "maxCode": 84.80146955666376,
+          "mean": 0.5818549822453489
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.00182621255999345,
+          "codeRMS": 0.33283312485542355,
+          "temporalRMS": 0.002747186149081859,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 1.1329590494527653,
+          "mean": 0.577101653007032
+        }
+      }
+    },
+    {
+      "name": "crossing",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.00025851711935018267,
+      "referenceMean": 0.17266702974572162,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.10611541837214386,
+          "codeRMS": 24.194234690628164,
+          "temporalRMS": 0.07631476852194763,
+          "fraction8": 0.7199074074074074,
+          "fraction32": 0.19444444444444445,
+          "maxCode": 67.94251113193891,
+          "mean": 0.17501318637150293
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.025297975084173134,
+          "codeRMS": 5.235857783652829,
+          "temporalRMS": 0.012543915344148063,
+          "fraction8": 0.13078703703703703,
+          "fraction32": 0,
+          "maxCode": 19.18038907029107,
+          "mean": 0.17928651595554596
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.01440230890182333,
+          "codeRMS": 2.645687678459346,
+          "temporalRMS": 0.0076353566778004905,
+          "fraction8": 0.03009259259259259,
+          "fraction32": 0,
+          "maxCode": 10.693903554361292,
+          "mean": 0.17825762832767678
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.0036562233345234646,
+          "codeRMS": 1.423024607976138,
+          "temporalRMS": 0.0032384527441004516,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 3.310875525187347,
+          "mean": 0.17256308812965854
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.07251494931884135,
+          "codeRMS": 29.587340317507586,
+          "temporalRMS": 0.048312728327993035,
+          "fraction8": 0.7280092592592593,
+          "fraction32": 0.23842592592592593,
+          "maxCode": 83.50050279684685,
+          "mean": 0.16932338111035483
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.0006692853909495967,
+          "codeRMS": 0.13374459533639663,
+          "temporalRMS": 0.00038153744328580324,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 0.8311971948021657,
+          "mean": 0.17255964814639638
+        }
+      }
+    },
+    {
+      "name": "crossing",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.00025851711935018267,
+      "referenceMean": 0.5241385842609185,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.05040074372414065,
+          "codeRMS": 8.36185649232479,
+          "temporalRMS": 0.025215345413526682,
+          "fraction8": 0.4201388888888889,
+          "fraction32": 0,
+          "maxCode": 19.20807793406393,
+          "mean": 0.5222366875985175
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.011429197140489835,
+          "codeRMS": 1.7255562135793758,
+          "temporalRMS": 0.0030514194275643412,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 4.589351352423217,
+          "mean": 0.5259341354041343
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.002861033346042141,
+          "codeRMS": 0.41654031162983185,
+          "temporalRMS": 0.0008075260300100364,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 1.1029121701033628,
+          "mean": 0.5260918753266257
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.0025687907556505903,
+          "codeRMS": 0.4866056693265511,
+          "temporalRMS": 0.0016030765598773061,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 1.064394939524724,
+          "mean": 0.5239843880965165
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.08955845540676056,
+          "codeRMS": 16.895030958169976,
+          "temporalRMS": 0.04922938410655096,
+          "fraction8": 0.6296296296296297,
+          "fraction32": 0.05787037037037037,
+          "maxCode": 44.218563511055294,
+          "mean": 0.5197485792699253
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.00002974176852242216,
+          "codeRMS": 0.004450894422086915,
+          "temporalRMS": 0.000025879025934414576,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 0.018154452053373293,
+          "mean": 0.5241363563240711
+        }
+      }
+    },
+    {
+      "name": "crossing",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.0009087993731181123,
+      "referenceMean": 0.17645743970074806,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.2015938967912045,
+          "codeRMS": 60.619973910031625,
+          "temporalRMS": 0.1399691767366382,
+          "fraction8": 0.9537037037037037,
+          "fraction32": 0.7280092592592593,
+          "maxCode": 146.0073819140853,
+          "mean": 0.16802326190907507
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.05181219203772673,
+          "codeRMS": 13.850012384295862,
+          "temporalRMS": 0.022285463549110106,
+          "fraction8": 0.4976851851851852,
+          "fraction32": 0.034722222222222224,
+          "maxCode": 45.8346956417518,
+          "mean": 0.188999161866792
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.040728983526536096,
+          "codeRMS": 10.250163378278753,
+          "temporalRMS": 0.018982811942119857,
+          "fraction8": 0.3298611111111111,
+          "fraction32": 0.010416666666666666,
+          "maxCode": 38.743096309454224,
+          "mean": 0.19507208195876644
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.012628444588257064,
+          "codeRMS": 4.18072034360976,
+          "temporalRMS": 0.006901488663819781,
+          "fraction8": 0.04050925925925926,
+          "fraction32": 0,
+          "maxCode": 16.535431771206223,
+          "mean": 0.17617715658043717
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.04580897822971716,
+          "codeRMS": 18.670584668248075,
+          "temporalRMS": 0.024182668066342356,
+          "fraction8": 0.7245370370370371,
+          "fraction32": 0.09837962962962964,
+          "maxCode": 52.98705905388027,
+          "mean": 0.17520366475654203
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.02768774059654666,
+          "codeRMS": 7.890227922813464,
+          "temporalRMS": 0.012674162499582852,
+          "fraction8": 0.27314814814814814,
+          "fraction32": 0,
+          "maxCode": 22.655282151704718,
+          "mean": 0.17604015733082307
+        }
+      }
+    },
+    {
+      "name": "crossing",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.0009087993731181123,
+      "referenceMean": 0.5296291922689046,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.14495103188019481,
+          "codeRMS": 26.834225528189783,
+          "temporalRMS": 0.07592707371751416,
+          "fraction8": 0.8043981481481481,
+          "fraction32": 0.26157407407407407,
+          "maxCode": 59.92268676040317,
+          "mean": 0.521908526942183
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.037732122340722866,
+          "codeRMS": 6.0494028225156375,
+          "temporalRMS": 0.01025063415484199,
+          "fraction8": 0.19560185185185186,
+          "fraction32": 0,
+          "maxCode": 15.44219273464619,
+          "mean": 0.5386492547986299
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.01692430829622886,
+          "codeRMS": 2.769831807725181,
+          "temporalRMS": 0.005378113841933087,
+          "fraction8": 0.0011574074074074073,
+          "fraction32": 0,
+          "maxCode": 8.289776522769845,
+          "mean": 0.5424014471456803
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.006159408337559739,
+          "codeRMS": 1.1013706996703927,
+          "temporalRMS": 0.0027373263967717027,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 3.6006618361795164,
+          "mean": 0.5297949607926896
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.06285387216384751,
+          "codeRMS": 11.008604593823497,
+          "temporalRMS": 0.03194274380959349,
+          "fraction8": 0.5520833333333334,
+          "fraction32": 0,
+          "maxCode": 26.92940559024972,
+          "mean": 0.5287899728118709
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.005142430113116338,
+          "codeRMS": 0.8205121026802205,
+          "temporalRMS": 0.0016077394667525391,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 2.4653829683008714,
+          "mean": 0.5295852999745481
+        }
+      }
+    },
+    {
+      "name": "crossing",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.0004245633893982428,
+      "referenceMean": 0.17746552132029927,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.13395757491389015,
+          "codeRMS": 41.217227467760196,
+          "temporalRMS": 0.18854353711684724,
+          "fraction8": 0.8969907407407407,
+          "fraction32": 0.5393518518518519,
+          "maxCode": 87.94690364911166,
+          "mean": 0.1776125507918674
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.02733837254583149,
+          "codeRMS": 8.613981007537607,
+          "temporalRMS": 0.03320112061680527,
+          "fraction8": 0.36574074074074076,
+          "fraction32": 0,
+          "maxCode": 23.40620447103109,
+          "mean": 0.1724857599297973
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.01941181082848695,
+          "codeRMS": 5.85403971878703,
+          "temporalRMS": 0.02271767820759897,
+          "fraction8": 0.17476851851851852,
+          "fraction32": 0,
+          "maxCode": 13.800627005856633,
+          "mean": 0.1729521232222042
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.011429211092814917,
+          "codeRMS": 6.69697315451398,
+          "temporalRMS": 0.01974882971077051,
+          "fraction8": 0.22916666666666666,
+          "fraction32": 0,
+          "maxCode": 17.641430426193416,
+          "mean": 0.1775940181253572
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.09487895802312629,
+          "codeRMS": 38.52748598347818,
+          "temporalRMS": 0.14211703622684013,
+          "fraction8": 0.8263888888888888,
+          "fraction32": 0.35648148148148145,
+          "maxCode": 132.78152083645514,
+          "mean": 0.17549253293372355
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.012189088345625603,
+          "codeRMS": 4.0694437955863085,
+          "temporalRMS": 0.014221042642002787,
+          "fraction8": 0.032407407407407406,
+          "fraction32": 0,
+          "maxCode": 9.759227989865234,
+          "mean": 0.17757733013932417
+        }
+      }
+    },
+    {
+      "name": "crossing",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.0004245633893982428,
+      "referenceMean": 0.5290580047356638,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.08940516258902616,
+          "codeRMS": 17.010929691067776,
+          "temporalRMS": 0.13687949446978262,
+          "fraction8": 0.6805555555555556,
+          "fraction32": 0.027777777777777776,
+          "maxCode": 34.66225428918227,
+          "mean": 0.528488452549522
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.012622405572694647,
+          "codeRMS": 2.03262845788728,
+          "temporalRMS": 0.014590646997790653,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 5.758899372297167,
+          "mean": 0.5315237093935197
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.006417393156711328,
+          "codeRMS": 1.076265115678984,
+          "temporalRMS": 0.006042852543665588,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 2.8800519797449127,
+          "mean": 0.5320330275321213
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.011962373942073877,
+          "codeRMS": 2.5088725805106393,
+          "temporalRMS": 0.021221576646623726,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 7.128002402098552,
+          "mean": 0.5290906479180981
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.1157788039232673,
+          "codeRMS": 20.9295916387303,
+          "temporalRMS": 0.19166056338497578,
+          "fraction8": 0.7071759259259259,
+          "fraction32": 0.125,
+          "maxCode": 64.64489031925913,
+          "mean": 0.5272198736644066
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.00596457593053876,
+          "codeRMS": 0.9363795550871277,
+          "temporalRMS": 0.006412085232943375,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 2.078112570012739,
+          "mean": 0.5291084632975853
+        }
+      }
+    },
+    {
+      "name": "crossing",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.000891329415592228,
+      "referenceMean": 0.17802745305431344,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.2194159387575399,
+          "codeRMS": 66.67110175113064,
+          "temporalRMS": 0.3019675551610328,
+          "fraction8": 0.9537037037037037,
+          "fraction32": 0.8171296296296297,
+          "maxCode": 140.2544171448946,
+          "mean": 0.17754893572566807
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.04453499963735917,
+          "codeRMS": 12.68439422313727,
+          "temporalRMS": 0.04586878429902152,
+          "fraction8": 0.5497685185185185,
+          "fraction32": 0.01273148148148148,
+          "maxCode": 43.98087330460147,
+          "mean": 0.18262253850713583
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.03094126231094433,
+          "codeRMS": 9.020480557925506,
+          "temporalRMS": 0.02759777017887281,
+          "fraction8": 0.34375,
+          "fraction32": 0.003472222222222222,
+          "maxCode": 33.39239104297002,
+          "mean": 0.18771318718190028
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.01458124271389185,
+          "codeRMS": 5.390991614432945,
+          "temporalRMS": 0.019245557096457897,
+          "fraction8": 0.125,
+          "fraction32": 0,
+          "maxCode": 16.86230357194429,
+          "mean": 0.1773308537315461
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.060654735029556504,
+          "codeRMS": 21.83125923024238,
+          "temporalRMS": 0.09762663868892751,
+          "fraction8": 0.7465277777777778,
+          "fraction32": 0.13425925925925927,
+          "maxCode": 61.265201315867394,
+          "mean": 0.17751071634584925
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.024933713457411077,
+          "codeRMS": 7.699831620778814,
+          "temporalRMS": 0.026634055319470606,
+          "fraction8": 0.2488425925925926,
+          "fraction32": 0,
+          "maxCode": 25.20373490005679,
+          "mean": 0.1773117983543598
+        }
+      }
+    },
+    {
+      "name": "crossing",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.000891329415592228,
+      "referenceMean": 0.5305497645410728,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.16862919606096452,
+          "codeRMS": 31.408877450663663,
+          "temporalRMS": 0.23919807201700188,
+          "fraction8": 0.8425925925925926,
+          "fraction32": 0.33796296296296297,
+          "maxCode": 79.48765034933804,
+          "mean": 0.527923582094883
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.036513078953206164,
+          "codeRMS": 5.973826580892668,
+          "temporalRMS": 0.0380510167937071,
+          "fraction8": 0.2013888888888889,
+          "fraction32": 0,
+          "maxCode": 15.62428525939702,
+          "mean": 0.5400983860076932
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.018801643595271478,
+          "codeRMS": 3.2904795205492907,
+          "temporalRMS": 0.01632009297811726,
+          "fraction8": 0.003472222222222222,
+          "fraction32": 0,
+          "maxCode": 8.60539974607452,
+          "mean": 0.5433805938608621
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.011559342449148111,
+          "codeRMS": 2.0785402342257746,
+          "temporalRMS": 0.01969033853618469,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 5.597998024374577,
+          "mean": 0.5306879183021166
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.08149553083830809,
+          "codeRMS": 14.05988509572435,
+          "temporalRMS": 0.13745034933211087,
+          "fraction8": 0.6655092592592593,
+          "fraction32": 0.009259259259259259,
+          "maxCode": 37.6308590596891,
+          "mean": 0.5309740170422688
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.0053628130472664435,
+          "codeRMS": 0.8800084216659649,
+          "temporalRMS": 0.00553948236440581,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 2.8363272200563,
+          "mean": 0.5304750559738343
+        }
+      }
+    },
+    {
+      "name": "wind-six",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.0004599071320708952,
+      "referenceMean": 0.17780278128132837,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.07740229946740691,
+          "codeRMS": 20.614023445196427,
+          "temporalRMS": 0.0632194517410549,
+          "fraction8": 0.6793981481481481,
+          "fraction32": 0.1261574074074074,
+          "maxCode": 64.27889439606297,
+          "mean": 0.18634607722875562
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.036640481863275384,
+          "codeRMS": 10.611764715616463,
+          "temporalRMS": 0.025425434099204912,
+          "fraction8": 0.41898148148148145,
+          "fraction32": 0,
+          "maxCode": 31.082782345730777,
+          "mean": 0.18327014572702197
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.009499239915124946,
+          "codeRMS": 2.5404252501818356,
+          "temporalRMS": 0.005851857771717206,
+          "fraction8": 0.004629629629629629,
+          "fraction32": 0,
+          "maxCode": 9.841565009169928,
+          "mean": 0.17862394647448318
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.0033661825618954227,
+          "codeRMS": 1.330177590469705,
+          "temporalRMS": 0.0027343599670630694,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 4.056827583083974,
+          "mean": 0.1777794018898364
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.07030257398172653,
+          "codeRMS": 25.579257892953766,
+          "temporalRMS": 0.05139531927041847,
+          "fraction8": 0.7245370370370371,
+          "fraction32": 0.19907407407407407,
+          "maxCode": 81.82272481856737,
+          "mean": 0.18040788325785787
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.00035461059110145104,
+          "codeRMS": 0.08197129465010729,
+          "temporalRMS": 0.00024187165559689072,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 0.7049639543465036,
+          "mean": 0.17780946808848055
+        }
+      }
+    },
+    {
+      "name": "wind-six",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.0004599071320708952,
+      "referenceMean": 0.5663015308624731,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.046410220830334394,
+          "codeRMS": 7.958170135959565,
+          "temporalRMS": 0.02555134746832571,
+          "fraction8": 0.36689814814814814,
+          "fraction32": 0,
+          "maxCode": 18.463380290111093,
+          "mean": 0.5681872330851688
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.018162340958763696,
+          "codeRMS": 2.691295893814924,
+          "temporalRMS": 0.00881074110050863,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 7.628394727397326,
+          "mean": 0.5669511766460017
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.0019919368814356373,
+          "codeRMS": 0.31090240396477475,
+          "temporalRMS": 0.001115961289205085,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 1.2004632859961706,
+          "mean": 0.5670872230225714
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.002592104795764521,
+          "codeRMS": 0.47306223900373495,
+          "temporalRMS": 0.0015387090332419965,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 1.2655483093023898,
+          "mean": 0.5662932504376911
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.07455298711732151,
+          "codeRMS": 13.073671665031622,
+          "temporalRMS": 0.047497240248913546,
+          "fraction8": 0.5405092592592593,
+          "fraction32": 0.008101851851851851,
+          "maxCode": 34.09621477676949,
+          "mean": 0.5689402665694959
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.000020505248350194997,
+          "codeRMS": 0.003112913366991953,
+          "temporalRMS": 0.000021487566903706324,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 0.015940078724763218,
+          "mean": 0.566299144026621
+        }
+      }
+    },
+    {
+      "name": "wind-six",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.0013648589944582359,
+      "referenceMean": 0.2086156347539099,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.18881702666777045,
+          "codeRMS": 56.081488629993004,
+          "temporalRMS": 0.13223779806796518,
+          "fraction8": 0.9143518518518519,
+          "fraction32": 0.6770833333333334,
+          "maxCode": 136.94616799639456,
+          "mean": 0.20350239387281518
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.07206713402208154,
+          "codeRMS": 19.202789677102288,
+          "temporalRMS": 0.038959295761837966,
+          "fraction8": 0.6504629629629629,
+          "fraction32": 0.10416666666666667,
+          "maxCode": 66.6442878080408,
+          "mean": 0.2133833042719863
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.04037290403118679,
+          "codeRMS": 10.773337705204812,
+          "temporalRMS": 0.0180710716119251,
+          "fraction8": 0.38773148148148145,
+          "fraction32": 0.008101851851851851,
+          "maxCode": 41.68286038678348,
+          "mean": 0.21969946188382233
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.008487686769667614,
+          "codeRMS": 3.065471671104456,
+          "temporalRMS": 0.004633854649935175,
+          "fraction8": 0.028935185185185185,
+          "fraction32": 0,
+          "maxCode": 13.616862144989195,
+          "mean": 0.20760665513682883
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.0392148996700931,
+          "codeRMS": 11.543011211259328,
+          "temporalRMS": 0.0257659899523258,
+          "fraction8": 0.5034722222222222,
+          "fraction32": 0.006944444444444444,
+          "maxCode": 39.75151184224788,
+          "mean": 0.20856873092255415
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.015757327453843645,
+          "codeRMS": 4.689160897623763,
+          "temporalRMS": 0.00792191182368738,
+          "fraction8": 0.09490740740740741,
+          "fraction32": 0,
+          "maxCode": 23.834514552989855,
+          "mean": 0.2095896189805293
+        }
+      }
+    },
+    {
+      "name": "wind-six",
+      "vx": 0.8,
+      "vy": 0.15,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.0013648589944582359,
+      "referenceMean": 0.5817323656061051,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.1416659094741605,
+          "codeRMS": 26.808578853572055,
+          "temporalRMS": 0.0761639031465537,
+          "fraction8": 0.7685185185185185,
+          "fraction32": 0.2199074074074074,
+          "maxCode": 78.97653591911212,
+          "mean": 0.5687609699967343
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.05008926300343116,
+          "codeRMS": 7.548036321180245,
+          "temporalRMS": 0.02528057733294065,
+          "fraction8": 0.26851851851851855,
+          "fraction32": 0,
+          "maxCode": 25.868367738264585,
+          "mean": 0.5862396138773216
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.014858443323487824,
+          "codeRMS": 2.3757685418404026,
+          "temporalRMS": 0.007018404779896846,
+          "fraction8": 0.008101851851851851,
+          "fraction32": 0,
+          "maxCode": 9.06587653520672,
+          "mean": 0.5899135899737286
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.004814350645429993,
+          "codeRMS": 0.8732545375077562,
+          "temporalRMS": 0.0023914392463414784,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 3.7414468652265365,
+          "mean": 0.5815435708617477
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.03845037975210496,
+          "codeRMS": 6.412959594253162,
+          "temporalRMS": 0.023264583134480002,
+          "fraction8": 0.2152777777777778,
+          "fraction32": 0,
+          "maxCode": 18.661466976501156,
+          "mean": 0.5827202544574576
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.0034687575239566878,
+          "codeRMS": 0.5386485435994852,
+          "temporalRMS": 0.0013771107834744944,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 2.460442482227489,
+          "mean": 0.5818887229021353
+        }
+      }
+    },
+    {
+      "name": "wind-six",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.000600761849912717,
+      "referenceMean": 0.19868271271638344,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.10666490555042388,
+          "codeRMS": 31.60936699745995,
+          "temporalRMS": 0.16121947738736203,
+          "fraction8": 0.7685185185185185,
+          "fraction32": 0.35185185185185186,
+          "maxCode": 87.49954845951335,
+          "mean": 0.19578126334969623
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.04089130771625867,
+          "codeRMS": 11.914583488410644,
+          "temporalRMS": 0.05315114769140535,
+          "fraction8": 0.46412037037037035,
+          "fraction32": 0.016203703703703703,
+          "maxCode": 38.37847307382805,
+          "mean": 0.19642798238821937
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.018284056542274718,
+          "codeRMS": 4.965785928509765,
+          "temporalRMS": 0.02196209474287126,
+          "fraction8": 0.11226851851851852,
+          "fraction32": 0,
+          "maxCode": 18.388610411339773,
+          "mean": 0.1989603038270312
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.00932588144086449,
+          "codeRMS": 4.023005137745955,
+          "temporalRMS": 0.016533642714475015,
+          "fraction8": 0.07523148148148148,
+          "fraction32": 0,
+          "maxCode": 14.711932445360569,
+          "mean": 0.1985706607739744
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.09836354356034571,
+          "codeRMS": 39.66850168997395,
+          "temporalRMS": 0.1163142307123345,
+          "fraction8": 0.8495370370370371,
+          "fraction32": 0.375,
+          "maxCode": 133.01183597682729,
+          "mean": 0.20177423394513497
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.006315696993436704,
+          "codeRMS": 1.9009134953019338,
+          "temporalRMS": 0.0076757232276494095,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 6.974265090322738,
+          "mean": 0.19869655378423692
+        }
+      }
+    },
+    {
+      "name": "wind-six",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.008,
+      "hy": 0.022,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.000600761849912717,
+      "referenceMean": 0.5639274214729818,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.0672172900985215,
+          "codeRMS": 12.687938282445534,
+          "temporalRMS": 0.11129799217298718,
+          "fraction8": 0.5243055555555556,
+          "fraction32": 0.010416666666666666,
+          "maxCode": 35.607445459563166,
+          "mean": 0.5621351362326403
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.021895942642681576,
+          "codeRMS": 3.25377475499194,
+          "temporalRMS": 0.03179592304142901,
+          "fraction8": 0.02199074074074074,
+          "fraction32": 0,
+          "maxCode": 11.268376869392409,
+          "mean": 0.5633254251530848
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.004973936035866669,
+          "codeRMS": 0.7719661623454878,
+          "temporalRMS": 0.006195013208726156,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 3.1206793255605287,
+          "mean": 0.5651853204170185
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.008394622941375843,
+          "codeRMS": 1.6820915033057409,
+          "temporalRMS": 0.01533211893416399,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 5.008689452398603,
+          "mean": 0.5638308150878901
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.1092279636231073,
+          "codeRMS": 20.58625566239724,
+          "temporalRMS": 0.1268157667136058,
+          "fraction8": 0.6331018518518519,
+          "fraction32": 0.12268518518518519,
+          "maxCode": 63.98294512525815,
+          "mean": 0.5715892981331976
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.002615318785802173,
+          "codeRMS": 0.40157118485137633,
+          "temporalRMS": 0.0037084353900828813,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 1.0007347252670113,
+          "mean": 0.5639181015445879
+        }
+      }
+    },
+    {
+      "name": "wind-six",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.035,
+      "count": 864,
+      "covarianceCrossMean": 0.0012380240046897817,
+      "referenceMean": 0.20526220724118693,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.1929097289564867,
+          "codeRMS": 56.876138051728574,
+          "temporalRMS": 0.2821766379991418,
+          "fraction8": 0.9340277777777778,
+          "fraction32": 0.6736111111111112,
+          "maxCode": 137.54386078287774,
+          "mean": 0.21128912405905545
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.059100519388506856,
+          "codeRMS": 16.142888327978223,
+          "temporalRMS": 0.07320586368797338,
+          "fraction8": 0.6307870370370371,
+          "fraction32": 0.04282407407407408,
+          "maxCode": 51.628741168235706,
+          "mean": 0.20513736152342268
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.032329358535005404,
+          "codeRMS": 9.034448067926125,
+          "temporalRMS": 0.035725266608690485,
+          "fraction8": 0.3576388888888889,
+          "fraction32": 0.0011574074074074073,
+          "maxCode": 33.285604625347275,
+          "mean": 0.20921613747495743
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.009414543036751084,
+          "codeRMS": 3.5165878501139454,
+          "temporalRMS": 0.013686934088635647,
+          "fraction8": 0.03819444444444445,
+          "fraction32": 0,
+          "maxCode": 15.103656727549353,
+          "mean": 0.20484830543423485
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.06599876844364483,
+          "codeRMS": 23.756199295350655,
+          "temporalRMS": 0.07198106385876439,
+          "fraction8": 0.6898148148148148,
+          "fraction32": 0.14351851851851852,
+          "maxCode": 83.84413503869752,
+          "mean": 0.20629434004053201
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.01485768421819445,
+          "codeRMS": 4.302152584137342,
+          "temporalRMS": 0.015269330157896189,
+          "fraction8": 0.0763888888888889,
+          "fraction32": 0,
+          "maxCode": 24.298106822511414,
+          "mean": 0.20573559117380835
+        }
+      }
+    },
+    {
+      "name": "wind-six",
+      "vx": -1.6,
+      "vy": 0.25,
+      "hx": 0.02,
+      "hy": 0.06,
+      "sigma": 0.08,
+      "count": 864,
+      "covarianceCrossMean": 0.0012380240046897817,
+      "referenceMean": 0.5786605408006704,
+      "methods": {
+        "normal_center": {
+          "linearRMS": 0.15307064769131395,
+          "codeRMS": 27.11216307166181,
+          "temporalRMS": 0.22680590052433916,
+          "fraction8": 0.7800925925925926,
+          "fraction32": 0.22685185185185186,
+          "maxCode": 79.28121686841708,
+          "mean": 0.5851807413522976
+        },
+        "independent_wave_moments": {
+          "linearRMS": 0.042677316163669016,
+          "codeRMS": 6.468789446860044,
+          "temporalRMS": 0.05198429981082602,
+          "fraction8": 0.19212962962962962,
+          "fraction32": 0,
+          "maxCode": 21.435058105986457,
+          "mean": 0.5807165998445315
+        },
+        "joint_wave_moments": {
+          "linearRMS": 0.01232666558671623,
+          "codeRMS": 1.967924035176061,
+          "temporalRMS": 0.01361108363956844,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 7.8369838579393445,
+          "mean": 0.5845118451284206
+        },
+        "ordinary_32_box_taps": {
+          "linearRMS": 0.00706826659284113,
+          "codeRMS": 1.2729211194528967,
+          "temporalRMS": 0.011645956010296055,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 4.421480972655394,
+          "mean": 0.5786435450043372
+        },
+        "ordinary_16_temporal_history": {
+          "linearRMS": 0.0768671956498415,
+          "codeRMS": 13.21167685191876,
+          "temporalRMS": 0.07575795347093134,
+          "fraction8": 0.5208333333333334,
+          "fraction32": 0.02662037037037037,
+          "maxCode": 45.9054911041641,
+          "mean": 0.5801777012279316
+        },
+        "ordinary_32_gauss_taps": {
+          "linearRMS": 0.003300643832280482,
+          "codeRMS": 0.520942111874215,
+          "temporalRMS": 0.0036879980113410753,
+          "fraction8": 0,
+          "fraction32": 0,
+          "maxCode": 2.0699347289420866,
+          "mean": 0.5786819809872484
+        }
+      }
+    }
+  ],
+  "sampledChecks": 32,
+  "maxRefDrift": [
+    0.0012510665661432108,
+    0.00003539008524955367
+  ],
+  "maxMuDrift": 1.6653345369377348e-16,
+  "maxCovDrift": 1.730386667286865e-16
+}
