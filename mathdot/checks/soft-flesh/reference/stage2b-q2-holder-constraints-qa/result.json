@@ -1,0 +1,3651 @@
+{
+  "scope": "one left actual polygon, rest-safe n4, deterministic affine and explicit adverse static samples; no dynamics/interval claim",
+  "faces": 32,
+  "base_nodes": 145,
+  "rim_edges": 16,
+  "plane_count": 48,
+  "nodal_rows": 6960,
+  "rim_exact_polynomials": 768,
+  "direct_face_rows": 13824,
+  "nodal_false_admits": 14,
+  "rim_false_admits": 1,
+  "rest_min_rim": 2.5656718537615895e-07,
+  "summary": [
+    {
+      "depth": 0,
+      "feasible_total": 41,
+      "infeasible_total": 20,
+      "false_refusals": 31,
+      "false_admits": 0,
+      "infeasible_proved": 6,
+      "max_checked_rows": 13824,
+      "mean_checked_rows": 13824.0,
+      "uniform_rows": 13824
+    },
+    {
+      "depth": 1,
+      "feasible_total": 41,
+      "infeasible_total": 20,
+      "false_refusals": 25,
+      "false_admits": 0,
+      "infeasible_proved": 7,
+      "max_checked_rows": 17532,
+      "mean_checked_rows": 14662.032786885246,
+      "uniform_rows": 55296
+    },
+    {
+      "depth": 2,
+      "feasible_total": 41,
+      "infeasible_total": 20,
+      "false_refusals": 19,
+      "false_admits": 0,
+      "infeasible_proved": 10,
+      "max_checked_rows": 20484,
+      "mean_checked_rows": 15339.540983606557,
+      "uniform_rows": 221184
+    },
+    {
+      "depth": 3,
+      "feasible_total": 41,
+      "infeasible_total": 20,
+      "false_refusals": 13,
+      "false_admits": 0,
+      "infeasible_proved": 14,
+      "max_checked_rows": 22716,
+      "mean_checked_rows": 15968.655737704918,
+      "uniform_rows": 884736
+    },
+    {
+      "depth": 4,
+      "feasible_total": 41,
+      "infeasible_total": 20,
+      "false_refusals": 13,
+      "false_admits": 0,
+      "infeasible_proved": 14,
+      "max_checked_rows": 24408,
+      "mean_checked_rows": 16561.77049180328,
+      "uniform_rows": 3538944
+    }
+  ],
+  "culling": [
+    {
+      "delta": 0.0001,
+      "face_plane_pairs_total": 1536,
+      "active_pairs": 56,
+      "culled_pairs": 1480,
+      "potentially_active_rows": 72,
+      "full_rows": 13824
+    },
+    {
+      "delta": 0.001,
+      "face_plane_pairs_total": 1536,
+      "active_pairs": 88,
+      "culled_pairs": 1448,
+      "potentially_active_rows": 168,
+      "full_rows": 13824
+    },
+    {
+      "delta": 0.005,
+      "face_plane_pairs_total": 1536,
+      "active_pairs": 416,
+      "culled_pairs": 1120,
+      "potentially_active_rows": 832,
+      "full_rows": 13824
+    },
+    {
+      "delta": 0.01,
+      "face_plane_pairs_total": 1536,
+      "active_pairs": 1240,
+      "culled_pairs": 296,
+      "potentially_active_rows": 2208,
+      "full_rows": 13824
+    }
+  ],
+  "cases": [
+    {
+      "name": "rest",
+      "exact_kind": "feasible",
+      "exact_reason": "rest positive base Jacobian + simple shared disk boundary, exact rim minima positive (numerical geometry guard)",
+      "nodal_admit": true,
+      "nodal_min": 9.85596916011633e-07,
+      "rim_admit": true,
+      "rim_min": 2.5656718537615895e-07,
+      "direct_min": -0.0016931848203588784,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir0_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 8.472225659361676e-07,
+      "rim_admit": true,
+      "rim_min": 1.2828359268314635e-07,
+      "direct_min": -0.0016933360593322372,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir0_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.116157028641545e-07,
+      "rim_admit": true,
+      "rim_min": 2.5656718595371344e-09,
+      "direct_min": -0.0016934843537325106,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir0_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.060807288572502e-07,
+      "rim_admit": false,
+      "rim_min": -2.5656718515140384e-09,
+      "direct_min": -0.0016934904065651762,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir1_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 8.483489399024879e-07,
+      "rim_admit": true,
+      "rim_min": 1.2879173959799185e-07,
+      "direct_min": -0.0016933335626804907,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir1_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.122049215657622e-07,
+      "rim_admit": true,
+      "rim_min": 2.575834799145929e-09,
+      "direct_min": -0.0016934824444954366,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir1_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.066480228606897e-07,
+      "rim_admit": false,
+      "rim_min": -2.5758347913396734e-09,
+      "direct_min": -0.001693488521304215,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir2_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 8.505262571179006e-07,
+      "rim_admit": true,
+      "rim_min": 1.3134636681142852e-07,
+      "direct_min": -0.0016933397539639211,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir2_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.116817766356087e-07,
+      "rim_admit": true,
+      "rim_min": 2.6269273310439156e-09,
+      "direct_min": -0.001693491588896881,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir2_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.060146549886515e-07,
+      "rim_admit": false,
+      "rim_min": -2.6269273415606767e-09,
+      "direct_min": -0.0016934977862410883,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir3_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 8.483489399163657e-07,
+      "rim_admit": true,
+      "rim_min": 1.2879173959799185e-07,
+      "direct_min": -0.0016933335626805046,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir3_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.1220492157964e-07,
+      "rim_admit": true,
+      "rim_min": 2.575834799037509e-09,
+      "direct_min": -0.0016934824444954505,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir3_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.066480228745675e-07,
+      "rim_admit": false,
+      "rim_min": -2.575834791231253e-09,
+      "direct_min": -0.001693488521304215,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir4_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 8.617414757744468e-07,
+      "rim_admit": true,
+      "rim_min": 1.28283592695181e-07,
+      "direct_min": -0.0016932934920955434,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir4_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.403631443470005e-07,
+      "rim_admit": true,
+      "rim_min": 2.565671846418288e-09,
+      "direct_min": -0.00169340007060384,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir4_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.354089267413988e-07,
+      "rim_admit": false,
+      "rim_min": -2.5656718646328847e-09,
+      "direct_min": -0.001693404420747044,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir5_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 8.617414757744468e-07,
+      "rim_admit": true,
+      "rim_min": 1.2828359269691572e-07,
+      "direct_min": -0.0016932934920955156,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir5_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.403631443331227e-07,
+      "rim_admit": true,
+      "rim_min": 2.5656718576939908e-09,
+      "direct_min": -0.0016934000706038538,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale1_dir5_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.35408926727521e-07,
+      "rim_admit": false,
+      "rim_min": -2.5656718516224586e-09,
+      "direct_min": -0.001693404420747044,
+      "direct_bad_pairs": 48,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15552,
+          "patches": 1728
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 17280,
+          "patches": 1920
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 48,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 19008,
+          "patches": 2112
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 20736,
+          "patches": 2304
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir0_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.000696911868824257,
+      "rim_admit": true,
+      "rim_min": 0.0006514508904988973,
+      "direct_min": -0.0010024088900302958,
+      "direct_bad_pairs": 14,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 14,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir0_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 6.941358613717086e-05,
+      "rim_admit": true,
+      "rim_min": 1.3029017809975405e-05,
+      "direct_min": -0.001629907172717368,
+      "direct_bad_pairs": 20,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 20,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14544,
+          "patches": 1616
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 4,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14760,
+          "patches": 1640
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14904,
+          "patches": 1656
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14904,
+          "patches": 1656
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir0_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 4.3801411333616036e-05,
+      "rim_admit": false,
+      "rim_min": -1.3029017809978712e-05,
+      "direct_min": -0.0016555193475209229,
+      "direct_bad_pairs": 20,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 20,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14544,
+          "patches": 1616
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14760,
+          "patches": 1640
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 14976,
+          "patches": 1664
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 15048,
+          "patches": 1672
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir1_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.00069691328609503,
+      "rim_admit": true,
+      "rim_min": 0.0006514525774660648,
+      "direct_min": -0.001002407467604563,
+      "direct_bad_pairs": 14,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 14,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir1_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 6.941336720892033e-05,
+      "rim_admit": true,
+      "rim_min": 1.3029051549326778e-05,
+      "direct_min": -0.0016299073864906588,
+      "direct_bad_pairs": 20,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 20,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14544,
+          "patches": 1616
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 4,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14760,
+          "patches": 1640
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14904,
+          "patches": 1656
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14904,
+          "patches": 1656
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir1_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 4.380112562171745e-05,
+      "rim_admit": false,
+      "rim_min": -1.3029051549330248e-05,
+      "direct_min": -0.0016555196280778756,
+      "direct_bad_pairs": 20,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 20,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14544,
+          "patches": 1616
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14760,
+          "patches": 1640
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 14976,
+          "patches": 1664
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 15048,
+          "patches": 1672
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir2_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.0006969118279024217,
+      "rim_admit": true,
+      "rim_min": 0.0006514508488651556,
+      "direct_min": -0.0010024089309521311,
+      "direct_bad_pairs": 14,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 14,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir2_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 6.941358531828423e-05,
+      "rim_admit": true,
+      "rim_min": 1.3029016977296563e-05,
+      "direct_min": -0.0016299071735362686,
+      "direct_bad_pairs": 20,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 20,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14544,
+          "patches": 1616
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 4,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14760,
+          "patches": 1640
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14904,
+          "patches": 1656
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14904,
+          "patches": 1656
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir2_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 4.3801412151600605e-05,
+      "rim_admit": false,
+      "rim_min": -1.3029016977300547e-05,
+      "direct_min": -0.0016555193467029522,
+      "direct_bad_pairs": 20,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 20,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14544,
+          "patches": 1616
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14760,
+          "patches": 1640
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 14976,
+          "patches": 1664
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 15048,
+          "patches": 1672
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir3_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.00069691328609503,
+      "rim_admit": true,
+      "rim_min": 0.0006514525774660796,
+      "direct_min": -0.001002407467604563,
+      "direct_bad_pairs": 14,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 14,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14328,
+          "patches": 1592
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir3_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 6.941336720890645e-05,
+      "rim_admit": true,
+      "rim_min": 1.3029051549326643e-05,
+      "direct_min": -0.0016299073864906866,
+      "direct_bad_pairs": 20,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 20,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14544,
+          "patches": 1616
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 4,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14760,
+          "patches": 1640
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14904,
+          "patches": 1656
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14904,
+          "patches": 1656
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir3_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 4.3801125621703574e-05,
+      "rim_admit": false,
+      "rim_min": -1.3029051549330817e-05,
+      "direct_min": -0.0016555196280778894,
+      "direct_bad_pairs": 20,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 20,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14544,
+          "patches": 1616
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14760,
+          "patches": 1640
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 14976,
+          "patches": 1664
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 15048,
+          "patches": 1672
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir4_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.0006821003530333158,
+      "rim_admit": true,
+      "rim_min": 0.0006492167651841133,
+      "direct_min": -0.0009030667889169952,
+      "direct_bad_pairs": 12,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 12,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14256,
+          "patches": 1584
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14256,
+          "patches": 1584
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14256,
+          "patches": 1584
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14256,
+          "patches": 1584
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir4_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.375810112376924e-05,
+      "rim_admit": true,
+      "rim_min": 1.29843353036882e-05,
+      "direct_min": -0.0014332098125130893,
+      "direct_bad_pairs": 16,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 16,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 8,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14400,
+          "patches": 1600
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 4,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14688,
+          "patches": 1632
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14832,
+          "patches": 1648
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14832,
+          "patches": 1648
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir4_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 4.823376126197876e-05,
+      "rim_admit": false,
+      "rim_min": -1.2984335303674321e-05,
+      "direct_min": -0.0014548483032720966,
+      "direct_bad_pairs": 16,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 16,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 10,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14400,
+          "patches": 1600
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 14760,
+          "patches": 1640
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 14832,
+          "patches": 1648
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 14832,
+          "patches": 1648
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir5_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.0006821003530333158,
+      "rim_admit": true,
+      "rim_min": 0.0006492167651841132,
+      "direct_min": -0.0009030667889169813,
+      "direct_bad_pairs": 12,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 12,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14256,
+          "patches": 1584
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14256,
+          "patches": 1584
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14256,
+          "patches": 1584
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14256,
+          "patches": 1584
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir5_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 7.375810112378312e-05,
+      "rim_admit": true,
+      "rim_min": 1.2984335303688118e-05,
+      "direct_min": -0.0014332098125130754,
+      "direct_bad_pairs": 16,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 16,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 8,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14400,
+          "patches": 1600
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 4,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14688,
+          "patches": 1632
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14832,
+          "patches": 1648
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14832,
+          "patches": 1648
+        }
+      ]
+    },
+    {
+      "name": "scale0.98_dir5_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 4.8233761261992636e-05,
+      "rim_admit": false,
+      "rim_min": -1.2984335303674403e-05,
+      "direct_min": -0.0014548483032720827,
+      "direct_bad_pairs": 16,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 16,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 10,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14400,
+          "patches": 1600
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 14760,
+          "patches": 1640
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 14832,
+          "patches": 1648
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 2,
+          "checked_coefficient_rows": 14832,
+          "patches": 1648
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir0_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.006594865150071301,
+      "rim_admit": true,
+      "rim_min": 0.006488403037495231,
+      "direct_min": 0.0052402329345974386,
+      "direct_bad_pairs": 0,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir0_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.00023623017332596863,
+      "rim_admit": true,
+      "rim_min": 0.0001297680607499012,
+      "direct_min": -0.001009603887778987,
+      "direct_bad_pairs": 6,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14112,
+          "patches": 1568
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14112,
+          "patches": 1568
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14112,
+          "patches": 1568
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir0_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": false,
+      "nodal_min": -2.3305948173832358e-05,
+      "rim_admit": false,
+      "rim_min": -0.00012976806074989908,
+      "direct_min": -0.001264699268284153,
+      "direct_bad_pairs": 8,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 4,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13968,
+          "patches": 1552
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir1_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.006594866885589495,
+      "rim_admit": true,
+      "rim_min": 0.006488404724454982,
+      "direct_min": 0.005240234217756462,
+      "direct_bad_pairs": 0,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir1_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.00023623025562360955,
+      "rim_admit": true,
+      "rim_min": 0.00012976809448909943,
+      "direct_min": -0.0010096043416862321,
+      "direct_bad_pairs": 6,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14112,
+          "patches": 1568
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14112,
+          "patches": 1568
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14112,
+          "patches": 1568
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir1_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": false,
+      "nodal_min": -2.3305933354589303e-05,
+      "rim_admit": false,
+      "rim_min": -0.00012976809448909943,
+      "direct_min": -0.0012646997930920584,
+      "direct_bad_pairs": 8,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 4,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13968,
+          "patches": 1552
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir2_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.006594865108437542,
+      "rim_admit": true,
+      "rim_min": 0.006488402995861484,
+      "direct_min": 0.005240232893675714,
+      "direct_bad_pairs": 0,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir2_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.00023623017249328748,
+      "rim_admit": true,
+      "rim_min": 0.00012976805991723236,
+      "direct_min": -0.0010096038885976794,
+      "direct_bad_pairs": 6,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14112,
+          "patches": 1568
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14112,
+          "patches": 1568
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14112,
+          "patches": 1568
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir2_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": false,
+      "nodal_min": -2.330594734116509e-05,
+      "rim_admit": false,
+      "rim_min": -0.00012976805991722618,
+      "direct_min": -0.001264699267465974,
+      "direct_bad_pairs": 8,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 4,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13968,
+          "patches": 1552
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir3_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.006594866885589502,
+      "rim_admit": true,
+      "rim_min": 0.006488404724454989,
+      "direct_min": 0.005240234217756448,
+      "direct_bad_pairs": 0,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir3_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.00023623025562362343,
+      "rim_admit": true,
+      "rim_min": 0.00012976809448911444,
+      "direct_min": -0.0010096043416862321,
+      "direct_bad_pairs": 6,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 6,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14112,
+          "patches": 1568
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14112,
+          "patches": 1568
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14112,
+          "patches": 1568
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir3_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": false,
+      "nodal_min": -2.3305933354589303e-05,
+      "rim_admit": false,
+      "rim_min": -0.0001297680944890997,
+      "direct_min": -0.0012646997930920584,
+      "direct_bad_pairs": 8,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 4,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13968,
+          "patches": 1552
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir4_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.006596689159535166,
+      "rim_admit": true,
+      "rim_min": 0.0064865791281159685,
+      "direct_min": 0.005959629786748799,
+      "direct_bad_pairs": 0,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir4_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.00023984161398152293,
+      "rim_admit": true,
+      "rim_min": 0.00012973158256232597,
+      "direct_min": -0.0003021534685738875,
+      "direct_bad_pairs": 4,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 4,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13968,
+          "patches": 1552
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir4_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": false,
+      "nodal_min": -1.96215511431147e-05,
+      "rim_admit": false,
+      "rim_min": -0.00012973158256232098,
+      "direct_min": -0.0005616166336985251,
+      "direct_bad_pairs": 6,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13896,
+          "patches": 1544
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13968,
+          "patches": 1552
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13968,
+          "patches": 1552
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13968,
+          "patches": 1552
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir5_fraction0.5",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.006596689159535166,
+      "rim_admit": true,
+      "rim_min": 0.0064865791281159685,
+      "direct_min": 0.005959629786748813,
+      "direct_bad_pairs": 0,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir5_fraction0.99",
+      "exact_kind": "feasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": true,
+      "nodal_min": 0.00023984161398152293,
+      "rim_admit": true,
+      "rim_min": 0.0001297315825623168,
+      "direct_min": -0.0003021534685738875,
+      "direct_bad_pairs": 4,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 4,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13968,
+          "patches": 1552
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 14040,
+          "patches": 1560
+        }
+      ]
+    },
+    {
+      "name": "scale0.8_dir5_fraction1.01",
+      "exact_kind": "infeasible",
+      "exact_reason": "positive affine contraction + exact rim translated halfspace margin; limit derived from same model",
+      "nodal_admit": false,
+      "nodal_min": -1.96215511431147e-05,
+      "rim_admit": false,
+      "rim_min": -0.00012973158256232082,
+      "direct_min": -0.000561616633698539,
+      "direct_bad_pairs": 6,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 2,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13896,
+          "patches": 1544
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13968,
+          "patches": 1552
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13968,
+          "patches": 1552
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 4,
+          "checked_coefficient_rows": 13968,
+          "patches": 1552
+        }
+      ]
+    },
+    {
+      "name": "anisotropic0",
+      "exact_kind": "feasible",
+      "exact_reason": "operator norm contraction places all physical rest points within inscribed disk",
+      "nodal_admit": true,
+      "nodal_min": 0.0035066296701213168,
+      "rim_admit": true,
+      "rim_min": 0.0034452608642636844,
+      "direct_min": 0.0025905026207014084,
+      "direct_bad_pairs": 0,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        }
+      ]
+    },
+    {
+      "name": "anisotropic1",
+      "exact_kind": "feasible",
+      "exact_reason": "operator norm contraction places all physical rest points within inscribed disk",
+      "nodal_admit": true,
+      "nodal_min": 0.0034637469620112035,
+      "rim_admit": true,
+      "rim_min": 0.003427176128712031,
+      "direct_min": 0.001821313051116838,
+      "direct_bad_pairs": 0,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        }
+      ]
+    },
+    {
+      "name": "anisotropic2",
+      "exact_kind": "feasible",
+      "exact_reason": "operator norm contraction places all physical rest points within inscribed disk",
+      "nodal_admit": true,
+      "nodal_min": 0.003501640690579344,
+      "rim_admit": true,
+      "rim_min": 0.0034326665069272394,
+      "direct_min": 0.003035328263632883,
+      "direct_bad_pairs": 0,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        }
+      ]
+    },
+    {
+      "name": "anisotropic3",
+      "exact_kind": "feasible",
+      "exact_reason": "operator norm contraction places all physical rest points within inscribed disk",
+      "nodal_admit": true,
+      "nodal_min": 0.003446938526627745,
+      "rim_admit": true,
+      "rim_min": 0.0034383696403517787,
+      "direct_min": 0.001804054893490309,
+      "direct_bad_pairs": 0,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 2,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 3,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 4,
+          "admit": true,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 0,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        }
+      ]
+    },
+    {
+      "name": "rim_nodal_false_admit",
+      "exact_kind": "infeasible",
+      "exact_reason": "all three changed nodes inside but exact actual rim quadratic violating polygon",
+      "nodal_admit": true,
+      "nodal_min": 9.85596916011633e-07,
+      "rim_admit": false,
+      "rim_min": -0.0013273971564268707,
+      "direct_min": -0.005908074363053087,
+      "direct_bad_pairs": 49,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 49,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 46,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 15588,
+          "patches": 1732
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 40,
+          "proved_bad_pairs": 5,
+          "checked_coefficient_rows": 17244,
+          "patches": 1916
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 38,
+          "proved_bad_pairs": 6,
+          "checked_coefficient_rows": 18684,
+          "patches": 2076
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 32,
+          "proved_bad_pairs": 6,
+          "checked_coefficient_rows": 20052,
+          "patches": 2228
+        }
+      ],
+      "explicit_t_075_margin": -5.68749999999942e-05
+    },
+    {
+      "name": "interior_nodal_and_rim_false_admit",
+      "exact_kind": "infeasible",
+      "exact_reason": "interior face mapped near actual polygon; rim unchanged; explicit inside-nodal signed Q2 interior point outside (not a whole-pad valid/injective deformation)",
+      "nodal_admit": true,
+      "nodal_min": 9.85596916011633e-07,
+      "rim_admit": true,
+      "rim_min": 2.5656718537615895e-07,
+      "direct_min": -0.03524791701627973,
+      "direct_bad_pairs": 103,
+      "levels": [
+        {
+          "depth": 0,
+          "admit": false,
+          "proved_violation": false,
+          "unresolved_face_plane_pairs": 103,
+          "proved_bad_pairs": 0,
+          "checked_coefficient_rows": 13824,
+          "patches": 1536
+        },
+        {
+          "depth": 1,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 67,
+          "proved_bad_pairs": 14,
+          "checked_coefficient_rows": 17532,
+          "patches": 1948
+        },
+        {
+          "depth": 2,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 46,
+          "proved_bad_pairs": 25,
+          "checked_coefficient_rows": 20484,
+          "patches": 2276
+        },
+        {
+          "depth": 3,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 38,
+          "proved_bad_pairs": 30,
+          "checked_coefficient_rows": 22716,
+          "patches": 2524
+        },
+        {
+          "depth": 4,
+          "admit": false,
+          "proved_violation": true,
+          "unresolved_face_plane_pairs": 31,
+          "proved_bad_pairs": 30,
+          "checked_coefficient_rows": 24408,
+          "patches": 2712
+        }
+      ],
+      "explicit_face_id": 16,
+      "explicit_uv": [
+        0.75,
+        0.5
+      ],
+      "explicit_margin": -5.6774999999997335e-05
+    }
+  ]
+}
