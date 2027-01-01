@@ -1,0 +1,472 @@
+{
+  "scope": "aligned neutral shared face; no cut-volume claim; normalized Gram conditions, no runtime",
+  "rcond": 1e-12,
+  "cases": [
+    {
+      "radius_over_h": 0.35,
+      "center": [
+        0.5,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 0.015006249999999997,
+      "measured_tensor_det": 0.015006250000000018,
+      "normalized_K_condition": 99.95835068721367,
+      "analytic_center_K_condition": 99.95835068721368,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 4,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 4.336808689942018e-18,
+      "pseudoinverse_S_row_residual": 2.7529028707840166e-18,
+      "pseudoinverse_J_nodal_residual": 3.469446951953614e-18,
+      "incompatible_target_residual_l2": 0.0009999999999999998
+    },
+    {
+      "radius_over_h": 0.35,
+      "center": [
+        0.3675,
+        0.3675
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 0.015006249999999997,
+      "measured_tensor_det": 0.015006250000000004,
+      "normalized_K_condition": 134.7875848925949,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 4,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 5.204170427930421e-18,
+      "pseudoinverse_S_row_residual": 4.536096213406785e-18,
+      "pseudoinverse_J_nodal_residual": 5.204170427930421e-18,
+      "incompatible_target_residual_l2": 0.0009999999999999998
+    },
+    {
+      "radius_over_h": 0.35,
+      "center": [
+        0.6325000000000001,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 0.015006249999999997,
+      "measured_tensor_det": 0.015006250000000018,
+      "normalized_K_condition": 116.0745778575973,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 4,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 1.3010426069826053e-18,
+      "pseudoinverse_S_row_residual": 8.74769712255357e-19,
+      "pseudoinverse_J_nodal_residual": 6.071532165918825e-18,
+      "incompatible_target_residual_l2": 0.001
+    },
+    {
+      "radius_over_h": 0.1,
+      "center": [
+        0.5,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 0.00010000000000000002,
+      "measured_tensor_det": 0.00010000000000000009,
+      "normalized_K_condition": 14999.999999999889,
+      "analytic_center_K_condition": 14999.999999999996,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 4,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 2.1553939189011828e-16,
+      "pseudoinverse_S_row_residual": 1.3983918069362656e-17,
+      "pseudoinverse_J_nodal_residual": 7.28583859910259e-17,
+      "incompatible_target_residual_l2": 0.001
+    },
+    {
+      "radius_over_h": 0.1,
+      "center": [
+        0.10500000000000001,
+        0.10500000000000001
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 0.00010000000000000002,
+      "measured_tensor_det": 0.00010000000000000009,
+      "normalized_K_condition": 105190.13994768218,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 4,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 1.8813076096968473e-15,
+      "pseudoinverse_S_row_residual": 9.056148661607341e-16,
+      "pseudoinverse_J_nodal_residual": 3.382710778154774e-16,
+      "incompatible_target_residual_l2": 0.0010000000000000002
+    },
+    {
+      "radius_over_h": 0.1,
+      "center": [
+        0.895,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 0.00010000000000000002,
+      "measured_tensor_det": 0.00010000000000000026,
+      "normalized_K_condition": 39722.1990548444,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 4,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 4.3368086899420177e-16,
+      "pseudoinverse_S_row_residual": 4.0610800986805307e-16,
+      "pseudoinverse_J_nodal_residual": 2.3852447794681098e-17,
+      "incompatible_target_residual_l2": 0.001
+    },
+    {
+      "radius_over_h": 0.01,
+      "center": [
+        0.5,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 1e-08,
+      "measured_tensor_det": 1.0000000000000232e-08,
+      "normalized_K_condition": 150000000.00002334,
+      "analytic_center_K_condition": 150000000.0,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 4,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 1.7397056017998125e-12,
+      "pseudoinverse_S_row_residual": 1.450772772123556e-12,
+      "pseudoinverse_J_nodal_residual": 1.925543058334256e-15,
+      "incompatible_target_residual_l2": 0.001
+    },
+    {
+      "radius_over_h": 0.01,
+      "center": [
+        0.0105,
+        0.0105
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 1e-08,
+      "measured_tensor_det": 1.0000000000000018e-08,
+      "normalized_K_condition": 2206832669.0766034,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 4,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 6.160661650961297e-11,
+      "pseudoinverse_S_row_residual": 3.1032034991846836e-11,
+      "pseudoinverse_J_nodal_residual": 3.434752482434078e-15,
+      "incompatible_target_residual_l2": 0.0010000000000000002
+    },
+    {
+      "radius_over_h": 0.01,
+      "center": [
+        0.9895,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 1e-08,
+      "measured_tensor_det": 9.999999999999982e-09,
+      "normalized_K_condition": 575347634.3780757,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 4,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 2.900873985467456e-12,
+      "pseudoinverse_S_row_residual": 5.508981288795333e-13,
+      "pseudoinverse_J_nodal_residual": 3.465110143263672e-16,
+      "incompatible_target_residual_l2": 0.001
+    },
+    {
+      "radius_over_h": 0.001,
+      "center": [
+        0.5,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 1.0000000000000002e-12,
+      "measured_tensor_det": 1.000000000003067e-12,
+      "normalized_K_condition": 1499999999971.3372,
+      "analytic_center_K_condition": 1499999999999.9998,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 3,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.001000000000042296,
+      "pseudoinverse_S_row_residual": 1.5745991228417897e-09,
+      "pseudoinverse_J_nodal_residual": 1.1525502774389906e-13,
+      "incompatible_target_residual_l2": 0.0010000000000000917
+    },
+    {
+      "radius_over_h": 0.001,
+      "center": [
+        0.0010500000000000002,
+        0.0010500000000000002
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 1.0000000000000002e-12,
+      "measured_tensor_det": 1.000000000000001e-12,
+      "normalized_K_condition": 23799264333948.867,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 3,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.00399894133018002,
+      "pseudoinverse_S_row_residual": 1.5782812813824136e-09,
+      "pseudoinverse_J_nodal_residual": 2.0237891223962023e-13,
+      "incompatible_target_residual_l2": 0.001
+    },
+    {
+      "radius_over_h": 0.001,
+      "center": [
+        0.99895,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 1.0000000000000002e-12,
+      "measured_tensor_det": 9.999999999995603e-13,
+      "normalized_K_condition": 5974855353973.645,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 3,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.0009968460766225182,
+      "pseudoinverse_S_row_residual": 7.859116215009619e-10,
+      "pseudoinverse_J_nodal_residual": 1.72627103584011e-13,
+      "incompatible_target_residual_l2": 0.0010000000000000002
+    },
+    {
+      "radius_over_h": 0.0001,
+      "center": [
+        0.5,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 1.0000000000000002e-16,
+      "measured_tensor_det": 1.0000000016571172e-16,
+      "normalized_K_condition": 1.5000000034965256e+16,
+      "analytic_center_K_condition": 1.4999999999999996e+16,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 3,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.0010000000009046462,
+      "pseudoinverse_S_row_residual": 1.599324069326028e-11,
+      "pseudoinverse_J_nodal_residual": 1.1465038120272997e-11,
+      "incompatible_target_residual_l2": 0.0009999999999943028
+    },
+    {
+      "radius_over_h": 0.0001,
+      "center": [
+        0.000105,
+        0.000105
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 1.0000000000000002e-16,
+      "measured_tensor_det": 9.999999999999965e-17,
+      "normalized_K_condition": 2.397984866480982e+17,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 3,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.003999894913413112,
+      "pseudoinverse_S_row_residual": 1.7763951582991915e-11,
+      "pseudoinverse_J_nodal_residual": 3.712771323022279e-11,
+      "incompatible_target_residual_l2": 0.0009999999999999998
+    },
+    {
+      "radius_over_h": 0.0001,
+      "center": [
+        0.999895,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 1.0000000000000002e-16,
+      "measured_tensor_det": 9.99999999999897e-17,
+      "normalized_K_condition": 5.997480554129826e+16,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 3,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.000999684963107094,
+      "pseudoinverse_S_row_residual": 9.092676840547148e-12,
+      "pseudoinverse_J_nodal_residual": 1.446627453244309e-11,
+      "incompatible_target_residual_l2": 0.0010000000000000041
+    },
+    {
+      "radius_over_h": 1e-05,
+      "center": [
+        0.5,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 1.0000000000000004e-20,
+      "measured_tensor_det": 1.000000098435454e-20,
+      "normalized_K_condition": 1.5000000139613078e+20,
+      "analytic_center_K_condition": 1.4999999999999993e+20,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 3,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.0010000001059868018,
+      "pseudoinverse_S_row_residual": 1.0559939751050296e-10,
+      "pseudoinverse_J_nodal_residual": 1.2900867076004463e-09,
+      "incompatible_target_residual_l2": 0.0010000000007843132
+    },
+    {
+      "radius_over_h": 1e-05,
+      "center": [
+        1.0500000000000001e-05,
+        1.0500000000000001e-05
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 1.0000000000000004e-20,
+      "measured_tensor_det": 9.999999999999992e-21,
+      "normalized_K_condition": 2.3997984086669583e+21,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 3,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.003999989499137113,
+      "pseudoinverse_S_row_residual": 5.298192132344973e-11,
+      "pseudoinverse_J_nodal_residual": 1.98767832054747e-09,
+      "incompatible_target_residual_l2": 0.0009999999999999998
+    },
+    {
+      "radius_over_h": 1e-05,
+      "center": [
+        0.9999895,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 1.0000000000000004e-20,
+      "measured_tensor_det": 1.000000000027824e-20,
+      "normalized_K_condition": 5.999748005545088e+20,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 4,
+      "numerical_rank_normal_S": 3,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.0009999687734335819,
+      "pseudoinverse_S_row_residual": 1.5661062814438853e-10,
+      "pseudoinverse_J_nodal_residual": 1.2684813898052039e-09,
+      "incompatible_target_residual_l2": 0.0009999999999999423
+    },
+    {
+      "radius_over_h": 1e-06,
+      "center": [
+        0.5,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 9.999999999999997e-25,
+      "measured_tensor_det": 1.0000076339252722e-24,
+      "normalized_K_condition": 1.4999399031347115e+24,
+      "analytic_center_K_condition": 1.5000000000000005e+24,
+      "numerical_rank_weighted_J": 3,
+      "numerical_rank_normal_S": 1,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.0035,
+      "pseudoinverse_S_row_residual": 3.5491933383230425e-09,
+      "pseudoinverse_J_nodal_residual": 0.0009999999999867615,
+      "incompatible_target_residual_l2": 0.0009999999999997806
+    },
+    {
+      "radius_over_h": 1e-06,
+      "center": [
+        1.05e-06,
+        1.05e-06
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 9.999999999999997e-25,
+      "measured_tensor_det": 1.000000000000002e-24,
+      "normalized_K_condition": 2.3999798400866705e+25,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 3,
+      "numerical_rank_normal_S": 1,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.003999999999998898,
+      "pseudoinverse_S_row_residual": 3.13707435257502e-09,
+      "pseudoinverse_J_nodal_residual": 0.003999998949991344,
+      "incompatible_target_residual_l2": 0.001
+    },
+    {
+      "radius_over_h": 1e-06,
+      "center": [
+        0.99999895,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 9.999999999999997e-25,
+      "measured_tensor_det": 9.999999997171207e-25,
+      "normalized_K_condition": 5.999974801458296e+24,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 3,
+      "numerical_rank_normal_S": 1,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.0030000021000007523,
+      "pseudoinverse_S_row_residual": 5.323786631080117e-09,
+      "pseudoinverse_J_nodal_residual": 0.000999996850363317,
+      "incompatible_target_residual_l2": 0.0009999999999998348
+    },
+    {
+      "radius_over_h": 1e-07,
+      "center": [
+        0.5,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 9.999999999999999e-29,
+      "measured_tensor_det": 9.978131424479392e-29,
+      "normalized_K_condition": 1.498454504448922e+28,
+      "analytic_center_K_condition": 1.5000000000000003e+28,
+      "numerical_rank_weighted_J": 3,
+      "numerical_rank_normal_S": 1,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.003499999999999999,
+      "pseudoinverse_S_row_residual": 3.549193348289029e-10,
+      "pseudoinverse_J_nodal_residual": 0.0010000000008638698,
+      "incompatible_target_residual_l2": 0.0010000000000009045
+    },
+    {
+      "radius_over_h": 1e-07,
+      "center": [
+        1.05e-07,
+        1.05e-07
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 9.999999999999999e-29,
+      "measured_tensor_det": 9.999999999999975e-29,
+      "normalized_K_condition": 2.399997984000868e+29,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 3,
+      "numerical_rank_normal_S": 1,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.003999999999999989,
+      "pseudoinverse_S_row_residual": 3.137073446465446e-10,
+      "pseudoinverse_J_nodal_residual": 0.003999999894999916,
+      "incompatible_target_residual_l2": 0.0010000000000000002
+    },
+    {
+      "radius_over_h": 1e-07,
+      "center": [
+        0.999999895,
+        0.5
+      ],
+      "exact_rank": 4,
+      "exact_tensor_det": 9.999999999999999e-29,
+      "measured_tensor_det": 9.99999999649032e-29,
+      "normalized_K_condition": 5.999997480618428e+28,
+      "analytic_center_K_condition": null,
+      "numerical_rank_weighted_J": 3,
+      "numerical_rank_normal_S": 1,
+      "direct_nodal_max_residual": 0.0,
+      "pseudoinverse_S_nodal_residual": 0.003000000210000008,
+      "pseudoinverse_S_row_residual": 5.323789669163782e-10,
+      "pseudoinverse_J_nodal_residual": 0.0009999996862818479,
+      "incompatible_target_residual_l2": 0.0010000000000009762
+    }
+  ],
+  "rank_deficient_line": {
+    "rank": 2,
+    "nonzero_nodal_field_m": [
+      0.001,
+      -0.001,
+      -0.001,
+      0.001
+    ],
+    "max_line_violation_m": 2.1423834928313567e-20
+  }
+}
