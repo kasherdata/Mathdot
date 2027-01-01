@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotDriftField" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>Opt-in bounded heightfield drift solver for authored static geometry.</brief_description>
+ <description>Snapshots triangle receivers and covers in local coordinates; evolves material-depth volumes using bounded conservative transfer. Call the pure numeric update on a worker with immutable inputs.</description>
+ <tutorials></tutorials>
+ <methods><method name="bake" qualifiers="const"><return type="Dictionary"/><param index="0" name="nx" type="int"/><param index="1" name="nz" type="int"/><param index="2" name="spacing" type="float"/><param index="3" name="minimum_y" type="float"/><param index="4" name="maximum_y" type="float"/><param index="5" name="triangles" type="PackedVector3Array"/><description>Bakes sampled support heights and overhead occlusion. Select separate height intervals for roofs and ground.</description></method><method name="update_field" qualifiers="const"><return type="Dictionary"/><param index="0" name="grid" type="Dictionary"/><param index="1" name="depth" type="PackedFloat64Array"/><param index="2" name="params" type="Dictionary"/><param index="3" name="commands" type="Array"/><description>Returns a new depth array, explicit volume accounting and rejected stamp count. No scene resources mutated.</description></method></methods>
+</class>
