@@ -467,3 +467,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [Google P2: translated tetrahedron uniform escape](google-p2-tetrahedral-escape-32/README.md)
 - +32 proposed4025/11003,30837 lines; calculated 450/4913 boundary errors in conditional branch form, ordinary unconditional simplex overlap exact. HOLD aggregate uniform only.
+
+## 2027-01-01 — [GRH Lib: gamma temporal filter](grh-lib-gamma-temporal-filter/README.md)
+- +8 proposed270/495,1956 lines; calculated narrower delay spread but mixed frequency attenuation; ordinary cascaded EMA HOLD.
+
+## 2027-01-01 — [GLn: quantized discrete flux complex](gln-quantized-discrete-complex/README.md)
+- +12 explicit1265 lines canonical unchanged; calculated0/4096 net-flux errors vs1352 independent rounding, flux RMS44.3% worse. Ordinary staggered streamfunction HOLD.
+
+## 2027-01-01 — [Google P2: contractivity versus stiff decay](google-p2-damping-stiffness-32/README.md)
+- +32 proposed4057/11003,29520 lines; calculated z100 midpoint sign-flips and retains .670 after10 steps; ordinary L-stable/exponential damping HOLD.
