@@ -541,10 +541,16 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - +32 proposed4281/11003,28924 lines; calculated ordinary dynamic kd/grid wins simplified logarithmic forest; HOLD cluster hybrid profiling.
 
 ## 2027-01-01 — [gln-rotating-shutter-coverage](gln-rotating-shutter-coverage/README.md)
-- +12 explicit1275 lines canonical unchanged; calculated rotating opaque rectangle continuous shutter error ~96% below32 samples, fixed orientation exact ordinary; HOLD visual/GPU.
+- +12 explicit1275 lines canonical unchanged; calculated rotating opaque rectangle continuous shutter error ~96% below32 samples, fixed orientation exact ordinary; follow-up actual pixel-area test REJECTS rotating area bracket (ordinary32 cheaper and more accurate), point-only specialist HOLD.
 
 ## 2027-01-01 — [grh-lib-box-density-prefix](grh-lib-box-density-prefix/README.md)
 - +8 proposed334/495,1818 lines; calculated 3D prefix updates strongly reduce dense large box additions but F32 leakage; bounded fixed point specialist HOLD.
 
 ## 2027-01-01 — [google-p2-stable-angular-event-32](google-p2-stable-angular-event-32/README.md)
 - +32 proposed4313/11003,29344 lines; calculated stable ordinary quadratic root avoids3318 zero events in8192 F32; hold actual source audit.
+
+## 2027-01-01 — [grh-lib-reflection-space-audit](grh-lib-reflection-space-audit/README.md)
+- +8 proposed342/495,1924 lines; calculated nonuniform conjugated mirror angle RMS49° at k2, ordinary inverse-transpose world reflection wins.
+
+## 2027-01-01 — [google-p2-normalized-cubic-equilibrium-32](google-p2-normalized-cubic-equilibrium-32/README.md)
+- +32 proposed4345/11003,23616 lines; calculated ordinary normalized four Newton passes all8192; naive Cardano fails3327; HOLD actual source audit.
