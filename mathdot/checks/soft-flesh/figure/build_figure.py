@@ -2,6 +2,7 @@
 
 python build_figure.py MPFB_FOLDER woman.glb      (github.com/makehumancommunity/mpfb2, only data under CC0 is read)
 python build_figure.py MPFB_FOLDER woman_fitted.glb fitted    a shirt that follows the body, for the check of the upper body
+python build_figure.py MPFB_FOLDER woman_lean.glb lean    a muscular body. The same with heavy. For the check of body_fat
 """
 import gzip, json, struct, sys
 from pathlib import Path
@@ -14,6 +15,11 @@ FITTED = "fitted" in sys.argv[3:]
 # An adult of about 40: between MakeHuman's "young" (25) and "old" (90), a little heavier than average.
 AGE = {"young": 0.78, "old": 0.22}
 WEIGHT = {"averageweight": 0.4, "maxweight": 0.6}
+MUSCLE = "averagemuscle"
+if "lean" in sys.argv[3:]:
+	MUSCLE, WEIGHT = "maxmuscle", {"averageweight": 1.0}
+if "heavy" in sys.argv[3:]:
+	MUSCLE, WEIGHT = "minmuscle", {"maxweight": 1.0}
 
 NAMES = {
 	"Root": "Root", "pelvis": "Hips", "spine_01": "Spine", "spine_02": "Chest", "spine_03": "UpperChest",
@@ -55,7 +61,7 @@ def target(path, amount):
 for age, a in AGE.items():
 	target(f"macrodetails/caucasian-female-{age}.target.gz", a)
 	for weight, b in WEIGHT.items():
-		target(f"macrodetails/universal-female-{age}-averagemuscle-{weight}.target.gz", a * b)
+		target(f"macrodetails/universal-female-{age}-{MUSCLE}-{weight}.target.gz", a * b)
 
 points *= 0.1  # MakeHuman counts in decimeters. Its Y is up and Z points forward, as in glTF.
 used = np.unique([c[0] for f in groups["body"] for c in f])

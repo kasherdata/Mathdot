@@ -20,6 +20,7 @@ That is all for a humanoid with the usual bone names (Godot, Unreal, Mixamo, Rig
 | Keep armor, long hair or a wide skirt stiff | List those meshes in `leave_out` |
 | Flesh that lies on a table or presses against glass, close to the camera | Both: the surface in `colliders` and `touch_cell_size = 0.0084` |
 | Muscles that bulge and get firm | `muscles = 1`, and the kilograms in the hands in `load_left` and `load_right`. See [muscles](#muscles) |
+| Lean and muscular, average or heavy | `body_fat`: 0, 0.5 or 1. Without it, the build is guessed. Single parts: `body_fat_upper_arms` and so on. See [lean and heavy bodies](#lean-and-heavy-bodies) |
 | A flat, muscular or tightly bound chest | `softness_chest = 0.3` to `0.5`. See [the chest](#the-chest) |
 | Many characters, or small ones on the screen | `cell_size = 0.05`, `touch_itself = false` |
 | A close view of a hand that presses into skin | `touch_cell_size = 0.0084`: fine cells that work only where something touches, so that the skin dents and rises between the fingers. Without them, the flesh gives way but shows hardly any dent. `0.0126` is cheaper and rises less |
@@ -173,6 +174,38 @@ With the chest on a table (`clip=rest`), where the bones would put it 27 mm deep
 
 An upper arm that swings forward used to crease the armpit, because skinning folds it already and the rounded shape for the arm pressed a second time. That shape now starts lower. Arms folded in front press the chest in, but the reference knows no arms, so that one is checked by eye only.
 
+## Lean and heavy bodies
+
+Muscle on bone and soft fat must not wobble alike. `body_fat` says how a body is built, and `body_fat_upper_arms`, `body_fat_belly` and so on say it for one part, so firm legs and heavy arms can go together. A person sets them in the Inspector, a script with `flesh.body_fat = 0.0`.
+
+| | 0, lean and muscular | 0.5, average | 1, heavy |
+| --- | --- | --- | --- |
+| At rest | bone holds the flesh firmly | as before | a third softer |
+| Tense muscle | four times as firm as on average | firm | hardly noticed below the fat |
+| How far flesh swings before skin and sheaths are taut | about 1.2 cm | 12 cm | 5.5 cm, or soft arms would crumple |
+| Breasts | stay soft, taut at 4.5 cm | 12 cm | 5.5 cm |
+| Bulge of the muscles | full | full | 30 % |
+
+Left alone (`-1`), the build is guessed from the arms and legs of the model: ridges and hollows that are left when everything round is taken away mean muscle, thick smooth limbs mean fat. `get_info()["body_fat"]` tells the guess. On bodies from MakeHuman it finds heavy and very sinewy ones, but takes moderately muscular ones for average. Folds of tight clothes look like ridges, too. Where it matters, set it by hand.
+
+Muscles now brace, too: when one of a limb tenses, the others hold the flesh with half of that.
+
+A strong, lean character from a game, in a hard blow with a sword, at `softness` 1 with `muscles` 1. Wobble is the middle of all points, apart from slow movement (a quarter of a second):
+
+| | Before | Now | Now with `body_fat` 0.5 |
+| --- | --- | --- | --- |
+| Upper arm with the sword | 27 mm | 3 mm | 17 mm |
+| Other upper arm | 25 mm | 3 mm | 15 mm |
+| Forearm | 25 mm | 3 mm | 19 mm |
+| Thigh | 15 mm | 2 mm | 10 mm |
+| Breasts | 41 mm | 4 mm, a tenth of the points 13 mm | 20 mm |
+
+The large numbers before had a second cause: nothing but the limit of 12 cm stopped flesh in a very hard movement. Now it gets firmer by the fourth power of how far it has moved, as skin and sheaths do. An average body in a stomp moves as before (alike 0.996), with the farthest point at 78 mm instead of 88. The reference physics says 85.
+
+That tense muscles swing faster and come to rest sooner is measured (Wakeling and Nigg 2001, J Appl Physiol 90, 412). The numbers in the table of builds are chosen by eye.
+
+**Where to go on.** Not done yet: a deep squat and a row on film with the new firmness, veins that rise with `get_muscle_tensions()` (a signed distance to each vein, stored for each vertex), a better guess for moderately muscular bodies, and the time of muscles on a real graphics card.
+
 ## Muscles
 
 With `muscles = 1`, 32 muscles on each side lie below the skin: arms, shoulders, chest, back, belly, seat and legs. Nothing in the model is needed for it, only the usual bone names. Each frame, on the processor:
@@ -233,6 +266,8 @@ g++ -O3 -fno-math-errno -fopenmp reference/tissue.cpp -o WORK/tissue
 ./shot.sh ENGINE show=soft clip=press fine=0.0084 awake=1     # how many fine cells work
 python figure/build_figure.py MPFB_FOLDER project/woman_fitted.glb fitted && python figure/add_motions.py project/woman_fitted.glb upper
 ./shot.sh ENGINE figure=woman_fitted clip=curl muscles=1 say=1 film=/tmp/film     # or clip=squat
+for b in lean heavy; do python figure/build_figure.py MPFB_FOLDER project/woman_$b.glb $b && python figure/add_motions.py project/woman_$b.glb; done
+./shot.sh ENGINE show=builds clip=shake muscles=1 film=/tmp/film     # a lean and a heavy body side by side
 ./shot.sh ENGINE figure=ball fine=0.0084 moves=WORK/ball.mv && python reference/ball.py WORK WORK/ball.mv     # needs gmsh
 ./shot.sh ENGINE show=soft soft=1 figure=woman_fitted fine=0.0084 clip=rest to=5 moves=WORK/rest.mv && python reference/chest.py project/woman_fitted.glb - WORK rest WORK/rest.mv
 ```

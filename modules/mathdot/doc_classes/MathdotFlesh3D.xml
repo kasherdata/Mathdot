@@ -49,6 +49,13 @@
 				Returns for the name of each muscle the line along which its soft part lies below the skin, at rest, in the space of the skeleton. Draw these lines to see whether the muscles of an unusual figure are where they belong.
 			</description>
 		</method>
+		<method name="get_part_body_fat" qualifiers="const">
+			<return type="float" />
+			<param index="0" name="part" type="int" />
+			<description>
+				Returns how a part is built, see [member body_fat]. The parts are counted as in [method get_part_softness].
+			</description>
+		</method>
 		<method name="get_part_softness" qualifiers="const">
 			<return type="float" />
 			<param index="0" name="part" type="int" />
@@ -92,6 +99,14 @@
 				The names: [code]biceps[/code], [code]brachialis[/code], [code]triceps_long[/code], [code]triceps_side[/code], [code]brachioradialis[/code], [code]forearm_flexors[/code], [code]forearm_extensors[/code], [code]deltoid_front[/code], [code]deltoid_side[/code], [code]deltoid_back[/code], [code]chest_upper[/code], [code]chest_lower[/code], [code]trapezius_upper[/code], [code]trapezius_middle[/code], [code]trapezius_lower[/code], [code]latissimus[/code], [code]infraspinatus[/code], [code]erector_spinae[/code], [code]abdominals[/code], [code]obliques[/code], [code]gluteus_large[/code], [code]gluteus_middle[/code], [code]quadriceps_middle[/code], [code]quadriceps_outer[/code], [code]quadriceps_inner[/code], [code]adductors[/code], [code]hamstring_outer[/code], [code]hamstring_inner[/code], [code]calf_inner[/code], [code]calf_outer[/code], [code]soleus[/code], [code]shin[/code].
 			</description>
 		</method>
+		<method name="set_part_body_fat">
+			<return type="void" />
+			<param index="0" name="part" type="int" />
+			<param index="1" name="fat" type="float" />
+			<description>
+				Sets how a part is built, from [code]0.0[/code] (lean) to [code]1.0[/code] (heavy), or [code]-1.0[/code] for the same as the whole body. See [method get_part_softness] for the parts.
+			</description>
+		</method>
 		<method name="set_part_softness">
 			<return type="void" />
 			<param index="0" name="part" type="int" />
@@ -111,6 +126,42 @@
 	<members>
 		<member name="active" type="bool" setter="set_active" getter="is_active" default="true">
 			Whether the flesh moves. If [code]false[/code], the character is drawn as if the node weren't there.
+		</member>
+		<member name="body_fat" type="float" setter="set_body_fat" getter="get_body_fat" default="-1.0">
+			How the body is built: [code]0.0[/code] is lean and muscular, [code]0.5[/code] average, [code]1.0[/code] heavy. Lean flesh hardly wobbles, and even less while its muscles are tense. Heavy flesh is softer, swings farther and longer, and hides the muscles. Breasts stay soft in lean bodies, too. With [code]-1.0[/code] the build is guessed from the shape of arms and legs, and [method get_info] returns the guess as [code]body_fat[/code]. Set it by hand if that is wrong. Changing it builds the cage again, so do it before the character is in view.
+		</member>
+		<member name="body_fat_belly" type="float" setter="set_part_body_fat" getter="get_part_body_fat" default="-1.0">
+			Like [member body_fat], for the belly alone. With [code]-1.0[/code] it is the same as for the whole body.
+		</member>
+		<member name="body_fat_calves" type="float" setter="set_part_body_fat" getter="get_part_body_fat" default="-1.0">
+			Like [member body_fat], for the calves alone. With [code]-1.0[/code] it is the same as for the whole body.
+		</member>
+		<member name="body_fat_chest" type="float" setter="set_part_body_fat" getter="get_part_body_fat" default="-1.0">
+			Like [member body_fat], for the chest alone. With [code]-1.0[/code] it is the same as for the whole body.
+		</member>
+		<member name="body_fat_forearms" type="float" setter="set_part_body_fat" getter="get_part_body_fat" default="-1.0">
+			Like [member body_fat], for the forearms alone. With [code]-1.0[/code] it is the same as for the whole body.
+		</member>
+		<member name="body_fat_head" type="float" setter="set_part_body_fat" getter="get_part_body_fat" default="-1.0">
+			Like [member body_fat], for the cheeks alone. With [code]-1.0[/code] it is the same as for the whole body.
+		</member>
+		<member name="body_fat_hips" type="float" setter="set_part_body_fat" getter="get_part_body_fat" default="-1.0">
+			Like [member body_fat], for the hips and buttocks alone. With [code]-1.0[/code] it is the same as for the whole body.
+		</member>
+		<member name="body_fat_neck" type="float" setter="set_part_body_fat" getter="get_part_body_fat" default="-1.0">
+			Like [member body_fat], for the neck alone. With [code]-1.0[/code] it is the same as for the whole body.
+		</member>
+		<member name="body_fat_ribs" type="float" setter="set_part_body_fat" getter="get_part_body_fat" default="-1.0">
+			Like [member body_fat], for the lower ribs alone. With [code]-1.0[/code] it is the same as for the whole body.
+		</member>
+		<member name="body_fat_shoulders" type="float" setter="set_part_body_fat" getter="get_part_body_fat" default="-1.0">
+			Like [member body_fat], for the shoulders alone. With [code]-1.0[/code] it is the same as for the whole body.
+		</member>
+		<member name="body_fat_thighs" type="float" setter="set_part_body_fat" getter="get_part_body_fat" default="-1.0">
+			Like [member body_fat], for the thighs alone. With [code]-1.0[/code] it is the same as for the whole body.
+		</member>
+		<member name="body_fat_upper_arms" type="float" setter="set_part_body_fat" getter="get_part_body_fat" default="-1.0">
+			Like [member body_fat], for the upper arms alone. With [code]-1.0[/code] it is the same as for the whole body.
 		</member>
 		<member name="bone_parts" type="Dictionary" setter="set_bone_parts" getter="get_bone_parts" default="{}">
 			Names of bones that the node doesn't know, and what they are: [code]"head"[/code], [code]"neck"[/code], [code]"shoulder"[/code], [code]"chest"[/code], [code]"ribs"[/code], [code]"belly"[/code], [code]"hips"[/code], [code]"upper_arm"[/code], [code]"forearm"[/code], [code]"thigh"[/code], [code]"calf"[/code] or [code]"firm"[/code], for example [code]{ "Bone.012": "belly" }[/code]. Left and right are read from the name.

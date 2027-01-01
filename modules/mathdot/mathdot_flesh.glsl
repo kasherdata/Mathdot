@@ -30,7 +30,7 @@ struct Point {
 	float inverse_mass;
 	float hold; // How firmly bone holds it, for each kilogram.
 	uint skip; // Which of the body's own shapes never touch it.
-	uint near_skin;
+	uint near_skin; // Lowest bit: it lies near the skin. Others: how far it can move before skin and sheaths grow taut, in steps of 4 mm.
 };
 
 struct Shape {
@@ -86,7 +86,7 @@ shapes;
 // What each small step reads is kept apart from the rest, so that it fits into the memory close to the processor.
 struct Motion {
 	vec4 moved; // In w: one of the numbers below.
-	vec4 speed; // In w: how firmly bone holds it.
+	vec4 speed; // In w: how firmly bone holds it, a whole number, and behind the point how far it can move before it is taut.
 };
 
 #define FREE 0.0
@@ -345,7 +345,7 @@ void main() {
 		planes[i] = vec4(0.0, 0.0, 0.0, -1e10);
 	}
 #ifndef PATCH
-	if (p.near_skin != 0)
+	if ((p.near_skin & 1) != 0)
 #endif
 	{
 		vec3 now = at + turn * m.moved.xyz;
@@ -445,7 +445,7 @@ void main() {
 			}
 #endif
 			float gap = out_way.w + push_less + outside;
-			if (p.near_skin != 0 && gap < 0.03 && gap > -0.12) {
+			if ((p.near_skin & 1) != 0 && gap < 0.03 && gap > -0.12) {
 				vec3 normal = out_way.xyz * turn;
 				float way = dot(normal, m.moved.xyz) - gap;
 				// The skin lies between points at its surface and deeper ones, which give way less. So those outside go a little too far.
@@ -459,7 +459,7 @@ void main() {
 		}
 	}
 	lasts.data[n] = Last(vec4(at, awake_time), vec4(speed, restart ? 0.0 : 1.0));
-	m.speed.w = hold;
+	m.speed.w = floor(min(hold, 5e5)) + float(min(p.near_skin >> 1, 31)) / 32.0;
 	m.moved.w = planes[0].w > -1e9 ? TOUCHED : FREE;
 	pulls.data[n] = vec4(pull, p.inverse_mass);
 #ifdef PATCH
@@ -570,6 +570,8 @@ void main() {
 
 #ifdef MODE_POINTS
 
+const float TAUT = 10000.0; // Newtons per meter and kilogram, where flesh has moved as far as it easily can.
+
 void main() {
 #ifdef PATCH
 	uint n = blocks.data[gl_WorkGroupID.x] * 64 + gl_LocalInvocationID.x;
@@ -595,8 +597,14 @@ void main() {
 		}
 	}
 	vec4 pull = pulls.data[n];
-	float hold = m.speed.w;
+	float hold = floor(m.speed.w);
+	float reach = (m.speed.w - hold) * 0.128;
 	vec3 moved = m.moved.xyz;
+	if (reach > 0.0) {
+		// Skin and sheaths give way easily at first, then ever less. Without that, a hard swing would throw flesh about like a sack.
+		float stretched = dot(moved, moved) / (reach * reach);
+		hold += TAUT * min(stretched * stretched, 20.0);
+	}
 	vec3 speed = m.speed.xyz;
 	// The hold of the bone is solved for the end of the step, so that it can't overshoot.
 	speed += (force * pull.w + pull.xyz) * time - moved * (time * hold);
@@ -625,7 +633,7 @@ void main() {
 		next = vec3(0.0);
 		speed = vec3(0.0);
 	}
-	motions.data[n] = Motion(vec4(next, m.moved.w), vec4(speed, hold));
+	motions.data[n] = Motion(vec4(next, m.moved.w), vec4(speed, m.speed.w));
 }
 
 #endif

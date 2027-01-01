@@ -215,6 +215,149 @@ Basis MathdotFleshBody::find_front() const {
 	return Basis(Vector3(0, 1, 0), angle);
 }
 
+float MathdotFleshBody::guess_fat(const LocalVector<Skin> &p_skin) const {
+	// Muscles show as ridges and hollows along a limb. So: what is left of its thickness when everything round and smooth is taken away.
+	// Tried with 36 bodies of MakeHuman. Those with little muscle and average weight have 3.5 to 4 percent, strong or bony ones 5 to 7.
+	constexpr int TERMS = 20;
+	const Part chain[4] = { PART_UPPER_ARM, PART_FOREARM, PART_THIGH, PART_CALF };
+	float lowest = 1e20f;
+	float highest = -1e20f;
+	for (const Skin &skin : p_skin) {
+		lowest = MIN(lowest, float(skin.at.y));
+		highest = MAX(highest, float(skin.at.y));
+	}
+	float relief = 0.0f;
+	float thick = 0.0f;
+	const uint32_t every = p_skin.size() / 40000 + 1;
+	for (int c = 0; c < 4; c++) {
+		float relief_sum = 0.0f;
+		float thick_sum = 0.0f;
+		int found = 0;
+		for (int side = -1; side <= 1; side += 2) {
+			const int start = _find(chain[c], side);
+			int end = c % 2 == 0 ? _find(chain[c + 1], side) : -1;
+			for (uint32_t i = 0; i < bones.size() && end < 0; i++) {
+				if (bones[i].part == PART_FIRM && bones[i].side == side && bones[i].parent >= 0 && bones[bones[i].parent].part == chain[c]) {
+					end = i;
+				}
+			}
+			if (start < 0 || end < 0) {
+				continue;
+			}
+			const Vector3 from = bones[start].rest;
+			const float length = from.distance_to(bones[end].rest);
+			if (length <= 0.0f) {
+				continue;
+			}
+			const Vector3 axis = (bones[end].rest - from) / length;
+			const Vector3 front = axis.cross(Math::abs(axis.y) < 0.9f ? Vector3(0, 1, 0) : Vector3(1, 0, 0)).normalized();
+			const Vector3 aside = axis.cross(front);
+			struct Place {
+				float along;
+				float angle;
+				float radius;
+				int cell;
+			};
+			LocalVector<Place> places;
+			int counts[12 * 16] = {};
+			for (uint32_t i = 0; i < p_skin.size(); i += every) {
+				const Skin &skin = p_skin[i];
+				float mine = 0.0f;
+				for (int b = 0; b < 8; b++) {
+					const Bone &bone = bones[skin.bones[b]];
+					mine += bone.part == chain[c] && bone.side == side ? skin.weights[b] : 0.0f;
+				}
+				if (mine < 0.5f) {
+					continue;
+				}
+				const Vector3 away = skin.at - from;
+				Place place;
+				place.along = away.dot(axis) / length;
+				place.radius = (away - axis * away.dot(axis)).length();
+				if (place.along < 0.12f || place.along > 0.88f || place.radius > length * 0.42f) {
+					continue;
+				}
+				place.angle = Math::atan2(float(away.dot(aside)), float(away.dot(front)));
+				place.cell = CLAMP(int(place.along * 12.0f), 0, 11) * 16 + CLAMP(int((place.angle / float(Math::TAU) + 0.5f) * 16.0f), 0, 15);
+				counts[place.cell]++;
+				places.push_back(place);
+			}
+			if (places.size() < 100) {
+				continue;
+			}
+			// The closest smooth shape: round, off center or oval, and each of it changing along the limb. Every part of the limb counts the same.
+			double table[TERMS][TERMS + 1] = {};
+			const auto get_terms = [](const Place &p_place, double *r_terms) {
+				int at = 0;
+				for (int wave = 0; wave < 3; wave++) {
+					double power = 1.0;
+					for (int p = 0; p < 4; p++) {
+						r_terms[at++] = Math::cos(double(wave * p_place.angle)) * power;
+						if (wave > 0) {
+							r_terms[at++] = Math::sin(double(wave * p_place.angle)) * power;
+						}
+						power *= p_place.along;
+					}
+				}
+			};
+			double terms[TERMS];
+			double all = 0.0;
+			double radius = 0.0;
+			for (const Place &place : places) {
+				const double weight = 1.0 / counts[place.cell];
+				get_terms(place, terms);
+				for (int a = 0; a < TERMS; a++) {
+					for (int b = 0; b < TERMS; b++) {
+						table[a][b] += terms[a] * terms[b] * weight;
+					}
+					table[a][TERMS] += terms[a] * place.radius * weight;
+				}
+				all += weight;
+				radius += place.radius * weight;
+			}
+			for (int a = 0; a < TERMS; a++) {
+				table[a][a] += all * 1e-9;
+			}
+			for (int a = 0; a < TERMS; a++) {
+				for (int b = a + 1; b < TERMS; b++) {
+					const double share = table[b][a] / table[a][a];
+					for (int k = a; k <= TERMS; k++) {
+						table[b][k] -= table[a][k] * share;
+					}
+				}
+			}
+			double smooth[TERMS];
+			for (int a = TERMS - 1; a >= 0; a--) {
+				smooth[a] = table[a][TERMS];
+				for (int b = a + 1; b < TERMS; b++) {
+					smooth[a] -= table[a][b] * smooth[b];
+				}
+				smooth[a] /= table[a][a];
+			}
+			double left = 0.0;
+			for (const Place &place : places) {
+				get_terms(place, terms);
+				double apart = place.radius;
+				for (int a = 0; a < TERMS; a++) {
+					apart -= smooth[a] * terms[a];
+				}
+				left += apart * apart / counts[place.cell];
+			}
+			relief_sum += Math::sqrt(left / all) / (radius / all);
+			thick_sum += radius / all / MAX(highest - lowest, 1e-9f);
+			found++;
+		}
+		if (found == 0) {
+			return 0.5f;
+		}
+		relief += relief_sum / found * 0.25f;
+		thick += thick_sum / found;
+	}
+	const float lean = Math::smoothstep(0.047f, 0.062f, relief);
+	const float heavy = Math::smoothstep(0.128f, 0.155f, thick) * (1.0f - lean);
+	return 0.5f - 0.5f * lean + 0.5f * heavy;
+}
+
 int MathdotFleshBody::_find(Part p_part, int p_side) const {
 	for (uint32_t i = 0; i < bones.size(); i++) {
 		if (bones[i].part == p_part && bones[i].side == p_side) {
@@ -568,6 +711,7 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 		Weights weights;
 		float full = 0.0f;
 		float held = 0.0f;
+		float breast = 0.0f;
 	};
 	LocalVector<Extra> extra;
 	LocalVector<Vector3i> coarse;
@@ -592,10 +736,12 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 		}
 		extra[which].weights.add(weights, full);
 		extra[which].full += full;
+		extra[which].breast += full * (1.0f - softer) / (1.0f - CHEST_SOFTER);
 		if (is_core(i)) {
 			extra[which].held += stiffness;
 		}
 	}
+	LocalVector<float> breast_mass;
 	for (uint32_t c = 0; c < cells.size(); c++) {
 		cells[c].full = extra[c].full;
 		for (int k = 0; k < 8; k++) {
@@ -625,13 +771,16 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 			point.weights.add(extra[c].weights, 1.0f);
 			point.mass += extra[c].full * DENSITY * cell_size * cell_size * cell_size / 8.0f;
 			point.hold += HOLD * extra[c].held * cell_size / 8.0f;
+			breast_mass.resize(points.size());
+			breast_mass[which] += extra[c].breast * DENSITY * cell_size * cell_size * cell_size / 8.0f;
 		}
 	}
 	if (points.size() > MAX_POINTS) {
 		return "The cage has too many points. Make the cells larger.";
 	}
-	for (Point &point : points) {
-		point.weights.normalize();
+	for (uint32_t i = 0; i < points.size(); i++) {
+		points[i].weights.normalize();
+		points[i].muscle = 1.0f - CLAMP(breast_mass[i] / MAX(points[i].mass, 1e-12f), 0.0f, 1.0f);
 	}
 	_make_limbs(p_skin);
 	_skip_limbs();

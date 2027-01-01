@@ -173,7 +173,7 @@ int MathdotFleshMuscles::_find_kind(int p_kind, int p_side) const {
 	return -1;
 }
 
-String MathdotFleshMuscles::build(const MathdotFleshBody &p_body, const LocalVector<MathdotFleshBody::Skin> &p_skin, float p_scale) {
+String MathdotFleshMuscles::build(const MathdotFleshBody &p_body, const LocalVector<MathdotFleshBody::Skin> &p_skin, float p_scale, const float *p_fat) {
 	using Body = MathdotFleshBody;
 	muscles.clear();
 	strands.clear();
@@ -438,6 +438,12 @@ String MathdotFleshMuscles::build(const MathdotFleshBody &p_body, const LocalVec
 			}
 			strand.wide = kind.wide * size;
 			strand.thick = kind.thick * size;
+			if (p_fat) {
+				// Under fat, little of it shows.
+				const int limb = kind.places[1].limb;
+				const int part = limb == ARM ? Body::PART_UPPER_ARM : (limb == FOREARM ? Body::PART_FOREARM : (limb == THIGH ? Body::PART_THIGH : (limb == CALF ? Body::PART_CALF : Body::PART_BELLY)));
+				strand.thick *= 1.0f - 0.7f * p_fat[part];
+			}
 			strand.force = kind.force;
 			strand.fiber = kind.fiber;
 			strands.push_back(strand);
@@ -869,5 +875,17 @@ void MathdotFleshMuscles::update(const LocalVector<Transform3D> &p_moves, float 
 		// Stretched muscles get thinner, but those around them fill a part of the gap. An exaggerated bulge shouldn't also hollow them out.
 		shape *= shape < 0.0f ? STRETCHED * MIN(p_settings.amount, 1.0f) : p_settings.amount;
 		muscle.thicker = shape + muscle.tension * SWELL * (1.0f + tremble * 4.0f) * p_settings.amount;
+	}
+	// Nobody swings an arm with one muscle alone. The others of a limb tense along, so that it doesn't flap.
+	const auto group_of = [](const Muscle &p_muscle) {
+		const int limb = p_muscle.kind <= DELTOID_BACK ? 0 : (p_muscle.kind < GLUTEUS_LARGE ? 1 : 2);
+		return limb * 2 + (p_muscle.side > 0 ? 1 : 0);
+	};
+	float most[6] = {};
+	for (const Muscle &muscle : muscles) {
+		most[group_of(muscle)] = MAX(most[group_of(muscle)], muscle.tension);
+	}
+	for (Muscle &muscle : muscles) {
+		muscle.firm = MAX(muscle.tension, most[group_of(muscle)] * 0.5f);
 	}
 }

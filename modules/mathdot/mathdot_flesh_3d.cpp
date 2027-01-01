@@ -62,6 +62,18 @@ constexpr float TOUCH_MARGIN = 0.04f; // Meters.
 // Flesh pressed for longer than TOUCH_KEEP_TIME resists like 50 instead of TOUCH_SQUEEZE. More, or sooner, and it swings by itself.
 constexpr float TOUCH_KEEP = 1.5f;
 constexpr float TOUCH_KEEP_TIME = 0.2f; // Seconds.
+// Lean flesh hangs on the bone by fibers and sheaths, so it swings fast and hardly at all. The harder a muscle pulls, the faster and shorter it swings (Wakeling and Nigg 2001).
+constexpr float LEAN_HOLD = 14000.0f; // Newtons per meter and kilogram, for a softness of 1.
+constexpr float LEAN_TENSE = 4.0f; // So much firmer than in an average body a tense muscle holds, and so much weaker below a thick layer of fat.
+constexpr float FAT_TENSE = 0.3f;
+constexpr float FAT_SOFTER = 0.65f; // Softer than that, arms crumple when they are shaken.
+// Meters that flesh moves before skin and sheaths are taut.
+constexpr float REACH = 0.12f; // Any less, and flesh moves less than in the reference physics.
+constexpr float REACH_LEAN = 0.012f;
+constexpr float REACH_BREAST = 0.045f;
+constexpr float REACH_FAT = 0.055f; // Any more, and soft arms crumple when they are shaken.
+// How much of a part is muscle that bone holds, in a lean body.
+const float MUSCULAR[MathdotFleshBody::PART_MAX] = { 0.0f, 0.3f, 1.0f, 1.0f, 1.0f, 1.0f, 0.7f, 0.6f, 1.0f, 1.0f, 1.0f, 1.0f };
 constexpr float MUSCLE_HOLD = 9000.0f; // Newtons per meter and kilogram, for a fully tense muscle: alone, it would swing 15 times a second.
 constexpr float FLAT_PRESS = 4.0f; // Large cells sink into a flat surface with less, and hover before it with more.
 
@@ -412,8 +424,18 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 		to.outside = from.outside * p_scale;
 		to.inverse_mass = 1.0f / MAX(from.mass * mass_scale, 1e-9f);
 		to.hold = from.hold * p_scale * to.inverse_mass;
+		for (int k = 0; k < 4; k++) {
+			const int part = p_body.bones[from.weights.bones[k]].part;
+			const float lean = MAX(_get_lean(part), 0.0f);
+			to.hold += lean * from.weights.weights[k] * from.muscle * MUSCULAR[part] * LEAN_HOLD / MAX(part_softness[part] * softness, 0.05f);
+		}
 		to.skip = from.skip;
-		to.near_skin = from.near_skin;
+		float reach = 0.0f;
+		for (int k = 0; k < 4; k++) {
+			const float lean = _get_lean(p_body.bones[from.weights.bones[k]].part);
+			reach += from.weights.weights[k] * (lean > 0.0f ? Math::lerp(REACH, Math::lerp(REACH_BREAST, REACH_LEAN, from.muscle), lean) : Math::lerp(REACH, REACH_FAT, -lean));
+		}
+		to.near_skin = (from.near_skin ? 1 : 0) | CLAMP(int(Math::round(reach / 0.004f)), 1, 31) << 1;
 	}
 	for (uint32_t c = 0; c < p_body.cells.size(); c++) {
 		for (int k = 0; k < 8; k++) {
@@ -434,7 +456,12 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 			anatomy.give(p_body.points[i].at, Vector3(), influences);
 			for (uint32_t k = 0; k < influences.size(); k++) {
 				const MathdotFleshMuscles::Influence &one = influences[k];
-				const uint32_t share = CLAMP(int(Math::round(one.share * 4095.0f)), 1, 4095);
+				float firm = 0.0f;
+				for (int b = 0; b < 4; b++) {
+					const float lean = _get_lean(p_body.bones[p_body.points[i].weights.bones[b]].part);
+					firm += p_body.points[i].weights.weights[b] * (lean > 0.0f ? Math::lerp(1.0f, LEAN_TENSE, lean) : Math::lerp(1.0f, FAT_TENSE, -lean));
+				}
+				const uint32_t share = CLAMP(int(Math::round(one.share * firm / LEAN_TENSE * 4095.0f)), 1, 4095);
 				const uint32_t height = CLAMP(int(Math::round((one.height * p_scale / 0.064f + 0.5f) * 4095.0f)), 0, 4095);
 				mine[i * 4 + k] = one.muscle | share << 8 | height << 20;
 			}
@@ -550,9 +577,14 @@ void MathdotFlesh3D::_build() {
 		}
 	}
 	built_scale = scale;
+	guessed_fat = body.guess_fat(skin);
 	has_muscles = false;
 	if (muscles > 0.0f) {
-		const String missing = anatomy.build(body, skin, scale);
+		float fat[MathdotFleshBody::PART_MAX];
+		for (int i = 0; i < MathdotFleshBody::PART_MAX; i++) {
+			fat[i] = MAX(-_get_lean(i), 0.0f);
+		}
+		const String missing = anatomy.build(body, skin, scale, fat);
 		has_muscles = missing.is_empty();
 		_give_tensions();
 		if (!has_muscles) {
@@ -977,7 +1009,7 @@ Vector<uint8_t> MathdotFlesh3D::_make_stiffness(const MathdotFleshBody &p_body, 
 	for (const MathdotFleshBody::Cell &cell : p_body.cells) {
 		float sum = 0.0f;
 		for (int i = 0; i < MathdotFleshBody::PART_MAX; i++) {
-			sum += cell.stiffness[i] / MAX(part_softness[i] * softness, 0.05f);
+			sum += cell.stiffness[i] / MAX(part_softness[i] * softness, 0.05f) * Math::lerp(1.0f, FAT_SOFTER, MAX(-_get_lean(i), 0.0f));
 		}
 		stiffness.push_back(sum);
 		if (cell.loose && cell.full > 0.0f) {
@@ -1117,7 +1149,7 @@ void MathdotFlesh3D::_before_draw() {
 		anatomy.update(moves, passed, settings, restart || jumped);
 		for (const MathdotFleshMuscles::Muscle &muscle : anatomy.muscles) {
 			muscle_numbers.push_back(muscle.thicker * MIN(sight, strength));
-			muscle_numbers.push_back(muscle.tension * muscle_firmness * MUSCLE_HOLD);
+			muscle_numbers.push_back(muscle.firm * muscle_firmness * MUSCLE_HOLD * LEAN_TENSE);
 			muscle_numbers.push_back(muscle.tension);
 			muscle_numbers.push_back(0.0f);
 		}
@@ -1310,6 +1342,33 @@ void MathdotFlesh3D::set_softness(float p_softness) {
 	stiffness_dirty = true;
 }
 
+void MathdotFlesh3D::set_body_fat(float p_fat) {
+	const float fat = p_fat < 0.0f ? -1.0f : MIN(p_fat, 1.0f);
+	if (fat != body_fat) {
+		body_fat = fat;
+		rebuild();
+	}
+}
+
+void MathdotFlesh3D::set_part_body_fat(int p_part, float p_fat) {
+	ERR_FAIL_INDEX(p_part, MathdotFleshBody::PART_MAX);
+	const float fat = p_fat < 0.0f ? -1.0f : MIN(p_fat, 1.0f);
+	if (fat != part_body_fat[p_part]) {
+		part_body_fat[p_part] = fat;
+		rebuild();
+	}
+}
+
+float MathdotFlesh3D::get_part_body_fat(int p_part) const {
+	ERR_FAIL_INDEX_V(p_part, MathdotFleshBody::PART_MAX, -1.0f);
+	return part_body_fat[p_part];
+}
+
+float MathdotFlesh3D::_get_lean(int p_part) const {
+	const float fat = part_body_fat[p_part] >= 0.0f ? part_body_fat[p_part] : (body_fat >= 0.0f ? body_fat : guessed_fat);
+	return 1.0f - 2.0f * fat;
+}
+
 void MathdotFlesh3D::set_part_softness(int p_part, float p_softness) {
 	ERR_FAIL_INDEX(p_part, MathdotFleshBody::PART_MAX);
 	part_softness[p_part] = CLAMP(p_softness, 0.05f, 5.0f);
@@ -1428,6 +1487,7 @@ Dictionary MathdotFlesh3D::get_info() const {
 	}
 	info["build_msec"] = build_usec / 1000.0;
 	info["frame_msec"] = frame_usec / 1000.0;
+	info["body_fat"] = body_fat >= 0.0f ? body_fat : guessed_fat;
 	info["shown"] = shown;
 	Array limbs;
 	for (const MathdotFleshBody::Limb &limb : body.limbs) {
@@ -1484,6 +1544,7 @@ void MathdotFlesh3D::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "active"), "set_active", "is_active");
 	BIND_PROPERTY(Variant::NODE_PATH, skeleton, PROPERTY_HINT_NODE_PATH_VALID_TYPES, "Skeleton3D");
 	BIND_PROPERTY(Variant::FLOAT, softness, PROPERTY_HINT_RANGE, "0.05,5,0.01,exp");
+	BIND_PROPERTY(Variant::FLOAT, body_fat, PROPERTY_HINT_RANGE, "-1,1,0.01");
 	BIND_PROPERTY(Variant::FLOAT, damping, PROPERTY_HINT_RANGE, "0,3,0.01");
 	BIND_PROPERTY(Variant::FLOAT, gravity, PROPERTY_HINT_RANGE, "0,2,0.01,or_greater");
 	BIND_PROPERTY(Variant::FLOAT, strength, PROPERTY_HINT_RANGE, "0,3,0.01");
@@ -1498,6 +1559,13 @@ void MathdotFlesh3D::_bind_methods() {
 		{ "forearms", MathdotFleshBody::PART_FOREARM }, { "thighs", MathdotFleshBody::PART_THIGH }, { "calves", MathdotFleshBody::PART_CALF } };
 	for (const Pair<const char *, int> &part : parts) {
 		ADD_PROPERTYI(PropertyInfo(Variant::FLOAT, String("softness_") + part.first, PROPERTY_HINT_RANGE, "0.05,5,0.01,exp"), "set_part_softness", "get_part_softness", part.second);
+	}
+
+	ClassDB::bind_method(D_METHOD("set_part_body_fat", "part", "fat"), &MathdotFlesh3D::set_part_body_fat);
+	ClassDB::bind_method(D_METHOD("get_part_body_fat", "part"), &MathdotFlesh3D::get_part_body_fat);
+	ADD_GROUP("Body Fat of Parts", "body_fat_");
+	for (const Pair<const char *, int> &part : parts) {
+		ADD_PROPERTYI(PropertyInfo(Variant::FLOAT, String("body_fat_") + part.first, PROPERTY_HINT_RANGE, "-1,1,0.01"), "set_part_body_fat", "get_part_body_fat", part.second);
 	}
 
 	ADD_GROUP("Touch", "");
@@ -1547,6 +1615,9 @@ void MathdotFlesh3D::_bind_methods() {
 MathdotFlesh3D::MathdotFlesh3D() {
 	for (float &one : part_softness) {
 		one = 1.0f;
+	}
+	for (float &one : part_body_fat) {
+		one = -1.0f;
 	}
 }
 
