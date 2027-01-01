@@ -8,6 +8,7 @@ var stride_scale:=1.0
 var playback_rate:=1.0
 var limited:=false
 var yaw_value:=0.0
+var gait_moving:=false
 var unreachable:=0
 var last_gait_usec:=0
 func configure_gait(names:PackedStringArray)->bool:
@@ -26,7 +27,7 @@ func configure_gait(names:PackedStringArray)->bool:
  legs.clear()
  for i in 2:
   var a:=2+3*i
-  legs.append({"hip":ids[a],"knee":ids[a+1],"foot":ids[a+2],"pole":Vector3.FORWARD,"contact":false,"locked":false,"releasing":false,"target":Vector3.ZERO,"release_elapsed":0.0,"rotation":Quaternion.IDENTITY})
+  legs.append({"hip":ids[a],"knee":ids[a+1],"foot":ids[a+2],"pole":Vector3.FORWARD,"contact":false,"locked":false,"releasing":false,"target":Vector3.ZERO,"release_elapsed":0.0,"rotation":Quaternion.IDENTITY,"displayed":false,"last_world":Vector3.ZERO,"last_rotation":Quaternion.IDENTITY})
  enabled=true
  reset_gait()
  return true
@@ -38,6 +39,7 @@ func reset_gait()->void:
   l.contact=false
   l.locked=false
   l.releasing=false
+  l.displayed=false
 func set_gait_enabled(v:bool)->void:
  enabled=v and g.size()==8
  reset_gait()
@@ -66,6 +68,7 @@ func set_gait_motion(world_velocity:Vector3,nominal:float,left_contact:bool,righ
  local.y=0
  if local.length()>1e-6:direction=local.normalized()
  var speed:=horizontal.length()
+ gait_moving=speed>0.015
  limited=false
  if speed<=0.015:
   playback_rate=1.0 if nominal<0.015 else 0.0
@@ -114,12 +117,17 @@ static func solve_pose(sk:Skeleton3D,pelvis:int,l:Dictionary,target:Vector3,rota
  sk.set_bone_pose_rotation(l.knee,q)
  sk.set_bone_pose_rotation(l.foot,(sk.get_bone_global_pose(l.knee).basis.orthonormalized().get_rotation_quaternion().inverse()*rotation).normalized())
  return result.reachable
+func _path_before_history(_sk:Skeleton3D)->void:pass
+func _path_release_seconds()->float:return 0.08
 func _path_pre(_sk:Skeleton3D)->void:pass
 func _path_setup(_sk:Skeleton3D,_world:Transform3D,_pelvis_pose:Transform3D,_rotations:Array[Quaternion])->void:pass
 func _path_adjust(_side:int,l:Dictionary,target:Vector3,desired:Quaternion,_world_q:Quaternion)->Dictionary:
  return {"contact":l.contact,"swing":false,"target":target,"desired":desired}
 func _path_after(_side:int,_actual:Vector3)->void:pass
+func _path_support(_sk:Skeleton3D,_world:Transform3D,_dt:float)->void:pass
+func _path_retain_previous(_side:int)->bool:return false
 func _process_modification_with_delta(dt:float)->void:
+ if enabled and dt>0 and legs.size()==2:_path_before_history(get_skeleton())
  super(dt)
  last_gait_usec=0
  if not enabled or dt<=0 or legs.size()!=2:return
@@ -130,7 +138,7 @@ func _process_modification_with_delta(dt:float)->void:
  var spine:int=g[1]
  var world:=sk.global_transform
  var world_q:=world.basis.orthonormalized().get_rotation_quaternion()
- var wanted:=-asin(clampf(direction.x,-1,1))*0.72
+ var wanted:=-asin(clampf(direction.x,-1,1))*0.72 if gait_moving else 0.0
  yaw_value+=(wanted-yaw_value)*(1-exp(-10*dt))
  var yaw:=Quaternion(Vector3.UP,yaw_value)
  var pelvis_pose:=sk.get_bone_global_pose(pelvis)
@@ -149,6 +157,7 @@ func _process_modification_with_delta(dt:float)->void:
  var after:=sk.get_bone_global_pose(pelvis).basis.orthonormalized().get_rotation_quaternion()
  sk.set_bone_pose_rotation(spine,(after.inverse()*spine_q).normalized())
  _path_setup(sk,world,pelvis_pose,rotations)
+ _path_support(sk,world,dt)
  unreachable=0
  for side in 2:
   var l:=legs[side]
@@ -161,8 +170,8 @@ func _process_modification_with_delta(dt:float)->void:
   if contact and not l.locked:
    l.locked=true
    l.releasing=false
-   l.target=target
-   l.rotation=(world_q*desired).normalized()
+   l.target=l.last_world if _path_retain_previous(side) and l.displayed else target
+   l.rotation=l.last_rotation if _path_retain_previous(side) and l.displayed else (world_q*desired).normalized()
   if not contact and l.locked:
    l.locked=false
    l.releasing=not override.swing
@@ -173,14 +182,18 @@ func _process_modification_with_delta(dt:float)->void:
    desired=(world_q.inverse()*l.rotation).normalized()
   elif l.releasing:
    l.release_elapsed+=dt
-   var s:=clampf(l.release_elapsed/0.08,0,1)
+   var s:=clampf(l.release_elapsed/_path_release_seconds(),0,1)
    var w:=s*s*(3-2*s)
    target=l.release.lerp(target,w)
    desired=(world_q.inverse()*l.rotation).slerp(desired,w).normalized()
    if s>=1:l.releasing=false
   var feasible:=solve_pose(sk,pelvis,l,world.affine_inverse()*target,desired)
   if not feasible and l.locked:unreachable|=1<<side
-  _path_after(side,world*sk.get_bone_global_pose(l.foot).origin)
+  var displayed:=sk.get_bone_global_pose(l.foot)
+  l.last_world=world*displayed.origin
+  l.last_rotation=(world_q*displayed.basis.orthonormalized().get_rotation_quaternion()).normalized()
+  l.displayed=true
+  _path_after(side,l.last_world)
  gait_error="retained contact unreachable" if unreachable else ""
  last_gait_usec=Time.get_ticks_usec()-began
 

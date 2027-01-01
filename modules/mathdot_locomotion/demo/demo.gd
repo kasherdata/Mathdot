@@ -1,5 +1,6 @@
 extends Node3D
 const F = preload("res://fixture.gd")
+var visual_recorder:RefCounted
 var actors: Array[Dictionary] = []
 var elapsed := 0.0
 var mode := 0
@@ -68,6 +69,11 @@ func _ready() -> void:
  env.environment.ambient_light_color=Color(0.7,0.75,0.85)
  env.environment.ambient_light_energy=0.7
  add_child(env)
+ for arg in args:
+  if arg.begins_with("--record="):
+   visual_recorder=preload("res://visual_recorder.gd").new()
+   visual_recorder.attach(self,actors,arg.substr(9))
+
 func _process(dt:float) -> void:
  if actors.size()!=2:return
  elapsed+=dt

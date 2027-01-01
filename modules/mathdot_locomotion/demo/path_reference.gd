@@ -42,6 +42,11 @@ var last_point:=Vector3.ZERO
 var start_rotation:=Quaternion.IDENTITY
 var goal_rotation:=Quaternion.IDENTITY
 var swing_initialized:=false
+var heading_sampled:=false
+var previous_heading:=0.0
+var heading_offset:=0.0
+var support_offset:=Vector3.ZERO
+var last_delta:=0.0
 var stop_sample_set:=false
 var stop_sample_progress:=0.0
 var stop_end_offset:=Vector3.ZERO
@@ -77,6 +82,7 @@ func reset_path()->void:
  cruise_direction=Vector3.FORWARD
  seen_step=-1
  swing_initialized=false
+ heading_sampled=false;heading_offset=0.0;support_offset=Vector3.ZERO
  stop_sample_set=false
  path_error=""
 func set_path_enabled(value:bool)->void:
@@ -132,6 +138,7 @@ func set_path_motion(pos:Vector3,velocity:Vector3,intent:Vector3,facing:Vector3,
  if not path_enabled or not enabled or not pos.is_finite() or not velocity.is_finite() or not intent.is_finite() or not facing.is_finite() or not is_finite(dt) or dt<=0 or dt>0.25 or not is_finite(brake) or brake<0.5 or brake>50 or planar(facing).length()<1e-6 or available<0 or available>63 or velocity.length()>50 or intent.length()>50:
   path_error="invalid path motion"
   return false
+ last_delta=dt
  path_position=pos
  path_velocity=velocity
  path_intent=intent
@@ -236,9 +243,21 @@ func set_path_motion(pos:Vector3,velocity:Vector3,intent:Vector3,facing:Vector3,
  mode=IDLE
  request_clip(0,0)
  return true
-func _path_pre(sk:Skeleton3D)->void:
+func _path_before_history(sk:Skeleton3D)->void:
  if path_enabled and mode==STOP and stop_sample_set:
   sk.set_bone_pose_position(g[0],sk.get_bone_pose_position(g[0])-stop_end_offset*smooth_path(stop_sample_progress))
+func _path_release_seconds()->float:return 0.14 if path_enabled else 0.08
+func _path_pre(sk:Skeleton3D)->void:
+ if path_enabled:
+  var forward:=sk.global_basis.orthonormalized().get_rotation_quaternion()*Vector3.FORWARD
+  var angle:=atan2(forward.x,forward.z)
+  var change:=wrapf(angle-previous_heading,-PI,PI) if heading_sampled else 0.0
+  if absf(change)>0.25:heading_offset=wrapf(heading_offset-change,-PI,PI)
+  else:heading_offset=move_toward(heading_offset,0.0,6.0*maxf(last_delta,0.0))
+  heading_sampled=true;previous_heading=angle
+  var parent:=sk.get_bone_parent(g[0])
+  var pq:=Quaternion.IDENTITY if parent<0 else sk.get_bone_global_pose(parent).basis.orthonormalized().get_rotation_quaternion()
+  sk.set_bone_pose_rotation(g[0],(pq.inverse()*Quaternion(Vector3.UP,heading_offset)*pq*sk.get_bone_pose_rotation(g[0])).normalized())
 func _path_setup(sk:Skeleton3D,world:Transform3D,pelvis_pose:Transform3D,rotations:Array[Quaternion])->void:
  var stepping:=path_enabled and get_path_step_foot()>=0
  if stepping and seen_step!=step_serial:
@@ -246,13 +265,13 @@ func _path_setup(sk:Skeleton3D,world:Transform3D,pelvis_pose:Transform3D,rotatio
   var f:=sk.get_bone_global_pose(l.foot)
   var neutral:=pelvis_pose.origin+sk.get_bone_global_rest(l.foot).origin-sk.get_bone_global_rest(g[0]).origin
   neutral.y=f.origin.y
-  start_point=l.target if l.locked else last_point if swing_initialized and seen_step>=0 else world*f.origin
+  start_point=l.target if l.locked else l.last_world if l.displayed else world*f.origin
   goal=world*neutral
   if mode==START:goal+=step_direction*minf(0.95,planar(path_intent).length()*duration+clampf(planar(path_intent).length()*0.22,0.12,0.36))
   if mode==STOP:goal+=planar(stop_target-path_position)
   goal.y=start_point.y
   var world_q:=world.basis.orthonormalized().get_rotation_quaternion()
-  start_rotation=l.rotation if l.locked else (world_q*f.basis.orthonormalized().get_rotation_quaternion()).normalized()
+  start_rotation=l.rotation if l.locked else l.last_rotation if l.displayed else (world_q*f.basis.orthonormalized().get_rotation_quaternion()).normalized()
   goal_rotation=(world_q*rotations[free_side]).normalized()
   seen_step=step_serial
   swing_initialized=true
@@ -274,3 +293,23 @@ func _path_adjust(side:int,l:Dictionary,target:Vector3,desired:Quaternion,world_
 func _path_after(side:int,actual:Vector3)->void:
  if path_enabled and get_path_step_foot()==side:last_point=actual
 
+
+func _path_retain_previous(side:int)->bool:return path_enabled and get_path_step_foot()>=0 and side!=free_side
+func _path_support(sk:Skeleton3D,world:Transform3D,dt:float)->void:
+ var target_offset:=Vector3.ZERO
+ if path_enabled and mode==START:
+  var support:=legs[1-free_side]
+  if support.locked or support.displayed:
+   var pp:=sk.get_bone_global_pose(g[0])
+   var goal_local:Vector3=world.affine_inverse()*(support.target if support.locked else support.last_world)
+   var diff:Vector3=pp.affine_inverse()*goal_local-sk.get_bone_pose_position(support.hip)
+   var hs:=sk.get_bone_pose_scale(support.hip).x
+   var ks:=sk.get_bone_pose_scale(support.knee).x
+   var reach:=sk.get_bone_pose_position(support.knee).length()*hs+sk.get_bone_pose_position(support.foot).length()*hs*ks
+   var d:float=diff.length()
+   if d>reach-0.04 and d>1e-6:target_offset=(pp.basis*(diff.normalized()*clampf(d-reach+0.04,0.0,0.08))).limit_length(0.08)
+ support_offset=support_offset.move_toward(target_offset,1.6*dt)
+ if path_enabled and support_offset.length_squared()>1e-12:
+  var parent:=sk.get_bone_parent(g[0])
+  var offset:=support_offset if parent<0 else sk.get_bone_global_pose(parent).basis.inverse()*support_offset
+  sk.set_bone_pose_position(g[0],sk.get_bone_pose_position(g[0])+offset)

@@ -2,7 +2,9 @@ extends Node3D
 const F=preload("res://fixture.gd")
 const P=preload("res://path_fixture.gd")
 const G=preload("res://gait_fixture.gd")
+var visual_recorder:RefCounted
 var actors:Array[Dictionary]=[]
+const H=preload("res://visual_humanoid.gd")
 var lib:AnimationLibrary
 var metas:Dictionary={}
 var state:Dictionary={"rev":-1,"name":"idle","time":0.0,"phase_start":0.0}
@@ -32,6 +34,7 @@ func _ready()->void:
  for a in args:
   if a.begins_with("--shots="):shots=a.substr(8)
  lib=P.library()
+ if "--human" in args:H.decorate(lib)
  for i in 2:
   var r:=P.add_actor(self,"--reference" in args,false,lib)
   if r.is_empty():
@@ -42,6 +45,9 @@ func _ready()->void:
   if i==0:r.mod.call("set_path_enabled",false);r.mod.call("set_gait_enabled",false);r.mod.active=false
  metas=P.metadata(actors[1].sk,lib)
  actors[1].mod.call("set_path_phase_hints",metas.walk.free_phase(0),metas.walk.free_phase(1),metas.walk.land_phase(0),metas.walk.land_phase(1))
+ if "--human" in args:
+  var shared:=H.mesh(actors[0].sk)
+  for r in actors:r.mesh.mesh=shared
  camera=Camera3D.new()
  add_child(camera);camera.fov=40;camera.current=true
  var sun:=DirectionalLight3D.new()
@@ -59,6 +65,11 @@ func _ready()->void:
   sphere.material=mat;m.mesh=sphere;add_child(m);debug_marks.append(m)
  debug_line=MeshInstance3D.new();debug_line.mesh=ImmediateMesh.new();add_child(debug_line)
  label=Label3D.new();add_child(label)
+ for arg in args:
+  if arg.begins_with("--record="):
+   visual_recorder=preload("res://visual_recorder.gd").new()
+   visual_recorder.attach(self,actors,arg.substr(9))
+
 func game_input(dt:float)->Dictionary:
  var axis:=Input.get_vector("ui_left","ui_right","ui_up","ui_down")
  if not once and not manual and (axis.length()>0.01 or Input.is_action_just_pressed("ui_accept")):

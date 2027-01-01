@@ -6,6 +6,7 @@
  <description>
   Add as the first locomotion modifier under a Skeleton3D, preceding foot planting and body reactions. Configure the visual bones, including the animated visual root bone if desired. Call begin_transition just before switching the target AnimationPlayer or AnimationTree state with zero ordinary blend duration. No gameplay node transform, root motion controller, collision, animation playback speed or position is written. Part two adds optional planar gait adaptation and persistent world-space ankle locks. Part three predicts visual starts, stops and turn steps, and offers clip/phase advice without changing gameplay motion or querying the ground. Part four provides optional immutable feature-table matching on a worker with game-controlled application of the result.
  </description>
+ <tutorials></tutorials>
  <methods>
   <method name="configure">
    <return type="bool" />

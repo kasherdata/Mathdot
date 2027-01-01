@@ -2,8 +2,10 @@ extends Node3D
 const F=preload("res://fixture.gd")
 const P=preload("res://path_fixture.gd")
 const M=preload("res://motion_fixture.gd")
+const H=preload("res://visual_humanoid.gd")
 var lib:AnimationLibrary
 var metas:Dictionary={}
+var visual_recorder:RefCounted
 var actors:Array[Dictionary]=[]
 var states:Array[Dictionary]=[]
 var elapsed:=0.0
@@ -27,6 +29,7 @@ func _ready()->void:
  for a in args:
   if a.begins_with("--shots="):shots=a.substr(8)
  lib=M.library()
+ if "--human" in args:H.decorate(lib)
  var reference:bool="--reference" in args
  for i in 2:
   var r:=M.create_actor(self,reference,i==1,lib)
@@ -41,6 +44,9 @@ func _ready()->void:
   var r:=actors[i]
   r.mod.call("set_motion_table",table);r.mod.call("set_motion_matching_enabled",i==1)
   r.mod.call("set_path_phase_hints",metas.walk.free_phase(0),metas.walk.free_phase(1),metas.walk.land_phase(0),metas.walk.land_phase(1))
+ if "--human" in args:
+  var shared:=H.mesh(actors[0].sk)
+  for r in actors:r.mesh.mesh=shared
  camera=Camera3D.new();add_child(camera);camera.fov=40;camera.current=true
  var sun:=DirectionalLight3D.new();add_child(sun);sun.rotation_degrees=Vector3(-45,-38,0);sun.light_energy=1.5
  var env:=WorldEnvironment.new();env.environment=Environment.new();env.environment.background_mode=Environment.BG_COLOR;env.environment.background_color=Color(0.15,0.19,0.23);env.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.environment.ambient_light_color=Color(0.7,0.8,0.9);env.environment.ambient_light_energy=0.7;add_child(env)
@@ -51,6 +57,11 @@ func _ready()->void:
   sphere.material=mat;mark.mesh=sphere;add_child(mark);marks.append(mark)
  line=MeshInstance3D.new();line.mesh=ImmediateMesh.new();add_child(line)
  label=Label3D.new();add_child(label)
+ for arg in args:
+  if arg.begins_with("--record="):
+   visual_recorder=preload("res://visual_recorder.gd").new()
+   visual_recorder.attach(self,actors,arg.substr(9))
+
 func game_input(dt:float)->Dictionary:
  var axis:=Input.get_vector("ui_left","ui_right","ui_up","ui_down")
  if not once and not manual and (axis.length()>0.01 or Input.is_action_just_pressed("ui_accept")):

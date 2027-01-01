@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+TABLE rows=382 features=9168 scales=[0.05000000074506, 0.05000000074506, 0.05000000074506, 0.05000000074506, 0.05317871272564, 0.16639679670334, 0.05000000074506, 0.05315544828773, 0.16626405715942, 0.15000000596046, 0.15000000596046, 1.28400194644928, 0.15000000596046, 0.45586815476418, 1.49226319789886, 0.15000000596046, 0.45477777719498, 1.48867428302765, 0.10000000149012, 0.25680038332939, 0.10000000149012, 0.51360076665878, 0.10000000149012, 0.7704011797905]
+MATCH CONTACTS 323 max feasible drift 0.00020144357404 m; unreachable 0 max miss 0.0 m
+PATH matching queries=8 accepted=2 fallback results=5 statuses={ "stale": 3, "switch": 2, "continue": 1, "infeasible": 2 } chosen=walk_120
+CROWD 1 submit ms=0.119 last completion ms=8.318 stale=0
+CROWD 10 submit ms=0.159 last completion ms=10.839 stale=0
+CROWD 50 submit ms=0.599 last completion ms=26.644 stale=0
+EXACT actual table queries=110 max relative score discrepancy absolute=0.00000000000011 source FK max 0.00000014901161
+CHECKS 2170 FAILURES 0

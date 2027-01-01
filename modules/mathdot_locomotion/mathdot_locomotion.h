@@ -18,7 +18,8 @@ class MathdotLocomotion3D : public SkeletonModifier3D {
  String last_error;
  struct Leg {
   int hip=-1,knee=-1,foot=-1;
-  bool contact=false, locked=false, releasing=false;
+  bool contact=false, locked=false, releasing=false, displayed=false;
+  Vector3 last_world; Quaternion last_rotation;
   Vector3 lock_world,release_world,pole=Vector3(0,0,-1);
   Quaternion lock_rotation;
   double release_elapsed=0;
@@ -29,6 +30,9 @@ class MathdotLocomotion3D : public SkeletonModifier3D {
  Vector3 motion_direction=Vector3(0,0,-1);
  md_loco::Stride gait_stride;
  double current_yaw=0;
+ bool gait_moving=false, path_heading_sampled=false;
+ double path_heading_previous=0,path_heading_offset=0;
+ Vector3 path_support_offset;
  String gait_error;
  md_loco::PathPlan path_plan;
  bool path_enabled=false;
