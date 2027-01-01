@@ -1,0 +1,54 @@
+{
+  "scope": "single neutral mechanical specimen with fixed holder and moving rigid support; sampled-time numerical clearance (no continuous CCD, no paired/native case)",
+  "shape": "cylinder",
+  "sample_contact_margin_R": 1e-07,
+  "status": "UNRESOLVED_STEP",
+  "n": 3,
+  "rate": 60,
+  "valid_frames": 54,
+  "requested_frames": 60,
+  "end_boundary_check": {
+    "aabb_candidates_excluding_shared_vertices": 165,
+    "possible_contacts": 0,
+    "first_pairs": [],
+    "tolerance_dimensionless": 1e-09,
+    "scope": "nonadjacent numerical SAT only; not exact injectivity certification"
+  },
+  "max_volume_error": 0.00034208295082716056,
+  "min_J": 0.9850477692564431,
+  "worst_gap_m": -2.6167204991794925e-07,
+  "uncertain_count": 0,
+  "max_residual_inf": 1.3826909648265688e-07,
+  "max_complementarity": 3.741252761423445e-09,
+  "kkt_equilibrium_steps": 10,
+  "last_row": {
+    "t": 0.9166666666666666,
+    "failure": "UNRESOLVED_STEP",
+    "optimizer_message": "Iteration limit reached",
+    "optimizer_success": false,
+    "min_J": 0.9934758741044702,
+    "violating_tets": 0,
+    "minimum_sample_gap_m": 6.455724039788891e-09,
+    "iterations": 500,
+    "constraints": 33,
+    "retry": true,
+    "kkt_candidate": {
+      "stationarity_inf": 1.5020000879682749e-06,
+      "min_constraint": 9.931883138136754e-08,
+      "min_buffered_constraint": -6.811686186324505e-10,
+      "min_multiplier": 0.0,
+      "complementarity": 2.052445557226245e-11,
+      "independent_fixed_state_LP": {
+        "stationarity_inf": 4.153164087595949e-09,
+        "min_constraint": 9.931883138136754e-08,
+        "min_buffered_constraint": -6.811686186324505e-10,
+        "min_multiplier": 0.0,
+        "complementarity": 2.0525530725635388e-11,
+        "active_contacts": 3,
+        "active_bounds": 0,
+        "lp_t": 3.2313341176899124e-09
+      }
+    }
+  },
+  "raw_rows": 55
+}
