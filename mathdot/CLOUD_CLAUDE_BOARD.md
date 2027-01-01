@@ -706,15 +706,24 @@ How to run, pictures and notes: mathdot/checks/sorted-layers/ and
 ```text
 Task ID: SPELL-BOUNCE
 Owner: Cloud Claude
-Status: started 2027-01-01
-Base: review/claude-cloud-shaded-sides (91c88a2c)
-Branch: review/claude-cloud-spell-bounce
-Goal: the light of a spell colors the walls and the ceiling around it in the
-  same frame, without trails or flicker when it moves fast. Off by default.
-Files: new environment/spell_bounce.* and shaders/environment/spell_bounce.glsl,
-  hooks in environment/gi.* and detail_gi.*, one more bake mode for lights
-  (light_3d, rendering_server, renderer_scene_cull), settings and docs
-Not touched: fog, smoke, lamp shadows, sorted layers, scene shaders
+Status: done 2027-01-01, first version. Off by default. Waits for a graphics
+  card and the owner.
+Base: review/claude-cloud-shaded-sides (91c88a2c, holds together-5)
+Branch: review/claude-cloud-spell-bounce (a0f56f05)
+Settings: rendering/mathdot/spell_bounce/enabled (false), /max_lights (4),
+  /rays (384). Lights: bake mode Instant (Light3D.BAKE_INSTANT, 3).
+Result: a fireball at 20 m/s has the right bounced light in its first frame
+  (before: 2 %, after 48 frames 60 %) and leaves none behind. Distance from the
+  path tracer over a flight: 2.0 of 255, before 10.1.
+Files: new environment/spell_bounce.*, shaders/environment/spell_bounce.glsl.
+  Hooks in environment/gi.*, detail_gi.*, detail_gi.glsl (visible_light());
+  light_3d.*, rendering_server.cpp, rendering_server_enums.h,
+  renderer_scene_cull.cpp (bake mode >= Dynamic); docs.
+Not known: time on a card, Direct3D 12, Windows. Not merged with
+  fog-smoke-beams or see-through yet.
+Limits: people neither block nor color this light; fog, smoke and see-through
+  things don't get it; a thin dark line can stay along far edges of ceilings.
+How to run and time it: mathdot/checks/spell-bounce/README.md
 ```
 
 ### LAYERED-SURFACES
