@@ -141,6 +141,7 @@ const Kind KIND[KINDS] = {
 constexpr float SWELL = 0.18f;
 // Its thickness grows with the inverse of its length to this power. 0.5 would be the same in depth and width, but muscles thicken more than they widen.
 constexpr float THICKEN = 0.6f;
+constexpr float STRETCHED = 0.5f; // Chosen by eye.
 constexpr float RISE = 0.04f; // Seconds until tension is there, and until it is gone.
 constexpr float FALL = 0.09f;
 constexpr float SMOOTH = 0.05f; // Seconds over which movement is judged.
@@ -864,7 +865,9 @@ void MathdotFleshMuscles::update(const LocalVector<Transform3D> &p_moves, float 
 		// A muscle near its limit trembles, 8 to 12 times a second.
 		const float strain = MAX(muscle.tension - 0.7f, 0.0f) / 0.3f;
 		const float tremble = strain * 0.025f * (Math::sin(float(Math::fmod(time * 8.7 + m * 0.37, 1.0)) * float(Math::TAU)) + Math::sin(float(Math::fmod(time * 11.3 + m * 0.61, 1.0)) * float(Math::TAU)));
-		const float shape = (Math::pow(muscle.length, -THICKEN) - 1.0f) * Math::lerp(0.6f, 1.0f, muscle.tension);
-		muscle.thicker = (shape + muscle.tension * SWELL * (1.0f + tremble * 4.0f)) * p_settings.amount;
+		float shape = (Math::pow(muscle.length, -THICKEN) - 1.0f) * Math::lerp(0.6f, 1.0f, muscle.tension);
+		// Stretched muscles get thinner, but those around them fill a part of the gap. An exaggerated bulge shouldn't also hollow them out.
+		shape *= shape < 0.0f ? STRETCHED * MIN(p_settings.amount, 1.0f) : p_settings.amount;
+		muscle.thicker = shape + muscle.tension * SWELL * (1.0f + tremble * 4.0f) * p_settings.amount;
 	}
 }

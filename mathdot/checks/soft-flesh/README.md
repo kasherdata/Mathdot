@@ -203,7 +203,7 @@ Forces are from published models of the shoulder ([Seth et al. 2019](https://pmc
 
 It costs about 0.1 ms on the processor for each figure on the cloud machine, and 3 to 4 seconds more at the start for a model with 300,000 points, so build it before the view opens. The time on a graphics card isn't measured.
 
-Not right yet: widths don't change, muscles don't press on each other, and the elbow's own fold hides part of a strongly bent biceps. Thighs get thinner in a deep squat, because their fibers are stretched then, even though they work hard.
+Not right yet: widths don't change, muscles don't press on each other, and the elbow's own fold hides part of a strongly bent biceps. Thighs bulge little in a deep squat, because their fibers are stretched then, even though they work hard. How much a stretched muscle thins (half of what its volume alone would ask for) is chosen by eye. Stiff boots can crease over a tense calf: put them into `leave_out`.
 
 ## Limits, honestly
 
