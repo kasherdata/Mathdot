@@ -665,3 +665,15 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [anthropic-formal-math-fog-radiance-stop](anthropic-formal-math-fog-radiance-stop/README.md)
 - +12 Anthropic1032 lines,total92/6480; calculated bright fog opacity cutoff loses up to81.7 codes, ordinary bound ≤1 with50.6% fewer steps than full; HOLD conditional.
+
+## 2027-01-01 — [grh-lib-affine-periodic-stripe-filter](grh-lib-affine-periodic-stripe-filter/README.md)
+- +8 proposed430/495,1929 lines; calculated stable periodic stripe filter max.000715, ordinary exact reference, HOLD specialist.
+
+## 2027-01-01 — [google-p2-bootstrap-tonemap-32](google-p2-bootstrap-tonemap-32/README.md)
+- +32 proposed4697/11003,30128 lines; calculated bootstrap tone correction worse than cheaper ordinary corrections and sampling; REJECT.
+
+## 2027-01-01 — [anthropic-formal-math-gaussian-pixel-box](anthropic-formal-math-gaussian-pixel-box/README.md)
+- +12 Anthropic1132 lines,total104/6480; calculated conditional Gaussian box quadrature below one display code in all4096, more than EWA cost, HOLD.
+
+## 2027-01-01 — [gln-spectral-diffraction-followup](gln-spectral-diffraction-followup/README.md)
+- No new source identities. 10,752 calculated spectral/angular pixel samples; refined ordinary LUT beats harmonic across all12 regimes (64px broad RMS1.030 vs6.118); REJECT runtime method.

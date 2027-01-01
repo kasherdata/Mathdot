@@ -1,0 +1,71 @@
+[
+  {
+    "width": 32,
+    "lightwidth": 0.3,
+    "reference128x128": true,
+    "prefix2048": {
+      "rms": 0.6591890414869409,
+      "max": 10.903135685262676,
+      "pixels_gt2": 22,
+      "pixels_gt10": 1
+    },
+    "harmonic5nm": {
+      "rms": 5.664095180884535,
+      "max": 24.788064311738417,
+      "pixels_gt2": 213,
+      "pixels_gt10": 104
+    },
+    "lut2048x16x16": {
+      "rms": 3.3238919488821272,
+      "max": 42.53293562062315,
+      "pixels_gt2": 41,
+      "pixels_gt10": 16
+    }
+  },
+  {
+    "width": 64,
+    "lightwidth": 0.3,
+    "reference128x128": true,
+    "prefix2048": {
+      "rms": 1.0295947252624398,
+      "max": 19.047325528916318,
+      "pixels_gt2": 63,
+      "pixels_gt10": 4
+    },
+    "harmonic5nm": {
+      "rms": 6.118373310811462,
+      "max": 25.23962415625945,
+      "pixels_gt2": 431,
+      "pixels_gt10": 222
+    },
+    "lut2048x16x16": {
+      "rms": 1.2693022435176062,
+      "max": 14.996479532771318,
+      "pixels_gt2": 58,
+      "pixels_gt10": 2
+    }
+  },
+  {
+    "width": 128,
+    "lightwidth": 0.3,
+    "reference128x128": true,
+    "prefix2048": {
+      "rms": 1.2599196145724867,
+      "max": 27.3267596155978,
+      "pixels_gt2": 140,
+      "pixels_gt10": 10
+    },
+    "harmonic5nm": {
+      "rms": 6.284766691605776,
+      "max": 27.884484805693134,
+      "pixels_gt2": 855,
+      "pixels_gt10": 448
+    },
+    "lut2048x16x16": {
+      "rms": 1.699221754320973,
+      "max": 22.855193383190937,
+      "pixels_gt2": 103,
+      "pixels_gt10": 13
+    }
+  }
+]
