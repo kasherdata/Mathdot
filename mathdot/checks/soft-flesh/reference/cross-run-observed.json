@@ -1,0 +1,671 @@
+{
+  "scope": "Unmatched observed timestamps; no actual origin tag or input identity. Exact or differing observations only.",
+  "archive_sha256": [
+    "79f48b95855d53ac0cd734e0afce6b4e7a80c11358472bcd5cb90011f913a243",
+    "f6b579aba4c5a029e74dde701ac29dde8b4cf2900d745f1c0d47f36082f1a2da"
+  ],
+  "zero": {
+    "standing": {
+      "first_cross_build": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "second_cross_build": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "candidate_cross_run": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "legacy_cross_run": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "candidate1_legacy2": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "legacy1_candidate2": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      }
+    },
+    "lean75": {
+      "first_cross_build": {
+        "exact": false,
+        "exact_observed_frames": 20,
+        "frames": 301,
+        "max_component_m": 0.015125751204323024,
+        "rms_m": 0.00035675053132927807,
+        "max_location": [
+          88,
+          496,
+          1
+        ],
+        "a_component": 0.015228108502924442,
+        "b_component": 0.00010235729860141873
+      },
+      "second_cross_build": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "candidate_cross_run": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "legacy_cross_run": {
+        "exact": false,
+        "exact_observed_frames": 20,
+        "frames": 301,
+        "max_component_m": 0.015125751204323024,
+        "rms_m": 0.00035675053132927807,
+        "max_location": [
+          88,
+          496,
+          1
+        ],
+        "a_component": 0.00010235729860141873,
+        "b_component": 0.015228108502924442
+      },
+      "candidate1_legacy2": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "legacy1_candidate2": {
+        "exact": false,
+        "exact_observed_frames": 20,
+        "frames": 301,
+        "max_component_m": 0.015125751204323024,
+        "rms_m": 0.00035675053132927807,
+        "max_location": [
+          88,
+          496,
+          1
+        ],
+        "a_component": 0.00010235729860141873,
+        "b_component": 0.015228108502924442
+      }
+    },
+    "inverted": {
+      "first_cross_build": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "second_cross_build": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "candidate_cross_run": {
+        "exact": false,
+        "exact_observed_frames": 20,
+        "frames": 301,
+        "max_component_m": 0.03531960195687134,
+        "rms_m": 0.0007666289194021956,
+        "max_location": [
+          86,
+          496,
+          1
+        ],
+        "a_component": 0.035557735711336136,
+        "b_component": 0.00023813375446479768
+      },
+      "legacy_cross_run": {
+        "exact": false,
+        "exact_observed_frames": 20,
+        "frames": 301,
+        "max_component_m": 0.03531960195687134,
+        "rms_m": 0.0007666289194021956,
+        "max_location": [
+          86,
+          496,
+          1
+        ],
+        "a_component": 0.035557735711336136,
+        "b_component": 0.00023813375446479768
+      },
+      "candidate1_legacy2": {
+        "exact": false,
+        "exact_observed_frames": 20,
+        "frames": 301,
+        "max_component_m": 0.03531960195687134,
+        "rms_m": 0.0007666289194021956,
+        "max_location": [
+          86,
+          496,
+          1
+        ],
+        "a_component": 0.035557735711336136,
+        "b_component": 0.00023813375446479768
+      },
+      "legacy1_candidate2": {
+        "exact": false,
+        "exact_observed_frames": 20,
+        "frames": 301,
+        "max_component_m": 0.03531960195687134,
+        "rms_m": 0.0007666289194021956,
+        "max_location": [
+          86,
+          496,
+          1
+        ],
+        "a_component": 0.035557735711336136,
+        "b_component": 0.00023813375446479768
+      }
+    },
+    "front_press": {
+      "first_cross_build": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "second_cross_build": {
+        "exact": false,
+        "exact_observed_frames": 25,
+        "frames": 301,
+        "max_component_m": 0.0021386179178080056,
+        "rms_m": 4.0096792295338125e-05,
+        "max_location": [
+          102,
+          496,
+          2
+        ],
+        "a_component": 2.0438335923245177e-05,
+        "b_component": 0.0021590562537312508
+      },
+      "candidate_cross_run": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "legacy_cross_run": {
+        "exact": false,
+        "exact_observed_frames": 25,
+        "frames": 301,
+        "max_component_m": 0.0021386179178080056,
+        "rms_m": 4.0096792295338125e-05,
+        "max_location": [
+          102,
+          496,
+          2
+        ],
+        "a_component": 2.0438335923245177e-05,
+        "b_component": 0.0021590562537312508
+      },
+      "candidate1_legacy2": {
+        "exact": false,
+        "exact_observed_frames": 25,
+        "frames": 301,
+        "max_component_m": 0.0021386179178080056,
+        "rms_m": 4.0096792295338125e-05,
+        "max_location": [
+          102,
+          496,
+          2
+        ],
+        "a_component": 2.0438335923245177e-05,
+        "b_component": 0.0021590562537312508
+      },
+      "legacy1_candidate2": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      }
+    },
+    "side_press": {
+      "first_cross_build": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "second_cross_build": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "candidate_cross_run": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "legacy_cross_run": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "candidate1_legacy2": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "legacy1_candidate2": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      }
+    },
+    "sudden_stop": {
+      "first_cross_build": {
+        "exact": false,
+        "exact_observed_frames": 20,
+        "frames": 301,
+        "max_component_m": 0.004666576964154956,
+        "rms_m": 1.9261578545992805e-05,
+        "max_location": [
+          63,
+          496,
+          2
+        ],
+        "a_component": 1.0596251740935259e-05,
+        "b_component": 0.004677173215895891
+      },
+      "second_cross_build": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "candidate_cross_run": {
+        "exact": false,
+        "exact_observed_frames": 20,
+        "frames": 301,
+        "max_component_m": 0.004666576964154956,
+        "rms_m": 1.9261578545992805e-05,
+        "max_location": [
+          63,
+          496,
+          2
+        ],
+        "a_component": 1.0596251740935259e-05,
+        "b_component": 0.004677173215895891
+      },
+      "legacy_cross_run": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      },
+      "candidate1_legacy2": {
+        "exact": false,
+        "exact_observed_frames": 20,
+        "frames": 301,
+        "max_component_m": 0.004666576964154956,
+        "rms_m": 1.9261578545992805e-05,
+        "max_location": [
+          63,
+          496,
+          2
+        ],
+        "a_component": 1.0596251740935259e-05,
+        "b_component": 0.004677173215895891
+      },
+      "legacy1_candidate2": {
+        "exact": true,
+        "exact_observed_frames": 301,
+        "frames": 301,
+        "max_component_m": 0.0,
+        "rms_m": 0.0,
+        "max_location": [
+          0,
+          0,
+          0
+        ],
+        "a_component": 0.0,
+        "b_component": 0.0
+      }
+    }
+  },
+  "optin": {
+    "standing": {
+      "exact": true,
+      "exact_observed_frames": 301,
+      "frames": 301,
+      "max_component_m": 0.0,
+      "rms_m": 0.0,
+      "max_location": [
+        0,
+        0,
+        0
+      ],
+      "a_component": 0.0,
+      "b_component": 0.0
+    },
+    "lean75": {
+      "exact": false,
+      "exact_observed_frames": 20,
+      "frames": 301,
+      "max_component_m": 0.015136441805225331,
+      "rms_m": 0.0003569844694182169,
+      "max_location": [
+        88,
+        496,
+        1
+      ],
+      "a_component": 0.00010242254211334512,
+      "b_component": 0.015238864347338676
+    },
+    "inverted": {
+      "exact": false,
+      "exact_observed_frames": 20,
+      "frames": 301,
+      "max_component_m": 0.03533839150622953,
+      "rms_m": 0.0007670493591047944,
+      "max_location": [
+        86,
+        496,
+        1
+      ],
+      "a_component": 0.03557663783431053,
+      "b_component": 0.00023824632808100432
+    },
+    "front_press": {
+      "exact": false,
+      "exact_observed_frames": 25,
+      "frames": 301,
+      "max_component_m": 0.005573009846557397,
+      "rms_m": 0.00010234952286264674,
+      "max_location": [
+        184,
+        446,
+        1
+      ],
+      "a_component": 5.5715667258482426e-05,
+      "b_component": 0.00562872551381588
+    },
+    "side_press": {
+      "exact": true,
+      "exact_observed_frames": 301,
+      "frames": 301,
+      "max_component_m": 0.0,
+      "rms_m": 0.0,
+      "max_location": [
+        0,
+        0,
+        0
+      ],
+      "a_component": 0.0,
+      "b_component": 0.0
+    },
+    "sudden_stop": {
+      "exact": true,
+      "exact_observed_frames": 301,
+      "frames": 301,
+      "max_component_m": 0.0,
+      "rms_m": 0.0,
+      "max_location": [
+        0,
+        0,
+        0
+      ],
+      "a_component": 0.0,
+      "b_component": 0.0
+    },
+    "facing-down-large": {
+      "exact": false,
+      "exact_observed_frames": 20,
+      "frames": 301,
+      "max_component_m": 0.021200195558776613,
+      "rms_m": 0.0003221346631492044,
+      "max_location": [
+        84,
+        649,
+        1
+      ],
+      "a_component": 0.00011688596714520827,
+      "b_component": 0.02131708152592182
+    },
+    "cylinders": {
+      "exact": false,
+      "exact_observed_frames": 41,
+      "frames": 301,
+      "max_component_m": 0.031515972688794136,
+      "rms_m": 0.0003670388420428968,
+      "max_location": [
+        133,
+        105,
+        2
+      ],
+      "a_component": -0.014204159379005432,
+      "b_component": 0.017311813309788704
+    }
+  },
+  "older_numeric": {
+    "candidate/stomp": {
+      "exact_json": false
+    },
+    "candidate/shake": {
+      "exact_json": true
+    },
+    "candidate/squeezed-forearm": {
+      "exact_json": false
+    },
+    "candidate/ball": {
+      "exact_json": true
+    },
+    "candidate/lean-fast-gesture": {
+      "exact_json": false
+    },
+    "legacy/stomp": {
+      "exact_json": false
+    },
+    "legacy/shake": {
+      "exact_json": false
+    },
+    "legacy/squeezed-forearm": {
+      "exact_json": false
+    },
+    "legacy/ball": {
+      "exact_json": true
+    },
+    "legacy/lean-fast-gesture": {
+      "exact_json": false
+    }
+  }
+}
