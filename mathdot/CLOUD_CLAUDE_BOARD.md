@@ -274,6 +274,8 @@ For FINAL-PICTURE: at sunset this sky is as dark as a real one, so it needs
 
 ### TOGETHER-TEST
 
+**1 January, in progress:** `review/claude-cloud-together-6` (1d2cc611, builds) = together-5 + shaded-sides, spell-bounce, fog-smoke-beams, see-through, layered-surfaces. Checks are running. Against `review/claude-release-2027-01` (e393d267) only `mathdot/SOURCES.md` and `modules/mathdot_fire/shaders/fire_shadow.gdshader` clash; in the shader, keep the side of together-6.
+
 ```text
 Task ID: TOGETHER-TEST
 Swarm / responsible agent: Cloud Claude, reflections lane
