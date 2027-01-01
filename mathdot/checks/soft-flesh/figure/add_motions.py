@@ -1,9 +1,10 @@
-"""python add_motions.py woman.glb    puts the movements into the file in place of older ones."""
+"""python add_motions.py woman.glb    puts the movements into the file in place of older ones.
+python add_motions.py woman_fitted.glb upper    those for the check of the upper body"""
 import sys
 import numpy as np
 from scipy.spatial.transform import Rotation as R
 from glb import Glb
-from motions import CLIPS, bake
+from motions import CLIPS, UPPER, bake
 
 g = Glb(sys.argv[1])
 old = [s["input"] for a in g.json.get("animations", []) for s in a["samplers"]]
@@ -12,7 +13,7 @@ if old:  # Movements are the last things in the file.
 	g.blob = g.blob[:g.json["bufferViews"][cut]["byteOffset"]]
 	g.json["bufferViews"] = g.json["bufferViews"][:cut]
 g.json["animations"] = []
-for clip in CLIPS:
+for clip in UPPER if "upper" in sys.argv[2:] else CLIPS:
 	t, turn, place = bake(clip, g.names, g.parents, g.heads, g.surfaces()["Skin"])
 	t, turn, place = t[::2], turn[::2], place[::2]
 	time = g.add(t, "SCALAR", True)

@@ -1,6 +1,7 @@
 """Builds woman.glb: a clothed adult with a humanoid skeleton, out of MakeHuman's CC0 data.
 
 python build_figure.py MPFB_FOLDER woman.glb      (github.com/makehumancommunity/mpfb2, only data under CC0 is read)
+python build_figure.py MPFB_FOLDER woman_fitted.glb fitted    a shirt that follows the body, for the check of the upper body
 """
 import gzip, json, struct, sys
 from pathlib import Path
@@ -9,6 +10,7 @@ from scipy.spatial import ConvexHull
 
 DATA = Path(sys.argv[1]) / "src/mpfb/data"
 OUT = sys.argv[2]
+FITTED = "fitted" in sys.argv[3:]
 # An adult of about 40: between MakeHuman's "young" (25) and "old" (90), a little heavier than average.
 AGE = {"young": 0.78, "old": 0.22}
 WEIGHT = {"averageweight": 0.4, "maxweight": 0.6}
@@ -98,6 +100,13 @@ weights = np.zeros((len(points), len(order)))
 for name, pairs in json.load(open(DATA / "rigs/standard/weights.game_engine.json"))["weights"].items():
 	for v, w in pairs:
 		weights[v, index[name]] += w
+
+if OUT.endswith(".npz"):
+	# Only numbers for the reference physics: the surface that the shirt hides, which no picture shows.
+	tri = [(f[0][0], f[i][0], f[i + 1][0]) for f in groups["body"] for i in range(1, len(f) - 1)]
+	at = points.copy()
+	np.savez_compressed(OUT, points=at, triangles=np.array(tri), weights=weights, names=[NAMES[n] for n in order])
+	sys.exit()
 
 # ---- Clothes, cut out of the body and pushed outward
 
@@ -195,7 +204,7 @@ def in_hair(v):
 inner = [f for f in body if all(in_shirt(c[0]) for c in f)]
 near = neighbors(inner)
 rim = {v for v in near if len(near[v]) != len([0 for f in body for c in f if c[0] == v])}
-for step in range(40):
+for step in range(16 if FITTED else 40):
 	moved = points.copy()
 	for v, others in near.items():
 		if v not in rim:
@@ -255,7 +264,8 @@ for name, inside, thickness, least, rounds in (("Shorts", in_shorts, 0.006, 0.00
 		for v in hem:
 			at[v] -= skin_normals[v] * ((at[v] - points[v]) @ skin_normals[v] + 0.001)
 	if name == "Shirt":
-		at = hang(at, sorted({c[0] for f in faces for c in f}))
+		loose = hang(at, sorted({c[0] for f in faces for c in f}))
+		at = at + (loose - at) * (0.45 if FITTED else 1.0)
 		near = neighbors(faces)
 		for step in range(24):
 			moved = at.copy()
@@ -312,6 +322,8 @@ for name, faces, at, hem in [p for p in parts if p[0] in ("Shorts", "Shirt")]:
 	border = set(hem)
 	for _ in range(2):
 		border |= {o for v in border for o in near[v]}
+	if FITTED and name == "Shirt":
+		border = set(hem)
 	hidden |= set(near) - border
 parts[0] = ("Skin", [f for f in body if not all(c[0] in hidden for c in f)], points, None)
 

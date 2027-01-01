@@ -125,7 +125,7 @@
 			Softness of the calves, compared with a usual body. It is multiplied with [member softness].
 		</member>
 		<member name="softness_chest" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
-			Softness of the chest, compared with a usual body. It is multiplied with [member softness].
+			Softness of the chest, compared with a usual body. It is multiplied with [member softness]. Where the chest stands out far over the ribs, it is softer than muscle by itself. Lower this to [code]0.3[/code] to [code]0.5[/code] for a muscular chest or one that is bound tightly.
 		</member>
 		<member name="softness_forearms" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
 			Softness of the forearms, compared with a usual body. It is multiplied with [member softness].

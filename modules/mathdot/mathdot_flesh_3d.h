@@ -65,7 +65,9 @@ public:
 		float rub = 0.0f;
 		float margin = 0.0f;
 		float bend = 1.0f;
-		float pad[3] = {};
+		float keep = 0.0f;
+		float keep_time = 1.0f;
+		float flat_press = 0.0f;
 	};
 	static_assert(sizeof(Push) == 112);
 
@@ -116,6 +118,7 @@ private:
 		BUFFER_BLOCKS,
 		BUFFER_COUNTS,
 		BUFFER_TURN, // Shared by all figures.
+		BUFFER_PRESSURES,
 		BUFFER_MAX };
 
 	// Shared by all figures.

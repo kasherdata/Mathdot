@@ -59,6 +59,10 @@ constexpr int MAX_STEPS = 128;
 constexpr float LONGEST_FRAME = 0.05f;
 constexpr float FIRM = 4e5f; // Newtons per meter and kilogram. Whatever bone holds like this moves by less than a tenth of a millimeter.
 constexpr float TOUCH_MARGIN = 0.04f; // Meters.
+// Flesh pressed for longer than TOUCH_KEEP_TIME resists like 50 instead of TOUCH_SQUEEZE. More, or sooner, and it swings by itself.
+constexpr float TOUCH_KEEP = 1.5f;
+constexpr float TOUCH_KEEP_TIME = 0.2f; // Seconds.
+constexpr float FLAT_PRESS = 4.0f; // Large cells sink into a flat surface with less, and hover before it with more.
 
 template <typename T>
 Vector<uint8_t> as_bytes(const T *p_data, uint32_t p_count) {
@@ -127,6 +131,7 @@ bool MathdotFleshSolver::_create_cage(int p_cage) {
 	cage.buffers[BUFFER_WALLS] = empty(points * 3 * vec4_size);
 	cage.buffers[BUFFER_LASTS] = empty(points * 2 * vec4_size);
 	cage.buffers[BUFFER_TURN] = turn;
+	cage.buffers[BUFFER_PRESSURES] = empty(cells * sizeof(float));
 	if (p_cage == CAGE_BODY) {
 		cage.buffers[BUFFER_BONES] = empty(setup.bone_count * 48);
 		cage.buffers[BUFFER_SHAPES] = empty(MAX_SHAPES * SHAPE_FLOATS * sizeof(float));
@@ -150,7 +155,7 @@ bool MathdotFleshSolver::_create_cage(int p_cage) {
 		return sum;
 	};
 	const uint32_t prepare = bits({ BUFFER_POINTS, BUFFER_BONES, BUFFER_SHAPES, BUFFER_MOTIONS, BUFFER_PULLS, BUFFER_WALLS, BUFFER_LASTS, BUFFER_TURN });
-	const uint32_t cell = bits({ BUFFER_CELL_POINTS, BUFFER_STIFFNESS, BUFFER_MOTIONS, BUFFER_FORCES });
+	const uint32_t cell = bits({ BUFFER_CELL_POINTS, BUFFER_STIFFNESS, BUFFER_MOTIONS, BUFFER_FORCES, BUFFER_PRESSURES });
 	const uint32_t point = bits({ BUFFER_POINT_CELLS, BUFFER_MOTIONS, BUFFER_FORCES, BUFFER_PULLS, BUFFER_WALLS });
 	const uint32_t show = bits({ BUFFER_MOTIONS, BUFFER_SHOWN, BUFFER_TURN });
 	const uint32_t uses[PIPE_MAX] = {
@@ -1117,6 +1122,7 @@ void MathdotFlesh3D::_before_draw() {
 	push.rest_gravity[1] = -9.81f * gravity;
 	push.frame_time = MAX(float(passed), 1e-4f);
 	push.margin = TOUCH_MARGIN;
+	push.flat_press = FLAT_PRESS;
 	push.drag = restart ? 20.0f : 0.0f;
 	pushes[1] = push;
 	last_steps[0] = _get_steps(0, frame, push);
@@ -1126,6 +1132,9 @@ void MathdotFlesh3D::_before_draw() {
 		pushes[1].cell_count = touch_body.moving_cells;
 		pushes[1].squeeze = TOUCH_SQUEEZE;
 		pushes[1].bend = TOUCH_BEND;
+		pushes[1].keep = TOUCH_KEEP;
+		pushes[1].keep_time = TOUCH_KEEP_TIME;
+		pushes[1].flat_press = 0.0f; // Small cells follow a flat surface by themselves.
 		pushes[1].cell_size = touch_body.cell_size * built_scale;
 		last_steps[1] = _get_steps(1, frame, pushes[1]);
 	}

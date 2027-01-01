@@ -38,6 +38,9 @@ namespace {
 const float STIFFNESS[MathdotFleshBody::PART_MAX] = { 5000, 2000, 4000, 2800, 1800, 3500, 2600, 2400, 1300, 2400, 2800, 2600 };
 constexpr float DENSITY = 1000.0f;
 constexpr float HOLD = 60.0f;
+constexpr float RIBS_WIDE = 0.82f; // Half the width and depth of the ribs, in halves of the trunk's width.
+constexpr float RIBS_DEEP = 0.56f;
+constexpr float CHEST_SOFTER = 0.24f; // 700 pascals. Then it moves about as far as measured on runners.
 
 const char *PART_NAMES[MathdotFleshBody::PART_MAX] = { "firm", "head", "neck", "shoulder", "chest", "ribs", "belly", "hips", "upper_arm", "forearm", "thigh", "calf" };
 
@@ -435,6 +438,29 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 		}
 	}
 
+	// How far a place lies outside of the ribs, which are ovals that follow the outline of the trunk.
+	const auto over_ribs = [&](const Vector3 &p_at) {
+		const Slice &slice = slices[CLAMP(int(Math::floor((p_at.y - corner.y) / cell_size)), 0, size.y - 1)];
+		const float half = (slice.right - slice.left) * 0.5f;
+		const float deep = RIBS_DEEP * half;
+		const float x = (p_at.x - (slice.right + slice.left) * 0.5f) / (RIBS_WIDE * half);
+		const float z = (p_at.z - slice.back - 0.015f * unit - deep) / deep;
+		const float far = Math::sqrt(x * x + z * z);
+		const float slope = Math::sqrt(Math::pow(x / (RIBS_WIDE * half), 2.0f) + Math::pow(z / deep, 2.0f)) / MAX(far, 1e-6f);
+		return (far - 1.0f) / MAX(slope, 1e-6f);
+	};
+
+	// Where the chest stands out far over the ribs, it is fat and glands, which are softer than muscle.
+	const auto get_softer = [&](uint32_t p_index) {
+		const Vector3 at = place(p_index);
+		const Slice &slice = slices[cell_of(p_index).y / 2];
+		if (main_bone(p_index).part != PART_CHEST || at.z < slice.back + 0.015f * unit + RIBS_DEEP * 0.5f * (slice.right - slice.left)) {
+			return 1.0f;
+		}
+		const float thick = MAX(over_ribs(at), 0.0f) + (distance[p_index] + 0.5f) * fine;
+		return Math::lerp(1.0f, CHEST_SOFTER, Math::smoothstep(0.025f * unit, 0.045f * unit, thick));
+	};
+
 	const auto is_core = [&](uint32_t p_index) {
 		const Vector3 at = place(p_index);
 		const float depth = (distance[p_index] + 0.5f) * fine;
@@ -483,9 +509,11 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 			float deep = 0.32f * half;
 			float z = slice.back + 0.045f * unit + deep;
 			if (ribs >= 0 && at.y > bones[ribs].rest.y + 0.05f * unit) {
-				wide = 0.82f * half;
-				deep = 0.56f * half;
-				z = slice.back + 0.015f * unit + deep;
+				// The skin in the middle is tied to the breastbone. Under clothes that span the hollow, nothing else would part the two sides.
+				if (bone.part == PART_CHEST && at.z > slice.back + 0.015f * unit + RIBS_DEEP * half && Math::abs(at.x - middle) < 0.013f * unit && depth > 0.02f * unit) {
+					return true;
+				}
+				return over_ribs(at) < 0.0f;
 			} else if (hips >= 0 && at.y > bones[hips].rest.y + 0.06f * unit) {
 				wide = 0.035f * unit;
 				deep = 0.03f * unit;
@@ -526,10 +554,11 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 		// The surface runs through the cells of the shell, so they are about half full.
 		const float full = (shell_of[i] >= 0 ? 0.5f : 1.0f) / 8.0f;
 		const Weights &weights = shell[nearest[i]].weights;
+		const float softer = get_softer(i);
 		float stiffness = 0.0f;
 		for (int b = 0; b < 4; b++) {
 			const Part part = bones[weights.bones[b]].part;
-			cells[which].stiffness[part] += STIFFNESS[part] * weights.weights[b] * full;
+			cells[which].stiffness[part] += STIFFNESS[part] * weights.weights[b] * full * (part == PART_CHEST ? softer : 1.0f);
 			stiffness += STIFFNESS[part] * weights.weights[b] * full;
 		}
 		extra[which].weights.add(weights, full);
@@ -710,7 +739,14 @@ void MathdotFleshBody::_make_limbs(const LocalVector<Skin> &p_skin) {
 					if (part == PART_FOREARM) {
 						hands.push_back(j);
 					}
+					const uint32_t before = limbs.size();
 					measure(i, bones[i].rest, bones[j].rest, 0.0f);
+					if (part == PART_UPPER_ARM && limbs.size() > before) {
+						// Skinning already folds the armpit. A rod up to the shoulder would crease it a second time.
+						Limb &limb = limbs[before];
+						limb.from = limb.from.lerp(limb.to, 0.4f);
+						limb.radius_from = Math::lerp(limb.radius_from, limb.radius_to, 0.4f);
+					}
 					break;
 				}
 			}

@@ -1,4 +1,4 @@
-"""The four movements of the test figure, as functions of time. Used by add_motions.py and by the comparison with real tissue physics."""
+"""The movements of the test figure, as functions of time. Used by add_motions.py and by the comparison with real tissue physics."""
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.spatial import cKDTree
@@ -126,8 +126,74 @@ def sit():
 	return 4.0, pose
 
 
-TABLE, STOOL = 0.93, 0.44  # Heights of their tops.
+def gait(length, steps, rise, lift, stride, swing, bow, bent):
+	"""In place, like on a treadmill: so many steps a second, the trunk going up and down by rise (meters, top to bottom)."""
+	on = curve([(0, 0), (0.25, 0), (0.9, 1), (length - 0.9, 1), (length - 0.3, 0), (length, 0)])
+	def pose(t):
+		k, o = on(t), 0 * on(t)
+		turns = np.pi * steps * t[:, None]  # Of a whole stride: two steps.
+		def foot(way):
+			# On the ground for the half of the stride in which the foot goes back.
+			return np.concatenate([o, k * lift * np.maximum(way * np.cos(turns), 0) ** 1.5, k * stride * way * np.sin(turns)], 1)
+		def arm(way):
+			back = -way * np.sin(turns) * k * swing
+			return np.array(HANG_U) + back * np.array([0, 0, 1]), np.array(HANG_F) + bent * k * np.array([-0.1, 1.0, 0.9]) + back * np.array([0, 0.5, 1])
+		# A walker is highest over the standing foot, a runner lowest.
+		height = k * rise * 0.5 * (-np.cos(2 * turns) if bent > 0.5 else np.cos(2 * turns)) - k * (0.012 + rise * 0.5)
+		return {"hips": np.concatenate([k * 0.012 * np.cos(turns), height, o], 1), "lean": np.concatenate([k * bow, k * -0.07 * np.sin(turns), o], 1),
+			"foot Left": foot(1), "foot Right": foot(-1), "arm Left": arm(1), "arm Right": arm(-1)}
+	return length, pose
+
+
+def walk():
+	"""Walks in place at a brisk pace."""
+	return gait(4.0, 1.9, 0.040, 0.07, 0.24, 0.42, 0.04, 0.1)
+
+
+def run():
+	"""Runs in place, at the step rate and rise of a jog of about 3 meters a second. For comparison with measured runners."""
+	return gait(4.0, 2.7, 0.085, 0.16, 0.25, 0.55, 0.1, 0.9)
+
+
+def bow():
+	"""Bends forward with hanging arms, waits, and straightens up."""
+	k = curve([(0, 0), (0.3, 0), (1.0, 1), (2.0, 1), (2.6, 0), (4, 0)])
+	def pose(t):
+		o, w = 0 * k(t), k(t)
+		return {"lean": np.concatenate([0.95 * w, o, o], 1), "hips": np.concatenate([o, -0.03 * w, -0.11 * w], 1)}
+	return 4.0, pose
+
+
+def fold():
+	"""Folds the arms across the chest, and lets them down again."""
+	k = curve([(0, 0), (0.3, 0), (1.1, 1), (2.9, 1), (3.6, 0), (4, 0)])
+	def pose(t):
+		o, w = 0 * k(t), k(t)
+		to = lambda *p: np.tile(p, (len(t), 1)).astype(float)
+		# The left forearm lies on the body, the right one in front of it.
+		return {"reach Left": (to(0.245, 1.03, 0.10), to(-0.065, 1.095, 0.205), w), "reach Right": (to(0.25, 1.02, 0.12), to(-0.05, 1.10, 0.275), w),
+			"lean": np.concatenate([-0.02 * w, o, o], 1)}
+	return 4.0, pose
+
+
+def rest():
+	"""Leans forward until the chest rests on a table, stays there, and gets up again."""
+	k = curve([(0, 0), (0.3, 0), (1.9, 1), (3.5, 1), (4.7, 0), (5, 0)])
+	def pose(t):
+		o, w = 0 * k(t), k(t)
+		# The hands come from above, and lie flat.
+		over = 0.16 * np.clip((1 - w) / 0.5, 0, 1) ** 0.8
+		arm = lambda: (np.concatenate([o + 0.36, DESK + 0.055 + over, o + 0.38], 1), np.concatenate([o + 0.19, DESK + 0.040 + over, o + 0.60], 1), np.clip(w * 2.2, 0, 1))
+		flat = (np.tile([-0.25, -0.10, 1.0], (len(t), 1)), np.clip(w * 2.2, 0, 1))
+		return {"bend": 1.0 * w, "lean": np.concatenate([0.62 * w, o, o], 1), "hips": np.concatenate([o, 0.006 * w, -0.14 * w], 1),
+			"reach Left": arm(), "reach Right": arm(), "hand Left": flat, "hand Right": (flat[0] * [-1, 1, 1], flat[1])}
+	return 5.0, pose
+
+
+TABLE, STOOL, DESK = 0.93, 0.44, 0.772  # Heights of their tops.
 CLIPS = {"shake": shake, "gesture": gesture, "stomp": stomp, "stop": stop, "lean": lean, "press": press, "sit": sit}
+UPPER = {"walk": walk, "run": run, "stomp": stomp, "stop": stop, "fold": fold, "bow": bow, "rest": rest}  # For the figure in the fitted shirt.
+ALL = CLIPS | UPPER
 
 
 class Grip:
@@ -245,7 +311,7 @@ class Grip:
 
 def bake(clip, names, parents, heads, skin=None):
 	"""skin is Glb.surfaces()["Skin"], needed when a hand takes hold of an arm. Turns and places of all bones, in the space of the figure: times, rotation matrices [frame, bone, 3, 3], positions [frame, bone, 3]."""
-	length, pose_at = CLIPS[clip]()
+	length, pose_at = ALL[clip]()
 	t = np.arange(round(length * FPS) + 1) / FPS
 	pose, n, i = pose_at(t), len(t), {b: k for k, b in enumerate(names)}
 	extra = {}
@@ -253,6 +319,8 @@ def bake(clip, names, parents, heads, skin=None):
 	lean = pose.get("lean", np.zeros((n, 3)))
 	for b, share in (("Hips", 0.15), ("Spine", 0.45), ("Chest", 0.75), ("UpperChest", 1.0), ("Neck", 0.7), ("Head", 0.45)):
 		turn[b] = R.from_euler("yxz", lean[:, [1, 0, 2]] * share)
+		if "bend" in pose:  # At the hips. The head stays up.
+			turn[b] = R.from_rotvec(pose["bend"] * {"Neck": 0.75, "Head": 0.45}.get(b, 1.0) * np.array([1.0, 0, 0])) * turn[b]
 	place = {"Root": pose.get("root", np.zeros((n, 3)))}
 	place["Hips"] = place["Root"] + heads[i["Hips"]] + pose.get("hips", np.zeros((n, 3)))
 	for s, sign in SIDES:

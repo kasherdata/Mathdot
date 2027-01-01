@@ -30,6 +30,10 @@ int main(int argc, char **argv) {
 	std::vector<int> fixed = read<int>(f, nodes), wi = read<int>(f, nodes * 4), tet = read<int>(f, tets * 4);
 	std::vector<float> ww = read<float>(f, nodes * 4), stiff = read<float>(f, tets), full = read<float>(f, tets);
 	std::vector<float> pose = read<float>(f, size_t(frames) * bones * 12); // rows of 3x4
+	// A smooth, flat surface that flesh can't pass, for each frame: its normal and distance, then an edge beyond which it ends (direction and distance).
+	std::vector<float> wall = head[6] ? read<float>(f, size_t(frames) * 8) : std::vector<float>();
+	// How far each point lies outside of the skin, whose edge runs through the cells.
+	std::vector<float> outside = head[7] ? read<float>(f, nodes) : std::vector<float>(nodes, 0.0f);
 	fclose(f);
 	FILE *out = fopen(argv[2], "wb");
 	const F dt = k[0] / per, squeeze = k[1], lag = k[2];
@@ -43,7 +47,7 @@ int main(int argc, char **argv) {
 		vol[t] = six / 6 * full[t];
 		for (int i = 0; i < 4; i++) { mass[e[i]] += vol[t] * k[3] / 4; room[e[i]] += vol[t] / 4; }
 	}
-	std::vector<V> dy(size_t(tets) * 3), flat = dy, axis(nodes * 2);
+	std::vector<V> dy(size_t(tets) * 3), flat = dy, axis(nodes * 2), skinned(nodes);
 	for (int t = 0; t < tets; t++) {
 		int *e = &tet[t * 4];
 		V p = rest[e[0]], d1 = rest[e[1]] - p, d2 = rest[e[2]] - p, d3 = rest[e[3]] - p;
@@ -63,6 +67,8 @@ int main(int argc, char **argv) {
 				now[i] = b0 * p0[i] + b1 * p1[i] + b2 * p2[i] + b3 * p3[i];
 				acc[i] = ((1 - t) * p0[i] + (3 * t - 2) * p1[i] + (1 - 3 * t) * p2[i] + t * p3[i]) / (h * h);
 			}
+			float w[8] = {};
+			for (int i = 0; i < 8 && !wall.empty(); i++) w[i] = wall[frame * 8 + i] * (1 - t) + wall[(frame + 1) * 8 + i] * t;
 #pragma omp parallel
 			{
 				_mm_setcsr(_mm_getcsr() | 0x8040); // No denormal numbers, they are slow.
@@ -82,6 +88,7 @@ int main(int argc, char **argv) {
 					axis[n * 2] = { m[0], m[4], m[8] };
 					axis[n * 2 + 1] = { m[1], m[5], m[9] };
 					a[n] = { c[0] * r.x + c[1] * r.y + c[2] * r.z + c[3], c[4] * r.x + c[5] * r.y + c[6] * r.z + c[7], c[8] * r.x + c[9] * r.y + c[10] * r.z + c[11] };
+					skinned[n] = { m[0] * r.x + m[1] * r.y + m[2] * r.z + m[3], m[4] * r.x + m[5] * r.y + m[6] * r.z + m[7], m[8] * r.x + m[9] * r.y + m[10] * r.z + m[11] };
 					// Gravity, less the gravity that the figure was modeled under, which turns with the body.
 					V down = { -9.81f * m[1], -9.81f * m[5], -9.81f * m[9] };
 					sag[n] = V{ 0, -9.81f, 0 } - down;
@@ -151,6 +158,20 @@ int main(int argc, char **argv) {
 					for (int i = 0; i < threads; i++) s = s + force[i][n];
 					v[n] = v[n] + (s * (1 / mass[n]) + sag[n] - a[n]) * dt;
 					u[n] = u[n] + v[n] * dt;
+					if (!wall.empty()) {
+						V x = axis[n * 2], y = axis[n * 2 + 1], to = { w[0], w[1], w[2] };
+						x = x * (1 / std::sqrt(dot(x, x)));
+						y = y - x * dot(x, y);
+						y = y * (1 / std::sqrt(dot(y, y)));
+						V z = cross(x, y), at = skinned[n] + x * u[n].x + y * u[n].y + z * u[n].z;
+						F depth = w[3] - dot(at, to) - outside[n];
+						if (depth > 0 && depth < 0.15f && dot(at, V{ w[4], w[5], w[6] }) > w[7]) {
+							V own = { dot(x, to), dot(y, to), dot(z, to) };
+							u[n] = u[n] + own * std::min(depth, 2 * dt); // At most 2 m/s, so that nothing is thrown.
+							F into = dot(v[n], own);
+							if (into < 0) v[n] = v[n] - own * into;
+						}
+					}
 				}
 			}
 		}

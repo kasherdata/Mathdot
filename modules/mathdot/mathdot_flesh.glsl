@@ -189,6 +189,13 @@ layout(set = 0, binding = 18, std430) buffer restrict Turn {
 turn_of_figures;
 #endif
 
+#ifdef MODE_CELLS
+layout(set = 0, binding = 19, std430) buffer restrict Pressures {
+	float data[]; // How far each cell has been out of its volume lately.
+}
+pressures;
+#endif
+
 layout(push_constant, std430) uniform Params {
 	uint point_count;
 	uint cell_count;
@@ -215,7 +222,9 @@ layout(push_constant, std430) uniform Params {
 	float margin; // Meters from a shape within which fine cells work.
 
 	float bend; // Resistance of a cell against bending, compared with exact elasticity.
-	float pad[3];
+	float keep; // How much harder a cell resists a lasting change of volume than a quick one.
+	float keep_time; // Seconds until it does.
+	float flat_press; // For flat surfaces, instead of PRESS.
 }
 params;
 
@@ -224,6 +233,8 @@ params;
 #define FLAG_JUMPED 2u // Moved to another place, which is not a movement.
 #define AWAKE_TIME 0.5 // Seconds, for a dent to come out.
 #define CLOSER 0.008 // The body's own limbs wake flesh if they are this much closer than at rest.
+#define FIRM 4e5 // Held by bone like this, flesh hardly moves. As in MathdotFlesh3D.
+#define WALL_MARGIN 1.75 // Flesh that lies on furniture bulges farther around than flesh under a finger.
 
 #define POINT_BLOCKS ((params.point_count + 63) / 64)
 
@@ -348,7 +359,25 @@ void main() {
 					bool between = first > 0.0 && first < 1.0 && first < min(leave.x, min(leave.y, leave.z));
 					vec3 beyond = max(e, 0.0);
 					float far = length(beyond);
-					if (between) {
+					int side_before = -1;
+					for (int side = 0; side < 6 && touched_before && p.hold < FIRM; side++) {
+						// It lay on this side, and still does, even if the box is a little thinner than the flesh that it presses. Hands may pass.
+						vec3 way = vec3(0.0);
+						way[side / 2] = (side & 1) != 0 ? 1.0 : -1.0;
+						vec3 across = e;
+						across[side / 2] = -1.0;
+						if (max(across.x, max(across.y, across.z)) < 0.0 && dot(way, home) > -shape.d[side / 2] - 0.01) {
+							vec3 out_there = (way.x * shape.a.xyz + way.y * shape.b.xyz + way.z * shape.c.xyz) * turn;
+							for (int k = 0; k < 3; k++) {
+								side_before = walls.data[n][k].w > -1e9 && dot(walls.data[n][k].xyz, out_there) > 0.8 ? side : side_before;
+							}
+						}
+					}
+					if (side_before >= 0) {
+						local = vec3(0.0);
+						local[side_before / 2] = (side_before & 1) != 0 ? 1.0 : -1.0;
+						gap = dot(local, q) - shape.d[side_before / 2];
+					} else if (between) {
 						int side = enter.x == first ? 0 : enter.y == first ? 1 : 2;
 						local = vec3(0.0);
 						local[side] = -sign(way_there[side]);
@@ -387,7 +416,7 @@ void main() {
 #ifdef PATCH
 			// Arms and legs of the body itself are too blunt to need fine cells. Hands and feet do.
 			bool blunt = kind == 0 && shape.d.w == 1.0;
-			if (!blunt && out_way.w < min(params.margin, before - CLOSER) && out_way.w > -0.12) {
+			if (!blunt && out_way.w < min(params.margin * (kind == 0 ? 1.0 : WALL_MARGIN), before - CLOSER) && out_way.w > -0.12) {
 				awake_time = AWAKE_TIME;
 			}
 #endif
@@ -396,7 +425,7 @@ void main() {
 				vec3 normal = out_way.xyz * turn;
 				float way = dot(normal, m.moved.xyz) - gap;
 				// The skin lies between points at its surface and deeper ones, which give way less. So those outside go a little too far.
-				way += way > 0.0 ? min(way * min(params.cell_size * PRESS, 0.7), 0.006) : 0.0;
+				way += way > 0.0 ? min(way * min(params.cell_size * (kind == 0 ? PRESS : params.flat_press), 0.7), 0.006) : 0.0;
 				if (kind == 0 && way > 0.04) {
 					// A limb that passes right through another one must not drag its flesh along.
 					way = max(0.12 - 2.0 * way, 0.0);
@@ -494,7 +523,11 @@ void main() {
 	// A cell that is torn far out of shape resists ever harder, more than the steps can follow. So its resistance stops growing.
 	squeeze *= min(1.0, 4.5 / max(dot(cofactor[0], cofactor[0]) + dot(cofactor[1], cofactor[1]) + dot(cofactor[2], cofactor[2]), 1e-6));
 #endif
-	mat3 stress = d + cofactor * (squeeze * (volume - 1.0) - 1.0 / max(volume, 0.2)) + w + transpose(w) + mat3(spread / 3.0);
+	// A lasting pressure would squeeze flesh together like a sponge. So the resistance grows while it lasts, without shorter steps.
+	float lasting = params.keep > 0.0 && (params.flags & FLAG_RESTART) == 0 ? pressures.data[c] : 0.0;
+	lasting += (params.keep * clamp(volume - 1.0, -0.5, 0.5) - lasting) * (params.step_time / (params.keep_time + params.step_time));
+	pressures.data[c] = lasting;
+	mat3 stress = d + cofactor * (squeeze * (volume - 1.0 + lasting) - 1.0 / max(volume, 0.2)) + w + transpose(w) + mat3(spread / 3.0);
 	float stiffness = cell_stiffness.data[c];
 	stress *= -stiffness * h * h * 0.25;
 	float bend_scale = -stiffness * h / 64.0 * params.bend;

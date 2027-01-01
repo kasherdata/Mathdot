@@ -2,6 +2,7 @@ extends Node3D
 ## A clothed figure that shakes an arm, gestures, stomps, stops, leans on a table, presses a forearm and sits down.
 ##
 ## clip=NAME      shake, gesture, stomp, stop, lean, press or sit
+## figure=woman_fitted  the same figure in a fitted shirt, seen from head to hips, with clip=walk, run, stomp, stop, fold, bow or rest (the chest on a table)
 ## show=both      both (stiff on the left, soft on the right), soft, stiff, or off (the node is there, but not active)
 ## third=softer   a third picture beside them: softer (softness 1.7, give soft=1 to the other) or fine (cells of half the size)
 ## cam=NAME       auto (default), body, arm, belly, legs, face, press2 (the hand from the other side)
@@ -32,6 +33,7 @@ var clip := "shake"
 
 const TABLE := 0.93
 const STOOL := 0.44
+const DESK := 0.772
 const VIEWS := {
 	"body": [Vector3(0.9, 1.15, 3.3), Vector3(0, 0.84, 0), 32.0],
 	"shake": [Vector3(0.75, 1.5, 1.6), Vector3(0.38, 1.23, 0.05), 19.0],
@@ -41,6 +43,9 @@ const VIEWS := {
 	"lean": [Vector3(1.05, 1.0, 1.05), Vector3(0.1, 0.98, 0.36), 32.0],
 	"press": [Vector3(0.62, 1.40, 0.80), Vector3(0.150, 1.068, 0.265), 9.6],
 	"press2": [Vector3(0.10, 1.22, 1.10), Vector3(0.165, 1.068, 0.26), 8.8],
+	"upper": [Vector3(0.95, 1.30, 1.95), Vector3(0, 1.17, 0.04), 25.0],
+	"bow": [Vector3(2.75, 1.22, 0.85), Vector3(0, 1.12, 0.20), 25.0],
+	"rest": [Vector3(2.1, 1.12, 0.62), Vector3(0, 0.98, 0.20), 23.0],
 	"sit": [Vector3(1.8, 0.75, 0.9), Vector3(0, 0.58, -0.12), 34.0],
 	"arm": [Vector3(0.6, 1.33, 1.7), Vector3(0.33, 1.26, 0.05), 11.5],
 	"face": [Vector3(0.25, 1.5, 0.75), Vector3(0, 1.47, 0.05), 28.0],
@@ -92,7 +97,7 @@ func add_box(at: Vector3, size: Vector3, color: Color, parent: Node3D) -> Collis
 func add_figure(at: Vector3, soft: bool, label := "") -> void:
 	var document := GLTFDocument.new()
 	var state := GLTFState.new()
-	document.append_from_file("res://woman.glb", state)
+	document.append_from_file("res://%s.glb" % value("figure", "woman"), state)
 	var root := document.generate_scene(state) as Node3D
 	root.position = at
 	root.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -127,6 +132,8 @@ func add_figure(at: Vector3, soft: bool, label := "") -> void:
 	var shape: CollisionShape3D
 	if clip == "lean":
 		shape = add_box(at + Vector3(0, TABLE - 0.02, 0.62), Vector3(0.95, 0.04, 0.62), Color(0.36, 0.23, 0.13), self)
+	elif clip == "rest":
+		shape = add_box(at + Vector3(0, DESK - 0.02, 0.47), Vector3(1.1, 0.04, 0.68), Color(0.36, 0.23, 0.13), self)
 	elif clip == "sit":
 		shape = add_box(at + Vector3(0, STOOL * 0.5, -0.36), Vector3(0.52, STOOL, 0.42), Color(0.36, 0.23, 0.13), self)
 	if soft:
@@ -142,6 +149,12 @@ func _ready() -> void:
 	for one in OS.get_cmdline_user_args():
 		var pair := one.split("=", true, 1)
 		args[pair[0]] = pair[1] if pair.size() > 1 else "1"
+	if value("figure", "woman") == "ball":
+		var ball := Node3D.new()
+		ball.set_script(load("res://ball.gd"))
+		add_child(ball)
+		set_process(false)
+		return
 	clip = value("clip", "shake")
 	var show := value("show", "both")
 	var wide := {"shake": 1.35, "gesture": 1.5, "stomp": 1.15, "stop": 1.3, "lean": 1.25, "press": 0.85, "sit": 1.2}
@@ -234,7 +247,7 @@ func _ready() -> void:
 
 func place_eyes() -> void:
 	var cam := value("cam", "auto")
-	var view: Array = VIEWS[clip if cam == "auto" else cam]
+	var view: Array = VIEWS[("upper" if value("figure", "woman") == "woman_fitted" and clip not in ["rest", "bow"] else clip) if cam == "auto" else cam]
 	for figure in figures:
 		if not figure.has("eye"):
 			continue

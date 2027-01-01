@@ -47,7 +47,7 @@ def skinning(g, clip):
 	return t, m
 
 
-def tissue(g, n, clip, work, per=30, force=False):
+def tissue(g, n, clip, work, per=30, force=False, wall=None):
 	name = Path(work) / ("tissue_%s.bin" % clip)
 	if force or not name.exists():
 		t, m = skinning(g, clip)
@@ -56,10 +56,13 @@ def tissue(g, n, clip, work, per=30, force=False):
 		m = np.concatenate([np.repeat(m[:1], still, 0), m, m[-1:]])
 		i, w = four(n["weights"])
 		with open(str(name) + ".in", "wb") as f:
-			np.array([len(n["at"]), len(n["tet"]), len(g.names), len(m), 2, per, 0, 0], "<i4").tofile(f)
-			np.array([1 / FPS, SQUEEZE, LAG, DENSITY], "<f4").tofile(f)
+			np.array([len(n["at"]), len(n["tet"]), len(g.names), len(m), 2, per * (1 if wall is None else 2), wall is not None, wall is not None], "<i4").tofile(f)
+			np.array([1 / FPS, SQUEEZE if wall is None else 50, LAG, DENSITY], "<f4").tofile(f)
 			for a, k in ((n["at"], "<f4"), (n["fixed"], "<i4"), (i, "<i4"), (n["tet"], "<i4"), (w, "<f4"), (n["stiff"], "<f4"), (n["full"], "<f4"), (m, "<f4")):
 				np.ascontiguousarray(a, k).tofile(f)
+			if wall is not None:
+				np.tile(np.array(wall, "<f4"), (len(m), 1)).tofile(f)
+				n["outside"].astype("<f4").tofile(f)
 		subprocess.run([Path(work) / "tissue", str(name) + ".in", name], check=True)
 	return np.fromfile(name, "<f4").reshape(-1, len(n["at"]), 3)[15:]
 

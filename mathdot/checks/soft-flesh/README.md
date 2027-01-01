@@ -18,6 +18,8 @@ That is all for a humanoid with the usual bone names (Godot, Unreal, Mixamo, Rig
 | More or less movement | `softness`: 1 is relaxed flesh, true to life. The default is 1.7, which is easier to see and still believable. 0.5 for tense or slim people. Single parts: `softness_belly`, `softness_thighs` and so on |
 | Let a table, a chair or a hand of someone else press in | Put its `CollisionShape3D` nodes into `colliders` |
 | Keep armor, long hair or a wide skirt stiff | List those meshes in `leave_out` |
+| Flesh that lies on a table or presses against glass, close to the camera | Both: the surface in `colliders` and `touch_cell_size = 0.0084` |
+| A flat, muscular or tightly bound chest | `softness_chest = 0.3` to `0.5`. See [the chest](#the-chest) |
 | Many characters, or small ones on the screen | `cell_size = 0.05`, `touch_itself = false` |
 | A close view of a hand that presses into skin | `touch_cell_size = 0.0084`: fine cells that work only where something touches, so that the skin dents and rises between the fingers. Without them, the flesh gives way but shows hardly any dent. `0.0126` is cheaper and rises less |
 | A cut to another pose | Call `reset()` |
@@ -29,7 +31,7 @@ Call `get_info()` to see the number of cells and steps.
 
 1. The meshes are filled with cubes once, at the start (about 0.3 s for this figure, on one processor core). The names of the bones tell where flesh is thick and where bone lies under the skin. Hands, feet, joints, skull and shins are held firmly.
 2. How the bones speed up and slow down, and gravity seen from the turned limb, pull at the corners of the cubes.
-3. The graphics card moves the corners in small steps, 12 per frame for the usual cage and 64 for fine cells of 8.4 mm (at 60 frames a second and `softness` 1.7; stiffer flesh needs more). Each cube resists bending weakly and a change of volume 8 times as much. Fine cells hold their volume more strongly (20 times), so that flesh that is pushed aside rises beside the hand.
+3. The graphics card moves the corners in small steps, 12 per frame for the usual cage and 64 for fine cells of 8.4 mm (at 60 frames a second and `softness` 1.7; stiffer flesh needs more). Each cube resists bending weakly and a change of volume 8 times as much. Fine cells hold their volume more strongly (20 times, and 50 times under a pressure that lasts for more than 0.2 seconds), so that flesh that is pushed aside rises beside the hand.
 4. Up to three planes per corner keep it out of rounded shapes for the body's own limbs, with rods for each palm and finger, and out of the listed colliders.
 5. The skinning shader adds the movement of the cage to each vertex before the bones turn it, and bends the normals along. So shadows, TAA, FSR and motion blur see it like any other skinning.
 
@@ -44,7 +46,7 @@ Call `get_info()` to see the number of cells and steps.
 | Shaking an arm | 0.90, a sixth too small | 0.80, two thirds too large | 27 and 31 mm |
 | Fast gesture | 0.90, a tenth too small | 0.78, a third too large | 12 and 16 mm |
 
-These numbers are for `softness = 1`. The bones in the forearm are 1.4 cm thick in the engine and still 2 cm in the reference. "Alike" is the correlation of all movements over all moments: 1 is the same in shape and timing.
+These numbers are for `softness = 1` and from before the chest got softer. The bones in the forearm are 1.4 cm thick in the engine and still 2 cm in the reference. "Alike" is the correlation of all movements over all moments: 1 is the same in shape and timing.
 
 ## Checked
 
@@ -88,13 +90,13 @@ Times from a Radeon RX 9060 XT at 1080p with Direct3D 12, 60 steps a second and 
 
 So the fine cage cost 30 times the usual one. An earlier version of this page said 12 times and 28 steps. That was from before the flesh got its final stiffness, and the film project added a fifth more steps (`steps_scale` 1.2). By cells and steps it is 22 times. The rest is probably that its data no longer fit into the memory close to the processor.
 
-With `touch_cell_size`, both cages work together. The usual one moves the whole body. The fine one goes along with it, and wakes in blocks of 64 cells within 4 cm of a hand, a foot or a listed collider. Other limbs are too blunt to need it: before this, the armpits kept thousands of cells awake all the time. Half a second after the last touch it goes back to sleep, and what is left of a dent fades. Cells of 8.4 mm at work, out of 120,506, on average and at most:
+With `touch_cell_size`, both cages work together. The usual one moves the whole body. The fine one goes along with it, and wakes in blocks of 64 cells within 4 cm of a hand or a foot, and 7 cm of a listed collider. Other limbs are too blunt to need it: before this, the armpits kept thousands of cells awake all the time. Half a second after the last touch it goes back to sleep, and what is left of a dent fades. Cells of 8.4 mm at work, out of 120,506, on average and at most:
 
 | Squeezed forearm | Leaning on a table | Sitting down | Stomp | Shaking an arm |
 | --- | --- | --- | --- | --- |
-| 1,900 and 2,500 | 2,900 and 5,200 | 13,300 and 22,500 | 3,200 and 5,400 | 250 and 830 |
+| 1,900 and 2,400 | 3,300 and 5,400 | 16,300 and 28,500 | 3,200 and 5,400 | 250 and 830 |
 
-Hands that hang beside the hips also wake cells. **This is not timed on a graphics card yet.** By cells and steps, the squeezed forearm should cost about twice as much as the usual cage, and sitting down 13 times as much. For a figure that sits down on a chair in full view, leave fine cells off.
+Hands that hang beside the hips also wake cells. **This is not timed on a graphics card yet.** By cells and steps, the squeezed forearm should cost about twice as much as the usual cage, and sitting down 15 times as much. For a figure that sits down on a chair in full view, leave fine cells off.
 
 Why six figures cost more than twice as much as three: the engine sorts all work by what depends on what, so it mixed the steps of all figures, and the card needed all their data at hand at once. Now each figure is finished before the next one starts, and the data that each small step reads are smaller. This explanation comes from reading the code. Only a new timing can confirm it.
 
@@ -118,7 +120,62 @@ Fine cells also resist bending 3 times as much as exact elasticity would. Withou
 
 Everything but touched places wobbles the same to the eye with fine cells. So a recorded version for cutscenes wasn't built. It would be small: 3 seconds of the whole cage fit into 16 shapes with 5 % left over, 100 to 180 KB zipped. `get_saved_moves()` already gives the data for it.
 
+## Flesh that spreads out against a surface
+
+The aim was the glass plate in a film of soft body physics: flesh gets flat and wide there and keeps its volume. `project/ball.gd` presses a plain half ball (radius 65 mm, 700 pascals, like fat) 25 mm deep against a plate. `reference/ball.py` does the same with separate finite elements (tetrahedra of 6 mm, a volume held 50 times as strongly as the shape).
+
+| | Radius that touches | Widens by | Volume kept | In the glass |
+| --- | --- | --- | --- | --- |
+| Reference | 58 mm | 5.5 mm | 98.6 % | 0.6 mm |
+| Fine cells before, 8.4 mm | the tip came out behind the glass | 6.5 mm | 95.8 % | through it |
+| **Fine cells now, 8.4 mm** | **54 mm** | **6.0 mm** | **98.7 %** | **0.4 mm** |
+| Usual cage before, 2.5 cm | hovered in front of the glass | 3.2 mm | 85.7 % | 0 |
+| Usual cage now | 50 mm | 2.7 mm | 90.0 % | 1.1 mm |
+
+What changed in the engine:
+
+1. **A lasting pressure meets a growing resistance.** Holding the volume more strongly needs shorter steps. But a cell can remember for how long it has been out of its volume, and add to its pressure slowly. That needs no shorter steps, only one more number per cell. So flesh at rest under a load keeps its volume as if it were held 50 times as strongly, at the cost of 20. The memory has to be slower (0.2 s) than the flesh swings. With 0.05 s or more strength, it swung by itself.
+2. **Flat surfaces push to their surface and no farther.** A finger pushes a little too far on purpose, to make up for the thickness of the cells. On a flat plate this left a gap.
+3. **Flesh stays on its side of a thin plate.** Before, it took the nearest way out, which could be behind the glass. Hands are left out of this, because animations move them through tables.
+
+This works from the side of the plate that the flesh came from. If the bones themselves go more than 1 cm past a plate, the flesh lets go.
+
+## The chest
+
+`figure=woman_fitted` is the same adult in an ordinary fitted T-shirt. Two things were wrong before:
+
+- **Left and right hung together as one cushion,** because a shirt spans the hollow between them. The skin in the middle is now tied to the breastbone, as it is in a body.
+- **The chest was as firm as muscle** (1.8 kPa). Where it stands out more than 2.5 to 4.5 cm over the ribs, it is fat and glands. It is now as soft there as measured movement asks for.
+
+Published measurements that set the softness: in runners with a large chest at 3.2 m/s, the front moves up and down by 57 mm without a bra and by about 22 mm with an everyday or sports bra ([PMC11967444](https://pmc.ncbi.nlm.nih.gov/articles/PMC11967444/)). Firmness fitted to MRI pictures is 0.2 to 0.3 kPa, and the literature ranges from 0.3 to 6 kPa ([arXiv 1811.10221](https://arxiv.org/abs/1811.10221)). In the reference, our own run moves the chest by 46 mm at 250 pascals, 32 at 400, 21 to 23 at 700 and 11 at 1,800. So `softness = 1` is a chest in an everyday bra, and the default of 1.7 lies between that and no bra. Our run is not the same run as in the measurements, so this is a guide and no proof.
+
+`reference/chest.py` follows the front of the chest, for `softness = 1` and 700 pascals in the reference:
+
+| Movement | Up and down, reference and engine | Alike | Size |
+| --- | --- | --- | --- |
+| Walk | 5 and 5 mm | 0.99 | 0.94 |
+| Run | 23 and 22 mm | 0.98 | 0.95 |
+| Stomp | 28 and 22 mm | 0.94 | 0.86 |
+| Sudden stop | 10 and 9 mm | 0.93 | 0.99 |
+| Bend forward and up | 5 and 5 mm | 0.73 | 0.96 |
+
+The engine is never more than one picture (17 ms) early or late. The volume stays within 1.5 %.
+
+With the chest on a table (`clip=rest`), where the bones would put it 27 mm deep:
+
+| | Lies on the table | In the table | Volume kept |
+| --- | --- | --- | --- |
+| Reference | 209 cm² | 3.4 mm | 90 % |
+| Engine, fine cells | 183 to 197 cm² | 1.1 to 1.3 mm | 96 % |
+
+"Lies on" means closer than 3 mm. The reference loses volume over the lowest ribs, where the animation presses thin flesh against bone. When the figure lies on its chest, 12,900 fine cells work on average and 16,800 at most, about as many as when it sits down.
+
+An upper arm that swings forward used to crease the armpit, because skinning folds it already and the rounded shape for the arm pressed a second time. That shape now starts lower. Arms folded in front press the chest in, but the reference knows no arms, so that one is checked by eye only.
+
 ## Limits, honestly
+
+- Left and right of the chest have no skin of their own between them. They press on each other through the filling, and don't slide.
+- The engine can't know what somebody wears below a shirt. Set `softness_chest` for it: about 0.6 for a sports bra together with `softness` 1.7, 0.3 under a stiff bodice. Put armor into `leave_out`.
 
 - Fine cells (`touch_cell_size`) and the changes that came with them are not timed on a real graphics card yet.
 - Building fine cells of 8.4 mm and the finer skin takes about 2 seconds more at the start, on one processor core. Do it before the view opens.
@@ -141,6 +198,9 @@ g++ -O3 -fno-math-errno -fopenmp reference/tissue.cpp -o WORK/tissue
 ./shot.sh ENGINE show=soft soft=1 touch=0 clip=stomp to=3 moves=WORK/stomp.mv && python reference/engine.py project/woman.glb WORK stomp WORK/stomp.mv
 ./shot.sh ENGINE show=soft clip=press to=3 moves=WORK/press.mv && python reference/gap.py project/woman.glb press WORK/press.mv 1.4
 ./shot.sh ENGINE show=soft clip=press fine=0.0084 awake=1     # how many fine cells work
+python figure/build_figure.py MPFB_FOLDER project/woman_fitted.glb fitted && python figure/add_motions.py project/woman_fitted.glb upper
+./shot.sh ENGINE figure=ball fine=0.0084 moves=WORK/ball.mv && python reference/ball.py WORK WORK/ball.mv     # needs gmsh
+./shot.sh ENGINE show=soft soft=1 figure=woman_fitted fine=0.0084 clip=rest to=5 moves=WORK/rest.mv && python reference/chest.py project/woman_fitted.glb - WORK rest WORK/rest.mv
 ```
 
 The figure is a clothed adult made from [MakeHuman's](https://github.com/makehumancommunity/mpfb2) data, which is under CC0. The movements are our own.

@@ -141,6 +141,82 @@ TEST_CASE("[MathdotFlesh] A limb is filled, and weighs what it should") {
 	}
 }
 
+TEST_CASE("[MathdotFlesh] A chest is softer where it stands out over the ribs, and tied to the breastbone") {
+	// An oval trunk as tall as a person, with and without two round bulges in front.
+	MathdotFleshBody bodies[2];
+	for (int which = 0; which < 2; which++) {
+		MathdotFleshBody &body = bodies[which];
+		const char *names[4] = { "Hips", "Spine", "Chest", "UpperChest" };
+		const float heights[4] = { 0.9f, 1.0f, 1.1f, 1.2f };
+		for (int i = 0; i < 4; i++) {
+			MathdotFleshBody::Bone bone;
+			bone.name = names[i];
+			bone.parent = i - 1;
+			bone.rest = Vector3(0, heights[i], 0);
+			body.bones.push_back(bone);
+		}
+		body.name_parts(Dictionary());
+		LocalVector<MathdotFleshBody::Skin> skin;
+		LocalVector<uint32_t> triangles;
+		for (int row = 0; row <= 85; row++) {
+			for (int i = 0; i < 72; i++) {
+				MathdotFleshBody::Skin one;
+				const float angle = Math::TAU * i / 72;
+				const float y = row * 0.02f;
+				one.at = Vector3(Math::cos(angle) * 0.15f, y, Math::sin(angle) * 0.09f);
+				if (which == 1 && one.at.z > 0.0f) {
+					const float away = Vector2(Math::abs(one.at.x) - 0.075f, y - 1.28f).length();
+					one.at.z += 0.07f * Math::smoothstep(0.08f, 0.02f, away);
+				}
+				one.bones[0] = y < 0.95f ? 0 : y < 1.05f ? 1
+						: y < 1.15f						 ? 2
+														 : 3;
+				one.weights[0] = 1.0f;
+				skin.push_back(one);
+				if (row < 85) {
+					const uint32_t a = row * 72 + i;
+					const uint32_t b = row * 72 + (i + 1) % 72;
+					for (const uint32_t v : { a, a + 72, b, b, a + 72, b + 72 }) {
+						triangles.push_back(v);
+					}
+				}
+			}
+		}
+		for (int end = 0; end < 2; end++) {
+			for (int i = 1; i < 71; i++) {
+				for (const uint32_t v : { 0, i, i + 1 }) {
+					triangles.push_back(end * 85 * 72 + v);
+				}
+			}
+		}
+		REQUIRE(body.build(skin, triangles, 0.02f).is_empty());
+	}
+	// The least stiffness in front of the ribs, for each full cell, and how firmly the breastbone holds the front.
+	float least[2] = { 1e10f, 1e10f };
+	float middle = 0.0f;
+	float aside = 0.0f;
+	for (int which = 0; which < 2; which++) {
+		const MathdotFleshBody &body = bodies[which];
+		for (const MathdotFleshBody::Cell &cell : body.cells) {
+			const float stiffness = cell.stiffness[MathdotFleshBody::PART_CHEST];
+			if (cell.full > 0.4f && stiffness > 0.0f && Math::abs(body.points[cell.points[0]].at.y - 1.27f) < 0.02f && body.points[cell.points[0]].at.z > 0.06f) {
+				least[which] = MIN(least[which], stiffness / cell.full);
+			}
+		}
+	}
+	for (const MathdotFleshBody::Point &point : bodies[1].points) {
+		if (Math::abs(point.at.y - 1.28f) < 0.03f && point.at.z > 0.05f) {
+			float &most = Math::abs(point.at.x) < 0.02f ? middle : aside;
+			if (Math::abs(point.at.x) < 0.02f || Math::abs(Math::abs(point.at.x) - 0.075f) < 0.02f) {
+				most = MAX(most, point.at.z > 0.1f || Math::abs(point.at.x) < 0.02f ? point.hold : 0.0f);
+			}
+		}
+	}
+	CHECK(least[1] < least[0] * 0.5f);
+	CHECK(middle > 0.0f);
+	CHECK(aside < middle * 0.1f);
+}
+
 TEST_CASE("[MathdotFlesh] The skin follows the cage without edges") {
 	String wrong;
 	const MathdotFleshBody body = make_limb(wrong);
