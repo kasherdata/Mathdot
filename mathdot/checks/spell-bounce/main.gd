@@ -4,6 +4,7 @@ extends SceneTree
 ## speed in m/s, stand = a place on the path in m where it rests, ball = 1 draws the fireball itself, cam = hall, side or door.
 ## lamp = strength of a lamp that stands still, fire = 0 leaves the fireball out, on = frames until it goes out.
 ## turn = degrees by which the whole hall is turned against SDFGI's grid, at = x,y,z of the fire, shiny = roughness of the floor.
+## thin = thickness in m of a wall without a door in place of the far one. Behind it, nothing may light up.
 ## more = number of further fireballs, spot = 1 for a spot light.
 ## out = folder, shots = frames to save ("20,24,28"), warm = frames before the light goes on, pan = degrees per frame of the camera.
 
@@ -39,6 +40,12 @@ func _go() -> void:
 	world_node.rotation_degrees.y = float(_args.get("turn", "0"))
 	root.add_child(world_node)
 	for b: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://boxes.json")):
+		if _args.has("thin") and b.center[0] > 10.0 and b.center[0] < 10.0 + 0.4 and b.size[0] < 0.4:
+			if b.center[1] < 2.3 and b.center[2] < 0.0: # One wall without a door, as thin as asked for.
+				b.size = [float(_args.thin), 4.5, 8.0]
+				b.center = [10.2, 2.25, 0.0]
+			else:
+				continue
 		var mesh := BoxMesh.new()
 		mesh.size = Vector3(b.size[0], b.size[1], b.size[2])
 		var mat := StandardMaterial3D.new()

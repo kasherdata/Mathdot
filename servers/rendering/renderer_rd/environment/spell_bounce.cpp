@@ -237,6 +237,9 @@ void SpellBounce::render(Ref<RenderSceneBuffersRD> p_render_buffers, const Local
 		rd->compute_list_bind_uniform_set(list, common, 0);
 		return mode_shader;
 	};
+	auto bind_voxels = [&](RID p_shader) {
+		rd->compute_list_bind_uniform_set(list, cache->get_cache(p_shader, 2, RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 0, p_volumes.sdf), RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 1, p_volumes.colors), RD::Uniform(RD::UNIFORM_TYPE_UNIFORM_BUFFER, 2, p_volumes.sdfgi_ubo)), 2);
+	};
 	auto push = [&](uint32_t p_light, uint32_t p_read, uint32_t p_write) {
 		PushConstant push_constant = {};
 		push_constant.light = p_light;
@@ -247,7 +250,7 @@ void SpellBounce::render(Ref<RenderSceneBuffersRD> p_render_buffers, const Local
 
 	{
 		RID mode_shader = begin(MODE_SEND, 0);
-		rd->compute_list_bind_uniform_set(list, cache->get_cache(mode_shader, 1, RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 0, p_volumes.sdf), RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 1, p_volumes.colors), RD::Uniform(RD::UNIFORM_TYPE_UNIFORM_BUFFER, 2, p_volumes.sdfgi_ubo)), 1);
+		bind_voxels(mode_shader);
 		for (uint32_t i = 0; i < light_count; i++) {
 			push(i, 0, 0);
 			rd->compute_list_dispatch_threads(list, ray_count, 1, 1);
@@ -256,7 +259,8 @@ void SpellBounce::render(Ref<RenderSceneBuffersRD> p_render_buffers, const Local
 	}
 	{
 		RID mode_shader = begin(MODE_SEE, 0);
-		rd->compute_list_bind_uniform_set(list, cache->get_cache(mode_shader, 1, RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 0, p_volumes.sdf), RD::Uniform(RD::UNIFORM_TYPE_UNIFORM_BUFFER, 2, p_volumes.sdfgi_ubo), image(3, data->views)), 1);
+		rd->compute_list_bind_uniform_set(list, cache->get_cache(mode_shader, 1, image(0, data->views)), 1);
+		bind_voxels(mode_shader);
 		push(0, 0, 0);
 		rd->compute_list_dispatch_threads(list, TILES_IN_ROW * TILE, Math::division_round_up(all_patches, TILES_IN_ROW) * TILE, 1);
 		rd->compute_list_add_barrier(list);
@@ -281,12 +285,14 @@ void SpellBounce::render(Ref<RenderSceneBuffersRD> p_render_buffers, const Local
 
 		RID mode_shader = begin(MODE_GATHER, v);
 		rd->compute_list_bind_uniform_set(list, cache->get_cache(mode_shader, 1, texture(0, data->views), texture(1, depth), texture(2, p_normal_roughness_slices[v]), image(3, light), image(4, change), image(5, shine)), 1);
+		bind_voxels(mode_shader);
 		push(0, 0, 0);
 		rd->compute_list_dispatch_threads(list, size.x, size.y, 1);
 		rd->compute_list_add_barrier(list);
 
 		mode_shader = begin(MODE_APPLY, v);
 		rd->compute_list_bind_uniform_set(list, cache->get_cache(mode_shader, 1, texture(0, data->views), texture(1, depth), texture(2, p_normal_roughness_slices[v]), image(3, p_ambient_slices[v]), image(4, p_reflection_slices[v]), texture(5, light), texture(6, change), texture(7, shine)), 1);
+		bind_voxels(mode_shader);
 		push(0, 0, 0);
 		const Size2i to_size = rd->texture_size(p_ambient_slices[v]);
 		rd->compute_list_dispatch_threads(list, to_size.x, to_size.y, 1);

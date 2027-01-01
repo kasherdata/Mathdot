@@ -137,11 +137,12 @@ layout(push_constant, std430) uniform Params {
 }
 params;
 
-#if defined(MODE_SEND) || defined(MODE_SEE)
+#if defined(MODE_SEND) || defined(MODE_SEE) || defined(MODE_GATHER) || defined(MODE_APPLY)
+#define USE_VOXELS
 
-layout(set = 1, binding = 0) uniform texture3D sdf_cascades[MAX_CASCADES];
+layout(set = 2, binding = 0) uniform texture3D sdf_cascades[MAX_CASCADES];
 #ifdef MODE_SEND
-layout(set = 1, binding = 1) uniform utexture3D color_cascades[MAX_CASCADES];
+layout(set = 2, binding = 1) uniform utexture3D color_cascades[MAX_CASCADES];
 #endif
 
 struct ProbeCascadeData {
@@ -153,7 +154,7 @@ struct ProbeCascadeData {
 	float exposure_normalization;
 };
 
-layout(set = 1, binding = 2, std140) uniform SDFGI {
+layout(set = 2, binding = 2, std140) uniform SDFGI {
 	vec3 grid_size;
 	uint max_cascades;
 
@@ -283,7 +284,7 @@ int trace_voxels(vec3 origin, vec3 dir, float leave, float max_distance, float s
 	return -1;
 }
 
-#endif // MODE_SEND || MODE_SEE
+#endif // USE_VOXELS
 
 // Two directions along a surface.
 void make_frame(vec3 n, out vec3 x, out vec3 y) {
@@ -321,19 +322,25 @@ void main() {
 
 	vec3 squeeze = vec3(1.0, sdfgi.y_mult, 1.0);
 	vec3 origin = light.position * squeeze;
-	// A spell that hits a wall ends inside the wall's voxels. Start in front of them.
+	// A spell that hits a wall ends inside the wall's voxels. Start in front of them. Walls are hollow here, so the nearest way out can
+	// lead into the wall. Go to the side with more room.
 	for (uint c = 0u; c < sdfgi.max_cascades; c++) {
 		vec3 p = (origin - sdfgi.cascades[c].position) * sdfgi.cascades[c].to_cell;
-		if (all(greaterThan(p, vec3(2.0))) && all(lessThan(p, sdfgi.grid_size - 2.0))) {
-			for (int i = 0; i < 3; i++) {
-				float d = read_sdf(c, p / sdfgi.grid_size) * 255.0 - 1.0;
-				vec3 slope = slope_at(c, p / sdfgi.grid_size);
-				if (d > 0.3 || dot(slope, slope) < 1e-10) {
-					break;
+		if (all(greaterThan(p, vec3(4.0))) && all(lessThan(p, sdfgi.grid_size - 4.0))) {
+			vec3 slope = slope_at(c, p / sdfgi.grid_size);
+			if (read_sdf(c, p / sdfgi.grid_size) * 255.0 - 1.0 < 0.3 && dot(slope, slope) > 1e-10) {
+				vec3 out_of_it = normalize(slope);
+				if (read_sdf(c, (p - out_of_it * 3.0) / sdfgi.grid_size) > read_sdf(c, (p + out_of_it * 3.0) / sdfgi.grid_size) + 0.5 / 255.0) {
+					out_of_it = -out_of_it;
 				}
-				p += normalize(slope) * (0.5 - d);
+				for (int i = 0; i < 6; i++) {
+					p += out_of_it * 0.5;
+					if (read_sdf(c, p / sdfgi.grid_size) * 255.0 - 1.0 > 0.3) {
+						break;
+					}
+				}
+				origin = p / sdfgi.cascades[c].to_cell + sdfgi.cascades[c].position;
 			}
-			origin = p / sdfgi.cascades[c].to_cell + sdfgi.cascades[c].position;
 			break;
 		}
 	}
@@ -410,7 +417,7 @@ void main() {
 
 #ifdef MODE_SEE
 
-layout(r16f, set = 1, binding = 3) uniform restrict writeonly image2D out_views;
+layout(r16f, set = 1, binding = 0) uniform restrict writeonly image2D out_views;
 
 void main() {
 	ivec2 pos = ivec2(gl_GlobalInvocationID.xy);
@@ -438,7 +445,7 @@ void main() {
 	float hit_distance;
 	vec3 uvw;
 	vec3 start = from.position + from.normal * from.cell * 1.5;
-	trace_voxels(start * squeeze, stretched / stretch, 1.0, 40.0, -0.5, hit_distance, uvw);
+	trace_voxels(start * squeeze, stretched / stretch, 1.0, 40.0, -0.35, hit_distance, uvw);
 	imageStore(out_views, pos, vec4(hit_distance / stretch));
 }
 
@@ -473,6 +480,14 @@ float hidden_share(float share, float closed) {
 	return 1.3 * here * gap / (here + gap + 1e-6);
 }
 
+// Patches are only as exact as the voxels. One that belongs to a flat wall can stand out a little and shine along that wall, and right
+// next to a spell that is very bright. So patch and place have to be half a cell in front of each other, and count fully from
+// one and a half on. `heights` are both distances from the other one's plane.
+float clearly_apart(vec2 heights, float cell) {
+	vec2 apart = clamp(heights / cell - 0.5, vec2(0.0), vec2(1.0));
+	return apart.x * apart.y;
+}
+
 // How much of the patch's light gets to this place? `to_place` starts at the patch, and should end LIFT cells in front of the surface there.
 float patch_sees(uint index, vec3 normal, float cell, vec3 to_place) {
 	vec3 start = to_place - normal * cell * 1.5;
@@ -489,9 +504,9 @@ float patch_sees(uint index, vec3 normal, float cell, vec3 to_place) {
 	vec2 w = at - 0.5 - base;
 	// The rays are far apart, and what they hit is as coarse as the voxels. So shadows begin softly.
 	float soft = cell + far * 0.18;
-	vec4 open = clamp((seen + cell * 3.5 + soft - far) / soft, 0.0, 1.0);
-	// On open floors and walls, all this still loses 6 % of the light, measured against a path tracer.
-	return 1.06 * mix(mix(open.w, open.z, w.x), mix(open.x, open.y, w.x), w.y);
+	vec4 open = clamp((seen + cell + soft - far) / soft, 0.0, 1.0);
+	// On open floors and walls, all this still loses a tenth of the light, measured against a path tracer.
+	return 1.1 * mix(mix(open.w, open.z, w.x), mix(open.x, open.y, w.x), w.y);
 }
 
 #endif
@@ -521,13 +536,16 @@ void main() {
 
 		vec3 d = to.position - from.position;
 		float d2 = max(dot(d, d), 1e-6);
-		vec3 dir = d * inversesqrt(d2);
-		float facing = max(dot(from.normal, dir), 0.0) * max(dot(to.normal, -dir), 0.0);
-		if (facing <= 0.0) {
+		float leaving = dot(from.normal, d);
+		float arriving = dot(to.normal, -d);
+		float apart = clearly_apart(vec2(leaving, arriving), from.cell);
+		if (apart <= 0.0) {
 			continue;
 		}
-		float part = facing * from.area / (PI * d2 + from.area);
-		part *= patch_sees(first + i, from.normal, from.cell, d + to.normal * (to.cell * LIFT + sqrt(d2) * LIFT_FAR));
+		float part = apart * leaving * arriving / d2 * from.area / (PI * d2 + from.area);
+		float lift = to.cell * LIFT + sqrt(d2) * LIFT_FAR;
+		part *= patch_sees(first + i, from.normal, from.cell, d + to.normal * lift);
+		part *= min(patch_sees(first + slot, to.normal, to.cell, from.normal * lift - d), 1.0);
 		sum += sent * part;
 		share += part;
 	}
@@ -571,6 +589,42 @@ ivec2 full_pixel(ivec2 pos) {
 	return min(pos * int(scene.scale) + ivec2(scene.scale >> 1), scene.screen_size - 1);
 }
 
+// How far a place can see, in NEAR_VIEW x NEAR_VIEW directions, up to NEAR_FAR meters. The patches look from afar, so next to a wall
+// they can't tell on which side of it a place is. The place itself can.
+const int NEAR_VIEW = 4;
+const float NEAR_FAR = 2.0;
+float near_view[NEAR_VIEW * NEAR_VIEW];
+
+void look_around(vec3 position, vec3 normal, float cell) {
+	vec3 x, y;
+	make_frame(normal, x, y);
+	vec3 squeeze = vec3(1.0, sdfgi.y_mult, 1.0);
+	vec3 start = (position + normal * cell * 1.5) * squeeze;
+	for (int i = 0; i < NEAR_VIEW * NEAR_VIEW; i++) {
+		vec2 f = (vec2(i % NEAR_VIEW, i / NEAR_VIEW) + 0.5) / float(NEAR_VIEW) * 2.0 - 1.0;
+		vec3 local = vec3((f.x + f.y) * 0.5, (f.x - f.y) * 0.5, 0.0);
+		local.z = 1.0 - abs(local.x) - abs(local.y);
+		vec3 stretched = normalize(x * local.x + y * local.y + normal * local.z) * squeeze;
+		float stretch = length(stretched);
+		float hit_distance;
+		vec3 uvw;
+		near_view[i] = trace_voxels(start, stretched / stretch, 1.0, NEAR_FAR * stretch, -0.35, hit_distance, uvw) < 0 ? 1e4 : hit_distance / stretch;
+	}
+}
+
+// Is the way from the place to a patch free, as far as `near_view` can tell? `local` is the direction, as in `make_frame()`.
+float near_open(vec3 local, float far, float cell) {
+	local.z = max(local.z, 0.0);
+	local /= abs(local.x) + abs(local.y) + local.z + 1e-6;
+	vec2 at = clamp((vec2(local.x + local.y, local.x - local.y) * 0.5 + 0.5) * float(NEAR_VIEW) - 0.5, vec2(0.0), vec2(float(NEAR_VIEW) - 1.0));
+	ivec2 a = min(ivec2(at), ivec2(NEAR_VIEW - 2));
+	vec2 w = at - vec2(a);
+	int i = a.y * NEAR_VIEW + a.x;
+	// The directions are far apart, so only what is at least four times as far as the obstacle counts as hidden.
+	vec4 open = clamp((vec4(near_view[i], near_view[i + 1], near_view[i + NEAR_VIEW], near_view[i + NEAR_VIEW + 1]) * 4.0 + cell * 2.0) / far * 2.0 - 1.0, 0.0, 1.0);
+	return mix(mix(open.x, open.y, w.x), mix(open.z, open.w, w.x), w.y);
+}
+
 // Adds up the light of the patches at a place, or of every `stride`-th one.
 // `light` is the light on a surface with this normal, `change` is how it changes with the normal, `shine` is what comes from around `mirrored`.
 void gather(vec3 position, vec3 normal, vec3 mirrored, float roughness, uint stride, uint offset, out vec3 light, out vec3 change, out vec3 shine) {
@@ -581,7 +635,11 @@ void gather(vec3 position, vec3 normal, vec3 mirrored, float roughness, uint str
 	float sharp = min(2.0 / max(alpha * alpha, 1e-4), 16.0); // There are too few patches for a clear mirror image.
 	float lobe = sharp / (2.0 * PI * (1.0 - exp(-2.0 * sharp)));
 
-	float lift = cell_at(position) * LIFT;
+	float cell_here = cell_at(position);
+	float lift = cell_here * LIFT;
+	vec3 x, y;
+	make_frame(normal, x, y);
+	look_around(position, normal, cell_here);
 
 	for (uint l = 0u; l < scene.light_count; l++) {
 		uint first = scene.lights[l].first_patch;
@@ -594,12 +652,15 @@ void gather(vec3 position, vec3 normal, vec3 mirrored, float roughness, uint str
 			vec3 from_normal = patches.data[i].normal;
 			float leaving = dot(from_normal, dir);
 			float arriving = dot(normal, -dir);
-			if (leaving <= 0.0 || arriving <= 0.0) {
+			float cell = patches.data[i].cell;
+			float apart = clearly_apart(vec2(leaving, arriving) * sqrt(d2), cell);
+			if (apart <= 0.0) {
 				continue;
 			}
 			float area = patches.data[i].area;
-			float part = leaving * area / (PI * d2 + area);
-			part *= patch_sees(i, from_normal, patches.data[i].cell, d + normal * (lift + sqrt(d2) * LIFT_FAR));
+			float part = apart * leaving * area / (PI * d2 + area);
+			part *= patch_sees(i, from_normal, cell, d + normal * (lift + sqrt(d2) * LIFT_FAR));
+			part *= near_open(-vec3(dot(dir, x), dot(dir, y), dot(dir, normal)), sqrt(d2), cell_here);
 			vec3 sent = patch_light.data[params.read_offset + i].rgb * part;
 			light += sent * arriving;
 			share += part * arriving;
