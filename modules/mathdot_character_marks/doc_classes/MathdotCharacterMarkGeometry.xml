@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotCharacterMarkGeometry" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Opt-in character mark mesh preparation and worker-safe posed geometry queries.
+	</brief_description>
+	<description>
+		Prepares a copy of a triangle [ArrayMesh], preserving surfaces, materials and LOD indices, with rest-space position and unique vertex ID in its free CUSTOM3 channel. Use editor or loading time for preparation. The other methods accept immutable CPU arrays, operate without scene or rendering access, and can run on a worker. Use the matching receiver and shader include supplied with the module for material binding, aging and request scheduling. Blend shapes are kept in the copy, but the search for the struck triangle ignores them.
+	</description>
+	<methods>
+		<method name="prepare" qualifiers="const">
+			<return type="Dictionary" />
+			<param index="0" name="mesh" type="ArrayMesh" />
+			<description>
+				Returns [code]ok[/code], [code]mesh[/code], [code]rest[/code], [code]bones[/code], [code]weights[/code] and [code]triangles[/code], with eight padded skin influences per vertex. On refusal returns [code]ok=false[/code] and [code]error[/code]. Does not modify the source mesh.
+			</description>
+		</method>
+		<method name="pose_vertices" qualifiers="const">
+			<return type="PackedVector3Array" />
+			<param index="0" name="rest" type="PackedVector3Array" />
+			<param index="1" name="bones" type="PackedInt32Array" />
+			<param index="2" name="weights" type="PackedFloat32Array" />
+			<param index="3" name="pose" type="Array" />
+			<param index="4" name="mesh_to_world" type="Transform3D" />
+			<description>
+				Skin the rest vertices using the captured per-bind transforms and mesh-to-world transform. Returns an empty array on invalid input.
+			</description>
+		</method>
+		<method name="splash" qualifiers="const">
+			<return type="Dictionary" />
+			<param index="0" name="rest" type="PackedVector3Array" />
+			<param index="1" name="posed" type="PackedVector3Array" />
+			<param index="2" name="triangles" type="PackedInt32Array" />
+			<param index="3" name="point" type="Vector3" />
+			<param index="4" name="direction" type="Vector3" />
+			<param index="5" name="radius" type="float" />
+			<description>
+				Selects the nearest front-facing posed triangle within the radius and returns its barycentric rest center and three rest-space ellipsoid metric rows, [code]down[/code] (the angle in which fluids run, 9 on level ground), or an explicit refusal. Direction points toward the surface.
+			</description>
+		</method>
+		<method name="soak" qualifiers="const">
+			<return type="PackedByteArray" />
+			<param index="0" name="posed" type="PackedVector3Array" />
+			<param index="1" name="height" type="float" />
+			<param index="2" name="previous" type="PackedByteArray" />
+			<param index="3" name="retained" type="float" />
+			<description>
+				Returns one uncompressed wetness byte per prepared vertex according to the captured world waterline, combined with the retained fraction of previous wetness. An empty result indicates refusal.
+			</description>
+		</method>
+	</methods>
+</class>
