@@ -25,7 +25,7 @@ def main():
   im=Image.open(p);im.thumbnail((1024,1024),Image.Resampling.LANCZOS)
   if 'opacity' in p.stem or 'normal' in p.stem:im.save(out/(p.stem+'.png'),optimize=True)
   else:im.convert('RGB').save(out/(p.stem+'.jpg'),quality=94,subsampling=0)
- subprocess.run(['blender','-b','-t','2','--python',str(ROOT/'convert_avatar.py')],check=True)
+ subprocess.run(['blender','-b','-t','2','--python-exit-code','1','--python',str(ROOT/'convert_avatar.py')],check=True)
  avatar=ASSETS/'avatar/rocketbox_f018.glb';assert avatar.is_file() and avatar.stat().st_size>1_000_000
  total=sum(p.stat().st_size for p in ASSETS.rglob('*') if p.is_file());assert total<150_000_000,(total,'asset budget')
  print('SHOWCASE_ASSET_BYTES',total,'avatar_sha256',hashlib.sha256(avatar.read_bytes()).hexdigest())

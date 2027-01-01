@@ -33,6 +33,15 @@ jobs:
           export CCACHE_DIR="$RUNNER_TEMP/dots-ccache"
           echo "CCACHE_DIR=$CCACHE_DIR" >> "$GITHUB_ENV"
           mkdir -p "$CCACHE_DIR" artifacts
+      - name: Materialize licensed showcase assets
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y blender python3-numpy
+          python3 -m pip install Pillow
+          blender --version | sed -n '1,5p' | tee artifacts/showcase-blender-version.log
+          blender -b --python-exit-code 1 --python-expr 'import numpy as np; print("BLENDER_NUMPY", np.__version__)' 2>&1 | tee artifacts/showcase-blender-dependency.log
+          python3 modules/mathdot_dots_showcase/demo/fetch_public_assets.py 2>&1 | tee artifacts/showcase-assets.log
+          cp modules/mathdot_dots_showcase/demo/rocketbox_source/source_manifest.json artifacts/showcase-avatar-source.json
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/dots-ccache
@@ -52,14 +61,6 @@ jobs:
           "$DOTS_ENGINE" --headless --version | tee artifacts/version.txt
           python3 mathdot/checks/dots-all/test_runner.py | tee artifacts/runner-regression.log
           python3 mathdot/checks/dots-all/run.py --engine "$DOTS_ENGINE" --output "$PWD/artifacts/combined" --timeout 600 --total-timeout 5400 2>&1 | tee artifacts/combined.log
-      - name: Materialize licensed showcase assets
-        run: |
-          set -euo pipefail
-          sudo apt-get install -y blender
-          python3 -m pip install Pillow
-          blender --version | head -5 | tee artifacts/showcase-blender-version.log
-          python3 modules/mathdot_dots_showcase/demo/fetch_public_assets.py 2>&1 | tee artifacts/showcase-assets.log
-          cp modules/mathdot_dots_showcase/demo/rocketbox_source/source_manifest.json artifacts/showcase-avatar-source.json
       - name: Native ordinary harbor showcase and pictures
         run: |
           set -euo pipefail
