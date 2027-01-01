@@ -1,0 +1,162 @@
+name: Dots neutral inactive Vulkan fixture
+on:
+  push:
+    branches:
+      - 'review/dots-build-soft-body'
+    paths:
+      - '.github/workflows/dots-soft-glsl-diagnostic.yml'
+permissions:
+  contents: read
+concurrency:
+  group: dots-soft-body-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  inactive-vulkan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CCACHE_MAXSIZE: 3G
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIVM_PERF: no_aos_sampling
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Install actual build and software Vulkan tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld ccache time pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools ffmpeg libshaderc1 libx11-dev libxcursor-dev libxinerama-dev libxi-dev libxrandr-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
+          python3 -m venv "$RUNNER_TEMP/dots-venv"
+          "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard numpy scipy Pillow
+          echo "$RUNNER_TEMP/dots-venv/bin" >> "$GITHUB_PATH"
+          echo "/usr/lib/ccache" >> "$GITHUB_PATH"
+          echo "CCACHE_DIR=$RUNNER_TEMP/dots-soft-ccache" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/dots-soft-ccache" artifacts
+      - name: Pin unchanged conforming candidate sources
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object modules/mathdot/mathdot_flesh_body.cpp)" = 663ccdf18d3273806b44b9ba01f68e37f7c0002a
+          test "$(git hash-object modules/mathdot/mathdot_flesh_body.h)" = 47f686b207cce488562e320ea61e00ac96b5d067
+          test "$(git hash-object modules/mathdot/mathdot_flesh_mass_test.h)" = 9cbb7197ec16fcbe59af7b1fcad5c301ef9cd6b5
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = c253004e7b2a0b4e3be40a4adafcaff652988cad
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = 93e9023135a83a389dea52e3d54df3d522f19f62
+          test "$(git hash-object modules/mathdot/mathdot_flesh.glsl)" = 879e8ab288454a26be23b49d187dd492bd3761bf
+          test ! -e modules/mathdot/tests/test_mathdot_flesh_mass_init.h
+          printf '#include "../mathdot_flesh_mass_test.h"\n' > modules/mathdot/tests/test_mathdot_flesh_mass_init.h
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/dots-soft-ccache
+          key: dots-soft-body-ubuntu24-${{ github.sha }}
+          restore-keys: dots-soft-body-ubuntu24-
+      - name: Build exact unchanged linked Mathdot
+        run: |
+          set -euo pipefail
+          scons platform=linuxbsd target=editor tests=yes scu_build=all debug_symbols=no linker=lld -j2 2>&1 | tee artifacts/build-candidate.log
+          ENGINE="$(find bin -maxdepth 1 -type f -executable -name 'godot.linuxbsd.editor*' -print -quit)"
+          test -x "$ENGINE"
+          echo "SOFT_ENGINE=$PWD/$ENGINE" >> "$GITHUB_ENV"
+          sha256sum "$ENGINE" > artifacts/candidate-binary.sha256
+          "$ENGINE" --headless --version | tee artifacts/candidate-version.txt
+      - name: Actual standalone generated-cube inactive Vulkan diagnostic
+        id: stage2b_glsl
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          REF=mathdot/checks/soft-flesh/reference/stage2b-glsl-inactive
+          ART="$PWD/artifacts/stage2b-glsl"
+          mkdir -p "$ART"
+          test ! -e "$ART/actual-result.json"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -x "$SOFT_ENGINE"
+          sha256sum -c artifacts/candidate-binary.sha256 | tee "$ART/candidate-binary-check.log"
+          sha256sum "$SOFT_ENGINE" > "$ART/executed-binary.sha256"
+          test "$(cut -d' ' -f1 "$ART/executed-binary.sha256")" = "$(cut -d' ' -f1 artifacts/candidate-binary.sha256)"
+          {
+            printf '%s  %s\n' c77e674ad750e9f3c333b9738f6ff825bcceeb54d5ebd16d22f6c908d0069616 "$REF/component_inactive.comp.glsl"
+            printf '%s  %s\n' ca2b13471254c5b415ced0cebd7dbc1ce72cab00762fa2e56cc52f8ea06bd9fe "$REF/fixtures.json"
+            printf '%s  %s\n' 743e90483e8b98e613e48eda1ecea3bcbb55272ed24cbd4e5eeb544abe392218 "$REF/runner/run_fixture.gd"
+            printf '%s  %s\n' e137b818e324b93b2f2c4d0d664d2d5f58310921d274bdd53afd73be45c2b70e "$REF/runner/project.godot"
+          } > "$ART/source-pins.sha256"
+          sha256sum -c "$ART/source-pins.sha256"
+          # Never let Godot cache/import writes touch the tracked checkout.
+          stage="$(mktemp -d "$RUNNER_TEMP/stage2b-glsl.XXXXXX")"
+          mkdir -p "$stage/runner" "$stage/cache" "$stage/config" "$stage/data"
+          cp "$REF/component_inactive.comp.glsl" "$REF/fixtures.json" "$stage/"
+          cp "$REF/runner/run_fixture.gd" "$REF/runner/project.godot" "$stage/runner/"
+          cmp "$REF/component_inactive.comp.glsl" "$stage/component_inactive.comp.glsl"
+          cmp "$REF/fixtures.json" "$stage/fixtures.json"
+          cmp "$REF/runner/run_fixture.gd" "$stage/runner/run_fixture.gd"
+          cmp "$REF/runner/project.godot" "$stage/runner/project.godot"
+  
+          candidates=()
+          for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
+            if [ -r "$f" ]; then candidates+=("$f"); fi
+          done
+          test "${#candidates[@]}" -ge 1
+          icd="${candidates[0]}"
+          python - "$icd" <<'PY'
+          import json, pathlib, sys
+          d=json.loads(pathlib.Path(sys.argv[1]).read_text())
+          assert 'libvulkan_lvp.so' in d['ICD']['library_path'], d
+          PY
+          cp "$icd" "$ART/software-icd.json"
+          export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
+          unset VK_ADD_DRIVER_FILES
+          export XDG_CACHE_HOME="$stage/cache" XDG_CONFIG_HOME="$stage/config" XDG_DATA_HOME="$stage/data"
+          timeout --signal=TERM --kill-after=10s 30s xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' vulkaninfo --summary > "$ART/vulkan-selected-summary.txt" 2>&1
+          # The actual runner supplies all 43 fixture records; NEVER --headless or --schema-only.
+          timeout --signal=TERM --kill-after=15s 300s xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp'           "$SOFT_ENGINE" --path "$stage/runner" --display-driver x11 --rendering-driver vulkan           --rendering-method forward_plus --audio-driver Dummy --script res://run_fixture.gd           -- --out="$ART/actual-result.json" 2>&1 | tee "$ART/actual-run.log"
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' "$ART/actual-run.log"
+          test -s "$ART/actual-result.json"
+          python - "$ART/actual-result.json" "$stage/fixtures.json" <<'PY'
+          import json, math, pathlib, re, struct, sys
+          r, manifest=(json.loads(pathlib.Path(p).read_text()) for p in sys.argv[1:])
+          assert r['mode']=='actual_vulkan' and r['passed'] is True and r['errors']==[], r
+          assert r['dispatches']==43 and r['verified_accept']==28 and r['verified_refuse']==15
+          assert r['schema_accept']==28 and r['schema_refuse']==15
+          assert r['driver']=='vulkan' and r['renderer']=='forward_plus' and r['display'].lower()=='x11'
+          assert re.search(r'\b(llvmpipe|lavapipe)\b',r['device_name'],re.I),r['device_name']
+          assert r['fixture_sha256']=='ca2b13471254c5b415ced0cebd7dbc1ce72cab00762fa2e56cc52f8ea06bd9fe'
+          assert r['shader_sha256']=='c77e674ad750e9f3c333b9738f6ff825bcceeb54d5ebd16d22f6c908d0069616'
+          assert r['godot_spirv_bytes']>0 and re.fullmatch(r'[0-9a-f]{64}',r['godot_spirv_sha256'])
+          cases=r['cases']
+          assert len(cases)==len(manifest['fixtures'])==43
+          for actual,expected in zip(cases,manifest['fixtures']):
+              assert actual['label']==expected['label'] and actual['generation']==expected['generation']
+              assert actual['dispatched'] is True and actual['passed'] is True
+              status=bytes.fromhex(actual['actual_status_hex'])
+              output=bytes.fromhex(actual['actual_output_hex'])
+              assert len(status)==16 and len(output)==384
+              code,node,stage,gen=struct.unpack('<4I',status)
+              assert list((code,node,stage,gen))==actual['actual_status']
+              assert code==expected['expected_status'] and gen==expected['generation']
+              if code:
+                  assert actual['output_byte_identical'] is True and output==bytes.fromhex(expected['initial_output_hex'])
+              else:
+                  assert node==0xffffffff and stage==4
+                  data=struct.unpack('<96f',output)
+                  assert all(math.isfinite(v) for v in data)
+                  # Secondary independent raw-byte comparison, not only runner summaries.
+                  for i,ref in enumerate(expected['cpu_expected']):
+                      x,v,reaction=data[12*i:12*i+4],data[12*i+4:12*i+8],data[12*i+8:12*i+12]
+                      assert x[3]==v[3]==reaction[0]==reaction[1]==reaction[3]==0
+                      assert max(abs(a-b) for a,b in zip(x[:3],ref['x']))<=2e-6
+                      assert max(abs(a-b) for a,b in zip(v[:3],ref['v']))<=2e-4
+                      assert abs(reaction[2]-ref['reaction_z'])<=5e-7
+                      if i in (0,2,4,6): assert x[2]==v[2]==0
+                      else: assert reaction[2]==0
+                  assert actual['max_upper_ordinary_position_error_m']<=2e-6
+                  assert actual['max_upper_ordinary_velocity_error_m_s']<=2e-4
+          print('ACTUAL_STAGE2B_GLSL_PASS dispatches=43 accepts=28 refusals=15')
+          PY
+          git diff --exit-code -- "$REF"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dots-neutral-inactive-vulkan
+          path: artifacts/
+          retention-days: 10
+          if-no-files-found: warn
