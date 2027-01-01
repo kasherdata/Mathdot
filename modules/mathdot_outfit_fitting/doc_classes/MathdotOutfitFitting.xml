@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotOutfitFitting" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Offline same-topology outfit fitting using explicit body correspondence.
+	</brief_description>
+	<description>
+		Fits a copy of an indexed garment to a same-topology target body in a shared rest-space coordinate frame. Flexible vertices use barycentric correspondence and a physical outward offset. Explicit rigid groups use a proper local-frame rotation, not body scaling. Skin weights are transferred to an explicitly mapped destination bind namespace. Returns an ordinary [ArrayMesh] without altering input resources. This bounded first stage does not repair collisions, hide body surfaces, create LODs, infer correspondences, or validate animated clearance; unsupported LODs and blend shapes refuse.
+	</description>
+	<methods>
+		<method name="fit" qualifiers="const">
+			<return type="Dictionary" />
+			<param index="0" name="source_body" type="ArrayMesh" />
+			<param index="1" name="target_body" type="ArrayMesh" />
+			<param index="2" name="garment" type="ArrayMesh" />
+			<param index="3" name="recipe" type="Dictionary" />
+			<description>
+				Returns [code]ok[/code], a fitted [code]mesh[/code], vertex and rigid-member counts, and maximum dropped influence mass on success; [code]reason[/code] without a mesh on refusal. See module README for the explicit correspondence recipe. Fitting is synchronous authoring work on the calling thread, not a runtime cloth solver.
+			</description>
+		</method>
+	</methods>
+</class>

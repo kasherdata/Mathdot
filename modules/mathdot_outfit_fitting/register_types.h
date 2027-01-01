@@ -1,0 +1,4 @@
+#pragma once
+#include "modules/register_module_types.h"
+void initialize_mathdot_outfit_fitting_module(ModuleInitializationLevel p_level);
+void uninitialize_mathdot_outfit_fitting_module(ModuleInitializationLevel p_level);
