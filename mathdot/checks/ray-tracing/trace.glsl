@@ -43,7 +43,7 @@ void main() {
 		return;
 	}
 	vec2 uv = (vec2(at) + 0.5) / vec2(size);
-	vec4 v = p.inv_projection * vec4(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, 1.0 - 2.0 * depth, 1.0);
+	vec4 v = p.inv_projection * vec4(uv * 2.0 - 1.0, depth, 1.0); // The camera's projection already has the flipped y and the reversed depth in it.
 	vec3 view = v.xyz / v.w;
 	vec3 n = normalize(mat3(p.camera) * normalize(nr.xyz * 2.0 - 1.0));
 	vec3 pos = (p.camera * vec4(view, 1.0)).xyz;
