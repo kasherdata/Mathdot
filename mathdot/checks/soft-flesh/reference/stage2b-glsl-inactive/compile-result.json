@@ -1,0 +1,80 @@
+{
+  "compile_status": 0,
+  "compiler": "installed libshaderc.so.1",
+  "dispatch_executed": false,
+  "log": "",
+  "negative_compile_log": "component_inactive.comp.glsl:3: error: '@' : unexpected token\ncomponent_inactive.comp.glsl:3: error: 'bad' : undeclared identifier\n",
+  "negative_compile_status": 2,
+  "reflection": {
+    "array_strides": [
+      16,
+      48,
+      80
+    ],
+    "descriptor_bindings": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "entry_model": 5,
+    "local_size": [
+      1,
+      1,
+      1
+    ],
+    "struct_offsets": {
+      "Fixture": [
+        0,
+        16,
+        32,
+        48,
+        64,
+        80,
+        96
+      ],
+      "Inputs": [
+        0
+      ],
+      "NodeInput": [
+        0,
+        16,
+        32,
+        48,
+        64
+      ],
+      "NodeOutput": [
+        0,
+        16,
+        32
+      ],
+      "Outputs": [
+        0
+      ],
+      "Status": [
+        0
+      ]
+    },
+    "version": "0x10000",
+    "words": 12255
+  },
+  "shader_sha256": "c77e674ad750e9f3c333b9738f6ff825bcceeb54d5ebd16d22f6c908d0069616",
+  "spirv_bytes": 49020,
+  "spirv_sha256": "b7a5db3422260d2a2b503e59d0c1c304b45748f7bf614d0f51480422dae6a392",
+  "vulkan": {
+    "device_count": null,
+    "vkCreateInstance": -9
+  }
+}
