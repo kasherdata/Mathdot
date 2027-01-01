@@ -357,3 +357,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - +8 proposed158/495,1804 lines; calculated gamma T=.3333 vs mean-density .1353, same moments binary T=.5092. Existing prior art and distribution uncertainty HOLD.
 ## 2027-01-01 — [GLn graph-cut remote light](gln-remote-light-cut/README.md)
 - +12 explicit1138 lines no canonical increment. Calculated cut bound .4/.004 for ρ=.95/.5; no pixel-specific guarantee, ordinary portal/visibility HOLD.
+
+## 2027-01-01 — [Google P2 phase and interpolation validity](google-p2-phase-interpolation-32/README.md)
+- +32 proposed3641/11003,31501 lines. Source residual≤ε despite trajectory error≥1; interpolation noise ε||Rα||Λ, ordinary exact integration/convex filter HOLD.
+## 2027-01-01 — [GRH Lib projective normalization](grh-lib-projective-normalization/README.md)
+- +8 proposed166/495,1876 lines. Calculated overflow j4 FP32/j5 FP64 for raw doubling, standard max normalization fixes; no novel native benefit.
+## 2027-01-01 — [GLn triple mask moment gap](gln-triple-mask-moments/README.md)
+- +12 explicit1081 lines no canonical increment. Calculated equal pairwise moments, triple product0 vs.25. Ordinary joint product mip/HOLD.
