@@ -15,4 +15,4 @@ Primary public API documentation:
 `python3 tests/test_export.py` executes fake public adapter tests; no Unreal modules required. Part 2–6 remain to be built. No runtime installed in this part.
 
 Part 2: [skeleton merge and weight projection](PART2.md).
-
+Part 3: [optional DNA bake and explicit face application](PART3.md).
