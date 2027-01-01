@@ -620,3 +620,15 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [anthropic-formal-math-taper-fir](anthropic-formal-math-taper-fir/README.md)
 - +12 Anthropic selected bodies 1119 lines, total44/6480; calculated 33-tap conventional LS reduces Gevrey pass/stop RMS 75%/64%; REJECT.
+
+## 2027-01-01 — [gln-paired-prototype-shadow-compression](gln-paired-prototype-shadow-compression/README.md)
+- +12 explicit modules,1273 lines; calculated ordinary equal-memory codebook consistently wins paired visibility, REJECT.
+
+## 2027-01-01 — [grh-lib-axial-director-seams](grh-lib-axial-director-seams/README.md)
+- +8 proposed398/495,1799 lines; calculated ordinary axial director seam error .054° but near perpendicular invalid; HOLD guarded authoring.
+
+## 2027-01-01 — [google-p2-nested-fourier-motif-32](google-p2-nested-fourier-motif-32/README.md)
+- +32 proposed4569/11003,26592 lines; calculated digit-mask product for nested motif but baked LUT wins runtime most cases; HOLD offline.
+
+## 2027-01-01 — [anthropic-formal-math-finite-sample-resonance](anthropic-formal-math-finite-sample-resonance/README.md)
+- +12 Anthropic source bodies902 lines, total56/6480; calculated collapsed finite supersampling retains severe resonance; REJECT.
