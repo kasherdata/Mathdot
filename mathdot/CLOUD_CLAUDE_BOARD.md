@@ -672,16 +672,33 @@ How to run, pictures and notes: mathdot/checks/fog-smoke-beams/ and
 ```text
 Task ID: SORTED-LAYERS
 Owner: Cloud Claude
-Status: started 2027-01-01
+Status: first version done 2027-01-01
 Base: review/claude-cloud-fog-smoke-beams (571af2e2)
-Branch: review/claude-cloud-see-through
+Branch: review/claude-cloud-see-through (ab0ee9fb)
 Goal: glass, smoke, hair cards and spells in the right order for each pixel,
   also where they cross; smoke and spells seen through glass that bends the
   view; motion vectors of their own, for edge smoothing and FSR. Off by default.
+Switch: rendering/mathdot/sorted_layers/enabled (restart). Also own_motion,
+  bent_layers, memory_limit_mb. New shader outputs LAYER_SPAN, LAYER_VELOCITY.
+Checked: error against an exact calculation (mean of 255, before to now): 2.79
+  to 0.44; panes with smoke 1.48 to 0.04; hair, spell and cloud 1.98 to 0.04;
+  glass that bends 4.72 to 1.15. In motion: hair a fifth to a third closer,
+  spells 2 to 13 %, flat smoke up to 6 %, gas and fire about the same.
+  Switched off: 6 pictures are the same to the pixel. No validation messages.
+Not known: time on a real card, Direct3D 12, a Windows build, FSR 4. A
+  processor takes a quarter to a third longer for close-up pictures.
+Limits: Forward+ only; effects at half size and order_independent are not used
+  with it; surfaces with a render priority, stencil, own depth or subtract are
+  drawn as before; no transparent viewports, probes, XR.
 Files: render_forward_clustered.*, scene_shader_forward_clustered.*,
-  scene_forward_clustered*.glsl, a new effect sorted_layers.*, two shaders and
-  one line of modules/mathdot_fire/, settings and docs
-Not touched: fog, smoke lighting, lamp shadows, bounced light
+  scene_forward_clustered.glsl, new effects/sorted_layers.*, sorted_layers*.glsl,
+  renderer_scene_render_rd.*, environment/gi.cpp, rendering_server.cpp,
+  shader_types.cpp, shader_text_editor.cpp, modules/mathdot_fire/, settings and
+  docs; mobile and GLES3 shaders only declare the new outputs
+Joining with SPELL-BOUNCE: both edit environment/gi.cpp, rendering_server.cpp
+  and ProjectSettings.xml
+How to run, pictures and notes: mathdot/checks/sorted-layers/ and
+  mathdot/research/sorted-layers/
 ```
 
 ### SPELL-BOUNCE
