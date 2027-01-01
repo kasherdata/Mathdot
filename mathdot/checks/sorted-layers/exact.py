@@ -1,4 +1,5 @@
-"""The right answer, worked out for each pixel without the engine: python exact.py OUT.bin [res=960x540] [bent=1]
+"""The right answer, worked out for each pixel without the engine: python exact.py OUT.bin [res=960x540] [bent=1] [only=smoke+panes]
+[move=40] the moment of that frame, as main.gd moves things. [ss=3] the mean of 3x3 places in each pixel.
 Every pixel finds all cards on its line of sight, sorts them by depth and lays them over each other, back to front."""
 import json, math, os, sys
 import numpy as np
@@ -7,6 +8,11 @@ L = json.load(open(here + "/project/layout.json"))
 a = dict(x.split("=", 1) for x in sys.argv[2:])
 W, H = map(int, a.get("res", "960x540").split("x")); SS = int(a.get("ss", 1))
 W *= SS; H *= SS
+if "move" in a:
+    now = int(a["move"]) / 60
+    for k in ("at", "look"): L["camera"][k][0] += now * 1.2
+    for i, c in enumerate([c for c in L["cards"] if c["group"] in ("smoke", "smoke2", "spell", "hairlight")]):
+        c["at"][0] += math.sin(now * 3) * .8; c["at"][1] += .25 * (math.sin(now * 2.3 + .2 * i) - math.sin(.2 * i))
 cam = np.array(L["camera"]["at"], float); f = np.array(L["camera"]["look"], float) - cam; f /= np.linalg.norm(f)
 r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f); k = math.tan(math.radians(L["camera"]["fov"]) / 2)
 def rays(px, py):

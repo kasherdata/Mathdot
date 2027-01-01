@@ -5593,6 +5593,22 @@ void RenderForwardClustered::_mesh_compile_pipelines_for_surface(const SurfacePi
 					_mesh_compile_pipeline_for_surface(p_surface.shader, p_surface.mesh_surface, true, p_surface.instanced, p_source, half_size_key, r_pipeline_pairs);
 				}
 
+				if (alpha && !multiview && sorted_layers && p_surface.shader->supports_sorted_layers()) {
+					// See-through surfaces that are sorted for each pixel.
+					SceneShaderForwardClustered::ShaderData::PipelineKey layer_key = pipeline_key;
+					layer_key.color_pass_flags |= SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_SORTED_LAYERS | SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_MOTION_VECTORS;
+					_mesh_compile_pipeline_for_surface(p_surface.shader, p_surface.mesh_surface, true, p_surface.instanced, p_source, layer_key, r_pipeline_pairs);
+
+					if (!lightmap && p_surface.shader->uses_screen_texture) {
+						// How far away the surfaces that bend the view are.
+						layer_key.version = SceneShaderForwardClustered::PIPELINE_VERSION_DEPTH_PASS;
+						layer_key.color_pass_flags = SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_SORTED_LAYERS;
+						layer_key.framebuffer_format_id = RendererRD::SortedLayers::get_bent_framebuffer_format();
+						layer_key.primitive_type = mesh_storage->mesh_surface_get_primitive(p_surface.mesh_surface_shadow);
+						_mesh_compile_pipeline_for_surface(p_surface.shader_shadow, p_surface.mesh_surface_shadow, true, p_surface.instanced, p_source, layer_key, r_pipeline_pairs);
+					}
+				}
+
 				// Generate all the possible variants used during the advanced color passes.
 				const uint32_t separate_specular_iterations = p_global.use_separate_specular ? 2 : 1;
 				const uint32_t motion_vectors_iterations = p_global.use_motion_vectors ? 2 : 1;

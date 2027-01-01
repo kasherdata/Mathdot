@@ -40,11 +40,13 @@ using namespace RendererRD;
 
 #define RB_SL_HEADS SNAME("heads")
 #define RB_SL_BENT SNAME("bent")
+#define RB_SL_PARTS SNAME("parts")
 #define RB_SL_SOLID_MOTION SNAME("solid_motion")
 
 // The same as in sorted_layers_inc.glsl.
 constexpr uint32_t LAYER_BYTES = 24;
 constexpr uint32_t HEADER_BYTES = 16;
+constexpr uint32_t BENT_USAGE = RD::TEXTURE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | RD::TEXTURE_USAGE_SAMPLING_BIT;
 
 bool SortedLayers::is_enabled() {
 	static const bool enabled = bool(GLOBAL_GET("rendering/mathdot/sorted_layers/enabled"));
@@ -80,6 +82,7 @@ SortedLayers::SortedLayers() {
 	modes.push_back("\n");
 	modes.push_back("\n#define MODE_MOTION\n");
 	modes.push_back("\n#define MODE_BEHIND\n");
+	modes.push_back("\n#define MODE_CHOOSE\n");
 	shader.initialize(modes);
 	version = shader.version_create();
 	for (int i = 0; i < MODE_MAX; i++) {
@@ -179,9 +182,16 @@ RID SortedLayers::get_layers(Ref<RenderSceneBuffersRD> p_render_buffers) const {
 
 RID SortedLayers::get_bent_framebuffer(Ref<RenderSceneBuffersRD> p_render_buffers) {
 	if (!p_render_buffers->has_texture(RB_SCOPE_SORTED_LAYERS, RB_SL_BENT)) {
-		p_render_buffers->create_texture(RB_SCOPE_SORTED_LAYERS, RB_SL_BENT, RD::DATA_FORMAT_D32_SFLOAT, RD::TEXTURE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | RD::TEXTURE_USAGE_SAMPLING_BIT, RD::TEXTURE_SAMPLES_1, p_render_buffers->get_internal_size());
+		p_render_buffers->create_texture(RB_SCOPE_SORTED_LAYERS, RB_SL_BENT, RD::DATA_FORMAT_D32_SFLOAT, BENT_USAGE, RD::TEXTURE_SAMPLES_1, p_render_buffers->get_internal_size());
 	}
 	return FramebufferCacheRD::get_singleton()->get_cache(p_render_buffers->get_texture(RB_SCOPE_SORTED_LAYERS, RB_SL_BENT));
+}
+
+RD::FramebufferFormatID SortedLayers::get_bent_framebuffer_format() {
+	RD::AttachmentFormat depth;
+	depth.format = RD::DATA_FORMAT_D32_SFLOAT;
+	depth.usage_flags = BENT_USAGE;
+	return RD::get_singleton()->framebuffer_format_create({ depth });
 }
 
 void SortedLayers::lay_behind(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_source, RID p_dest, const Rect2i &p_region, const Projection &p_projection) {
@@ -232,9 +242,14 @@ void SortedLayers::lay_over(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_co
 	RD::Uniform u_layers(RD::UNIFORM_TYPE_STORAGE_BUFFER, 1, get_layers(p_render_buffers));
 	RD::Uniform u_color(RD::UNIFORM_TYPE_IMAGE, 2, p_color);
 	RID uniform_set;
+	RID parts;
 	if (p_motion.is_valid()) {
-		RD::Uniform u_motion(RD::UNIFORM_TYPE_IMAGE, 3, p_motion);
-		uniform_set = uniform_set_cache->get_cache(shader_rid, 0, u_heads, u_layers, u_color, u_motion);
+		if (!p_render_buffers->has_texture(RB_SCOPE_SORTED_LAYERS, RB_SL_PARTS)) {
+			p_render_buffers->create_texture(RB_SCOPE_SORTED_LAYERS, RB_SL_PARTS, RD::DATA_FORMAT_R16G16B16A16_SFLOAT, RD::TEXTURE_USAGE_STORAGE_BIT | RD::TEXTURE_USAGE_SAMPLING_BIT, RD::TEXTURE_SAMPLES_1, size);
+		}
+		parts = p_render_buffers->get_texture(RB_SCOPE_SORTED_LAYERS, RB_SL_PARTS);
+		RD::Uniform u_parts(RD::UNIFORM_TYPE_IMAGE, 3, parts);
+		uniform_set = uniform_set_cache->get_cache(shader_rid, 0, u_heads, u_layers, u_color, u_parts);
 	} else {
 		uniform_set = uniform_set_cache->get_cache(shader_rid, 0, u_heads, u_layers, u_color);
 	}
@@ -244,6 +259,17 @@ void SortedLayers::lay_over(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_co
 	rd->compute_list_bind_uniform_set(compute_list, uniform_set, 0);
 	rd->compute_list_set_push_constant(compute_list, &push_constant, sizeof(PushConstant));
 	rd->compute_list_dispatch_threads(compute_list, size.x, size.y, 1);
+
+	if (p_motion.is_valid()) {
+		const RID nearest = MaterialStorage::get_singleton()->sampler_rd_get_default(RSE::CANVAS_ITEM_TEXTURE_FILTER_NEAREST, RSE::CANVAS_ITEM_TEXTURE_REPEAT_DISABLED);
+		RD::Uniform u_parts(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 0, Vector<RID>{ nearest, parts });
+		RD::Uniform u_motion(RD::UNIFORM_TYPE_IMAGE, 1, p_motion);
+		rd->compute_list_add_barrier(compute_list);
+		rd->compute_list_bind_compute_pipeline(compute_list, pipelines[MODE_CHOOSE].get_rid());
+		rd->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader.version_get_shader(version, MODE_CHOOSE), 0, u_parts, u_motion), 0);
+		rd->compute_list_set_push_constant(compute_list, &push_constant, sizeof(PushConstant));
+		rd->compute_list_dispatch_threads(compute_list, size.x, size.y, 1);
+	}
 	rd->compute_list_end();
 
 	Ref<Lists> lists = p_render_buffers->get_custom_data(RB_SCOPE_SORTED_LAYERS);

@@ -1299,10 +1299,16 @@ void keep_layer(SceneData scene_data) {
 	const vec4 nothing = vec4(0.0);
 #endif
 	cover = clamp(cover, vec3(0.0), vec3(1.0));
-	// With multisampling, a triangle may cover only a part of the pixel.
-	float part = sorted_layers.one_sample < 1.0 ? float(bitCount(gl_SampleMaskIn[0])) * sorted_layers.one_sample : 1.0;
-	color *= part;
-	cover *= part;
+	// With multisampling, a triangle may cover only a part of the pixel. Shared out like this, two
+	// triangles that meet in a pixel hide together just what one of them would hide alone.
+	if (sorted_layers.one_sample < 1.0) {
+		float part = min(float(bitCount(gl_SampleMaskIn[0])) * sorted_layers.one_sample, 1.0);
+		if (part < 1.0) {
+			vec3 partly = 1.0 - pow(1.0 - min(cover, vec3(0.98)), vec3(part));
+			color *= mix(vec3(part), partly / max(cover, vec3(1e-4)), greaterThan(cover, vec3(1e-4)));
+			cover = partly;
+		}
+	}
 	if (max(max(max(color.r, color.g), color.b), max(max(cover.r, cover.g), cover.b)) < 0.0015) {
 		frag_color = nothing;
 		return;

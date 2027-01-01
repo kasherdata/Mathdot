@@ -76,6 +76,7 @@ public:
 
 	// The nearest surface that bends the view, for each pixel.
 	RID get_bent_framebuffer(Ref<RenderSceneBuffersRD> p_render_buffers);
+	static RD::FramebufferFormatID get_bent_framebuffer_format();
 
 	// Writes p_source with all layers behind the surfaces in the bent framebuffer to p_dest.
 	void lay_behind(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_source, RID p_dest, const Rect2i &p_region, const Projection &p_projection);
@@ -101,6 +102,7 @@ private:
 		MODE_OVER,
 		MODE_OVER_WITH_MOTION,
 		MODE_BEHIND,
+		MODE_CHOOSE,
 		MODE_MAX,
 	};
 

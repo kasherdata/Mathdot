@@ -3508,6 +3508,21 @@
 		<member name="rendering/mathdot/soft_sun_shadow_blend" type="float" setter="" getter="" default="1.0">
 			[b]Mathdot:[/b] How much of a shadow map's length is used to blend into the next one, for a [DirectionalLight3D] with [member Light3D.light_angular_distance] above 0 and [member DirectionalLight3D.directional_shadow_blend_splits] on. At [code]1.0[/code], as in Godot, the blend covers the whole length, so nearly every pixel reads two shadow maps and near objects partly show the blurrier second one. At [code]0.1[/code] it covers the last tenth, like shadows without a light size: fewer reads and sharper shadows near the camera. This changes the picture slightly. Very low values can show a line where the maps meet. Only used by the Forward+ renderer. Read at startup; restart required.
 		</member>
+		<member name="rendering/mathdot/sorted_layers/bent_layers" type="int" setter="" getter="" default="3">
+			How many surfaces that bend the view (those whose shader reads the screen texture) are drawn one behind the other for each pixel, with everything see-through between them in the right place. Each costs one more copy of the picture. Surfaces that do not overlap in the picture count as one. If there are more, the farthest ones share one copy. Only effective if [member rendering/mathdot/sorted_layers/enabled] is [code]true[/code].
+		</member>
+		<member name="rendering/mathdot/sorted_layers/enabled" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], glass, smoke, hair, spells and everything else that is see-through is put in order for each pixel, instead of one whole object after another. This gives the right picture where such things cross or stand inside each other. Glass that bends the view shows the smoke and the spells behind it.
+			Works with the usual materials, particles and [MathdotFire3D] without any change. A shader for something with depth, such as a cloud, can tell where the cloud begins and ends with [code]LAYER_SPAN[/code], and how fast its contents move with [code]LAYER_VELOCITY[/code].
+			A single clear pane looks as before. [member rendering/transparency/order_independent] and effects at half size aren't used while this is on.
+			[b]Note:[/b] Only effective in the Forward+ rendering method, and not in viewports with a transparent background, in reflection probes or in XR. Materials with their own [member Material.render_priority], a stencil, a depth of their own or [constant BaseMaterial3D.BLEND_MODE_SUB] are drawn as before. [member VisualInstance3D.sorting_offset] has no effect on sorted surfaces.
+		</member>
+		<member name="rendering/mathdot/sorted_layers/memory_limit_mb" type="int" setter="" getter="" default="256">
+			The most graphics memory that the layers of one viewport may take. It starts with room for a few layers per pixel and grows when the picture needs more. When it is full, further surfaces are laid over the picture in the usual order, behind the sorted ones. Only effective if [member rendering/mathdot/sorted_layers/enabled] is [code]true[/code].
+		</member>
+		<member name="rendering/mathdot/sorted_layers/own_motion" type="bool" setter="" getter="" default="true">
+			If [code]true[/code], see-through things tell edge smoothing and FSR how they move, wherever they show more detail than what is behind them. This keeps hair and spells sharper in motion. If [code]false[/code], the motion of the solid surface behind them is used, as usual in Godot. Only effective if [member rendering/mathdot/sorted_layers/enabled] is [code]true[/code] and something in the picture needs motion vectors.
+		</member>
 		<member name="rendering/mathdot/speed/exact_cluster_range" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Looks only at the lights, decals and reflection probes that belong to a cluster's depth range. Without it, a few others are visited and rejected later. It fits views with more than 32 lights, decals or probes of one kind, and does nothing below that. On a Radeon RX 9060 XT at 1440p: 0.1 to 0.4 percent less in a scene made for it, within the noise. Only used by the Forward+ renderer. Read at startup; restart required.
 		</member>

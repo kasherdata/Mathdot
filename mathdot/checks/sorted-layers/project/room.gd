@@ -1,11 +1,12 @@
 extends Node3D
 ## A room with real materials: a fire behind blocks of glass, smoke that drifts through a stained pane,
-## a spell around a head of hair. Start it with room.sh.
+## a spell around a head of hair. Start it with SCENE=room shot.sh.
 ##   part=fire, smoke, hair, all       cam=eye, above
 ##   move=1   the camera slides and the spell flies      frames=90   when the picture is taken
 ##   aa=taa, clean (Mathdot's own), fsr2, off            clip=folder writes every second picture from frame 60 on
 ##   out=a.png   time=1 prints milliseconds of the graphics card
-##   still=1  the last frame again 24 times with other sample places, averaged: the right answer for edge smoothing
+##   truth=1  also writes the same moment without smoothing, three times as large and shrunk, as a_truth.png.
+##            From the same run, because the gas is never the same twice.
 
 var args: Dictionary[String, String] = {}
 var frame := 0
@@ -13,6 +14,8 @@ var total := 0.0
 var camera: Camera3D
 var spells: Array[Node3D] = []
 var hair: Node3D
+var large: SubViewport
+var large_camera: Camera3D
 
 
 func box(at: Vector3, size: Vector3, look: Material, turn := 0.0) -> MeshInstance3D:
@@ -237,6 +240,15 @@ func _ready() -> void:
 	match args.get("aa", "off"):
 		"taa", "clean": get_viewport().use_taa = true
 		"fsr2": get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+	if args.has("truth"):
+		large = SubViewport.new()
+		large.size = get_window().size * 3
+		large.world_3d = get_viewport().world_3d
+		large.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		add_child(large)
+		large_camera = Camera3D.new()
+		large_camera.fov = camera.fov
+		large.add_child(large_camera)
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), args.has("time"))
 	place(0)
 
@@ -275,7 +287,14 @@ func _process(_delta: float) -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("%s/%04d.png" % [args["clip"], frame])
 	if frame == last:
+		if large:
+			large_camera.global_transform = camera.global_transform
+			large.render_target_update_mode = SubViewport.UPDATE_ONCE
 		await RenderingServer.frame_post_draw
+		if large:
+			var picture := large.get_texture().get_image()
+			picture.convert(Image.FORMAT_RGB8)
+			picture.save_png(args["out"].get_basename() + "_truth.png")
 		if args.has("out"):
 			get_viewport().get_texture().get_image().save_png(args["out"])
 		if args.has("time"):

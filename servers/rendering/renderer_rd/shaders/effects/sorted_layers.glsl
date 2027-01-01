@@ -6,6 +6,7 @@
 
 // Lays the see-through layers of each pixel over the picture, sorted from back to front.
 // MODE_BEHIND takes only those behind a surface that bends the view, and writes the picture this surface reads.
+// MODE_CHOOSE then decides for each pixel whose motion the smoothing over time should follow.
 // See mathdot/research/sorted-layers/README.md.
 
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
@@ -18,6 +19,11 @@ layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 #define MAX_SPANS 4
 #define MAX_WALK 512
 
+#ifdef MODE_CHOOSE
+#define REACH 2
+layout(set = 0, binding = 0) uniform sampler2D parts;
+layout(rg16f, set = 0, binding = 1) uniform restrict writeonly image2D motion_image;
+#else
 layout(r32ui, set = 0, binding = 0) uniform restrict readonly uimage2D heads;
 
 layout(set = 0, binding = 1, std430) restrict readonly buffer Layers {
@@ -36,9 +42,11 @@ layout(rgba16f, set = 0, binding = 4) uniform restrict writeonly image2D dest_co
 #else
 layout(rgba16f, set = 0, binding = 2) uniform restrict image2D color_image;
 #ifdef MODE_MOTION
-layout(rg16f, set = 0, binding = 3) uniform restrict writeonly image2D motion_image;
+// xy: motion of the layers. z: light that comes from them. w: light that comes from the solid things behind.
+layout(rgba16f, set = 0, binding = 3) uniform restrict writeonly image2D parts_image;
 #endif
 #endif
+#endif // MODE_CHOOSE
 
 layout(push_constant, std430) uniform Params {
 	ivec2 from;
@@ -47,9 +55,10 @@ layout(push_constant, std430) uniform Params {
 }
 params;
 
+#ifndef MODE_CHOOSE
 struct Look {
 	vec3 color; // What is seen so far, from the back.
-	float ground; // How much of the brightness belongs to the solid things.
+	float ground; // How much of the light comes from the solid things.
 	float moving; // How much the layers change.
 	vec2 motion;
 };
@@ -107,10 +116,18 @@ void main() {
 	}
 	const float cut = cut_distance(pos);
 #else
+#ifdef MODE_MOTION
+	base = imageLoad(color_image, pos);
+	if (node == LAYER_NONE) {
+		imageStore(parts_image, pos, vec4(0.0, 0.0, 0.0, brightness(base.rgb)));
+		return;
+	}
+#else
 	if (node == LAYER_NONE) {
 		return;
 	}
 	base = imageLoad(color_image, pos);
+#endif
 	const float cut = 0.0;
 #endif
 	look.color = base.rgb;
@@ -233,9 +250,39 @@ void main() {
 #else
 	imageStore(color_image, pos, vec4(look.color, base.a));
 #ifdef MODE_MOTION
-	if (look.moving > look.ground) {
-		imageStore(motion_image, pos, vec4(look.motion / look.moving, 0.0, 0.0));
-	}
+	imageStore(parts_image, pos, vec4(look.motion / max(look.moving, 1e-6), max(brightness(look.color) - look.ground, 1e-6), look.ground));
 #endif
 #endif
 }
+
+#else // MODE_CHOOSE
+
+// A pixel has one motion, but it may show a wall through smoke that goes another way. What needs smoothing
+// is detail, so the motion of whatever shows more of it here wins: a wall behind thin smoke, hair before a wall.
+void main() {
+	ivec2 pos = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(pos, params.size))) {
+		return;
+	}
+	vec4 here = texelFetch(parts, pos, 0);
+	if (here.z <= 0.0) {
+		return;
+	}
+	vec2 sum = vec2(0.0);
+	vec2 squares = vec2(0.0);
+	float all = 0.0;
+	for (int y = -REACH; y <= REACH; y++) {
+		for (int x = -REACH; x <= REACH; x++) {
+			vec2 light = texelFetch(parts, clamp(pos + ivec2(x, y), ivec2(0), params.size - 1), 0).zw;
+			float weight = exp(-float(x * x + y * y) * (1.5 / float(REACH * REACH)));
+			sum += light * weight;
+			squares += light * light * weight;
+			all += weight;
+		}
+	}
+	vec2 detail = max(squares / all - (sum / all) * (sum / all), vec2(0.0));
+	if (detail.x > detail.y) {
+		imageStore(motion_image, pos, vec4(here.xy, 0.0, 0.0));
+	}
+}
+#endif
