@@ -1,0 +1,77 @@
+{
+  "first149_exact": true,
+  "first149_count": 149,
+  "frame150_snapshot_different_keys": [],
+  "frame150_gate_exact": true,
+  "frame150_full_audit_exact": true,
+  "bounded_frames": [
+    {
+      "frame": 150,
+      "reason": "strict_pass",
+      "iterations": 2
+    },
+    {
+      "frame": 162,
+      "reason": "strict_pass",
+      "iterations": 1
+    },
+    {
+      "frame": 166,
+      "reason": "strict_pass",
+      "iterations": 2
+    },
+    {
+      "frame": 240,
+      "reason": "invalid_contact_set",
+      "iterations": 0
+    }
+  ],
+  "original_newton_admissions": 83,
+  "worst_witness_R": -9.73707270046642e-06,
+  "contact_violation_totals": {
+    "violating_tets": 0,
+    "uncertain_tets": 0,
+    "possible_self_contacts": 0
+  },
+  "final_refusal": {
+    "t": 4.0,
+    "support_load": 0.07407407407407418,
+    "optimizer_success": true,
+    "optimizer_message": "Optimization terminated successfully",
+    "optimizer_iterations": 23,
+    "constraint_count": 94,
+    "catalog_count": 88,
+    "retry": true,
+    "refinement": 2,
+    "gate": {
+      "accept": false,
+      "reason": "kkt_unresolved",
+      "stationarity_inf": 1.4548406401415664e-06,
+      "min_multiplier": 0.0,
+      "complementarity": 0.0,
+      "lp_t": 1.4548406401415664e-06,
+      "near_contacts": 0,
+      "active_bounds": 0,
+      "min_physical_sample_gap_R": 0.00047601124889506963,
+      "min_buffered_sample_gap_R": 0.0004759112488950696,
+      "numerical_witness_gap_R": 0.0,
+      "sample_count": 163,
+      "violating_tets": 0,
+      "uncertain_tets": 0,
+      "witness_candidates": 22,
+      "possible_self_contacts": 0,
+      "volume_ratio": 1.000014001407626,
+      "min_J": 0.9992040521197109
+    },
+    "success": false,
+    "newton_report": {
+      "accept": false,
+      "reason": "invalid_active_set"
+    },
+    "bounded_report": {
+      "accept": false,
+      "iterations": [],
+      "reason": "invalid_contact_set"
+    }
+  }
+}
