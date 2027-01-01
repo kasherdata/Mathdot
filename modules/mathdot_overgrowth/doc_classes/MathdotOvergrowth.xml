@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotOvergrowth" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>Collision-checked offline surface-following plant generation.</brief_description>
+ <description>
+  Generates deterministic stem centerlines from a snapshot of clockwise triangles in a common local coordinate system. Editor-only caller recommended; this class does not start runtime processing. Settings: length, step, radius, upward, branching, age, light, seed, budget, roots. Result includes ok, error, stems, triangles, attached, hanging, main_length, total_length and truncated. A truncated result is an explicit partial plant, not a complete target-length guarantee.
+ </description>
+ <methods>
+  <method name="generate" qualifiers="const">
+   <return type="Dictionary" />
+   <param index="0" name="triangles" type="PackedVector3Array" />
+   <param index="1" name="start" type="Vector3" />
+   <param index="2" name="normal" type="Vector3" />
+   <param index="3" name="settings" type="Dictionary" />
+   <description>Returns collision-certified stem centerlines for offline mesh construction. Rejects invalid and oversized snapshots explicitly.</description>
+  </method>
+ </methods>
+</class>
