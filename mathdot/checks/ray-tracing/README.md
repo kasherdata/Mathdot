@@ -1,6 +1,6 @@
 # Hardware ray tracing on Direct3D 12
 
-First step: ray queries (DXR tier 1.1) in the Direct3D 12 driver, and one small scene with a mirror floor to learn what they cost. **State: the driver code is in place but has not run yet.** The normal build leaves it off and then `has_feature(SUPPORTS_RAY_QUERY)` is false, as before. Ray tracing pipelines (`raytracing_list_*`) stay unsupported on Direct3D 12.
+First step: ray queries (DXR tier 1.1) in the Direct3D 12 driver, and one small scene with a mirror floor to learn what they cost. **State: the Direct3D 12 code is in place but has not been compiled or run yet.** The scene itself works on Vulkan with `flat=1`: on a Radeon RX 9060 XT at 640x360, 100 objects with 96,300 triangles took 0.025 ms for the rays and 0.041 ms for the scene list. That is a first sign of life, not a measure of a game's cost, and the mirror has not been compared with `truth=1` yet. The normal build leaves it off and then `has_feature(SUPPORTS_RAY_QUERY)` is false, as before. Ray tracing pipelines (`raytracing_list_*`) stay unsupported on Direct3D 12.
 
 ## Building it
 
