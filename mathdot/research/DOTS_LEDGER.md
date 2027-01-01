@@ -263,3 +263,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - Symbolic 15 vs40 copies at M=n=8 not machine operations; epsilon inverse scaling 10^14 illustrative; ordinary convolution baselines stronger. HOLD source-only.
 ## 2027-01-01 — [GRH Lib idempotency and deformation area](grh-lib-idempotency-area/README.md)
 - +6 dedicated proposed64/495,1169 selected returned lines. Exact convolution idempotency requires binary spectrum; ordinary cofactor/SVD area bound. Calculated examples only, REJECT general new filter, HOLD diagnostic.
+
+## 2027-01-01 — [Google P2 next sixteen optics/geometry source screens](google-p2-optics-dynamics-next/README.md)
+- +16 proposed3273/11003,16698 returned lines, ordinary moments/capillary/analytic methods remain stronger. HOLD source-only.
+## 2027-01-01 — [GRH Lib circular aperture measure](grh-lib-aperture-measure/README.md)
+- +6 proposed70/495 dedicated,1030 selected lines. Calculated inverse CDF eliminates only constant-integrand radial weighting variance, standard importance sampling already equivalent. REJECT new native method.
+## 2027-01-01 — [ERH cited BCH and spring splitting](erh-bch-spring-splitting/README.md)
+- Calculated noncommuting spring/damping h² correction. Ordinary symmetric split or exact damped exponential stronger, HOLD source-only.
+## 2027-01-01 — [Actual harbor texture filtering baseline](harbor-real-texture-mips/README.md)
+- Nine hash-verified public inputs; CPU mip4 rock mean light bias −5.699%, existing linear-light albedo option corrects. Extra diffuse moment loses grazing, HOLD. Actual visible matched A/B required; no native/GPU claim.
