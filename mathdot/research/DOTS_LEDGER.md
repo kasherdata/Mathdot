@@ -136,5 +136,30 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [Finite affine groove slope-band mass](finite-affine-groove-slope-bands/README.md)
 
-- **Idea, test, numbers and result:** 2400 calculated cases exact mass RMS6.745e−15 vs midpoint32² .008142/full cycle .130451,1.5 intervals mean; FP32 stress max error1 without gate, ≥.001 admits3829/6000 with observed max .000901. HOLD authored slope proxy, compare full-lighting native.
+- **Idea, test, numbers and result:** 2400 calculated cases exact mass RMS6.745e−15 vs midpoint32² .008142/full cycle .130451,1.5 intervals mean; FP32 stress max error1 without gate, ≥.001 admits3829/6000 with observed max .000901. HOLD authored box slope proxy; actual Gaussian cos-phase smooth extension loses ordinary GL2/4, STOP that extension.
 - **Scope:** Selected source screen/calculated CPU fixture, no proof verification or native visual/time claim.
+
+## 2027-01-01 — [GLn layer-order compositing](gln-layer-order-compositing/README.md)
+
+- **Idea, test, numbers and result:** 543 selected source lines; grouped alpha layer color error .255898 at denser case vs ordinary exact; reject.
+- **Scope:** Selected public-source screen/calculated experiment, no native/GPU/proof verification.
+
+## 2027-01-01 — [Google P2 eight additional source identities](google-p2-eight-more-sources/README.md)
+
+- **Idea, test, numbers and result:** Proposed3169 dedup P2 works; 8001 Gaussian CDF samples ordinary max7.45e−8 vs candidate .009486 or worse; reject.
+- **Scope:** Selected public-source screen/calculated experiment, no native/GPU/proof verification.
+
+## 2027-01-01 — [Additional AlphaProof solver screen](alphaproof-physics-ordinary-baselines/README.md)
+
+- **Idea, test, numbers and result:** Five selected source paths no practical solver; ordinary sparse Newton/PCG/PGS and validated warmstart strongest. HOLD no new candidate.
+- **Scope:** Selected public-source screen/calculated experiment, no native/GPU/proof verification.
+
+## 2027-01-01 — [Actual reflected HDR material glints](hdr-window-reflection-glints/README.md)
+
+- **Idea, test, numbers and result:** Published narrow-light facet sampling; worker calculated code RMS9.50 at1024 grains/pixel,2.32 at16384. HOLD visible specialty against native PBR.
+- **Scope:** Selected public-source screen/calculated experiment, no native/GPU/proof verification.
+
+## 2027-01-01 — [BSD Bernstein cage validity](bsd-volumetric-cage-fold-certificate/README.md)
+
+- **Idea, test, numbers and result:** 10k synthetic cages corner miss75,27-grid miss15, adaptive zero unresolved; established 20-determinant method stronger, HOLD QA only.
+- **Scope:** Selected public-source screen/calculated experiment, no native/GPU/proof verification.
