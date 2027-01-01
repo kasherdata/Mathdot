@@ -99,6 +99,8 @@ ivec2 full_pixel(ivec2 pos) {
 	return min(pos * int(scene.scale) + ivec2(scene.scale >> 1), scene.screen_size - 1);
 }
 
+#include "../normal_roughness_layers_inc.glsl"
+
 float decode_roughness(float stored) {
 	return (stored > 0.5 ? 1.0 - stored : stored) / (127.0 / 255.0);
 }
@@ -874,13 +876,14 @@ void main() {
 
 	// Blurry reflections come from the same directions as the bounced light, so make them from it too. Sharper ones only get
 	// darker where that light is blocked.
-	float roughness = decode_roughness(normal_roughness.w);
+	vec4 mirror = layer_that_reflects(texelFetch(sampler2D(normal_roughness_buffer, linear_sampler), pos, 0)); // Of a film, if there is one.
+	float roughness = decode_roughness(mirror.w);
 	vec4 reflection = imageLoad(reflection_buffer, pos);
 	float blocked = clamp(luminance(light.rgb) / max(luminance(ambient.rgb), 1e-5), 0.0, 1.0);
 	reflection.rgb *= mix(1.0, blocked, smoothstep(0.2, 0.7, roughness));
 	bool perspective = scene.projection[3][3] == 0.0;
 	vec3 view = perspective ? normalize(view_position((vec2(pos) + 0.5) / vec2(scene.screen_size), depth)) : vec3(0.0, 0.0, -1.0);
-	vec3 mirrored = reflect(view, normal);
+	vec3 mirrored = reflect(view, normalize(mirror.xyz * 2.0 - 1.0));
 	float toward = clamp((y + dot(change.xyz, mirrored) - change.w) / y, 0.25, 2.5);
 	reflection.rgb = mix(reflection.rgb, flat_light * toward, smoothstep(0.35, 0.65, roughness));
 

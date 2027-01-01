@@ -3,6 +3,8 @@
 
 #define M_PI 3.14159265359
 
+#include "../normal_roughness_layers_inc.glsl"
+
 layout(set = 0, binding = 0, std140) uniform SceneData {
 	mat4 projection[2];
 	mat4 inv_projection[2];

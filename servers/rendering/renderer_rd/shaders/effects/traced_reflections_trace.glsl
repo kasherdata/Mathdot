@@ -474,7 +474,7 @@ void main() {
 	}
 
 	vec3 screen_pos = vec3((vec2(pixel_pos) + 0.5) / scene_data.trace_size, texelFetch(source_hiz, pixel_pos, 0).x);
-	vec4 normal_roughness = texelFetch(source_normal_roughness, pixel_pos, 0);
+	vec4 normal_roughness = layer_that_reflects(texelFetch(source_normal_roughness, pixel_pos, 0));
 	float roughness = decode_roughness(normal_roughness.w);
 
 	if (screen_pos.z == 0.0 || roughness > scene_data.max_roughness) {

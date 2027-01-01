@@ -29,7 +29,7 @@ void main() {
 	}
 
 	float depth = texelFetch(source_depth, pixel_pos, 0).x;
-	vec4 normal_roughness = texelFetch(source_normal_roughness, pixel_pos, 0);
+	vec4 normal_roughness = layer_that_reflects(texelFetch(source_normal_roughness, pixel_pos, 0));
 	float roughness = decode_roughness(normal_roughness.w);
 
 	if (depth == 0.0 || roughness > scene_data.max_roughness) {
@@ -89,7 +89,7 @@ void main() {
 			continue;
 		}
 
-		vec4 sample_nr = texelFetch(source_trace_normal_roughness, p, 0);
+		vec4 sample_nr = layer_that_reflects(texelFetch(source_trace_normal_roughness, p, 0));
 		float sample_roughness = decode_roughness(sample_nr.w);
 		if (sample_roughness > scene_data.max_roughness) {
 			continue;

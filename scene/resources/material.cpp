@@ -575,6 +575,17 @@ void BaseMaterial3D::init_shaders() {
 	shader_names->rim_tint = "rim_tint";
 	shader_names->clearcoat = "clearcoat";
 	shader_names->clearcoat_roughness = "clearcoat_roughness";
+	shader_names->film_cover = "film_cover";
+	shader_names->film_ior = "film_ior";
+	shader_names->film_roughness = "film_roughness";
+	shader_names->film_color = "film_color";
+	shader_names->film_bumps = "film_bumps";
+	shader_names->film_normal_scale = "film_normal_scale";
+	shader_names->dust_density = "dust_density";
+	shader_names->dust_color = "dust_color";
+	shader_names->leaf_cover = "leaf_cover";
+	shader_names->leaf_color = "leaf_color";
+	shader_names->leaf_roughness = "leaf_roughness";
 	shader_names->anisotropy = "anisotropy_ratio";
 	shader_names->heightmap_scale = "heightmap_scale";
 	shader_names->subsurface_scattering_strength = "subsurface_scattering_strength";
@@ -642,6 +653,10 @@ void BaseMaterial3D::init_shaders() {
 	shader_names->texture_names[TEXTURE_DETAIL_ALBEDO] = "texture_detail_albedo";
 	shader_names->texture_names[TEXTURE_DETAIL_NORMAL] = "texture_detail_normal";
 	shader_names->texture_names[TEXTURE_ORM] = "texture_orm";
+	shader_names->texture_names[TEXTURE_FILM] = "texture_film";
+	shader_names->texture_names[TEXTURE_FILM_NORMAL] = "texture_film_normal";
+	shader_names->texture_names[TEXTURE_DUST] = "texture_dust";
+	shader_names->texture_names[TEXTURE_LEAF] = "texture_leaf";
 
 	shader_names->alpha_scissor_threshold = "alpha_scissor_threshold";
 	shader_names->alpha_hash_scale = "alpha_hash_scale";
@@ -1113,6 +1128,36 @@ uniform sampler2D texture_rim : hint_default_white, %s;
 uniform float clearcoat : hint_range(0.0, 1.0, 0.01);
 uniform float clearcoat_roughness : hint_range(0.0, 1.0, 0.01);
 uniform sampler2D texture_clearcoat : hint_default_white, %s;
+)",
+				texfilter_str);
+	}
+	if (features[FEATURE_FILM]) {
+		code += vformat(R"(
+uniform float film_cover : hint_range(0.0, 1.0, 0.01);
+uniform float film_ior : hint_range(1.0, 2.5, 0.001);
+uniform float film_roughness : hint_range(0.0, 1.0, 0.01);
+uniform vec4 film_color : source_color;
+uniform float film_bumps : hint_range(0.0, 1.0, 0.01);
+uniform float film_normal_scale : hint_range(-16.0, 16.0);
+uniform sampler2D texture_film : hint_default_white, %s;
+uniform sampler2D texture_film_normal : hint_normal, %s;
+)",
+				texfilter_str, texfilter_str);
+	}
+	if (features[FEATURE_DUST]) {
+		code += vformat(R"(
+uniform float dust_density : hint_range(0.0, 4.0, 0.01);
+uniform vec4 dust_color : source_color;
+uniform sampler2D texture_dust : hint_default_white, %s;
+)",
+				texfilter_str);
+	}
+	if (features[FEATURE_LEAF]) {
+		code += vformat(R"(
+uniform float leaf_cover : hint_range(0.0, 1.0, 0.01);
+uniform vec4 leaf_color : source_color;
+uniform float leaf_roughness : hint_range(0.0, 1.0, 0.01);
+uniform sampler2D texture_leaf : hint_default_white, %s;
 )",
 				texfilter_str);
 	}
@@ -2069,6 +2114,35 @@ void fragment() {)";
 )";
 	}
 
+	const String layer_texture = flags[FLAG_UV1_USE_TRIPLANAR] ? "triplanar_texture(%s, uv1_power_normal, uv1_triplanar_pos)" : "texture(%s, base_uv)";
+	if (features[FEATURE_LEAF]) {
+		code += "\n	// Leaf: Enabled\n";
+		code += vformat("	LEAF_COVER = leaf_cover * %s.x;\n", vformat(layer_texture, "texture_leaf"));
+		code += "	LEAF_COLOR = leaf_color.rgb;\n	LEAF_ROUGHNESS = leaf_roughness;\n";
+	}
+
+	if (features[FEATURE_DUST]) {
+		code += "\n	// Dust: Enabled\n";
+		code += vformat("	DUST_DENSITY = dust_density * %s.x;\n", vformat(layer_texture, "texture_dust"));
+		code += "	DUST_COLOR = dust_color.rgb;\n";
+	}
+
+	if (features[FEATURE_FILM]) {
+		code += "\n	// Film: Enabled\n";
+		code += vformat("	vec2 film_tex = %s.xy;\n", vformat(layer_texture, "texture_film"));
+		code += R"(	FILM_COVER = film_cover * film_tex.x;
+	FILM_ROUGHNESS = film_roughness * film_tex.y;
+	FILM_IOR = film_ior;
+	FILM_COLOR = film_color.rgb;
+)";
+		// The film lies flat, apart from its own ripples and as much of the surface's bumps as asked for.
+		code += vformat("	vec2 film_slope = (%s.xy * 2.0 - 1.0) * film_normal_scale;\n", vformat(layer_texture, "texture_film_normal"));
+		if (features[FEATURE_NORMAL_MAPPING]) {
+			code += "	film_slope += (NORMAL_MAP.xy * 2.0 - 1.0) * (NORMAL_MAP_DEPTH * film_bumps);\n";
+		}
+		code += "	FILM_NORMAL = normalize(TANGENT * film_slope.x + BINORMAL * film_slope.y + NORMAL);\n";
+	}
+
 	if (features[FEATURE_ANISOTROPY]) {
 		code += R"(
 	// Anisotropy: Enabled
@@ -2489,6 +2563,105 @@ void BaseMaterial3D::set_clearcoat_roughness(float p_clearcoat_roughness) {
 
 float BaseMaterial3D::get_clearcoat_roughness() const {
 	return clearcoat_roughness;
+}
+
+void BaseMaterial3D::set_film_cover(float p_film_cover) {
+	film_cover = p_film_cover;
+	_material_set_param(shader_names->film_cover, p_film_cover);
+}
+
+float BaseMaterial3D::get_film_cover() const {
+	return film_cover;
+}
+
+void BaseMaterial3D::set_film_ior(float p_film_ior) {
+	film_ior = p_film_ior;
+	_material_set_param(shader_names->film_ior, p_film_ior);
+}
+
+float BaseMaterial3D::get_film_ior() const {
+	return film_ior;
+}
+
+void BaseMaterial3D::set_film_roughness(float p_film_roughness) {
+	film_roughness = p_film_roughness;
+	_material_set_param(shader_names->film_roughness, p_film_roughness);
+}
+
+float BaseMaterial3D::get_film_roughness() const {
+	return film_roughness;
+}
+
+void BaseMaterial3D::set_film_color(const Color &p_film_color) {
+	film_color = p_film_color;
+	_material_set_param(shader_names->film_color, p_film_color);
+}
+
+Color BaseMaterial3D::get_film_color() const {
+	return film_color;
+}
+
+void BaseMaterial3D::set_film_bumps(float p_film_bumps) {
+	film_bumps = p_film_bumps;
+	_material_set_param(shader_names->film_bumps, p_film_bumps);
+}
+
+float BaseMaterial3D::get_film_bumps() const {
+	return film_bumps;
+}
+
+void BaseMaterial3D::set_film_normal_scale(float p_film_normal_scale) {
+	film_normal_scale = p_film_normal_scale;
+	_material_set_param(shader_names->film_normal_scale, p_film_normal_scale);
+}
+
+float BaseMaterial3D::get_film_normal_scale() const {
+	return film_normal_scale;
+}
+
+void BaseMaterial3D::set_dust_density(float p_dust_density) {
+	dust_density = p_dust_density;
+	_material_set_param(shader_names->dust_density, p_dust_density);
+}
+
+float BaseMaterial3D::get_dust_density() const {
+	return dust_density;
+}
+
+void BaseMaterial3D::set_dust_color(const Color &p_dust_color) {
+	dust_color = p_dust_color;
+	_material_set_param(shader_names->dust_color, p_dust_color);
+}
+
+Color BaseMaterial3D::get_dust_color() const {
+	return dust_color;
+}
+
+void BaseMaterial3D::set_leaf_cover(float p_leaf_cover) {
+	leaf_cover = p_leaf_cover;
+	_material_set_param(shader_names->leaf_cover, p_leaf_cover);
+}
+
+float BaseMaterial3D::get_leaf_cover() const {
+	return leaf_cover;
+}
+
+void BaseMaterial3D::set_leaf_color(const Color &p_leaf_color) {
+	leaf_color = p_leaf_color;
+	_material_set_param(shader_names->leaf_color, p_leaf_color);
+}
+
+Color BaseMaterial3D::get_leaf_color() const {
+	return leaf_color;
+}
+
+void BaseMaterial3D::set_leaf_roughness(float p_leaf_roughness) {
+	leaf_roughness = p_leaf_roughness;
+	_material_set_param(shader_names->leaf_roughness, p_leaf_roughness);
+}
+
+float BaseMaterial3D::get_leaf_roughness() const {
+	return leaf_roughness;
 }
 
 void BaseMaterial3D::set_anisotropy(float p_anisotropy) {
@@ -2971,7 +3144,7 @@ void BaseMaterial3D::_validate_property(PropertyInfo &p_property) const {
 			p_property.usage = PROPERTY_USAGE_NONE;
 		}
 
-		if (p_property.name.begins_with("clearcoat")) {
+		if (p_property.name.begins_with("clearcoat") || p_property.name.begins_with("film_") || p_property.name.begins_with("dust_") || p_property.name.begins_with("leaf_")) {
 			p_property.usage = PROPERTY_USAGE_NONE;
 		}
 
@@ -3734,6 +3907,39 @@ void BaseMaterial3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_clearcoat_roughness", "clearcoat_roughness"), &BaseMaterial3D::set_clearcoat_roughness);
 	ClassDB::bind_method(D_METHOD("get_clearcoat_roughness"), &BaseMaterial3D::get_clearcoat_roughness);
 
+	ClassDB::bind_method(D_METHOD("set_film_cover", "film_cover"), &BaseMaterial3D::set_film_cover);
+	ClassDB::bind_method(D_METHOD("get_film_cover"), &BaseMaterial3D::get_film_cover);
+
+	ClassDB::bind_method(D_METHOD("set_film_ior", "film_ior"), &BaseMaterial3D::set_film_ior);
+	ClassDB::bind_method(D_METHOD("get_film_ior"), &BaseMaterial3D::get_film_ior);
+
+	ClassDB::bind_method(D_METHOD("set_film_roughness", "film_roughness"), &BaseMaterial3D::set_film_roughness);
+	ClassDB::bind_method(D_METHOD("get_film_roughness"), &BaseMaterial3D::get_film_roughness);
+
+	ClassDB::bind_method(D_METHOD("set_film_color", "film_color"), &BaseMaterial3D::set_film_color);
+	ClassDB::bind_method(D_METHOD("get_film_color"), &BaseMaterial3D::get_film_color);
+
+	ClassDB::bind_method(D_METHOD("set_film_bumps", "film_bumps"), &BaseMaterial3D::set_film_bumps);
+	ClassDB::bind_method(D_METHOD("get_film_bumps"), &BaseMaterial3D::get_film_bumps);
+
+	ClassDB::bind_method(D_METHOD("set_film_normal_scale", "film_normal_scale"), &BaseMaterial3D::set_film_normal_scale);
+	ClassDB::bind_method(D_METHOD("get_film_normal_scale"), &BaseMaterial3D::get_film_normal_scale);
+
+	ClassDB::bind_method(D_METHOD("set_dust_density", "dust_density"), &BaseMaterial3D::set_dust_density);
+	ClassDB::bind_method(D_METHOD("get_dust_density"), &BaseMaterial3D::get_dust_density);
+
+	ClassDB::bind_method(D_METHOD("set_dust_color", "dust_color"), &BaseMaterial3D::set_dust_color);
+	ClassDB::bind_method(D_METHOD("get_dust_color"), &BaseMaterial3D::get_dust_color);
+
+	ClassDB::bind_method(D_METHOD("set_leaf_cover", "leaf_cover"), &BaseMaterial3D::set_leaf_cover);
+	ClassDB::bind_method(D_METHOD("get_leaf_cover"), &BaseMaterial3D::get_leaf_cover);
+
+	ClassDB::bind_method(D_METHOD("set_leaf_color", "leaf_color"), &BaseMaterial3D::set_leaf_color);
+	ClassDB::bind_method(D_METHOD("get_leaf_color"), &BaseMaterial3D::get_leaf_color);
+
+	ClassDB::bind_method(D_METHOD("set_leaf_roughness", "leaf_roughness"), &BaseMaterial3D::set_leaf_roughness);
+	ClassDB::bind_method(D_METHOD("get_leaf_roughness"), &BaseMaterial3D::get_leaf_roughness);
+
 	ClassDB::bind_method(D_METHOD("set_anisotropy", "anisotropy"), &BaseMaterial3D::set_anisotropy);
 	ClassDB::bind_method(D_METHOD("get_anisotropy"), &BaseMaterial3D::get_anisotropy);
 
@@ -4022,6 +4228,30 @@ void BaseMaterial3D::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "clearcoat_roughness", PROPERTY_HINT_RANGE, "0,1,0.01"), "set_clearcoat_roughness", "get_clearcoat_roughness");
 	ADD_PROPERTYI(PropertyInfo(Variant::OBJECT, "clearcoat_texture", PROPERTY_HINT_RESOURCE_TYPE, Texture2D::get_class_static()), "set_texture", "get_texture", TEXTURE_CLEARCOAT);
 
+	ADD_GROUP("Film of Water or Varnish", "film_");
+	ADD_PROPERTYI(PropertyInfo(Variant::BOOL, "film_enabled", PROPERTY_HINT_GROUP_ENABLE), "set_feature", "get_feature", FEATURE_FILM);
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "film_cover", PROPERTY_HINT_RANGE, "0,1,0.01"), "set_film_cover", "get_film_cover");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "film_ior", PROPERTY_HINT_RANGE, "1,2.5,0.001"), "set_film_ior", "get_film_ior");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "film_roughness", PROPERTY_HINT_RANGE, "0,1,0.01"), "set_film_roughness", "get_film_roughness");
+	ADD_PROPERTY(PropertyInfo(Variant::COLOR, "film_color", PROPERTY_HINT_COLOR_NO_ALPHA), "set_film_color", "get_film_color");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "film_bumps", PROPERTY_HINT_RANGE, "0,1,0.01"), "set_film_bumps", "get_film_bumps");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "film_normal_scale", PROPERTY_HINT_RANGE, "-16,16,0.01"), "set_film_normal_scale", "get_film_normal_scale");
+	ADD_PROPERTYI(PropertyInfo(Variant::OBJECT, "film_texture", PROPERTY_HINT_RESOURCE_TYPE, Texture2D::get_class_static()), "set_texture", "get_texture", TEXTURE_FILM);
+	ADD_PROPERTYI(PropertyInfo(Variant::OBJECT, "film_normal_texture", PROPERTY_HINT_RESOURCE_TYPE, Texture2D::get_class_static()), "set_texture", "get_texture", TEXTURE_FILM_NORMAL);
+
+	ADD_GROUP("Dust", "dust_");
+	ADD_PROPERTYI(PropertyInfo(Variant::BOOL, "dust_enabled", PROPERTY_HINT_GROUP_ENABLE), "set_feature", "get_feature", FEATURE_DUST);
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "dust_density", PROPERTY_HINT_RANGE, "0,4,0.01,or_greater"), "set_dust_density", "get_dust_density");
+	ADD_PROPERTY(PropertyInfo(Variant::COLOR, "dust_color", PROPERTY_HINT_COLOR_NO_ALPHA), "set_dust_color", "get_dust_color");
+	ADD_PROPERTYI(PropertyInfo(Variant::OBJECT, "dust_texture", PROPERTY_HINT_RESOURCE_TYPE, Texture2D::get_class_static()), "set_texture", "get_texture", TEXTURE_DUST);
+
+	ADD_GROUP("Gold Leaf", "leaf_");
+	ADD_PROPERTYI(PropertyInfo(Variant::BOOL, "leaf_enabled", PROPERTY_HINT_GROUP_ENABLE), "set_feature", "get_feature", FEATURE_LEAF);
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "leaf_cover", PROPERTY_HINT_RANGE, "0,1,0.01"), "set_leaf_cover", "get_leaf_cover");
+	ADD_PROPERTY(PropertyInfo(Variant::COLOR, "leaf_color", PROPERTY_HINT_COLOR_NO_ALPHA), "set_leaf_color", "get_leaf_color");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "leaf_roughness", PROPERTY_HINT_RANGE, "0,1,0.01"), "set_leaf_roughness", "get_leaf_roughness");
+	ADD_PROPERTYI(PropertyInfo(Variant::OBJECT, "leaf_texture", PROPERTY_HINT_RESOURCE_TYPE, Texture2D::get_class_static()), "set_texture", "get_texture", TEXTURE_LEAF);
+
 	ADD_GROUP("Anisotropy", "anisotropy_");
 	ADD_PROPERTYI(PropertyInfo(Variant::BOOL, "anisotropy_enabled", PROPERTY_HINT_GROUP_ENABLE), "set_feature", "get_feature", FEATURE_ANISOTROPY);
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "anisotropy", PROPERTY_HINT_RANGE, "-1,1,0.01"), "set_anisotropy", "get_anisotropy");
@@ -4175,6 +4405,10 @@ void BaseMaterial3D::_bind_methods() {
 	BIND_ENUM_CONSTANT(TEXTURE_DETAIL_ALBEDO);
 	BIND_ENUM_CONSTANT(TEXTURE_DETAIL_NORMAL);
 	BIND_ENUM_CONSTANT(TEXTURE_ORM);
+	BIND_ENUM_CONSTANT(TEXTURE_FILM);
+	BIND_ENUM_CONSTANT(TEXTURE_FILM_NORMAL);
+	BIND_ENUM_CONSTANT(TEXTURE_DUST);
+	BIND_ENUM_CONSTANT(TEXTURE_LEAF);
 	BIND_ENUM_CONSTANT(TEXTURE_MAX);
 
 	BIND_ENUM_CONSTANT(TEXTURE_FILTER_NEAREST);
@@ -4214,6 +4448,9 @@ void BaseMaterial3D::_bind_methods() {
 	BIND_ENUM_CONSTANT(FEATURE_DETAIL);
 	BIND_ENUM_CONSTANT(FEATURE_BENT_NORMAL_MAPPING);
 	BIND_ENUM_CONSTANT(FEATURE_PARTICLES_ANIMATION);
+	BIND_ENUM_CONSTANT(FEATURE_FILM);
+	BIND_ENUM_CONSTANT(FEATURE_DUST);
+	BIND_ENUM_CONSTANT(FEATURE_LEAF);
 	BIND_ENUM_CONSTANT(FEATURE_MAX);
 
 	BIND_ENUM_CONSTANT(BLEND_MODE_MIX);
@@ -4329,6 +4566,17 @@ BaseMaterial3D::BaseMaterial3D(bool p_orm) :
 	set_rim_tint(0.5);
 	set_clearcoat(1);
 	set_clearcoat_roughness(0.5);
+	set_film_cover(1.0);
+	set_film_ior(1.333);
+	set_film_roughness(0.03);
+	set_film_color(Color(1, 1, 1));
+	set_film_bumps(0.0);
+	set_film_normal_scale(1.0);
+	set_dust_density(0.3);
+	set_dust_color(Color(0.74, 0.7, 0.63));
+	set_leaf_cover(1.0);
+	set_leaf_color(Color(1.0, 0.9, 0.62));
+	set_leaf_roughness(0.3);
 	set_anisotropy(0);
 	set_heightmap_scale(5.0);
 	set_subsurface_scattering_strength(0);

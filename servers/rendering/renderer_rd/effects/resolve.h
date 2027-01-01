@@ -50,6 +50,8 @@ private:
 		RESOLVE_MODE_GI,
 		RESOLVE_MODE_GI_VOXEL_GI,
 		RESOLVE_MODE_DEPTH,
+		RESOLVE_MODE_GI_16, // The same two, when the normal buffer has 16 bits.
+		RESOLVE_MODE_GI_VOXEL_GI_16,
 		RESOLVE_MODE_MAX
 	};
 

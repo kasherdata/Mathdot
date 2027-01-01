@@ -328,7 +328,7 @@ uint32_t RenderForwardClustered::RenderBufferDataForwardClustered::get_specular_
 }
 
 RD::DataFormat RenderForwardClustered::RenderBufferDataForwardClustered::get_normal_roughness_format() {
-	return RD::DATA_FORMAT_R8G8B8A8_UNORM;
+	return normal_roughness_16 ? RD::DATA_FORMAT_R16G16B16A16_UNORM : RD::DATA_FORMAT_R8G8B8A8_UNORM;
 }
 
 uint32_t RenderForwardClustered::RenderBufferDataForwardClustered::get_normal_roughness_usage_bits(bool p_resolve, bool p_msaa, bool p_storage) {
@@ -2308,6 +2308,15 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 		// This will not be available when rendering reflection probes.
 		rb_data = rb->get_custom_data(RB_SCOPE_FORWARD_CLUSTERED);
 	}
+
+	// The first material with a film on it came in: keep its surface too from now on.
+	if (scene_shader.surface_layers_used.is_set()) {
+		RenderBufferDataForwardClustered::normal_roughness_16 = true;
+	}
+	if (rb_data.is_valid() && rb_data->has_normal_roughness() && rb->get_texture_format(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_NORMAL_ROUGHNESS).format != RenderBufferDataForwardClustered::get_normal_roughness_format()) {
+		rb->clear_context(RB_SCOPE_FORWARD_CLUSTERED);
+	}
+
 	bool is_reflection_probe = p_render_data->reflection_probe.is_valid();
 	bool is_multiview = rb->get_view_count() > 1;
 

@@ -20,6 +20,8 @@ layout(set = 0, binding = 5, std140) uniform SceneData {
 }
 scene_data;
 
+#include "../normal_roughness_layers_inc.glsl"
+
 layout(push_constant, std430) uniform Params {
 	ivec2 screen_size;
 	int mipmaps;
@@ -112,7 +114,7 @@ void main() {
 	if (should_trace) {
 		vec3 pos = compute_view_pos(screen_pos);
 
-		vec4 normal_roughness = texelFetch(source_normal_roughness, pixel_pos, 0);
+		vec4 normal_roughness = layer_that_reflects(texelFetch(source_normal_roughness, pixel_pos, 0));
 		vec3 normal = normalize(normal_roughness.xyz * 2.0 - 1.0);
 		float roughness = normal_roughness.w;
 		if (roughness > 0.5) {

@@ -632,6 +632,8 @@ void voxel_gi_compute(uint index, vec3 position, vec3 normal, vec3 ref_vec, mat3
 	out_blend += blend;
 }
 
+#include "../normal_roughness_layers_inc.glsl"
+
 vec4 fetch_normal_and_roughness(ivec2 pos) {
 	vec4 normal_roughness = texelFetch(sampler2D(normal_roughness_buffer, linear_sampler), pos, 0);
 	normal_roughness.xyz = normalize(normal_roughness.xyz * 2.0 - 1.0);
@@ -654,10 +656,14 @@ void process_gi(ivec2 pos, vec3 vertex, inout vec4 ambient_light, inout vec4 ref
 		vec3 view = -normalize(mat3(scene_data.cam_transform) * (vertex - scene_data.eye_offset[gl_GlobalInvocationID.z].xyz));
 		vertex = mat3(scene_data.cam_transform) * vertex;
 		normal = normalize(mat3(scene_data.cam_transform) * normal);
-		vec3 reflection = normalize(reflect(-view, normal));
+		// A film on top reflects by its own shape, the bounced light still falls on what is below.
+		vec4 mirror = layer_that_reflects(texelFetch(sampler2D(normal_roughness_buffer, linear_sampler), pos, 0));
+		vec3 mirror_normal = normalize(mat3(scene_data.cam_transform) * normalize(mirror.xyz * 2.0 - 1.0));
+		float mirror_roughness = (mirror.w > 0.5 ? 1.0 - mirror.w : mirror.w) / (127.0 / 255.0);
+		vec3 reflection = normalize(reflect(-view, mirror_normal));
 
 #ifdef USE_SDFGI
-		sdfgi_process(vertex, normal, reflection, roughness, ambient_light, reflection_light);
+		sdfgi_process(vertex, normal, reflection, mirror_roughness, ambient_light, reflection_light);
 #endif
 
 #ifdef USE_VOXEL_GI_INSTANCES
@@ -667,7 +673,7 @@ void process_gi(ivec2 pos, vec3 vertex, inout vec4 ambient_light, inout vec4 ref
 #else
 			uvec2 voxel_gi_tex = texelFetch(usampler2D(voxel_gi_buffer, linear_sampler), pos, 0).rg;
 #endif
-			roughness *= roughness;
+			roughness = mirror_roughness * mirror_roughness;
 			//find arbitrary tangent and bitangent, then build a matrix
 			vec3 v0 = abs(normal.z) < 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
 			vec3 tangent = normalize(cross(v0, normal));

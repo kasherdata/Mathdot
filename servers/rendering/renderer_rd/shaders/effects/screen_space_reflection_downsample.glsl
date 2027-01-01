@@ -11,6 +11,8 @@ layout(set = 0, binding = 1) uniform sampler2D source_normal_roughness;
 layout(r32f, set = 0, binding = 2) uniform restrict writeonly image2D dest_depth;
 layout(rgba8, set = 0, binding = 3) uniform restrict writeonly image2D dest_normal_roughness;
 
+#include "../normal_roughness_layers_inc.glsl"
+
 layout(push_constant, std430) uniform Params {
 	ivec2 screen_size;
 	ivec2 pad;
@@ -55,5 +57,5 @@ void main() {
 #endif
 
 	imageStore(dest_depth, pixel_pos, vec4(depth, 0.0, 0.0, 0.0));
-	imageStore(dest_normal_roughness, pixel_pos, texelFetch(source_normal_roughness, sample_pos, 0));
+	imageStore(dest_normal_roughness, pixel_pos, layer_that_reflects(texelFetch(source_normal_roughness, sample_pos, 0)));
 }

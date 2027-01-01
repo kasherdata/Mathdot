@@ -43,6 +43,9 @@ private:
 	static Mutex singleton_mutex;
 
 public:
+	// Set by the first material with a film or a leaf on it. From then on the normal and roughness buffer keeps both surfaces.
+	SafeFlag surface_layers_used;
+
 	enum ShaderGroup {
 		SHADER_GROUP_BASE, // Always compiled at the beginning.
 		SHADER_GROUP_ADVANCED,

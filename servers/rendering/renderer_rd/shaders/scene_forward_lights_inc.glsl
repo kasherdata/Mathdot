@@ -5,6 +5,11 @@
 #include "../../storage/metal_f82_inc.glsl"
 #include "area_lights_inc.glsl"
 
+// A second reflection on top of the surface's own.
+#if defined(LIGHT_CLEARCOAT_USED) || (defined(SURFACE_LAYERS_USED) && defined(FILM_USED))
+#define COAT_REFLECTION_USED
+#endif
+
 // This annotation macro must be placed before any loops that rely on specialization constants as their upper bound.
 // Drivers may choose to unroll these loops based on the possible range of the value that can be deduced from the
 // spec constant, which can lead to their code generation taking a much longer time than desired.
@@ -180,6 +185,108 @@ float mathdot_lamp_ggx(vec3 N, vec3 L, vec3 V, vec3 H, float p_alpha, float p_si
 }
 #endif
 
+#ifdef SURFACE_LAYERS_USED
+// One lamp's light on all layers. `diffuse` and `shiny` come in as what the bare surface sends back (without its color), and go
+// out as what is seen from above. L and V are outside of the film.
+void surface_layers_light(vec3 N, vec3 L, vec3 V, float lamp_size, vec3 light, float specular_amount, inout hvec3 diffuse, inout hvec3 shiny) {
+	vec3 below_diffuse = vec3(diffuse);
+	vec3 below_shiny = vec3(shiny);
+	vec3 seen = vec3(0.0); // Scattered light that has its color already.
+	vec3 inner_l = L;
+	vec3 inner_v = V;
+	float inner_size = lamp_size;
+	float lights = 1.0; // How much more or less light falls on a flat surface below the film.
+#ifdef FILM_USED
+	float cos_light = dot(film_normal, L);
+	inner_l = film_bend(L);
+	inner_v = film_view;
+	inner_size /= film_bend_by * film_bend_by;
+	lights = mix(1.0, max(cos_light, 0.0) / film_cos_inside(max(cos_light, 0.0)), film_cover);
+#endif
+
+#ifdef LEAF_USED
+	{
+		float n_l = clamp(inner_size + dot(N, inner_l), 0.0, 1.0);
+		float n_v = max(dot(N, inner_v), 0.0001);
+		vec3 h = normalize(inner_l + inner_v);
+		float n_h = clamp(inner_size + dot(N, h), 0.0, 1.0);
+		float l_h = clamp(dot(inner_l, h), 0.0, 1.0);
+		float alpha = leaf_roughness * leaf_roughness;
+#ifdef MATHDOT_LAMP_SIZE_REFLECTIONS
+		float d = inner_size > 0.0 ? mathdot_lamp_ggx(N, inner_l, inner_v, h, alpha, inner_size) : float(D_GGX(half(n_h), half(alpha), hvec3(N), hvec3(h)));
+#else
+		float d = float(D_GGX(half(n_h), half(alpha), hvec3(N), hvec3(h)));
+#endif
+		vec3 f = leaf_f0 + (1.0 - leaf_f0) * float(SchlickFresnel(half(l_h)));
+		vec3 leaf = leaf_energy * f * (n_l * d * float(V_GGX(half(n_l), half(n_v), half(alpha)))) * light * specular_amount;
+		below_diffuse *= 1.0 - leaf_cover;
+		below_shiny = mix(below_shiny, leaf, leaf_cover);
+	}
+#endif
+
+#ifdef DUST_USED
+	{
+		float d_l = dot(dust_normal, inner_l);
+		float d_v = max(dot(dust_normal, inner_v), 0.02);
+		float lit = max(d_l, 0.02);
+		below_diffuse *= dust_through(lit) * dust_through(d_v);
+		below_shiny *= exp(-dust_density * (1.0 / lit + 1.0 / d_v));
+		seen = dust_shine(lit, d_v) * max(d_l, 0.0) * light;
+	}
+#endif
+
+#ifdef FILM_USED
+	{
+		vec3 passes = film_through(max(cos_light, 0.0001)) * film_out * lights;
+		below_diffuse *= passes * film_gain;
+		below_shiny *= passes;
+		seen *= passes * film_gain;
+
+		vec3 h = normalize(L + V);
+		float n_l = clamp(lamp_size + cos_light, 0.0, 1.0);
+		float n_v = max(dot(film_normal, V), 0.0001);
+		float n_h = clamp(lamp_size + dot(film_normal, h), 0.0, 1.0);
+		float alpha = film_roughness * film_roughness;
+#ifdef MATHDOT_LAMP_SIZE_REFLECTIONS
+		float d = lamp_size > 0.0 ? mathdot_lamp_ggx(film_normal, L, V, h, alpha, lamp_size) : float(D_GGX(half(n_h), half(alpha), hvec3(film_normal), hvec3(h)));
+#else
+		float d = float(D_GGX(half(n_h), half(alpha), hvec3(film_normal), hvec3(h)));
+#endif
+		seen += film_cover * film_fresnel(clamp(dot(L, h), 0.0, 1.0)) * n_l * d * float(V_GGX(half(n_l), half(n_v), half(alpha))) * light * specular_amount;
+	}
+#endif
+	diffuse = hvec3(below_diffuse);
+	shiny = hvec3(below_shiny + seen);
+}
+
+// An area light is too wide for one direction. Its light on the surface is known already, so the layers only take their part of it.
+// `seen_light` is how much of it a flat white surface would send back.
+void surface_layers_area_light(vec3 L, vec3 V, vec3 seen_light, inout hvec3 diffuse, inout hvec3 shiny) {
+	vec3 inner_v = V;
+	vec3 add = vec3(0.0);
+#ifdef FILM_USED
+	inner_v = film_view;
+	vec3 inner_l = film_bend(L);
+#else
+	vec3 inner_l = L;
+#endif
+#ifdef DUST_USED
+	float d_v = max(dot(dust_normal, inner_v), 0.02);
+	float lit = max(dot(dust_normal, inner_l), 0.1);
+	diffuse *= hvec3(dust_through(lit) * dust_through(d_v));
+	shiny *= half(exp(-dust_density * (1.0 / lit + 1.0 / d_v)));
+	add = dust_shine(lit, d_v) * M_PI * seen_light;
+#endif
+#ifdef FILM_USED
+	vec3 passes = film_through(max(dot(film_normal, L), 0.05)) * film_out;
+	diffuse *= hvec3(passes * film_gain);
+	shiny *= hvec3(passes * film_bend_by * film_bend_by);
+	add *= passes * film_gain;
+#endif
+	shiny += hvec3(add);
+}
+#endif // SURFACE_LAYERS_USED
+
 void light_compute(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, bool is_directional, half attenuation, hvec3 f0, half roughness, half metallic, half specular_amount, hvec3 albedo MATHDOT_F82_PARAM, inout half alpha, vec2 screen_uv, hvec3 energy_compensation,
 #ifdef LIGHT_BACKLIGHT_USED
 		hvec3 backlight,
@@ -200,6 +307,21 @@ void light_compute(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, bool is
 		hvec3 B, hvec3 T, half anisotropy,
 #endif
 		inout hvec3 diffuse_light, inout hvec3 specular_light) {
+#ifdef SURFACE_LAYERS_USED
+	hvec3 diffuse_before = diffuse_light;
+	hvec3 specular_before = specular_light;
+	diffuse_light = hvec3(0.0);
+	specular_light = hvec3(0.0);
+	vec3 outer_l = vec3(L);
+	vec3 outer_v = vec3(V);
+	float outer_size = float(A);
+#if defined(FILM_USED) && !defined(LIGHT_CODE_USED)
+	// Under the film, light comes from steeper directions.
+	L = hvec3(film_bend(vec3(L)));
+	V = hvec3(film_view);
+	A /= half(film_bend_by * film_bend_by);
+#endif
+#endif
 #if defined(LIGHT_CODE_USED)
 	// Light is written by the user shader.
 	mat4 inv_view_matrix = transpose(mat4(scene_data_block.data.inv_view_matrix[0],
@@ -425,6 +547,11 @@ void light_compute(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, bool is
 #endif
 	}
 #endif // LIGHT_CODE_USED
+#ifdef SURFACE_LAYERS_USED
+	surface_layers_light(vec3(N), outer_l, outer_v, outer_size, vec3(light_color) * float(attenuation), float(specular_amount), diffuse_light, specular_light);
+	diffuse_light += diffuse_before;
+	specular_light += specular_before;
+#endif
 }
 
 #ifndef SHADOWS_DISABLED
@@ -1671,6 +1798,12 @@ void light_process_area(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 	half specular_amount = half(area_lights.data[idx].specular_amount);
 	half area = a_len * b_len;
 	half cc_attenuation = half(1.0);
+#ifdef SURFACE_LAYERS_USED
+	hvec3 diffuse_before = diffuse_light;
+	hvec3 specular_before = specular_light;
+	diffuse_light = hvec3(0.0);
+	specular_light = hvec3(0.0);
+#endif
 
 #if defined(LIGHT_TRANSMITTANCE_USED) || defined(LIGHT_BACKLIGHT_USED) || defined(LIGHT_RIM_USED) || defined(DIFFUSE_TOON)
 	hvec3 isotropic_light_color = hvec3(1.0); // independent of normal
@@ -1774,11 +1907,36 @@ void light_process_area(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 	specular_light += spec * specular_amount * light_attenuation_ltc * cc_attenuation;
 #endif // SPECULAR_TOON
 
+#ifdef SURFACE_LAYERS_USED
+	{
+		vec3 to_center = normalize(vec3(light_center) - vertex);
+		vec3 arrives = vec3(color) * float(light_attenuation_ltc);
+		float layer_ltc = 0.0;
+		vec3 layer_fresnel;
+		vec3 layer_tex_color = vec3(1.0);
+#ifdef LEAF_USED
+		ltc_evaluate_specular(vec3(normal), vec3(eye_vec), leaf_roughness, points, area_lights.data[idx].projector_rect, max_mipmap, area_light_atlas, SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP, SAMPLER_LINEAR_CLAMP, ltc_lut1, ltc_lut2, layer_ltc, layer_fresnel, layer_tex_color);
+		vec3 leaf = (leaf_f0 * max(layer_fresnel.x, 0.0) + (1.0 - leaf_f0) * max(layer_fresnel.y, 0.0)) * layer_ltc * layer_tex_color * arrives * float(specular_amount);
+		diffuse_light *= half(1.0 - leaf_cover);
+		specular_light = mix(specular_light, hvec3(leaf), half(leaf_cover));
+#endif
+		surface_layers_area_light(to_center, vec3(eye_vec), vec3(ltc_diffuse * ltc_diffuse_tex_color) * arrives, diffuse_light, specular_light);
+#ifdef FILM_USED
+		ltc_evaluate_specular(film_normal, vec3(eye_vec), film_roughness, points, area_lights.data[idx].projector_rect, max_mipmap, area_light_atlas, SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP, SAMPLER_LINEAR_CLAMP, ltc_lut1, ltc_lut2, layer_ltc, layer_fresnel, layer_tex_color);
+		float head_on = (film_ior - 1.0) / (film_ior + 1.0);
+		head_on *= head_on;
+		specular_light += hvec3(film_cover * (head_on * max(layer_fresnel.x, 0.0) + (1.0 - head_on) * max(layer_fresnel.y, 0.0)) * layer_ltc * layer_tex_color * arrives * float(specular_amount));
+#endif
+		diffuse_light += diffuse_before;
+		specular_light += specular_before;
+	}
+#endif
+
 #endif // LIGHT_CODE_USED
 }
 
 void reflection_process(uint ref_index, vec3 vertex, hvec3 ref_vec, hvec3 normal, half roughness, hvec3 ambient_light,
-#ifdef LIGHT_CLEARCOAT_USED
+#ifdef COAT_REFLECTION_USED
 		hvec3 cc_ref_vec, half cc_roughness, inout hvec4 cc_reflection_accum,
 #endif
 		inout hvec4 ambient_accum, inout hvec4 reflection_accum) {
@@ -1830,7 +1988,7 @@ void reflection_process(uint ref_index, vec3 vertex, hvec3 ref_vec, hvec3 normal
 		reflection_accum += reflection;
 	}
 
-#ifdef LIGHT_CLEARCOAT_USED
+#ifdef COAT_REFLECTION_USED
 	if (reflections.data[ref_index].intensity > 0.0 && cc_reflection_accum.a < half(1.0)) { // compute clearcoat reflection
 		vec3 local_cc_ref_vec = (reflections.data[ref_index].local_matrix * vec4(cc_ref_vec, 0.0)).xyz;
 
@@ -1860,7 +2018,7 @@ void reflection_process(uint ref_index, vec3 vertex, hvec3 ref_vec, hvec3 normal
 
 		cc_reflection_accum += cc_reflection;
 	}
-#endif // LIGHT_CLEARCOAT_USED
+#endif // COAT_REFLECTION_USED
 
 	if (ambient_accum.a >= half(1.0)) {
 		return;

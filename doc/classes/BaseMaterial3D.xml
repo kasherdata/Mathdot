@@ -209,6 +209,19 @@
 		<member name="distance_fade_mode" type="int" setter="set_distance_fade" getter="get_distance_fade" enum="BaseMaterial3D.DistanceFadeMode" default="0">
 			Specifies which type of fade to use. Can be any of the [enum DistanceFadeMode]s.
 		</member>
+		<member name="dust_color" type="Color" setter="set_dust_color" getter="get_dust_color" default="Color(0.74, 0.7, 0.63, 1)">
+			The color of a thick pile of the dust. The alpha value is ignored.
+		</member>
+		<member name="dust_density" type="float" setter="set_dust_density" getter="get_dust_density" default="0.3">
+			How much dust there is. With [code]0.3[/code] about a quarter of the light meets a grain on its way straight down, with [code]2.0[/code] most of it. Seen at a slant, the same dust hides more.
+		</member>
+		<member name="dust_enabled" type="bool" setter="set_feature" getter="get_feature" default="false">
+			If [code]true[/code], dust lies on the surface. It dulls the reflection of what is below it and catches light of its own, most of all at a slant.
+			[b]Note:[/b] Only has an effect in the Forward+ rendering method, with [member shading_mode] set to [constant SHADING_MODE_PER_PIXEL].
+		</member>
+		<member name="dust_texture" type="Texture2D" setter="set_texture" getter="get_texture">
+			The red channel multiplies [member dust_density].
+		</member>
 		<member name="emission" type="Color" setter="set_emission" getter="get_emission" default="Color(0, 0, 0, 1)">
 			The emitted light's color. See [member emission_enabled].
 		</member>
@@ -229,6 +242,35 @@
 		</member>
 		<member name="emission_texture" type="Texture2D" setter="set_texture" getter="get_texture">
 			Texture that specifies how much surface emits light at a given point.
+		</member>
+		<member name="film_bumps" type="float" setter="set_film_bumps" getter="get_film_bumps" default="0.0">
+			How much of the bumps of [member normal_texture] also show in the film. At [code]0.0[/code] the film lies flat and fills them, as water does. At [code]1.0[/code] it follows them, as thin varnish does.
+		</member>
+		<member name="film_color" type="Color" setter="set_film_color" getter="get_film_color" default="Color(1, 1, 1, 1)">
+			The color of light that goes through the film once, straight down. At a slant it goes a longer way and takes on more of the color. White is clear. The alpha value is ignored.
+		</member>
+		<member name="film_cover" type="float" setter="set_film_cover" getter="get_film_cover" default="1.0">
+			How much of the surface the film covers.
+		</member>
+		<member name="film_enabled" type="bool" setter="set_feature" getter="get_feature" default="false">
+			If [code]true[/code], a clear film lies on top of the surface, such as water, varnish, lacquer or ice. The film has its own reflection, and what lies below it darkens, as wet things do, because the film throws part of the light back down. It reflects the room with screen-space or traced reflections, SDFGI, VoxelGI and [ReflectionProbe]s. Lies over [member dust_enabled] and [member leaf_enabled].
+			[b]Note:[/b] Only has an effect in the Forward+ rendering method, with [member shading_mode] set to [constant SHADING_MODE_PER_PIXEL].
+			[b]Note:[/b] The first material in a project that uses a film or a leaf makes the normal and roughness buffer of all viewports twice as large.
+		</member>
+		<member name="film_ior" type="float" setter="set_film_ior" getter="get_film_ior" default="1.333">
+			The index of refraction of the film. Water has 1.333, ice 1.31, and oil, varnish and lacquer about 1.5. The higher, the stronger its reflection.
+		</member>
+		<member name="film_normal_scale" type="float" setter="set_film_normal_scale" getter="get_film_normal_scale" default="1.0">
+			The strength of [member film_normal_texture].
+		</member>
+		<member name="film_normal_texture" type="Texture2D" setter="set_texture" getter="get_texture">
+			A normal map for the film alone, such as ripples in a puddle.
+		</member>
+		<member name="film_roughness" type="float" setter="set_film_roughness" getter="get_film_roughness" default="0.03">
+			The roughness of the film. Still water has [code]0.02[/code], satin varnish about [code]0.3[/code].
+		</member>
+		<member name="film_texture" type="Texture2D" setter="set_texture" getter="get_texture">
+			The red channel multiplies [member film_cover], the green channel [member film_roughness].
 		</member>
 		<member name="fixed_size" type="bool" setter="set_flag" getter="get_flag" default="false">
 			If [code]true[/code], the object is rendered at the same size regardless of distance. The object's size on screen is the same as if the camera was [code]1.0[/code] units away from the object's origin, regardless of the actual distance from the camera. The [Camera3D]'s field of view (or [member Camera3D.size] when in orthogonal/frustum mode) still affects the size the object is drawn at.
@@ -292,6 +334,22 @@
 			The texture to use as a height map. See also [member heightmap_enabled].
 			For best results, the texture should be normalized (with [member heightmap_scale] reduced to compensate). In [url=https://gimp.org]GIMP[/url], this can be done using [b]Colors &gt; Auto &gt; Equalize[/b]. If the texture only uses a small part of its available range, the parallax effect may look strange, especially when the camera moves.
 			[b]Note:[/b] To reduce memory usage and improve loading times, you may be able to use a lower-resolution heightmap texture as most heightmaps are only comprised of low-frequency data.
+		</member>
+		<member name="leaf_color" type="Color" setter="set_leaf_color" getter="get_leaf_color" default="Color(1, 0.9, 0.62, 1)">
+			The color of the metal. The default is gold. Silver is about [code]Color(0.98, 0.97, 0.96)[/code], copper [code]Color(0.98, 0.85, 0.78)[/code]. The alpha value is ignored.
+		</member>
+		<member name="leaf_cover" type="float" setter="set_leaf_cover" getter="get_leaf_cover" default="1.0">
+			How much of the surface the leaf covers.
+		</member>
+		<member name="leaf_enabled" type="bool" setter="set_feature" getter="get_feature" default="false">
+			If [code]true[/code], a thin metal leaf such as gold leaf covers the surface, except where [member leaf_texture] is dark. Leaf and surface each keep their own reflection, also where a pixel holds some of both.
+			[b]Note:[/b] Only has an effect in the Forward+ rendering method, with [member shading_mode] set to [constant SHADING_MODE_PER_PIXEL].
+		</member>
+		<member name="leaf_roughness" type="float" setter="set_leaf_roughness" getter="get_leaf_roughness" default="0.3">
+			The roughness of the leaf.
+		</member>
+		<member name="leaf_texture" type="Texture2D" setter="set_texture" getter="get_texture">
+			The red channel multiplies [member leaf_cover]. Draw cracks and worn places here.
 		</member>
 		<member name="leaves_depth" type="float" setter="set_leaves_depth" getter="get_leaves_depth" default="0.4">
 			How far sunlight gets into a treetop or bush, in meters. Higher values make the shaded inside greener and brighter. Needs a [DirectionalLight3D] with shadows. Only effective if [member leaves_enabled] is [code]true[/code].
@@ -597,7 +655,19 @@
 		<constant name="TEXTURE_ORM" value="17" enum="TextureParam">
 			Texture holding ambient occlusion, roughness, and metallic.
 		</constant>
-		<constant name="TEXTURE_MAX" value="19" enum="TextureParam">
+		<constant name="TEXTURE_FILM" value="19" enum="TextureParam">
+			Texture for [member film_texture].
+		</constant>
+		<constant name="TEXTURE_FILM_NORMAL" value="20" enum="TextureParam">
+			Texture for [member film_normal_texture].
+		</constant>
+		<constant name="TEXTURE_DUST" value="21" enum="TextureParam">
+			Texture for [member dust_texture].
+		</constant>
+		<constant name="TEXTURE_LEAF" value="22" enum="TextureParam">
+			Texture for [member leaf_texture].
+		</constant>
+		<constant name="TEXTURE_MAX" value="23" enum="TextureParam">
 			Represents the size of the [enum TextureParam] enum.
 		</constant>
 		<constant name="TEXTURE_FILTER_NEAREST" value="0" enum="TextureFilter">
@@ -699,7 +769,16 @@
 		<constant name="FEATURE_PARTICLES_ANIMATION" value="13" enum="Feature">
 			Constant for setting [member particles_anim_enabled].
 		</constant>
-		<constant name="FEATURE_MAX" value="14" enum="Feature">
+		<constant name="FEATURE_FILM" value="14" enum="Feature">
+			Constant for setting [member film_enabled].
+		</constant>
+		<constant name="FEATURE_DUST" value="15" enum="Feature">
+			Constant for setting [member dust_enabled].
+		</constant>
+		<constant name="FEATURE_LEAF" value="16" enum="Feature">
+			Constant for setting [member leaf_enabled].
+		</constant>
+		<constant name="FEATURE_MAX" value="17" enum="Feature">
 			Represents the size of the [enum Feature] enum.
 		</constant>
 		<constant name="BLEND_MODE_MIX" value="0" enum="BlendMode">

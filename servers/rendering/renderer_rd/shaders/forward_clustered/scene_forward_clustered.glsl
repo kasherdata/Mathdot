@@ -1097,6 +1097,8 @@ highp mat4 light_spots = mat4(0.0);
 vec3 light_spots_way = vec3(0.0, 0.0, -1.0);
 #endif
 
+#include "../surface_layers_inc.glsl"
+
 #if !defined(MODE_RENDER_DEPTH) && !defined(MODE_UNSHADED)
 
 // Default to SPECULAR_SCHLICK_GGX.
@@ -1959,6 +1961,26 @@ void fragment_shader(in SceneData scene_data) {
 
 #if !defined(MODE_RENDER_DEPTH) && !defined(MODE_UNSHADED)
 
+#ifdef SURFACE_LAYERS_USED
+	surface_layers_prepare(normal, geo_normal, view, albedo, metallic);
+#ifdef LAYERS_REFLECT
+	float roughness_seen = surface_layers_roughness_seen(roughness, F0(metallic, specular, albedo));
+	// How well the one sharp reflection that a pixel has fits what is below the film.
+	float sharp_below = 1.0;
+	{
+		vec3 mirror_normal = normal;
+		float mirror_roughness = roughness_seen;
+		if (surface_layers_mirror(mirror_normal, mirror_roughness, geo_normal, F0(metallic, specular, albedo))) {
+			sharp_below = clamp(1.0 - 4.0 * (roughness_seen - mirror_roughness), 0.0, 1.0) * pow(max(dot(normal, mirror_normal), 0.0), 16.0);
+		}
+	}
+#else
+#define roughness_seen roughness
+#endif
+#else
+#define roughness_seen roughness
+#endif
+
 #ifndef AMBIENT_LIGHT_DISABLED
 // Use bent normal for indirect lighting where possible
 #ifdef BENT_NORMAL_MAP_USED
@@ -1976,9 +1998,12 @@ void fragment_shader(in SceneData scene_data) {
 		vec3 bent_normal = normalize(mix(normal, anisotropic_normal, abs(anisotropy) * clamp(5.0 * roughness, 0.0, 1.0)));
 		vec3 ref_vec = reflect(-view, bent_normal);
 		ref_vec = mix(ref_vec, bent_normal, roughness * roughness);
+#elif defined(SURFACE_LAYERS_USED) && defined(FILM_USED)
+		vec3 ref_vec = film_unbend(reflect(-film_view, normal));
+		ref_vec = mix(ref_vec, normal, roughness_seen * roughness_seen);
 #else
 		vec3 ref_vec = reflect(-view, normal);
-		ref_vec = mix(ref_vec, normal, roughness * roughness);
+		ref_vec = mix(ref_vec, normal, roughness_seen * roughness_seen);
 #endif
 
 		float horizon = min(1.0 + dot(ref_vec, normal), 1.0);
@@ -1988,7 +2013,7 @@ void fragment_shader(in SceneData scene_data) {
 
 		float roughness_lod, blend;
 
-		blend = modf(sqrt(roughness) * MAX_ROUGHNESS_LOD, roughness_lod);
+		blend = modf(sqrt(roughness_seen) * MAX_ROUGHNESS_LOD, roughness_lod);
 
 		float ref_lod = vec3_to_oct_lod(dFdx(ref_vec), dFdy(ref_vec), scene_data_block.data.radiance_pixel_size);
 		vec2 ref_uv = vec3_to_oct_with_border(ref_vec, vec2(scene_data_block.data.radiance_border_size, 1.0 - scene_data_block.data.radiance_border_size * 2.0));
@@ -1997,7 +2022,7 @@ void fragment_shader(in SceneData scene_data) {
 		indirect_specular_light = mix(indirect_sample_a, indirect_sample_b, blend);
 
 #else
-		float roughness_lod = sqrt(roughness) * MAX_ROUGHNESS_LOD;
+		float roughness_lod = sqrt(roughness_seen) * MAX_ROUGHNESS_LOD;
 		vec2 ref_uv = vec3_to_oct_with_border(ref_vec, vec2(scene_data_block.data.radiance_border_size, 1.0 - scene_data_block.data.radiance_border_size * 2.0));
 		indirect_specular_light = textureLod(sampler2D(radiance_octmap, DEFAULT_SAMPLER_LINEAR_WITH_MIPMAPS_CLAMP), ref_uv, roughness_lod).rgb;
 
@@ -2038,21 +2063,28 @@ void fragment_shader(in SceneData scene_data) {
 	ambient_light = mix(ambient_light, custom_irradiance.rgb, custom_irradiance.a);
 #endif
 
-#ifdef LIGHT_CLEARCOAT_USED
+#ifdef COAT_REFLECTION_USED
+#if defined(SURFACE_LAYERS_USED) && defined(FILM_USED)
+	vec3 coat_normal = film_normal;
+	float coat_alpha = film_roughness * film_roughness;
+#else
+	vec3 coat_normal = geo_normal;
+	float coat_alpha = mix(0.001, 0.1, clearcoat_roughness);
+#endif
 	vec3 cc_specular_light = vec3(0.0);
-#ifdef MATHDOT_CORRECT_CLEARCOAT_PROBES
+#if defined(MATHDOT_CORRECT_CLEARCOAT_PROBES) || (defined(SURFACE_LAYERS_USED) && defined(FILM_USED))
 	// Reflection probes need the direction also where there is no sky.
-	vec3 cc_ref_vec = mix(reflect(-view, geo_normal), geo_normal, mix(0.001, 0.1, clearcoat_roughness));
+	vec3 cc_ref_vec = mix(reflect(-view, coat_normal), coat_normal, coat_alpha);
 #else
 	vec3 cc_ref_vec = vec3(0.0);
 #endif
 
 	if (bool(scene_data.flags & SCENE_DATA_FLAGS_USE_REFLECTION_CUBEMAP)) {
-		cc_ref_vec = reflect(-view, geo_normal);
-		cc_ref_vec = mix(cc_ref_vec, geo_normal, mix(0.001, 0.1, clearcoat_roughness));
+		cc_ref_vec = reflect(-view, coat_normal);
+		cc_ref_vec = mix(cc_ref_vec, coat_normal, coat_alpha);
 
 		vec3 cc_radiance_ref_vec = scene_data.radiance_inverse_xform * cc_ref_vec;
-		float roughness_lod = sqrt(mix(0.001, 0.1, clearcoat_roughness)) * MAX_ROUGHNESS_LOD;
+		float roughness_lod = sqrt(coat_alpha) * MAX_ROUGHNESS_LOD;
 #ifdef USE_RADIANCE_OCTMAP_ARRAY
 
 		float lod, blend;
@@ -2073,7 +2105,7 @@ void fragment_shader(in SceneData scene_data) {
 	} else if (bool(scene_data.flags & SCENE_DATA_FLAGS_USE_REFLECTION_COLOR)) {
 		cc_specular_light = scene_data.reflection_color.rgb;
 	}
-#endif // LIGHT_CLEARCOAT_USED
+#endif // COAT_REFLECTION_USED
 #endif // !AMBIENT_LIGHT_DISABLED
 #endif //!defined(MODE_RENDER_DEPTH) && !defined(MODE_UNSHADED)
 
@@ -2297,6 +2329,9 @@ void fragment_shader(in SceneData scene_data) {
 			ambient_light = diffuse;
 			if (use_specular) {
 				indirect_specular_light = specular;
+#if defined(SURFACE_LAYERS_USED) && defined(FILM_USED)
+				cc_specular_light = specular;
+#endif
 			}
 		}
 	}
@@ -2333,6 +2368,9 @@ void fragment_shader(in SceneData scene_data) {
 		}
 
 		indirect_specular_light = spec_accum.rgb;
+#if defined(SURFACE_LAYERS_USED) && defined(FILM_USED)
+		cc_specular_light = spec_accum.rgb;
+#endif
 		ambient_light = amb_accum.rgb;
 	}
 
@@ -2378,7 +2416,15 @@ void fragment_shader(in SceneData scene_data) {
 #endif // USE_MULTIVIEW
 
 		ambient_light = mix(ambient_light, buffer_ambient.rgb, buffer_ambient.a);
+#if defined(SURFACE_LAYERS_USED) && defined(LAYERS_REFLECT)
+		// The sharp reflection is the top layer's. What lies under it is usually duller, and then the bounced light is closer.
+		indirect_specular_light = mix(indirect_specular_light, mix(buffer_ambient.rgb, buffer_reflection.rgb, sharp_below), buffer_reflection.a);
+#ifdef FILM_USED
+		cc_specular_light = mix(cc_specular_light, buffer_reflection.rgb, buffer_reflection.a);
+#endif
+#else
 		indirect_specular_light = mix(indirect_specular_light, buffer_reflection.rgb, buffer_reflection.a);
+#endif
 	}
 #endif // !USE_LIGHTMAP
 
@@ -2396,7 +2442,7 @@ void fragment_shader(in SceneData scene_data) {
 
 		vec4 reflection_accum = vec4(0.0, 0.0, 0.0, 0.0);
 		vec4 ambient_accum = vec4(0.0, 0.0, 0.0, 0.0);
-#ifdef LIGHT_CLEARCOAT_USED
+#ifdef COAT_REFLECTION_USED
 		vec4 cc_reflection_accum = vec4(0.0, 0.0, 0.0, 0.0);
 #endif
 
@@ -2421,9 +2467,13 @@ void fragment_shader(in SceneData scene_data) {
 #else
 		vec3 bent_normal = normal;
 #endif
+#if defined(SURFACE_LAYERS_USED) && defined(FILM_USED)
+		vec3 ref_vec = film_unbend(reflect(-film_view, bent_normal));
+#else
 		vec3 ref_vec = normalize(reflect(-view, bent_normal));
+#endif
 		// Interpolate between mirror and rough reflection by using linear_roughness * linear_roughness.
-		ref_vec = mix(ref_vec, bent_normal, roughness * roughness * roughness * roughness);
+		ref_vec = mix(ref_vec, bent_normal, roughness_seen * roughness_seen * roughness_seen * roughness_seen);
 
 		for (uint i = item_from; i < item_to; i++) {
 			uint mask = cluster_buffer.data[cluster_reflection_offset + i];
@@ -2444,7 +2494,7 @@ void fragment_shader(in SceneData scene_data) {
 					continue; //not masked
 				}
 
-#ifndef LIGHT_CLEARCOAT_USED
+#ifndef COAT_REFLECTION_USED
 				if (reflection_accum.a >= 1.0 && ambient_accum.a >= 1.0) {
 					break;
 				}
@@ -2452,11 +2502,11 @@ void fragment_shader(in SceneData scene_data) {
 				if (reflection_accum.a >= 1.0 && cc_reflection_accum.a >= 1.0 && ambient_accum.a >= 1.0) {
 					break;
 				}
-#endif // LIGHT_CLEARCOAT_USED
+#endif // COAT_REFLECTION_USED
 
-				reflection_process(reflection_index, vertex, ref_vec, normal, roughness, ambient_light,
-#ifdef LIGHT_CLEARCOAT_USED
-						cc_ref_vec, mix(0.001, 0.1, clearcoat_roughness), cc_reflection_accum,
+				reflection_process(reflection_index, vertex, ref_vec, normal, roughness_seen, ambient_light,
+#ifdef COAT_REFLECTION_USED
+						cc_ref_vec, coat_alpha, cc_reflection_accum,
 #endif
 						ambient_accum, reflection_accum);
 			}
@@ -2470,7 +2520,7 @@ void fragment_shader(in SceneData scene_data) {
 			reflection_accum.rgb = indirect_specular_light * (1.0 - reflection_accum.a) + reflection_accum.rgb;
 		}
 
-#ifdef LIGHT_CLEARCOAT_USED
+#ifdef COAT_REFLECTION_USED
 		if (cc_reflection_accum.a < 1.0) {
 			cc_reflection_accum.rgb = cc_specular_light * (1.0 - cc_reflection_accum.a) + cc_reflection_accum.rgb;
 		}
@@ -2480,7 +2530,7 @@ void fragment_shader(in SceneData scene_data) {
 			indirect_specular_light = reflection_accum.rgb;
 		}
 
-#ifdef LIGHT_CLEARCOAT_USED
+#ifdef COAT_REFLECTION_USED
 		if (cc_reflection_accum.a > 0.0) {
 			cc_specular_light = cc_reflection_accum.rgb;
 		}
@@ -2493,6 +2543,9 @@ void fragment_shader(in SceneData scene_data) {
 #endif
 	}
 
+#if defined(SURFACE_LAYERS_USED) && defined(DUST_USED)
+	vec3 dust_around = vec3(0.0); // Bounced light, before the surface's color.
+#endif
 	//finalize ambient light here
 	{
 #ifdef MULTI_BOUNCE_OCCLUSION_ENABLED
@@ -2591,6 +2644,9 @@ void fragment_shader(in SceneData scene_data) {
 #endif
 #endif // BENT_NORMAL_MAP_USED
 #endif // SPECULAR_OCCLUSION_DISABLED
+#if defined(SURFACE_LAYERS_USED) && defined(DUST_USED)
+		dust_around = ambient_light;
+#endif
 		ambient_light *= albedo.rgb;
 
 		if (bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_USE_SSIL)) {
@@ -2599,6 +2655,9 @@ void fragment_shader(in SceneData scene_data) {
 #else
 			vec4 ssil = textureLod(sampler2D(ssil_buffer, SAMPLER_LINEAR_CLAMP), screen_uv, 0.0);
 #endif // USE_MULTIVIEW
+#if defined(SURFACE_LAYERS_USED) && defined(DUST_USED)
+			dust_around = dust_around * (1.0 - ssil.a) + ssil.rgb;
+#endif
 			ambient_light *= 1.0 - ssil.a;
 			ambient_light += ssil.rgb * albedo.rgb;
 		}
@@ -2635,7 +2694,14 @@ void fragment_shader(in SceneData scene_data) {
 			}
 
 			// Alpha is premultiplied.
+#if defined(SURFACE_LAYERS_USED) && defined(LAYERS_REFLECT)
+			indirect_specular_light = mix(indirect_specular_light, indirect_specular_light * (1.0 - ssr.a) + ssr.rgb, sharp_below);
+#ifdef FILM_USED
+			cc_specular_light = cc_specular_light * (1.0 - ssr.a) + ssr.rgb;
+#endif
+#else
 			indirect_specular_light = indirect_specular_light * (1.0 - ssr.a) + ssr.rgb;
+#endif
 		}
 	}
 #endif // AMBIENT_LIGHT_DISABLED
@@ -2654,6 +2720,10 @@ void fragment_shader(in SceneData scene_data) {
 	f0 = mix(f0, f0_Clear_Coat_To_Surface(f0), clearcoat);
 #endif
 
+#if defined(SURFACE_LAYERS_USED) && defined(FILM_USED)
+	f0 = film_f0(f0, metallic);
+#endif
+
 #ifndef AMBIENT_LIGHT_DISABLED
 	{
 #if defined(DIFFUSE_TOON)
@@ -2661,7 +2731,14 @@ void fragment_shader(in SceneData scene_data) {
 		indirect_specular_light *= specular * metallic * albedo * 2.0;
 #else
 		// Base Layer
+#if defined(SURFACE_LAYERS_USED) && defined(FILM_USED)
+		float NdotV = clamp(dot(normal, film_view), 0.0001, 1.0);
+#else
 		float NdotV = clamp(dot(normal, view), 0.0001, 1.0);
+#endif
+#if defined(SURFACE_LAYERS_USED) && defined(LEAF_USED)
+		vec3 leaf_reflects = indirect_specular_light;
+#endif
 		vec2 envBRDF = prefiltered_dfg(roughness, NdotV);
 		// Multiscattering
 		energy_compensation = get_energy_compensation(f0, envBRDF.y);
@@ -2695,6 +2772,49 @@ void fragment_shader(in SceneData scene_data) {
 		// We don't need DFG for clearcoat, so we can use the fresnel directly.
 		indirect_specular_light += cc_specular_light * F;
 #endif
+
+#ifdef SURFACE_LAYERS_USED
+		// From the surface up, like the light of lamps in surface_layers_light().
+#ifdef LEAF_USED
+		{
+			vec2 leaf_dfg = prefiltered_dfg(leaf_roughness, NdotV);
+			leaf_energy = get_energy_compensation(leaf_f0, leaf_dfg.y);
+			leaf_reflects *= leaf_energy * ((1.0 - leaf_f0) * leaf_dfg.x + leaf_f0 * leaf_dfg.y);
+			ambient_light *= 1.0 - leaf_cover;
+			indirect_specular_light = mix(indirect_specular_light, leaf_reflects, leaf_cover);
+		}
+#endif
+		vec3 layers_shine = vec3(0.0);
+#ifdef DUST_USED
+		{
+#ifdef FILM_USED
+			float cos_dust = max(dot(dust_normal, film_view), 0.05);
+#else
+			float cos_dust = max(dot(dust_normal, view), 0.05);
+#endif
+			ambient_light *= dust_through(DUST_AROUND) * dust_through(cos_dust);
+			indirect_specular_light *= exp(-2.0 * dust_density / cos_dust);
+			layers_shine = dust_around * M_PI * dust_shine(DUST_AROUND, cos_dust);
+		}
+#endif
+#ifdef FILM_USED
+		{
+			float cos_film = max(dot(film_normal, view), 0.0001);
+			// Of light from all sides, this much gets into the film.
+			float enters = mix(1.0, film_ior * film_ior * (1.0 - film_back / max(film_cover, 0.001)), film_cover);
+			vec3 scattered = enters * exp(-1.3 * film_absorbs) * film_out * film_gain;
+			ambient_light *= scattered;
+			layers_shine *= scattered;
+			vec3 twice = film_through(cos_film);
+			indirect_specular_light *= twice * twice;
+			vec2 film_dfg = prefiltered_dfg(film_roughness, cos_film);
+			float film_head_on = (film_ior - 1.0) / (film_ior + 1.0);
+			film_head_on *= film_head_on;
+			layers_shine += cc_specular_light * (film_cover * mix(film_dfg.x + film_head_on * (film_dfg.y - film_dfg.x), film_fresnel(cos_film), smoothstep(0.3, 0.1, film_roughness)));
+		}
+#endif
+		indirect_specular_light += layers_shine;
+#endif // SURFACE_LAYERS_USED
 
 #endif // DIFFUSE_TOON
 	}
@@ -3441,6 +3561,10 @@ void fragment_shader(in SceneData scene_data) {
 
 #ifdef MODE_RENDER_DEPTH
 
+#if defined(SURFACE_LAYERS_USED) && (defined(MODE_RENDER_SDF) || defined(MODE_RENDER_MATERIAL))
+	albedo = surface_layers_albedo(albedo);
+#endif
+
 #ifdef MODE_RENDER_SDF
 
 	{
@@ -3577,7 +3701,25 @@ void fragment_shader(in SceneData scene_data) {
 	if (bool(instances.data[instance_index].flags & INSTANCE_FLAGS_DYNAMIC)) {
 		normal_roughness_output_buffer.w = 1.0 - normal_roughness_output_buffer.w;
 	}
-	normal_roughness_output_buffer.w = normal_roughness_output_buffer.w;
+#if defined(SURFACE_LAYERS_USED) && defined(LAYERS_REFLECT)
+	// Once a layer is in use, this buffer has 16 bits for each number. The upper 8 are the surface's, as always, and the lower
+	// 8 belong to what makes the sharp reflection. Passes that trace reflections take those, all others don't notice.
+	{
+		vec3 f0 = mix(vec3(0.16 * specular * specular), albedo, metallic);
+		vec3 mirror_normal = normal;
+		float mirror_roughness = surface_layers_roughness_seen(roughness, f0);
+		surface_layers_mirror(mirror_normal, mirror_roughness, geo_normal, f0);
+		vec4 upper = round(clamp(normal_roughness_output_buffer, 0.0, 1.0) * 255.0);
+		vec4 lower = vec4(encode24(mirror_normal) * 0.5 + 0.5, mirror_roughness * (127.0 / 255.0));
+		if (bool(instances.data[instance_index].flags & INSTANCE_FLAGS_DYNAMIC)) {
+			lower.w = 1.0 - lower.w;
+		}
+		normal_roughness_output_buffer = (upper * 256.0 + round(clamp(lower, 0.0, 1.0) * 255.0)) / 65535.0;
+	}
+#else
+	// The same upper and lower 8 bits, so that it means the same with 8 or with 16 bits.
+	normal_roughness_output_buffer = round(normal_roughness_output_buffer * 255.0) / 255.0;
+#endif
 
 #ifdef MODE_RENDER_VOXEL_GI
 	if (bool(instances.data[instance_index].flags & INSTANCE_FLAGS_USE_VOXEL_GI)) { // process voxel_gi_instances

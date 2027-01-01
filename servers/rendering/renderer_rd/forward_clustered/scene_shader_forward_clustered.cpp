@@ -86,6 +86,7 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	uses_particle_trails = false;
 	uses_z_clip_scale = false;
 	uses_layer_span = false;
+	bool uses_surface_layers = false;
 	writes_depth = false;
 
 	int depth_drawi = DEPTH_DRAW_OPAQUE;
@@ -161,6 +162,8 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	actions.write_flag_pointers["BINORMAL"] = &writes_tangent;
 	actions.write_flag_pointers["Z_CLIP_SCALE"] = &uses_z_clip_scale;
 	actions.write_flag_pointers["LAYER_SPAN"] = &uses_layer_span;
+	actions.write_flag_pointers["FILM_COVER"] = &uses_surface_layers;
+	actions.write_flag_pointers["LEAF_COVER"] = &uses_surface_layers;
 	actions.write_flag_pointers["DEPTH"] = &writes_depth;
 
 	actions.stencil_mode_values["read"] = Pair<int *, int>(&stencil_readi, STENCIL_FLAG_READ);
@@ -195,6 +198,10 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 
 	if (version.is_null()) {
 		version = SceneShaderForwardClustered::singleton->shader.version_create(false);
+	}
+
+	if (uses_surface_layers) {
+		SceneShaderForwardClustered::singleton->surface_layers_used.set();
 	}
 
 	depth_draw = DepthDraw(depth_drawi);
@@ -807,6 +814,16 @@ void SceneShaderForwardClustered::init(const String p_defines) {
 		actions.renames["RIM_TINT"] = "rim_tint";
 		actions.renames["CLEARCOAT"] = "clearcoat";
 		actions.renames["CLEARCOAT_ROUGHNESS"] = "clearcoat_roughness";
+		actions.renames["FILM_COVER"] = "film_cover";
+		actions.renames["FILM_IOR"] = "film_ior";
+		actions.renames["FILM_ROUGHNESS"] = "film_roughness";
+		actions.renames["FILM_COLOR"] = "film_color";
+		actions.renames["FILM_NORMAL"] = "film_normal";
+		actions.renames["DUST_DENSITY"] = "dust_density";
+		actions.renames["DUST_COLOR"] = "dust_color";
+		actions.renames["LEAF_COVER"] = "leaf_cover";
+		actions.renames["LEAF_COLOR"] = "leaf_color";
+		actions.renames["LEAF_ROUGHNESS"] = "leaf_roughness";
 		actions.renames["ANISOTROPY"] = "anisotropy";
 		actions.renames["ANISOTROPY_FLOW"] = "anisotropy_flow";
 		actions.renames["SSS_STRENGTH"] = "sss_strength";
@@ -870,6 +887,16 @@ void SceneShaderForwardClustered::init(const String p_defines) {
 		actions.usage_defines["RIM_TINT"] = "@RIM";
 		actions.usage_defines["CLEARCOAT"] = "#define LIGHT_CLEARCOAT_USED\n";
 		actions.usage_defines["CLEARCOAT_ROUGHNESS"] = "@CLEARCOAT";
+		actions.usage_defines["FILM_COVER"] = "#define FILM_USED\n";
+		actions.usage_defines["FILM_IOR"] = "@FILM_COVER";
+		actions.usage_defines["FILM_ROUGHNESS"] = "@FILM_COVER";
+		actions.usage_defines["FILM_COLOR"] = "@FILM_COVER";
+		actions.usage_defines["FILM_NORMAL"] = "@FILM_COVER";
+		actions.usage_defines["DUST_DENSITY"] = "#define DUST_USED\n";
+		actions.usage_defines["DUST_COLOR"] = "@DUST_DENSITY";
+		actions.usage_defines["LEAF_COVER"] = "#define LEAF_USED\n";
+		actions.usage_defines["LEAF_COLOR"] = "@LEAF_COVER";
+		actions.usage_defines["LEAF_ROUGHNESS"] = "@LEAF_COVER";
 		actions.usage_defines["ANISOTROPY"] = "#define LIGHT_ANISOTROPY_USED\n";
 		actions.usage_defines["ANISOTROPY_FLOW"] = "@ANISOTROPY";
 		actions.usage_defines["AO"] = "#define AO_USED\n";

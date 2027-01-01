@@ -51,6 +51,8 @@ Resolve::Resolve(bool p_prefer_raster_effects) {
 		resolve_modes.push_back("\n#define MODE_RESOLVE_GI\n");
 		resolve_modes.push_back("\n#define MODE_RESOLVE_GI\n#define VOXEL_GI_RESOLVE\n");
 		resolve_modes.push_back("\n#define MODE_RESOLVE_DEPTH\n");
+		resolve_modes.push_back("\n#define MODE_RESOLVE_GI\n#define NORMAL_ROUGHNESS_16\n");
+		resolve_modes.push_back("\n#define MODE_RESOLVE_GI\n#define VOXEL_GI_RESOLVE\n#define NORMAL_ROUGHNESS_16\n");
 
 		resolve.shader.initialize(resolve_modes, GLOBAL_GET("rendering/mathdot/speed/single_compare_msaa_resolve") ? "\n#define MATHDOT_RING_RESOLVE\n" : "");
 
@@ -92,6 +94,9 @@ void Resolve::resolve_gi(RID p_source_depth, RID p_source_normal_roughness, RID 
 	RD::Uniform u_dest_normal_roughness(RD::UNIFORM_TYPE_IMAGE, 1, Vector<RID>({ p_dest_normal_roughness }));
 
 	ResolveMode mode = p_source_voxel_gi.is_valid() ? RESOLVE_MODE_GI_VOXEL_GI : RESOLVE_MODE_GI;
+	if (RD::get_singleton()->texture_get_format(p_dest_normal_roughness).format == RD::DATA_FORMAT_R16G16B16A16_UNORM) {
+		mode = p_source_voxel_gi.is_valid() ? RESOLVE_MODE_GI_VOXEL_GI_16 : RESOLVE_MODE_GI_16;
+	}
 	RID shader = resolve.shader.version_get_shader(resolve.shader_version, mode);
 	ERR_FAIL_COND(shader.is_null());
 

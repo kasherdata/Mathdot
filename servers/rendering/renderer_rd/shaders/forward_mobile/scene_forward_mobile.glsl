@@ -1236,6 +1236,22 @@ void main() {
 #ifdef LAYER_VELOCITY_IGNORED
 	highp vec3 layer_velocity = vec3(0.0);
 #endif
+#ifdef FILM_IGNORED
+	highp float film_cover = 0.0;
+	highp float film_ior = 1.333;
+	highp float film_roughness = 0.0;
+	highp vec3 film_color = vec3(1.0);
+	highp vec3 film_normal = vec3(0.0);
+#endif
+#ifdef DUST_IGNORED
+	highp float dust_density = 0.0;
+	highp vec3 dust_color = vec3(0.5);
+#endif
+#ifdef LEAF_IGNORED
+	highp float leaf_cover = 0.0;
+	highp vec3 leaf_color = vec3(1.0);
+	highp float leaf_roughness = 0.3;
+#endif
 
 	mat3 model_normal_matrix;
 	if (bool(instances.data[draw_call.instance_index].flags & INSTANCE_FLAGS_NON_UNIFORM_SCALE)) {

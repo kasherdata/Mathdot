@@ -14,6 +14,8 @@ layout(set = 0, binding = 4) uniform sampler2D source_color;
 layout(set = 0, binding = 5) uniform sampler2D source_mip_level;
 layout(rgba16f, set = 0, binding = 6) uniform restrict writeonly image2D output_color;
 
+#include "../normal_roughness_layers_inc.glsl"
+
 layout(push_constant, std430) uniform Params {
 	ivec2 screen_size;
 	ivec2 pad;
@@ -63,7 +65,7 @@ void main() {
 	}
 
 	float depth = texelFetch(source_depth, pixel_pos, 0).x;
-	vec4 normal_roughness = texelFetch(source_normal_roughness, pixel_pos, 0);
+	vec4 normal_roughness = layer_that_reflects(texelFetch(source_normal_roughness, pixel_pos, 0));
 	vec3 normal = normalize(normal_roughness.xyz * 2.0 - 1.0);
 	float roughness = normal_roughness.w;
 	if (roughness > 0.5) {

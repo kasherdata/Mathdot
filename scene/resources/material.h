@@ -164,6 +164,10 @@ public:
 		TEXTURE_DETAIL_NORMAL,
 		TEXTURE_ORM,
 		TEXTURE_BENT_NORMAL,
+		TEXTURE_FILM,
+		TEXTURE_FILM_NORMAL,
+		TEXTURE_DUST,
+		TEXTURE_LEAF,
 		TEXTURE_MAX
 	};
 
@@ -221,6 +225,9 @@ public:
 		FEATURE_DETAIL,
 		FEATURE_BENT_NORMAL_MAPPING,
 		FEATURE_PARTICLES_ANIMATION,
+		FEATURE_FILM,
+		FEATURE_DUST,
+		FEATURE_LEAF,
 		FEATURE_MAX
 	};
 
@@ -484,6 +491,17 @@ private:
 		StringName rim_tint;
 		StringName clearcoat;
 		StringName clearcoat_roughness;
+		StringName film_cover;
+		StringName film_ior;
+		StringName film_roughness;
+		StringName film_color;
+		StringName film_bumps;
+		StringName film_normal_scale;
+		StringName dust_density;
+		StringName dust_color;
+		StringName leaf_cover;
+		StringName leaf_color;
+		StringName leaf_roughness;
 		StringName anisotropy;
 		StringName heightmap_scale;
 		StringName subsurface_scattering_strength;
@@ -565,6 +583,17 @@ private:
 	float rim_tint = 0.0f;
 	float clearcoat = 0.0f;
 	float clearcoat_roughness = 0.0f;
+	float film_cover = 0.0f;
+	float film_ior = 0.0f;
+	float film_roughness = 0.0f;
+	Color film_color;
+	float film_bumps = 0.0f;
+	float film_normal_scale = 0.0f;
+	float dust_density = 0.0f;
+	Color dust_color;
+	float leaf_cover = 0.0f;
+	Color leaf_color;
+	float leaf_roughness = 0.0f;
 	float anisotropy = 0.0f;
 	float heightmap_scale = 0.0f;
 	float subsurface_scattering_strength = 0.0f;
@@ -710,6 +739,39 @@ public:
 
 	void set_clearcoat_roughness(float p_clearcoat_roughness);
 	float get_clearcoat_roughness() const;
+
+	void set_film_cover(float p_film_cover);
+	float get_film_cover() const;
+
+	void set_film_ior(float p_film_ior);
+	float get_film_ior() const;
+
+	void set_film_roughness(float p_film_roughness);
+	float get_film_roughness() const;
+
+	void set_film_color(const Color &p_film_color);
+	Color get_film_color() const;
+
+	void set_film_bumps(float p_film_bumps);
+	float get_film_bumps() const;
+
+	void set_film_normal_scale(float p_film_normal_scale);
+	float get_film_normal_scale() const;
+
+	void set_dust_density(float p_dust_density);
+	float get_dust_density() const;
+
+	void set_dust_color(const Color &p_dust_color);
+	Color get_dust_color() const;
+
+	void set_leaf_cover(float p_leaf_cover);
+	float get_leaf_cover() const;
+
+	void set_leaf_color(const Color &p_leaf_color);
+	Color get_leaf_color() const;
+
+	void set_leaf_roughness(float p_leaf_roughness);
+	float get_leaf_roughness() const;
 
 	void set_anisotropy(float p_anisotropy);
 	float get_anisotropy() const;

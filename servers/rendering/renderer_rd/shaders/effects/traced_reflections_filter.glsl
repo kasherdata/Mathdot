@@ -38,7 +38,7 @@ void main() {
 	}
 
 	vec3 pos = place_of(pixel_pos, info.z);
-	vec3 normal = decode_normal(texelFetch(source_normal_roughness, pixel_pos, 0).xyz);
+	vec3 normal = decode_normal(layer_that_reflects(texelFetch(source_normal_roughness, pixel_pos, 0)).xyz);
 
 	// Width of the highlight where it meets the reflected thing, seen from here in
 	// pixels. A wall that touches the floor stays sharp, a far one may blur.
@@ -77,7 +77,7 @@ void main() {
 
 			vec4 color = texelFetch(source_color, p, 0);
 			vec3 sample_pos = place_of(p, sample_info.z);
-			vec3 sample_normal = decode_normal(texelFetch(source_normal_roughness, p, 0).xyz);
+			vec3 sample_normal = decode_normal(layer_that_reflects(texelFetch(source_normal_roughness, p, 0)).xyz);
 			float luminance = get_luminance(color.rgb);
 
 			float weight = kernel[abs(x)] * kernel[abs(y)];
