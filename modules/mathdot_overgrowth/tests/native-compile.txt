@@ -1,4 +1,0 @@
-Pinned source a3d52a8b4e5a5c717b7abcc857d21bdb1833d42c. Standalone translation units, not full engine linkage.
-g++ -O2 -std=gnu++17 -fno-exceptions -fPIE -ffp-contract=off -Wall -Wextra -Wno-unused-parameter -Wshadow -DDEBUG_ENABLED -DTHREADS_ENABLED -DUNIX_ENABLED -DLINUXBSD_ENABLED -I. -Ithirdparty/linuxbsd_headers -Iplatform/linuxbsd -c MODULE/mathdot_overgrowth.cpp
-Both translation units and archive passed.
-archive SHA256 126d731507f47df4c046b5515e391942c3b6a2f8c4e19a6e96090deef5cbf56b
