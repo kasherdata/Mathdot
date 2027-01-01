@@ -274,6 +274,8 @@ For FINAL-PICTURE: at sunset this sky is as dark as a real one, so it needs
 
 ### TOGETHER-TEST
 
+**In work, 2026-12-31, evening, at Asad's word:** one combined build on `review/claude-cloud-together-5`. It is `review/claude-cloud-arches` (d4d4605f) plus `mathdot-4.8` (a3d52a8b) and six branches of the PC's Claude: talk-skin-hair (cba823b6, newer than the 0dd95a05 that was named), lamp-reflections (61a6e6fb), half-size-effects (59688b4c), stained-glass-2 (0df23e6a), area-light-reflections (e5b33a63) and living-plant-clothing (9dc4e835). Nothing is changed on those branches. Not in it: soft flesh, Anti-Lag, ray tracing, frame generation, and the Dots modules that are still in review.
+
 ```text
 Task ID: TOGETHER-TEST
 Swarm / responsible agent: Cloud Claude, reflections lane
