@@ -521,3 +521,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [google-p2-triangular-fractal-coverage-32](google-p2-triangular-fractal-coverage-32/README.md)
 - +32 proposed4217/11003,30553 lines; calculated exact authored dyadic coverage; ordinary 1024² baked SAT strong at gameplay size, HOLD extreme zoom.
+
+## 2027-01-01 — [gln-linear-fog-illumination](gln-linear-fog-illumination/README.md)
+- +12 explicit1400 lines canonical unchanged; calculated thick linear fog integration RMS floor1.91e−10 but nonlinear bump fails; ordinary exact-linear HOLD.
+
+## 2027-01-01 — [grh-lib-homogeneous-projection-guard](grh-lib-homogeneous-projection-guard/README.md)
+- +8 proposed318/495,1999 lines; calculated extreme-scale cross multiply worse, ordinary guarded perspective projection HOLD.
+
+## 2027-01-01 — [google-p2-radial-log-pixel-integral-32](google-p2-radial-log-pixel-integral-32/README.md)
+- +32 proposed4249/11003,31973 lines; calculated guarded log radial integral max9.214e−5, ordinary prefiltered texture or exact integral HOLD.
