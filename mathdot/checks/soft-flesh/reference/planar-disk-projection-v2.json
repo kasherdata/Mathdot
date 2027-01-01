@@ -1,0 +1,82 @@
+{
+  "scope": "3500 known feasible neutral planar cases (two disks/up to three unit halfplanes), numerical double, no exact predicates or native result",
+  "seed": 20270101,
+  "oracle_compared": 2910,
+  "unresolved_or_oracle_failed": 590,
+  "agreement_within_2e_6": 2910,
+  "max_position_error": 3.547837283209025e-08,
+  "max_squared_objective_gap": 5.0608406354513136e-12,
+  "max_constraint_violation": 7.216449660063518e-16,
+  "desired_inside_among_oracle_success": 180,
+  "own_candidate_feasible": 3500,
+  "own_candidate_failed": 0,
+  "oracle_failed": 590,
+  "dykstra_fixed_cycles": {
+    "8": {
+      "max_error": 0.5864821597218052,
+      "max_violation": 0.16457582138741877,
+      "violation_gt_1e_6": 383,
+      "rms_error": 0.03863848654428993
+    },
+    "32": {
+      "max_error": 0.3681669583742613,
+      "max_violation": 0.10331325271836567,
+      "violation_gt_1e_6": 160,
+      "rms_error": 0.010177377856679834
+    },
+    "128": {
+      "max_error": 0.08001341024009477,
+      "max_violation": 0.006346281392450082,
+      "violation_gt_1e_6": 20,
+      "rms_error": 0.0015145173515050383
+    }
+  },
+  "max_candidate_count": 22,
+  "controls": [
+    {
+      "name": "disjoint_disks",
+      "admitted": false,
+      "status": "infeasible_or_uncertain",
+      "point": null
+    },
+    {
+      "name": "tangent_disks",
+      "admitted": true,
+      "status": "boundary",
+      "point": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "parallel_contradiction",
+      "admitted": false,
+      "status": "infeasible_or_uncertain",
+      "point": null
+    },
+    {
+      "name": "disk_tangent_line",
+      "admitted": true,
+      "status": "boundary",
+      "point": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "axial_wall",
+      "admitted": false,
+      "status": "axially_incompatible",
+      "point": null
+    },
+    {
+      "name": "zero_radius",
+      "admitted": true,
+      "status": "boundary",
+      "point": [
+        0.2,
+        0.3
+      ]
+    }
+  ]
+}
