@@ -329,3 +329,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - +8 proposed126/495 dedicated,2040 lines. Calculated 1.01%/33.33%/177.78% error at .1/.5/.8 first resonance; established Guyan/modal reduction HOLD.
 ## 2027-01-01 — [GLn signed detail cascade](gln-signed-detail-filter/README.md)
 - 12 disjoint explicit modules1047 lines, no canonical increment. Calculated zero-DC unsharp still produces -.1/1.1 halo; conventional edge-aware filtering HOLD.
+
+## 2027-01-01 — [Google P2 next32 deformation and stable physics screens](google-p2-deformation-stability-32/README.md)
+- +32 proposed3513/11003,30002 source lines. Trace-free affine volume identity, LDLᵀ positivity gate, ordinary comparators stronger. HOLD.
+## 2027-01-01 — [GRH Lib periodic Gaussian dual evaluation](grh-lib-periodic-gaussian/README.md)
+- +8 proposed134/495 dedicated,2040 lines. Calculated Gaussian tail counts narrow1 direct, wide0 Fourier harmonics; standard dual series/filtering HOLD.
+## 2027-01-01 — [GLn Moreau compliance tradeoff](gln-moreau-compliance/README.md)
+- 12 distinct explicit modules1169 lines, no canonical increment. Calculated penetration increases by λF under same load, ordinary compliant contact/CCD stronger. HOLD.
