@@ -38,6 +38,8 @@ func bake() -> void:
 	clear_bake()
 	Baker.install(self, result, use_distance_fallback, fallback_distance, get_tree().edited_scene_root)
 	last_report = str(result.stats)
+	if use_distance_fallback and not result.fallback_supported:
+		last_report += "\nDistance fallback refused: extra material layers cannot be faithfully baked."
 func clear_bake() -> void:
 	for child in get_children():
 		if child.has_meta("mathdot_masonry_bake"):

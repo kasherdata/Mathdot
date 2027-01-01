@@ -84,13 +84,25 @@ static func shape(cx: float, cy: float, w: float, h: float, i: int, j: int, s: D
 		triangles.append(PackedVector3Array([outer[k],inner[e],inner[k]]))
 		triangles.append(PackedVector3Array([inner[k],inner[e],center]))
 	return triangles
+# Geometry can preserve a richer source material unchanged. The abbreviated
+# flat atlas cannot replace its extra material lobes/maps. Refuse that LOD.
+static func fallback_supported(mat: StandardMaterial3D) -> bool:
+	var unsupported := ["normal_enabled","ao_enabled","emission_enabled","detail_enabled","heightmap_enabled","subsurf_scatter_enabled","backlight_enabled","clearcoat_enabled","rim_enabled","anisotropy_enabled","refraction_enabled","uv1_triplanar","uv2_triplanar","vertex_color_use_as_albedo"]
+	var textures := ["metallic_texture","roughness_texture"]
+	for property in mat.get_property_list():
+		if (property.name in unsupported or property.name in textures) and mat.get(property.name):
+			return false
+	return true
+
 static func generate(source: MeshInstance3D, s: Dictionary) -> Dictionary:
 	if source == null or source.mesh == null or not source.is_inside_tree(): return bad("Source must be a static mesh in the scene tree.")
 	if source.get_skin()!=null or not source.skeleton.is_empty() and source.get_node_or_null(source.skeleton) is Skeleton3D: return bad("Skinned sources unsupported.")
 	var mesh := source.mesh
 	var si: int=s.surface
-	if si<0 or si>=mesh.get_surface_count() or mesh.surface_get_primitive_type(si)!=Mesh.PRIMITIVE_TRIANGLES: return bad("Select triangle surface index.")
-	if mesh.get_blend_shape_count()>0: return bad("Blend-shaped sources unsupported.")
+	if si<0 or si>=mesh.get_surface_count(): return bad("Select triangle surface index.")
+	if mesh is ArrayMesh and mesh.surface_get_primitive_type(si)!=Mesh.PRIMITIVE_TRIANGLES: return bad("Select triangle surface index.")
+	if not (mesh is ArrayMesh or mesh is PrimitiveMesh): return bad("Use an ArrayMesh or PrimitiveMesh.")
+	if mesh is ArrayMesh and mesh.get_blend_shape_count()>0: return bad("Blend-shaped sources unsupported.")
 	var transform := source.global_transform
 	if absf(transform.basis.determinant())<EPS: return bad("Singular transform.")
 	var arr := mesh.surface_get_arrays(si)
@@ -256,7 +268,7 @@ static func generate(source: MeshInstance3D, s: Dictionary) -> Dictionary:
 	flat_material.normal_enabled=true; flat_material.normal_texture=ImageTexture.create_from_image(normal_img)
 	flat_material.roughness=mat.roughness; flat_material.metallic=mat.metallic
 	var flat:=mesh_from(flatv,flatn,flat_uv,flat_material)
-	return {"ok":true,"detail":detail,"flat":flat,"normal_image":normal_img,"albedo_image":albedo_img,"stats":{"triangles":vertices.size()/3,"flat_triangles":flatv.size()/3,"pieces":pieces,"omitted":omitted,"clipped":clipped,"estimated_bytes":reserve+vertices.size()*96,"source_triangles":faces.size()},"chart": {"origin":o,"u":u,"v":v,"n":normal,"lo":lo,"span":span}}
+	return {"ok":true,"detail":detail,"flat":flat,"fallback_supported":fallback_supported(mat),"normal_image":normal_img,"albedo_image":albedo_img,"stats":{"triangles":vertices.size()/3,"flat_triangles":flatv.size()/3,"pieces":pieces,"omitted":omitted,"clipped":clipped,"estimated_bytes":reserve+vertices.size()*96,"source_triangles":faces.size()},"chart": {"origin":o,"u":u,"v":v,"n":normal,"lo":lo,"span":span}}
 static func install(parent: Node3D, result: Dictionary, fallback: bool, distance: float, owner_node: Node=null) -> void:
 	var high:=MeshInstance3D.new()
 	high.name="MasonryDetail"
@@ -264,7 +276,7 @@ static func install(parent: Node3D, result: Dictionary, fallback: bool, distance
 	high.set_meta("mathdot_masonry_bake",true)
 	parent.add_child(high)
 	high.owner=owner_node
-	if fallback:
+	if fallback and result.get("fallback_supported",false):
 		var low:=MeshInstance3D.new()
 		low.name="MasonryNormalFallback"
 		low.mesh=result.flat
