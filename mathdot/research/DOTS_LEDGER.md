@@ -494,3 +494,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [google-p2-point-light-bound-32](google-p2-point-light-bound-32/README.md)
 - +32 proposed4121/11003,28625 lines; calculated 3D inverse-square field has interior minimum, reject 4D harmonic transfer; ordinary distance bounds HOLD.
+
+## 2027-01-01 — [gln-multiscale-phase-texture](gln-multiscale-phase-texture/README.md)
+- +12 explicit1426 lines canonical unchanged; calculated R16 wins interpolated texture (699× phase error in one case); REJECT general.
+
+## 2027-01-01 — [grh-lib-rank-one-deformation-normal](grh-lib-rank-one-deformation-normal/README.md)
+- +8 proposed294/495,2000 lines; calculated rank-one normal 12 vs27 multiplies but near-singular guard fails; ordinary cofactor HOLD.
+
+## 2027-01-01 — [google-p2-gaussian-footprint-moments-32](google-p2-gaussian-footprint-moments-32/README.md)
+- +32 proposed4153/11003,28962 lines; calculated guarded Gaussian 2185/5184 accepted RMS.000244; ordinary exact CDF/stronger quadrature HOLD.
