@@ -1,0 +1,162 @@
+[
+  {
+    "test": "ordinary",
+    "n": 4,
+    "rep": 0,
+    "elapsed": 0.03722011900003963,
+    "err": 0.0009514176753702036,
+    "ordinary": 0.39794095096853166,
+    "min_compactness": 0.14736318202996335,
+    "iterations": 2
+  },
+  {
+    "test": "ordinary",
+    "n": 4,
+    "rep": 1,
+    "elapsed": 0.034056001999942964,
+    "err": 1.2853350616179668e-05,
+    "ordinary": 0.21497323862534298,
+    "min_compactness": 0.14655202875404091,
+    "iterations": 2
+  },
+  {
+    "test": "ordinary",
+    "n": 8,
+    "rep": 0,
+    "elapsed": 0.09573010799999793,
+    "err": 1.0326012317622055e-05,
+    "ordinary": 1.268112664328517,
+    "min_compactness": 0.12391673422516336,
+    "iterations": 3
+  },
+  {
+    "test": "ordinary",
+    "n": 8,
+    "rep": 1,
+    "elapsed": 0.46299435299988545,
+    "err": 4.626577659310443e-05,
+    "ordinary": 1.7155061035092702,
+    "min_compactness": 0.09739680672369927,
+    "iterations": 3
+  },
+  {
+    "test": "ordinary",
+    "n": 16,
+    "rep": 0,
+    "elapsed": 0.2342570959999648,
+    "err": 5.709456340218236e-06,
+    "ordinary": 1.1537331069499093,
+    "min_compactness": 0.09570733558784723,
+    "iterations": 3
+  },
+  {
+    "test": "ordinary",
+    "n": 16,
+    "rep": 1,
+    "elapsed": 0.34412266100002853,
+    "err": 4.532470576538452e-06,
+    "ordinary": 1.8464719857209881,
+    "min_compactness": 0.0950055781637302,
+    "iterations": 4
+  },
+  {
+    "test": "ordinary",
+    "n": 24,
+    "rep": 0,
+    "elapsed": 0.41147258499995587,
+    "err": 1.2077428153889312e-05,
+    "ordinary": 1.2227600395849083,
+    "min_compactness": 0.13334373083686138,
+    "iterations": 3
+  },
+  {
+    "test": "ordinary",
+    "n": 24,
+    "rep": 1,
+    "elapsed": 0.4092869510000128,
+    "err": 6.330067998148852e-05,
+    "ordinary": 1.7860722243990728,
+    "min_compactness": 0.06992272377469111,
+    "iterations": 3
+  },
+  {
+    "test": "tetrahedron",
+    "elapsed": 0.028712104000078398,
+    "err": 0.0017632524008159146,
+    "ordinary": 0.6199999999999989,
+    "min_compactness": 0.168476880224713,
+    "iterations": 2
+  },
+  {
+    "test": "analytic-two-cell",
+    "elapsed": 0.013819613000123354,
+    "err": 4.440892098500626e-16,
+    "ordinary": 0.9999999999999998,
+    "min_compactness": 0.16119458575825246,
+    "iterations": 1
+  },
+  {
+    "test": "skew-reject",
+    "n": 8,
+    "reason": "cell 1 compactness 0.00515933 below 0.08; refuse export"
+  },
+  {
+    "test": "skew-reject",
+    "n": 16,
+    "reason": "cell 2 compactness 0.0100208 below 0.08; refuse export"
+  },
+  {
+    "test": "malformed-reject",
+    "i": 0,
+    "reason": "coincident or numerically close sites"
+  },
+  {
+    "test": "malformed-reject",
+    "i": 1,
+    "reason": "site lies outside convex domain"
+  },
+  {
+    "test": "malformed-reject",
+    "i": 2,
+    "reason": "fractions must be >=1e-6 and sum to 1"
+  },
+  {
+    "test": "malformed-reject",
+    "i": 3,
+    "reason": "fractions must be >=1e-6 and sum to 1"
+  },
+  {
+    "test": "malformed-reject",
+    "i": 4,
+    "reason": "mesh is not closed with consistent winding"
+  },
+  {
+    "test": "malformed-reject",
+    "i": 5,
+    "reason": "triangle index invalid"
+  },
+  {
+    "test": "malformed-reject",
+    "i": 6,
+    "reason": "mesh is not closed with consistent winding"
+  },
+  {
+    "test": "malformed-reject",
+    "i": 7,
+    "reason": "nonconvex mesh, inward triangle or unsupported geometry"
+  },
+  {
+    "test": "malformed-reject",
+    "i": 8,
+    "reason": "sites: expected finite Nx3"
+  },
+  {
+    "test": "malformed-reject",
+    "i": 9,
+    "reason": "world float32 rounding exceeds normalization tolerance"
+  },
+  {
+    "test": "cli-no-partial-or-overwrite",
+    "status": "pass"
+  }
+]

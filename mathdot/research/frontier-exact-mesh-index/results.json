@@ -1,0 +1,225 @@
+{
+  "scope": "V8 synthetic finite integer tuple study; timings non-native and variable",
+  "original": {
+    "N": 24000,
+    "WIDTH": 27,
+    "CAP": 6,
+    "results": [
+      {
+        "family": "unique",
+        "n": 24000,
+        "unique": 24000,
+        "baselineFields": 648000,
+        "hybridKeyFields": 72000,
+        "hybridCompareFields": 0,
+        "promoted": 0,
+        "ratio": 0.1111111111111111,
+        "baselineMs": 60.5,
+        "hybridMs": 19.5
+      },
+      {
+        "family": "duplicate",
+        "n": 24000,
+        "unique": 8400,
+        "baselineFields": 648000,
+        "hybridKeyFields": 72000,
+        "hybridCompareFields": 374400,
+        "promoted": 0,
+        "ratio": 0.6888888888888889,
+        "baselineMs": 52.5,
+        "hybridMs": 40.5
+      },
+      {
+        "family": "seam6",
+        "n": 24000,
+        "unique": 14400,
+        "baselineFields": 648000,
+        "hybridKeyFields": 72000,
+        "hybridCompareFields": 290619,
+        "promoted": 0,
+        "ratio": 0.5595972222222222,
+        "baselineMs": 65.5,
+        "hybridMs": 37.5
+      },
+      {
+        "family": "seam64",
+        "n": 24000,
+        "unique": 14400,
+        "baselineFields": 648000,
+        "hybridKeyFields": 648000,
+        "hybridCompareFields": 4725,
+        "promoted": 225,
+        "ratio": 1.0072916666666667,
+        "baselineMs": 62,
+        "hybridMs": 65
+      },
+      {
+        "family": "one_position",
+        "n": 24000,
+        "unique": 14400,
+        "baselineFields": 648000,
+        "hybridKeyFields": 648000,
+        "hybridCompareFields": 21,
+        "promoted": 1,
+        "ratio": 1.0000324074074074,
+        "baselineMs": 56.5,
+        "hybridMs": 68.5
+      },
+      {
+        "family": "mixed",
+        "n": 24000,
+        "unique": 24000,
+        "baselineFields": 648000,
+        "hybridKeyFields": 504000,
+        "hybridCompareFields": 21000,
+        "promoted": 1000,
+        "ratio": 0.8101851851851852,
+        "baselineMs": 62.5,
+        "hybridMs": 60
+      }
+    ],
+    "exhaustive": 750,
+    "checksum": 448363,
+    "largeRows": 864000
+  },
+  "late": {
+    "N": 24000,
+    "WIDTH": 27,
+    "CAP": 6,
+    "results": [
+      {
+        "family": "late6",
+        "n": 24000,
+        "unique": 14400,
+        "baselineFields": 648000,
+        "hybridKeyFields": 72000,
+        "hybridCompareFields": 1670664,
+        "promoted": 0,
+        "ratio": 2.6892962962962965,
+        "baselineMs": 58.5,
+        "hybridMs": 97.5
+      },
+      {
+        "family": "late100",
+        "n": 24000,
+        "unique": 14400,
+        "baselineFields": 648000,
+        "hybridKeyFields": 648000,
+        "hybridCompareFields": 72576,
+        "promoted": 144,
+        "ratio": 1.112,
+        "baselineMs": 46,
+        "hybridMs": 59
+      }
+    ],
+    "exhaustive": 250,
+    "checksum": 129588,
+    "largeRows": 288000
+  },
+  "adaptive": {
+    "N": 24000,
+    "WIDTH": 27,
+    "CAP": 6,
+    "results": [
+      {
+        "family": "unique",
+        "n": 24000,
+        "unique": 24000,
+        "baselineFields": 648000,
+        "hybridKeyFields": 72000,
+        "hybridCompareFields": 0,
+        "promoted": 0,
+        "ratio": 0.1111111111111111,
+        "baselineMs": 46.5,
+        "hybridMs": 16
+      },
+      {
+        "family": "duplicate",
+        "n": 24000,
+        "unique": 8400,
+        "baselineFields": 648000,
+        "hybridKeyFields": 72000,
+        "hybridCompareFields": 374400,
+        "promoted": 0,
+        "ratio": 0.6888888888888889,
+        "baselineMs": 60,
+        "hybridMs": 44.5
+      },
+      {
+        "family": "seam6",
+        "n": 24000,
+        "unique": 14400,
+        "baselineFields": 648000,
+        "hybridKeyFields": 72000,
+        "hybridCompareFields": 290619,
+        "promoted": 0,
+        "ratio": 0.5595972222222222,
+        "baselineMs": 76,
+        "hybridMs": 43.5
+      },
+      {
+        "family": "seam64",
+        "n": 24000,
+        "unique": 14400,
+        "baselineFields": 648000,
+        "hybridKeyFields": 648000,
+        "hybridCompareFields": 4725,
+        "promoted": 225,
+        "ratio": 1.0072916666666667,
+        "baselineMs": 54,
+        "hybridMs": 58.5
+      },
+      {
+        "family": "one_position",
+        "n": 24000,
+        "unique": 14400,
+        "baselineFields": 648000,
+        "hybridKeyFields": 648000,
+        "hybridCompareFields": 21,
+        "promoted": 1,
+        "ratio": 1.0000324074074074,
+        "baselineMs": 44.5,
+        "hybridMs": 53.5
+      },
+      {
+        "family": "mixed",
+        "n": 24000,
+        "unique": 24000,
+        "baselineFields": 648000,
+        "hybridKeyFields": 504000,
+        "hybridCompareFields": 21000,
+        "promoted": 1000,
+        "ratio": 0.8101851851851852,
+        "baselineMs": 50.5,
+        "hybridMs": 50.5
+      },
+      {
+        "family": "late6",
+        "n": 24000,
+        "unique": 14400,
+        "baselineFields": 648000,
+        "hybridKeyFields": 648000,
+        "hybridCompareFields": 115200,
+        "promoted": 2400,
+        "ratio": 1.1777777777777778,
+        "baselineMs": 43,
+        "hybridMs": 61
+      },
+      {
+        "family": "late100",
+        "n": 24000,
+        "unique": 14400,
+        "baselineFields": 648000,
+        "hybridKeyFields": 648000,
+        "hybridCompareFields": 6912,
+        "promoted": 144,
+        "ratio": 1.0106666666666666,
+        "baselineMs": 38.5,
+        "hybridMs": 46.5
+      }
+    ],
+    "exhaustive": 1000,
+    "checksum": 578091,
+    "largeRows": 1152000
+  }
+}

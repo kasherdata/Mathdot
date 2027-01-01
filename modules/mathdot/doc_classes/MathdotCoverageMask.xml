@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotCoverageMask" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Prepares explicit binary or fractional linear scalar coverage mip chains.
+	</brief_description>
+	<description>
+		An opt-in asset helper. With [method prepare], each base byte represents membership in one of two authored material regions. [method prepare_linear] is separate and accepts explicitly authored linear fractional scalar values. Each mip texel stores the exact fraction of base pixels belonging to that material, rounded once to nearest-even binary16. The result is a linear [constant Image.FORMAT_RH] image, not an sRGB texture, a thresholded alpha mask, or a complete material. No texture import settings, engine defaults, or rendering behavior are changed.
+		Upload the resulting image without a [code]source_color[/code] hint, preserving all mip levels. A custom material can use the sampled coverage to combine the outgoing contributions of two explicitly authored materials. This does not make arbitrary nonlinear material parameters safe to interpolate. Common roughness and normal permit certain joint-moment formulas; distinct roughness may require separate shading lobes and independently filtered radiance. Geometry, visibility, additional material-dependent effects and anisotropic filtering are outside the helper's scope.
+	</description>
+	<methods>
+		<method name="get_shader_code" qualifiers="static">
+			<return type="String" />
+			<description>
+				Returns optional Godot shader include text for precise repeat-addressed, explicit-LOD trilinear sampling using [code]texelFetch[/code] and floating-point interpolation. Save as a [code].gdshaderinc[/code] file and include in an authored shader. Use only a complete power-of-two RH mip chain from [method prepare] or [method prepare_linear], no [code]source_color[/code] hint, finite UV and explicit finite LOD. LOD is clamped to the valid range using the base dimensions. Four texel fetches at integer LOD, up to eight otherwise. This is not anisotropic filtering or a generic shader executor. Actual precision and performance depend on GPU and shader backend.
+			</description>
+		</method>
+		<method name="prepare" qualifiers="static">
+			<return type="Image" />
+			<param index="0" name="binary_mask" type="PackedByteArray" />
+			<param index="1" name="width" type="int" />
+			<param index="2" name="height" type="int" />
+			<description>
+				Returns an [Image] with [constant Image.FORMAT_RH] data and a complete mip chain to 1×1. For a 1×1 input there are no additional mip levels. Input is row-major, exactly one byte per base texel, with values strictly 0 or 255. Width and height must each be powers of two from 1 to 4096, with at most 16777216 pixels. Rectangular dimensions and axes of length one are supported. Invalid input returns [code]null[/code] and reports an error.
+				Counts are accumulated from original binary values, not from rounded parent coverage. Every mip texel is its count divided by its base footprint size, rounded to nearest-even IEEE binary16 directly. RH storage is linear data; do not decode as sRGB, compress as color, or regenerate mips if exact count preservation is required. Hardware filtering can still introduce interpolation precision error.
+			</description>
+		</method>
+		<method name="prepare_linear" qualifiers="static">
+			<return type="Image" />
+			<param index="0" name="scalar_mask" type="PackedByteArray" />
+			<param index="1" name="width" type="int" />
+			<param index="2" name="height" type="int" />
+			<description>
+				Explicitly prepares a fractional linear scalar coverage image. Every input byte from 0 to 255 represents its value divided by 255; input must be authored linear scalar data, not sRGB or material color. Width and height must each be powers of two in [1,4096], including rectangular and length-one axes. Exactly width × height bytes are required. A 1×1 input has no additional mip levels. Invalid input returns [code]null[/code] and reports an error. The strict binary [method prepare] remains unchanged and rejects partial values.
+				Returns [constant Image.FORMAT_RH] with complete mip chain. Each texel stores the exact original-byte average rounded once to nearest-even binary16 by integer arithmetic. The original R8 format represents its own base byte codes exactly, while RH may round them and uses twice the uncompressed storage. RH can improve fractional mip precision without recursive half rounding, but R8 can be more accurate where its codes are exact. This is not alpha-test coverage preservation, generic material interpolation, or automatic texture import. Preserve mips and linear interpretation; real sampling precision depends on GPU.
+			</description>
+		</method>
+	</methods>
+</class>

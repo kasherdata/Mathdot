@@ -1,0 +1,78 @@
+[
+  {
+    "groups": {
+      "moderate": {
+        "cases": 32,
+        "success": 32,
+        "refused": 0,
+        "max_bound": 0.00008120127037557039,
+        "max_error": 0.000030500444736209268,
+        "violations": 0,
+        "routes": {
+          "pcg": 32
+        }
+      },
+      "wide_shared": {
+        "cases": 32,
+        "success": 32,
+        "refused": 0,
+        "max_bound": 0.00008778472426818141,
+        "max_error": 0.000029769513205026662,
+        "violations": 0,
+        "routes": {
+          "pcg": 32
+        }
+      },
+      "mixed_sign": {
+        "cases": 32,
+        "success": 32,
+        "refused": 0,
+        "max_bound": 0.00003979510774080187,
+        "max_error": 0.00002651016109011968,
+        "violations": 0,
+        "routes": {
+          "pcg": 32
+        }
+      },
+      "extreme": {
+        "cases": 32,
+        "success": 5,
+        "refused": 27,
+        "max_bound": 4.2197224204546545e-10,
+        "max_error": 1.1102230246251565e-16,
+        "violations": 0,
+        "routes": {
+          "pcg": 5
+        }
+      }
+    },
+    "violations": []
+  },
+  {
+    "groups": {
+      "local_point": {
+        "cases": 16,
+        "success": 16,
+        "refused": 0,
+        "max_bound": 0.00009426995382636028,
+        "max_error": 0.00008511859582318047,
+        "violations": 0,
+        "routes": {
+          "local": 16
+        }
+      },
+      "local_cluster": {
+        "cases": 16,
+        "success": 16,
+        "refused": 0,
+        "max_bound": 0.00009411711999315293,
+        "max_error": 0.00008699342414807654,
+        "violations": 0,
+        "routes": {
+          "local": 16
+        }
+      }
+    },
+    "violations": []
+  }
+]

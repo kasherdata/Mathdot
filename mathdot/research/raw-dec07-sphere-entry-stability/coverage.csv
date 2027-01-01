@@ -1,0 +1,8 @@
+source,blob_sha,item,coverage
+statements/BogomolovMiyaokaYau.lean,b0fb98087bd7e1a769151befeaa359f63ef9c19a,Statement BoundsWith GlobalModel ComputableBounds,raw signature and selected defining hypotheses read; no proof replay
+statements/MordellPlaneCurves.lean,a41a3e16b5174e1c6fffbb05b6242f96ade87181,mordell_height_max_le HasLargeHeight,raw signature and defining hypotheses read; no proof replay
+statements/FourTermEquation.lean,7d13d6c32d8ab602a7ed85b3c01b02b305223baa,OffLines HeightLe,raw signature and hypothesis read; no direct quadratic implication
+statements/HeightConjecture.lean,4b50fafcd66441db2288956df00f97e2f3b2233b,Statement StableHeightWith SlopeSharp,raw signature and selected definitions read
+statements/EffectiveFaltings.lean,21b2210287b3e312e08699286cdd64fd8463241c,StatementWith OffCosetsWith AdditionLawsExist,raw signatures and selected conditions read
+statements/ShafarevichVarieties.lean,57cf6df9e5a71cd22be8a0912ef18e467048c144,Count Szpiro General,raw signatures and selected conditions read
+core/math/geometry_3d.h,edeb9db24c5903d8da931b2e91a4cf6370910484,segment_intersects_sphere,actual function inspected; arithmetic emulation only

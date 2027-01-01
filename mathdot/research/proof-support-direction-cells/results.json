@@ -1,0 +1,1211 @@
+{
+  "seed": 2380426967,
+  "queries": 86400,
+  "certified": 40237,
+  "acceptedWrong": 0,
+  "acceptedRoundedWrong": 0,
+  "centerWrong": 12825,
+  "baselineRoundedNonMax": 0,
+  "rows": [
+    {
+      "n": 6,
+      "skew": false,
+      "R": 8,
+      "seedVertices": 6,
+      "validCells": 256,
+      "totalCells": 384,
+      "precomputeDots": 2916,
+      "bytes16": 768,
+      "query": 3600,
+      "accept": 2081,
+      "baseDots": 25200,
+      "coherentDots": 16911,
+      "hybridDots": 10633,
+      "warmHybridDots": 6986,
+      "centerWrong": 30,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 797,
+          "baseDots": 8400,
+          "coherentDots": 6408,
+          "hybridDots": 2821,
+          "warmHybridDots": 2156,
+          "centerWrong": 30
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 964,
+          "baseDots": 8400,
+          "coherentDots": 4862,
+          "hybridDots": 1652,
+          "warmHybridDots": 970,
+          "centerWrong": 0
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 320,
+          "baseDots": 8400,
+          "coherentDots": 5641,
+          "hybridDots": 6160,
+          "warmHybridDots": 3860,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "skew": false,
+      "R": 16,
+      "seedVertices": 6,
+      "validCells": 1272,
+      "totalCells": 1536,
+      "precomputeDots": 10404,
+      "bytes16": 3072,
+      "query": 3600,
+      "accept": 2374,
+      "baseDots": 25200,
+      "coherentDots": 16950,
+      "hybridDots": 8582,
+      "warmHybridDots": 5575,
+      "centerWrong": 21,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 974,
+          "baseDots": 8400,
+          "coherentDots": 6438,
+          "hybridDots": 1582,
+          "warmHybridDots": 1208,
+          "centerWrong": 21
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 1080,
+          "baseDots": 8400,
+          "coherentDots": 4871,
+          "hybridDots": 840,
+          "warmHybridDots": 507,
+          "centerWrong": 0
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 320,
+          "baseDots": 8400,
+          "coherentDots": 5641,
+          "hybridDots": 6160,
+          "warmHybridDots": 3860,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "skew": false,
+      "R": 32,
+      "seedVertices": 6,
+      "validCells": 5604,
+      "totalCells": 6144,
+      "precomputeDots": 39204,
+      "bytes16": 12288,
+      "query": 3600,
+      "accept": 2571,
+      "baseDots": 25200,
+      "coherentDots": 16875,
+      "hybridDots": 7203,
+      "warmHybridDots": 4593,
+      "centerWrong": 8,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 1091,
+          "baseDots": 8400,
+          "coherentDots": 6394,
+          "hybridDots": 763,
+          "warmHybridDots": 573,
+          "centerWrong": 8
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 1160,
+          "baseDots": 8400,
+          "coherentDots": 4840,
+          "hybridDots": 280,
+          "warmHybridDots": 160,
+          "centerWrong": 0
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 320,
+          "baseDots": 8400,
+          "coherentDots": 5641,
+          "hybridDots": 6160,
+          "warmHybridDots": 3860,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "skew": true,
+      "R": 8,
+      "seedVertices": 6,
+      "validCells": 266,
+      "totalCells": 384,
+      "precomputeDots": 2916,
+      "bytes16": 768,
+      "query": 3600,
+      "accept": 2540,
+      "baseDots": 25200,
+      "coherentDots": 17166,
+      "hybridDots": 7420,
+      "warmHybridDots": 4895,
+      "centerWrong": 277,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 825,
+          "baseDots": 8400,
+          "coherentDots": 6404,
+          "hybridDots": 2625,
+          "warmHybridDots": 2003,
+          "centerWrong": 67
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 815,
+          "baseDots": 8400,
+          "coherentDots": 4841,
+          "hybridDots": 2695,
+          "warmHybridDots": 1551,
+          "centerWrong": 110
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 900,
+          "baseDots": 8400,
+          "coherentDots": 5921,
+          "hybridDots": 2100,
+          "warmHybridDots": 1341,
+          "centerWrong": 100
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "skew": true,
+      "R": 16,
+      "seedVertices": 6,
+      "validCells": 1286,
+      "totalCells": 1536,
+      "precomputeDots": 10404,
+      "bytes16": 3072,
+      "query": 3600,
+      "accept": 2910,
+      "baseDots": 25200,
+      "coherentDots": 17140,
+      "hybridDots": 4830,
+      "warmHybridDots": 3147,
+      "centerWrong": 42,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 1010,
+          "baseDots": 8400,
+          "coherentDots": 6381,
+          "hybridDots": 1330,
+          "warmHybridDots": 999,
+          "centerWrong": 22
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 1000,
+          "baseDots": 8400,
+          "coherentDots": 4838,
+          "hybridDots": 1400,
+          "warmHybridDots": 807,
+          "centerWrong": 0
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 900,
+          "baseDots": 8400,
+          "coherentDots": 5921,
+          "hybridDots": 2100,
+          "warmHybridDots": 1341,
+          "centerWrong": 20
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "skew": true,
+      "R": 32,
+      "seedVertices": 6,
+      "validCells": 5636,
+      "totalCells": 6144,
+      "precomputeDots": 39204,
+      "bytes16": 12288,
+      "query": 3600,
+      "accept": 3310,
+      "baseDots": 25200,
+      "coherentDots": 17209,
+      "hybridDots": 2030,
+      "warmHybridDots": 1378,
+      "centerWrong": 25,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 1090,
+          "baseDots": 8400,
+          "coherentDots": 6439,
+          "hybridDots": 770,
+          "warmHybridDots": 588,
+          "centerWrong": 15
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 1080,
+          "baseDots": 8400,
+          "coherentDots": 4849,
+          "hybridDots": 840,
+          "warmHybridDots": 489,
+          "centerWrong": 10
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 1140,
+          "baseDots": 8400,
+          "coherentDots": 5921,
+          "hybridDots": 420,
+          "warmHybridDots": 301,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "skew": false,
+      "R": 8,
+      "seedVertices": 16,
+      "validCells": 200,
+      "totalCells": 384,
+      "precomputeDots": 7776,
+      "bytes16": 768,
+      "query": 3600,
+      "accept": 1601,
+      "baseDots": 61200,
+      "coherentDots": 19313,
+      "hybridDots": 33983,
+      "warmHybridDots": 10362,
+      "centerWrong": 244,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 606,
+          "baseDots": 20400,
+          "coherentDots": 7867,
+          "hybridDots": 10098,
+          "warmHybridDots": 3861,
+          "centerWrong": 132
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 655,
+          "baseDots": 20400,
+          "coherentDots": 4897,
+          "hybridDots": 9265,
+          "warmHybridDots": 2241,
+          "centerWrong": 112
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 340,
+          "baseDots": 20400,
+          "coherentDots": 6549,
+          "hybridDots": 14620,
+          "warmHybridDots": 4260,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "skew": false,
+      "R": 16,
+      "seedVertices": 16,
+      "validCells": 1128,
+      "totalCells": 1536,
+      "precomputeDots": 27744,
+      "bytes16": 3072,
+      "query": 3600,
+      "accept": 2179,
+      "baseDots": 61200,
+      "coherentDots": 19231,
+      "hybridDots": 24157,
+      "warmHybridDots": 7344,
+      "centerWrong": 116,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 895,
+          "baseDots": 20400,
+          "coherentDots": 7797,
+          "hybridDots": 5185,
+          "warmHybridDots": 2027,
+          "centerWrong": 63
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 944,
+          "baseDots": 20400,
+          "coherentDots": 4885,
+          "hybridDots": 4352,
+          "warmHybridDots": 1057,
+          "centerWrong": 53
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 340,
+          "baseDots": 20400,
+          "coherentDots": 6549,
+          "hybridDots": 14620,
+          "warmHybridDots": 4260,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "skew": false,
+      "R": 32,
+      "seedVertices": 16,
+      "validCells": 5304,
+      "totalCells": 6144,
+      "precomputeDots": 104544,
+      "bytes16": 12288,
+      "query": 3600,
+      "accept": 2342,
+      "baseDots": 61200,
+      "coherentDots": 19303,
+      "hybridDots": 21386,
+      "warmHybridDots": 6306,
+      "centerWrong": 71,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 1039,
+          "baseDots": 20400,
+          "coherentDots": 7861,
+          "hybridDots": 2737,
+          "warmHybridDots": 1080,
+          "centerWrong": 33
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 963,
+          "baseDots": 20400,
+          "coherentDots": 4893,
+          "hybridDots": 4029,
+          "warmHybridDots": 966,
+          "centerWrong": 38
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 340,
+          "baseDots": 20400,
+          "coherentDots": 6549,
+          "hybridDots": 14620,
+          "warmHybridDots": 4260,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "skew": true,
+      "R": 8,
+      "seedVertices": 14,
+      "validCells": 194,
+      "totalCells": 384,
+      "precomputeDots": 7776,
+      "bytes16": 768,
+      "query": 3600,
+      "accept": 1652,
+      "baseDots": 64864,
+      "coherentDots": 20490,
+      "hybridDots": 35112,
+      "warmHybridDots": 11002,
+      "centerWrong": 439,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 628,
+          "baseDots": 21664,
+          "coherentDots": 7724,
+          "hybridDots": 10344,
+          "warmHybridDots": 3687,
+          "centerWrong": 135
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 524,
+          "baseDots": 21600,
+          "coherentDots": 4896,
+          "hybridDots": 12168,
+          "warmHybridDots": 2755,
+          "centerWrong": 144
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 500,
+          "baseDots": 21600,
+          "coherentDots": 7870,
+          "hybridDots": 12600,
+          "warmHybridDots": 4560,
+          "centerWrong": 160
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "skew": true,
+      "R": 16,
+      "seedVertices": 14,
+      "validCells": 1120,
+      "totalCells": 1536,
+      "precomputeDots": 27744,
+      "bytes16": 3072,
+      "query": 3600,
+      "accept": 2678,
+      "baseDots": 64851,
+      "coherentDots": 20557,
+      "hybridDots": 16615,
+      "warmHybridDots": 5439,
+      "centerWrong": 128,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 862,
+          "baseDots": 21651,
+          "coherentDots": 7804,
+          "hybridDots": 6103,
+          "warmHybridDots": 2238,
+          "centerWrong": 71
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 876,
+          "baseDots": 21600,
+          "coherentDots": 4883,
+          "hybridDots": 5832,
+          "warmHybridDots": 1321,
+          "centerWrong": 57
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 940,
+          "baseDots": 21600,
+          "coherentDots": 7870,
+          "hybridDots": 4680,
+          "warmHybridDots": 1880,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "skew": true,
+      "R": 32,
+      "seedVertices": 14,
+      "validCells": 5270,
+      "totalCells": 6144,
+      "precomputeDots": 104544,
+      "bytes16": 12288,
+      "query": 3600,
+      "accept": 3233,
+      "baseDots": 64860,
+      "coherentDots": 20553,
+      "hybridDots": 6622,
+      "warmHybridDots": 1984,
+      "centerWrong": 48,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 1019,
+          "baseDots": 21660,
+          "coherentDots": 7784,
+          "hybridDots": 3274,
+          "warmHybridDots": 1168,
+          "centerWrong": 42
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 1034,
+          "baseDots": 21600,
+          "coherentDots": 4899,
+          "hybridDots": 2988,
+          "warmHybridDots": 676,
+          "centerWrong": 6
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 1180,
+          "baseDots": 21600,
+          "coherentDots": 7870,
+          "hybridDots": 360,
+          "warmHybridDots": 140,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "skew": false,
+      "R": 8,
+      "seedVertices": 16,
+      "validCells": 48,
+      "totalCells": 384,
+      "precomputeDots": 23328,
+      "bytes16": 768,
+      "query": 3600,
+      "accept": 219,
+      "baseDots": 72594,
+      "coherentDots": 27526,
+      "hybridDots": 68101,
+      "warmHybridDots": 25780,
+      "centerWrong": 586,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 139,
+          "baseDots": 24370,
+          "coherentDots": 12478,
+          "hybridDots": 21517,
+          "warmHybridDots": 11060,
+          "centerWrong": 338
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 80,
+          "baseDots": 24224,
+          "coherentDots": 5062,
+          "hybridDots": 22584,
+          "warmHybridDots": 4734,
+          "centerWrong": 248
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 0,
+          "baseDots": 24000,
+          "coherentDots": 9986,
+          "hybridDots": 24000,
+          "warmHybridDots": 9986,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "skew": false,
+      "R": 16,
+      "seedVertices": 16,
+      "validCells": 656,
+      "totalCells": 1536,
+      "precomputeDots": 83232,
+      "bytes16": 3072,
+      "query": 3600,
+      "accept": 1352,
+      "baseDots": 72784,
+      "coherentDots": 27564,
+      "hybridDots": 45464,
+      "warmHybridDots": 16552,
+      "centerWrong": 231,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 507,
+          "baseDots": 24396,
+          "coherentDots": 12546,
+          "hybridDots": 14096,
+          "warmHybridDots": 7298,
+          "centerWrong": 110
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 505,
+          "baseDots": 24388,
+          "coherentDots": 5032,
+          "hybridDots": 14168,
+          "warmHybridDots": 2914,
+          "centerWrong": 121
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 340,
+          "baseDots": 24000,
+          "coherentDots": 9986,
+          "hybridDots": 17200,
+          "warmHybridDots": 6340,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "skew": false,
+      "R": 32,
+      "seedVertices": 16,
+      "validCells": 4208,
+      "totalCells": 6144,
+      "precomputeDots": 313632,
+      "bytes16": 12288,
+      "query": 3600,
+      "accept": 2007,
+      "baseDots": 72734,
+      "coherentDots": 27743,
+      "hybridDots": 32132,
+      "warmHybridDots": 11836,
+      "centerWrong": 199,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 829,
+          "baseDots": 24400,
+          "coherentDots": 12696,
+          "hybridDots": 7559,
+          "warmHybridDots": 3965,
+          "centerWrong": 86
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 838,
+          "baseDots": 24334,
+          "coherentDots": 5061,
+          "hybridDots": 7373,
+          "warmHybridDots": 1531,
+          "centerWrong": 113
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 340,
+          "baseDots": 24000,
+          "coherentDots": 9986,
+          "hybridDots": 17200,
+          "warmHybridDots": 6340,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "skew": true,
+      "R": 8,
+      "seedVertices": 24,
+      "validCells": 72,
+      "totalCells": 384,
+      "precomputeDots": 23328,
+      "bytes16": 768,
+      "query": 3600,
+      "accept": 500,
+      "baseDots": 101266,
+      "coherentDots": 31009,
+      "hybridDots": 87262,
+      "warmHybridDots": 27177,
+      "centerWrong": 1081,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 220,
+          "baseDots": 33866,
+          "coherentDots": 12502,
+          "hybridDots": 27702,
+          "warmHybridDots": 10240,
+          "centerWrong": 329
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 240,
+          "baseDots": 33800,
+          "coherentDots": 5031,
+          "hybridDots": 27080,
+          "warmHybridDots": 4041,
+          "centerWrong": 192
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 40,
+          "baseDots": 33600,
+          "coherentDots": 13476,
+          "hybridDots": 32480,
+          "warmHybridDots": 12896,
+          "centerWrong": 560
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "skew": true,
+      "R": 16,
+      "seedVertices": 24,
+      "validCells": 642,
+      "totalCells": 1536,
+      "precomputeDots": 83232,
+      "bytes16": 3072,
+      "query": 3600,
+      "accept": 1429,
+      "baseDots": 101195,
+      "coherentDots": 31130,
+      "hybridDots": 61151,
+      "warmHybridDots": 19106,
+      "centerWrong": 496,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 478,
+          "baseDots": 33875,
+          "coherentDots": 12639,
+          "hybridDots": 20459,
+          "warmHybridDots": 7645,
+          "centerWrong": 176
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 551,
+          "baseDots": 33720,
+          "coherentDots": 5015,
+          "hybridDots": 18292,
+          "warmHybridDots": 2705,
+          "centerWrong": 80
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 400,
+          "baseDots": 33600,
+          "coherentDots": 13476,
+          "hybridDots": 22400,
+          "warmHybridDots": 8756,
+          "centerWrong": 240
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "skew": true,
+      "R": 32,
+      "seedVertices": 24,
+      "validCells": 4064,
+      "totalCells": 6144,
+      "precomputeDots": 313632,
+      "bytes16": 12288,
+      "query": 3600,
+      "accept": 2663,
+      "baseDots": 101211,
+      "coherentDots": 31222,
+      "hybridDots": 26443,
+      "warmHybridDots": 8563,
+      "centerWrong": 160,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 816,
+          "baseDots": 33851,
+          "coherentDots": 12688,
+          "hybridDots": 10889,
+          "warmHybridDots": 3990,
+          "centerWrong": 83
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 907,
+          "baseDots": 33760,
+          "coherentDots": 5058,
+          "hybridDots": 8274,
+          "warmHybridDots": 1293,
+          "centerWrong": 77
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 940,
+          "baseDots": 33600,
+          "coherentDots": 13476,
+          "hybridDots": 7280,
+          "warmHybridDots": 3280,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 128,
+      "skew": false,
+      "R": 8,
+      "seedVertices": 16,
+      "validCells": 0,
+      "totalCells": 384,
+      "precomputeDots": 62208,
+      "bytes16": 768,
+      "query": 3600,
+      "accept": 0,
+      "baseDots": 74949,
+      "coherentDots": 47980,
+      "hybridDots": 74949,
+      "warmHybridDots": 47980,
+      "centerWrong": 2353,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 0,
+          "baseDots": 25690,
+          "coherentDots": 24035,
+          "hybridDots": 25690,
+          "warmHybridDots": 24035,
+          "centerWrong": 651
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 0,
+          "baseDots": 25259,
+          "coherentDots": 5374,
+          "hybridDots": 25259,
+          "warmHybridDots": 5374,
+          "centerWrong": 742
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 0,
+          "baseDots": 24000,
+          "coherentDots": 18571,
+          "hybridDots": 24000,
+          "warmHybridDots": 18571,
+          "centerWrong": 960
+        }
+      ]
+    },
+    {
+      "n": 128,
+      "skew": false,
+      "R": 16,
+      "seedVertices": 16,
+      "validCells": 112,
+      "totalCells": 1536,
+      "precomputeDots": 221952,
+      "bytes16": 3072,
+      "query": 3600,
+      "accept": 181,
+      "baseDots": 75516,
+      "coherentDots": 48866,
+      "hybridDots": 71782,
+      "warmHybridDots": 46638,
+      "centerWrong": 1432,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 78,
+          "baseDots": 25814,
+          "coherentDots": 25001,
+          "hybridDots": 24213,
+          "warmHybridDots": 23239,
+          "centerWrong": 310
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 103,
+          "baseDots": 25702,
+          "coherentDots": 5294,
+          "hybridDots": 23569,
+          "warmHybridDots": 4828,
+          "centerWrong": 362
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 0,
+          "baseDots": 24000,
+          "coherentDots": 18571,
+          "hybridDots": 24000,
+          "warmHybridDots": 18571,
+          "centerWrong": 760
+        }
+      ]
+    },
+    {
+      "n": 128,
+      "skew": false,
+      "R": 32,
+      "seedVertices": 16,
+      "validCells": 2096,
+      "totalCells": 6144,
+      "precomputeDots": 836352,
+      "bytes16": 12288,
+      "query": 3600,
+      "accept": 864,
+      "baseDots": 75513,
+      "coherentDots": 48387,
+      "hybridDots": 57209,
+      "warmHybridDots": 36451,
+      "centerWrong": 338,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 425,
+          "baseDots": 25824,
+          "coherentDots": 24541,
+          "hybridDots": 16776,
+          "warmHybridDots": 16029,
+          "centerWrong": 205
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 379,
+          "baseDots": 25689,
+          "coherentDots": 5275,
+          "hybridDots": 17633,
+          "warmHybridDots": 3582,
+          "centerWrong": 133
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 60,
+          "baseDots": 24000,
+          "coherentDots": 18571,
+          "hybridDots": 22800,
+          "warmHybridDots": 16840,
+          "centerWrong": 0
+        }
+      ]
+    },
+    {
+      "n": 128,
+      "skew": true,
+      "R": 8,
+      "seedVertices": 24,
+      "validCells": 4,
+      "totalCells": 384,
+      "precomputeDots": 62208,
+      "bytes16": 768,
+      "query": 3600,
+      "accept": 11,
+      "baseDots": 103180,
+      "coherentDots": 57637,
+      "hybridDots": 102866,
+      "warmHybridDots": 57392,
+      "centerWrong": 2280,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 11,
+          "baseDots": 34725,
+          "coherentDots": 24540,
+          "hybridDots": 34411,
+          "warmHybridDots": 24295,
+          "centerWrong": 599
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 0,
+          "baseDots": 34855,
+          "coherentDots": 5351,
+          "hybridDots": 34855,
+          "warmHybridDots": 5351,
+          "centerWrong": 701
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 0,
+          "baseDots": 33600,
+          "coherentDots": 27746,
+          "hybridDots": 33600,
+          "warmHybridDots": 27746,
+          "centerWrong": 980
+        }
+      ]
+    },
+    {
+      "n": 128,
+      "skew": true,
+      "R": 16,
+      "seedVertices": 24,
+      "validCells": 210,
+      "totalCells": 1536,
+      "precomputeDots": 221952,
+      "bytes16": 3072,
+      "query": 3600,
+      "accept": 329,
+      "baseDots": 102801,
+      "coherentDots": 57565,
+      "hybridDots": 93492,
+      "warmHybridDots": 52424,
+      "centerWrong": 1632,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 161,
+          "baseDots": 34739,
+          "coherentDots": 24343,
+          "hybridDots": 30174,
+          "warmHybridDots": 21145,
+          "centerWrong": 368
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 128,
+          "baseDots": 34462,
+          "coherentDots": 5476,
+          "hybridDots": 30838,
+          "warmHybridDots": 4873,
+          "centerWrong": 484
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 40,
+          "baseDots": 33600,
+          "coherentDots": 27746,
+          "hybridDots": 32480,
+          "warmHybridDots": 26406,
+          "centerWrong": 780
+        }
+      ]
+    },
+    {
+      "n": 128,
+      "skew": true,
+      "R": 32,
+      "seedVertices": 24,
+      "validCells": 2112,
+      "totalCells": 6144,
+      "precomputeDots": 836352,
+      "bytes16": 12288,
+      "query": 3600,
+      "accept": 1211,
+      "baseDots": 103038,
+      "coherentDots": 57983,
+      "hybridDots": 68789,
+      "warmHybridDots": 38251,
+      "centerWrong": 588,
+      "acceptedWrong": 0,
+      "modes": [
+        {
+          "mode": "random",
+          "query": 1200,
+          "accept": 411,
+          "baseDots": 34679,
+          "coherentDots": 24894,
+          "hybridDots": 22950,
+          "warmHybridDots": 16562,
+          "centerWrong": 203
+        },
+        {
+          "mode": "coherent",
+          "query": 1200,
+          "accept": 400,
+          "baseDots": 34759,
+          "coherentDots": 5343,
+          "hybridDots": 23439,
+          "warmHybridDots": 3523,
+          "centerWrong": 65
+        },
+        {
+          "mode": "ties",
+          "query": 1200,
+          "accept": 400,
+          "baseDots": 33600,
+          "coherentDots": 27746,
+          "hybridDots": 22400,
+          "warmHybridDots": 18166,
+          "centerWrong": 320
+        }
+      ]
+    }
+  ]
+}

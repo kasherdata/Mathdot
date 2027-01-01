@@ -1,0 +1,98 @@
+{
+  "small": {
+    "cases": 500,
+    "positive": 485,
+    "fast": 500,
+    "sturmFallback": 0,
+    "sturmSteps": 0,
+    "oracleUnknown": 0,
+    "oracleNodes": 500,
+    "knownTruth": 0,
+    "sampleFalseSafe": 0,
+    "sampleFalseUnsafe": 0
+  },
+  "random": {
+    "cases": 500,
+    "positive": 245,
+    "fast": 425,
+    "sturmFallback": 75,
+    "sturmSteps": 225,
+    "oracleUnknown": 0,
+    "oracleNodes": 665,
+    "knownTruth": 0,
+    "sampleFalseSafe": 0,
+    "sampleFalseUnsafe": 0
+  },
+  "margin": {
+    "cases": 500,
+    "positive": 184,
+    "fast": 440,
+    "sturmFallback": 60,
+    "sturmSteps": 180,
+    "oracleUnknown": 0,
+    "oracleNodes": 607,
+    "knownTruth": 0,
+    "sampleFalseSafe": 0,
+    "sampleFalseUnsafe": 0
+  },
+  "huge": {
+    "cases": 500,
+    "positive": 214,
+    "fast": 424,
+    "sturmFallback": 76,
+    "sturmSteps": 228,
+    "oracleUnknown": 0,
+    "oracleNodes": 650,
+    "knownTruth": 0,
+    "sampleFalseSafe": 0,
+    "sampleFalseUnsafe": 0
+  },
+  "thin": {
+    "cases": 500,
+    "positive": 0,
+    "fast": 0,
+    "sturmFallback": 500,
+    "sturmSteps": 1000,
+    "oracleUnknown": 0,
+    "oracleNodes": 10027,
+    "knownTruth": 500,
+    "sampleFalseSafe": 499,
+    "sampleFalseUnsafe": 0
+  },
+  "tangent": {
+    "cases": 500,
+    "positive": 0,
+    "fast": 0,
+    "sturmFallback": 500,
+    "sturmSteps": 500,
+    "oracleUnknown": 500,
+    "oracleNodes": 38500,
+    "knownTruth": 500,
+    "sampleFalseSafe": 500,
+    "sampleFalseUnsafe": 0
+  },
+  "near": {
+    "cases": 500,
+    "positive": 171,
+    "fast": 0,
+    "sturmFallback": 500,
+    "sturmSteps": 821,
+    "oracleUnknown": 179,
+    "oracleNodes": 20135,
+    "knownTruth": 500,
+    "sampleFalseSafe": 328,
+    "sampleFalseUnsafe": 0
+  },
+  "degenerate": {
+    "cases": 500,
+    "positive": 0,
+    "fast": 500,
+    "sturmFallback": 0,
+    "sturmSteps": 0,
+    "oracleUnknown": 0,
+    "oracleNodes": 500,
+    "knownTruth": 500,
+    "sampleFalseSafe": 0,
+    "sampleFalseUnsafe": 0
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "fixtures": [
+    {
+      "name": "stable",
+      "hybrid": {
+        "status": "CERTIFIED",
+        "nodes": 1,
+        "directional": 1,
+        "quartic": 0,
+        "lower": [
+          "1600",
+          "1600"
+        ]
+      },
+      "quartic": {
+        "status": "CERTIFIED",
+        "nodes": 1,
+        "directional": 0,
+        "quartic": 1,
+        "lower": [
+          "1",
+          "1"
+        ]
+      },
+      "directional": {
+        "status": "CERTIFIED",
+        "nodes": 1,
+        "directional": 1,
+        "quartic": 0,
+        "lower": [
+          "1600",
+          "1600"
+        ]
+      }
+    },
+    {
+      "name": "positive area with 90deg projection zero",
+      "hybrid": {
+        "status": "CERTIFIED",
+        "nodes": 1,
+        "directional": 1,
+        "quartic": 0,
+        "lower": [
+          "36",
+          "72"
+        ]
+      },
+      "quartic": {
+        "status": "CERTIFIED",
+        "nodes": 3,
+        "directional": 0,
+        "quartic": 2,
+        "lower": [
+          "32",
+          "64"
+        ]
+      },
+      "directional": {
+        "status": "CERTIFIED",
+        "nodes": 1,
+        "directional": 1,
+        "quartic": 0,
+        "lower": [
+          "36",
+          "72"
+        ]
+      }
+    },
+    {
+      "name": "normal flips signed dot while stays nonzero",
+      "hybrid": {
+        "status": "CERTIFIED",
+        "nodes": 7,
+        "directional": 1,
+        "quartic": 3,
+        "lower": [
+          "3200",
+          "16384"
+        ]
+      },
+      "quartic": {
+        "status": "CERTIFIED",
+        "nodes": 7,
+        "directional": 0,
+        "quartic": 4,
+        "lower": [
+          "3200",
+          "16384"
+        ]
+      },
+      "directional": {
+        "status": "CERTIFIED",
+        "nodes": 13,
+        "directional": 7,
+        "quartic": 0,
+        "lower": [
+          "24546115584",
+          "123815854080"
+        ]
+      }
+    },
+    {
+      "name": "same above threshold known violated",
+      "hybrid": {
+        "status": "WITNESS",
+        "nodes": 5,
+        "weights": [
+          "5",
+          "3"
+        ],
+        "D": "8",
+        "area2ratio": [
+          "832",
+          "4096"
+        ]
+      },
+      "quartic": {
+        "status": "WITNESS",
+        "nodes": 5,
+        "weights": [
+          "5",
+          "3"
+        ],
+        "D": "8",
+        "area2ratio": [
+          "832",
+          "4096"
+        ]
+      },
+      "directional": {
+        "status": "WITNESS",
+        "nodes": 5,
+        "weights": [
+          "5",
+          "3"
+        ],
+        "D": "8",
+        "area2ratio": [
+          "832",
+          "4096"
+        ]
+      }
+    },
+    {
+      "name": "exact dyadic collapse",
+      "hybrid": {
+        "status": "WITNESS",
+        "nodes": 2,
+        "weights": [
+          "1",
+          "1"
+        ],
+        "D": "2",
+        "area2ratio": [
+          "0",
+          "16"
+        ]
+      },
+      "quartic": {
+        "status": "WITNESS",
+        "nodes": 2,
+        "weights": [
+          "1",
+          "1"
+        ],
+        "D": "2",
+        "area2ratio": [
+          "0",
+          "16"
+        ]
+      },
+      "directional": {
+        "status": "WITNESS",
+        "nodes": 2,
+        "weights": [
+          "1",
+          "1"
+        ],
+        "D": "2",
+        "area2ratio": [
+          "0",
+          "16"
+        ]
+      }
+    },
+    {
+      "name": "exact nondyadic collapse",
+      "hybrid": {
+        "status": "UNKNOWN",
+        "nodes": 49,
+        "directional": 24,
+        "quartic": 0,
+        "lower": null
+      },
+      "quartic": {
+        "status": "UNKNOWN",
+        "nodes": 49,
+        "directional": 0,
+        "quartic": 24,
+        "lower": null
+      },
+      "directional": {
+        "status": "UNKNOWN",
+        "nodes": 49,
+        "directional": 24,
+        "quartic": 0,
+        "lower": null
+      }
+    },
+    {
+      "name": "near nondyadic collapse positive threshold",
+      "hybrid": {
+        "status": "WITNESS",
+        "nodes": 15,
+        "weights": [
+          "683",
+          "341"
+        ],
+        "D": "1024",
+        "area2ratio": [
+          "1048576",
+          "1099511627776"
+        ]
+      },
+      "quartic": {
+        "status": "WITNESS",
+        "nodes": 15,
+        "weights": [
+          "683",
+          "341"
+        ],
+        "D": "1024",
+        "area2ratio": [
+          "1048576",
+          "1099511627776"
+        ]
+      },
+      "directional": {
+        "status": "WITNESS",
+        "nodes": 15,
+        "weights": [
+          "683",
+          "341"
+        ],
+        "D": "1024",
+        "area2ratio": [
+          "1048576",
+          "1099511627776"
+        ]
+      }
+    },
+    {
+      "name": "four-corner collapse (witness on a diagonal)",
+      "hybrid": {
+        "status": "WITNESS",
+        "nodes": 7,
+        "weights": [
+          "48",
+          "0",
+          "0",
+          "16"
+        ],
+        "D": "64",
+        "area2ratio": [
+          "0",
+          "33554432"
+        ]
+      },
+      "quartic": {
+        "status": "WITNESS",
+        "nodes": 7,
+        "weights": [
+          "48",
+          "0",
+          "0",
+          "16"
+        ],
+        "D": "64",
+        "area2ratio": [
+          "0",
+          "33554432"
+        ]
+      },
+      "directional": {
+        "status": "WITNESS",
+        "nodes": 7,
+        "weights": [
+          "48",
+          "0",
+          "0",
+          "16"
+        ],
+        "D": "64",
+        "area2ratio": [
+          "0",
+          "33554432"
+        ]
+      }
+    },
+    {
+      "name": "three-corner interior-only collapse",
+      "hybrid": {
+        "status": "WITNESS",
+        "nodes": 6,
+        "weights": [
+          "8",
+          "4",
+          "4"
+        ],
+        "D": "16",
+        "area2ratio": [
+          "0",
+          "131072"
+        ]
+      },
+      "quartic": {
+        "status": "WITNESS",
+        "nodes": 10,
+        "weights": [
+          "8",
+          "4",
+          "4"
+        ],
+        "D": "16",
+        "area2ratio": [
+          "0",
+          "131072"
+        ]
+      },
+      "directional": {
+        "status": "WITNESS",
+        "nodes": 6,
+        "weights": [
+          "8",
+          "4",
+          "4"
+        ],
+        "D": "16",
+        "area2ratio": [
+          "0",
+          "131072"
+        ]
+      }
+    },
+    {
+      "name": "thin but nondegenerate",
+      "hybrid": {
+        "status": "CERTIFIED",
+        "nodes": 1,
+        "directional": 1,
+        "quartic": 0,
+        "lower": [
+          "144",
+          "14400000144"
+        ]
+      },
+      "quartic": {
+        "status": "CERTIFIED",
+        "nodes": 3,
+        "directional": 0,
+        "quartic": 2,
+        "lower": [
+          "64",
+          "6400000064"
+        ]
+      },
+      "directional": {
+        "status": "CERTIFIED",
+        "nodes": 1,
+        "directional": 1,
+        "quartic": 0,
+        "lower": [
+          "144",
+          "14400000144"
+        ]
+      }
+    },
+    {
+      "name": "endpoint degenerate",
+      "hybrid": {
+        "status": "WITNESS",
+        "nodes": 1,
+        "weights": [
+          "0",
+          "1"
+        ],
+        "D": "1",
+        "area2ratio": [
+          "0",
+          "1"
+        ]
+      },
+      "quartic": {
+        "status": "WITNESS",
+        "nodes": 1,
+        "weights": [
+          "0",
+          "1"
+        ],
+        "D": "1",
+        "area2ratio": [
+          "0",
+          "1"
+        ]
+      },
+      "directional": {
+        "status": "WITNESS",
+        "nodes": 1,
+        "weights": [
+          "0",
+          "1"
+        ],
+        "D": "1",
+        "area2ratio": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "name": "degenerate base",
+      "hybrid": {
+        "status": "BASE_DEGENERATE"
+      },
+      "quartic": {
+        "status": "BASE_DEGENERATE"
+      },
+      "directional": {
+        "status": "BASE_DEGENERATE"
+      }
+    }
+  ],
+  "random": {
+    "counts": {
+      "hCERTIFIED": 266,
+      "qCERTIFIED": 266,
+      "dCERTIFIED": 266,
+      "hWITNESS": 133,
+      "qWITNESS": 133,
+      "dWITNESS": 133,
+      "hUNKNOWN": 1,
+      "qUNKNOWN": 1,
+      "dUNKNOWN": 1
+    },
+    "checks": 74360,
+    "witnessChecks": 133,
+    "lowerChecks": 39702,
+    "discord": 0,
+    "stats": {
+      "h": 1940,
+      "q": 2104,
+      "d": 2682
+    },
+    "first": {
+      "h": 243,
+      "q": 240,
+      "d": 240
+    }
+  },
+  "budget": {
+    "status": "UNKNOWN",
+    "nodes": 0,
+    "directional": 0,
+    "quartic": 0,
+    "lower": null
+  },
+  "oversize": {
+    "status": "UNSUPPORTED"
+  }
+}

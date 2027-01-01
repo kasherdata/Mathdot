@@ -1,0 +1,21 @@
+[
+	{"kind": "group", "name": "Course", "parent": -1},
+	{"kind": "static_body3d", "name": "Floor", "parent": 0, "position": [0, -0.5, 0], "rotation": [0, 0, 0]},
+	{"kind": "mesh3d", "name": "FloorMesh", "parent": 1, "position": [0, 0, 0], "rotation": [0, 0, 0], "shape": "box", "size": [20, 1, 20], "color": [0.3, 0.5, 0.3, 1]},
+	{"kind": "collision3d", "name": "FloorShape", "parent": 1, "position": [0, 0, 0], "rotation": [0, 0, 0], "shape": "box", "size": [20, 1, 20]},
+	{"kind": "static_body3d", "name": "Ramp", "parent": 0, "position": [5, 0.5, 0], "rotation": [0, 0.7, 0.35]},
+	{"kind": "mesh3d", "name": "RampMesh", "parent": 4, "position": [0, 0, 0], "rotation": [0, 0, 0], "shape": "box", "size": [6, 0.2, 3], "color": [0.6, 0.5, 0.3, 1]},
+	{"kind": "collision3d", "name": "RampShape", "parent": 4, "position": [0, 0, 0], "rotation": [0, 0, 0], "shape": "box", "size": [6, 0.2, 3]},
+	{"kind": "character_body3d", "name": "Player", "parent": 0, "position": [0, 3, 0], "rotation": [0, 0, 0]},
+	{"kind": "mesh3d", "name": "PlayerMesh", "parent": 7, "position": [0, 0, 0], "rotation": [0, 0, 0], "shape": "capsule", "size": [0.8, 1.8, 0.8], "color": [0.8, 0.3, 0.2, 1]},
+	{"kind": "collision3d", "name": "PlayerShape", "parent": 7, "position": [0, 0, 0], "rotation": [0, 0, 0], "shape": "capsule", "size": [0.8, 1.8, 0.8]},
+	{"kind": "area3d", "name": "Goal", "parent": 0, "position": [0, 0.5, 0], "rotation": [0, 0, 0]},
+	{"kind": "collision3d", "name": "GoalShape", "parent": 10, "position": [0, 0, 0], "rotation": [0, 0, 0], "shape": "sphere", "size": [1, 1, 1]},
+	{"kind": "mesh3d", "name": "BallMesh", "parent": 10, "position": [0, 0, 0], "rotation": [0, 0, 0], "shape": "sphere", "size": [1, 1, 1], "color": [0.9, 0.8, 0.1, 1]},
+	{"kind": "static_body3d", "name": "Pillar", "parent": 0, "position": [-4, 1, -4], "rotation": [0, 0, 0]},
+	{"kind": "mesh3d", "name": "PillarMesh", "parent": 13, "position": [0, 0, 0], "rotation": [0, 0, 0], "shape": "cylinder", "size": [1, 2, 1], "color": [0.5, 0.5, 0.6, 1]},
+	{"kind": "collision3d", "name": "PillarShape", "parent": 13, "position": [0, 0, 0], "rotation": [0, 0, 0], "shape": "cylinder", "size": [1, 2, 1]},
+	{"kind": "mesh3d", "name": "PoolMesh", "parent": 0, "position": [-5, 0.01, 5], "rotation": [0, 0, 0], "shape": "plane", "size": [4, 0, 3], "color": [0.1, 0.3, 0.8, 1]},
+	{"kind": "camera3d", "name": "Eye", "parent": 0, "position": [0, 8, 14], "rotation": [-0.5, 0, 0]},
+	{"kind": "light3d", "name": "Sun", "parent": 0, "position": [0, 10, 0], "rotation": [-0.9, 0.6, 0], "color": [1, 0.95, 0.85, 1]}
+]

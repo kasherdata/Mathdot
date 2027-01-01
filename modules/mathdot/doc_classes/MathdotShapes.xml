@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotShapes" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Hanging cables, knots, fair-looking dice that show a chosen number, and tiles.
+	</brief_description>
+	<description>
+		All methods are static, so you don't need an object: [code]MathdotShapes.hanging_cable(a, b, 12.0, 20)[/code].
+	</description>
+	<tutorials>
+		<link title="Smith and others: A chiral aperiodic monotile">https://arxiv.org/abs/2305.17743</link>
+		<link title="Burnside: Theory of Groups of Finite Order">https://doi.org/10.1017/CBO9781139237253</link>
+		<link title="Wang: Proving Theorems by Pattern Recognition — II">https://doi.org/10.1002/j.1538-7305.1961.tb03975.x</link>
+	</tutorials>
+	<methods>
+		<method name="canonical_tile_grid" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="cells" type="PackedInt32Array" />
+			<param index="1" name="side" type="int" />
+			<param index="2" name="mirror" type="bool" default="true" />
+			<description>
+				Finds the smallest turned or flipped copy of a square grid of [param side] by [param side] whole numbers, stored row by row from top-left to bottom-right. Two tiles that only differ by a quarter turn (or a mirror flip when [param mirror] is [code]true[/code]) always give the same [code]cells[/code].
+				Operations [code]0[/code] to [code]3[/code] are clockwise quarter turns ([code]0[/code], [code]90[/code], [code]180[/code] and [code]270[/code] degrees). Operations [code]4[/code] to [code]7[/code] flip left-to-right, top-to-bottom, across the top-left to bottom-right diagonal, and across the top-right to bottom-left diagonal.
+				Returns a dictionary with [code]cells[/code] ([PackedInt32Array]), the smallest operation [code]op[/code] that turns the input into [code]cells[/code], an 8-bit [code]stabilizer_mask[/code] with bit [code]g[/code] set whenever operation [code]g[/code] leaves the input unchanged, and [code]orbit_size[/code] (how many distinct turned or flipped copies the tile has). Returns an empty dictionary if [param side] is outside [code]1[/code] to [code]256[/code] or [param cells] does not contain [code]side * side[/code] numbers.
+			</description>
+		</method>
+		<method name="canonical_wang_corners" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="corners" type="PackedInt32Array" />
+			<param index="1" name="mirror" type="bool" default="true" />
+			<description>
+				Finds the smallest turned or flipped copy of a 4-corner Wang tile given as four color numbers in clockwise order: north-west, north-east, south-east and south-west. Uses the same eight square operations as [method canonical_tile_grid], matching the four outer corners of a 3 by 3 grid.
+				Returns a dictionary with [code]corners[/code] ([PackedInt32Array]), [code]op[/code], [code]stabilizer_mask[/code] and [code]orbit_size[/code], or an empty dictionary if [param corners] does not have 4 numbers.
+			</description>
+		</method>
+		<method name="canonical_wang_edges" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="edges" type="PackedInt32Array" />
+			<param index="1" name="mirror" type="bool" default="true" />
+			<description>
+				Finds the smallest turned or flipped copy of a 4-edge Wang tile given as four color numbers in clockwise order: north, east, south and west. Uses the same eight square operations as [method canonical_tile_grid], matching the four border midpoints of a 3 by 3 grid.
+				Returns a dictionary with [code]edges[/code] ([PackedInt32Array]), [code]op[/code], [code]stabilizer_mask[/code] and [code]orbit_size[/code], or an empty dictionary if [param edges] does not have 4 numbers.
+			</description>
+		</method>
+		<method name="count_links" qualifiers="static">
+			<return type="int" />
+			<param index="0" name="loop_a" type="PackedVector3Array" />
+			<param index="1" name="loop_b" type="PackedVector3Array" />
+			<description>
+				Counts how many times two closed loops are linked, with a sign for the direction. Moving and stretching never changes this number. So if it changes from one frame to the next, one rope or chain has passed through the other, and you can take the step back.
+				Close an open rope through the points where it is fixed. A few tangled shapes still give [code]0[/code].
+			</description>
+		</method>
+		<method name="count_wang_orbits" qualifiers="static">
+			<return type="int" />
+			<param index="0" name="colors" type="int" />
+			<param index="1" name="mirror" type="bool" default="true" />
+			<description>
+				Returns how many distinct 4-edge (or 4-corner) Wang tiles exist for [param colors] edge or corner colors after grouping turned copies together, and also flipped copies when [param mirror] is [code]true[/code]. For example, 3 colors have 81 raw tiles, 24 distinct tiles under turns alone, and 21 when mirror flips are also shared.
+				Returns [code]-1[/code] if [param colors] is negative or so large that the count exceeds a signed 64-bit integer (above [code]77935[/code] without mirror flips, or above [code]92681[/code] with mirror flips).
+			</description>
+		</method>
+		<method name="find_die_face" qualifiers="static">
+			<return type="int" />
+			<param index="0" name="faces" type="PackedVector3Array" />
+			<param index="1" name="basis" type="Basis" />
+			<param index="2" name="up" type="Vector3" default="Vector3(0, 1, 0)" />
+			<description>
+				Returns the index of the face that is on top. [param faces] holds the direction of each face, in any order that suits you. For a die that shows its number at the bottom, such as one with four faces, pass the way down as [param up].
+			</description>
+		</method>
+		<method name="get_spectre_outline" qualifiers="static">
+			<return type="PackedVector2Array" />
+			<description>
+				Returns the 14 corners of the spectre, the tile of [method place_spectres], with sides of length 1.
+			</description>
+		</method>
+		<method name="hanging_cable" qualifiers="static">
+			<return type="PackedVector3Array" />
+			<param index="0" name="from" type="Vector3" />
+			<param index="1" name="to" type="Vector3" />
+			<param index="2" name="length" type="float" />
+			<param index="3" name="point_count" type="int" />
+			<param index="4" name="down" type="Vector3" default="Vector3(0, -1, 0)" />
+			<description>
+				Returns points along a cable, chain or vine of the given [param length] that hangs still between two places. The points are at equal distances along the cable. This is the exact shape, so no simulation is needed. It is also the best shape to start one from.
+				If the length is too short to reach, the cable is a straight line. The cable doesn't rest on objects.
+			</description>
+		</method>
+		<method name="pack_rects" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="sizes" type="PackedVector2Array" />
+			<description>
+				Finds places for rectangles in a texture that is as small as possible, with sides that are powers of 2. Returns a dictionary with [code]points[/code], the corner of each rectangle, and [code]size[/code]. [method Geometry2D.make_atlas] doesn't round the height up to a power of 2. If your texture doesn't need that either, compare both sizes: Godot's can be the smaller one then. With both sides rounded up, this one was never larger in tests, and often half the size. The rectangles aren't turned. Their sizes must be whole numbers.
+			</description>
+		</method>
+		<method name="place_spectres" qualifiers="static">
+			<return type="Transform2D[]" />
+			<param index="0" name="area" type="Rect2" />
+			<param index="1" name="edge" type="float" default="1.0" />
+			<description>
+				Covers an area with a single shape of tile, in a pattern that never repeats. Each tile is given as a transform for [method get_spectre_outline], with sides of length [param edge]. No tile is mirrored, and there are 12 directions. The same area always gives the same tiles. It may be up to about 700 sides across.
+				[codeblock]
+				for tile in MathdotShapes.place_spectres(Rect2(0, 0, 800, 600), 20.0):
+					draw_colored_polygon(tile * MathdotShapes.get_spectre_outline(), Color.from_hsv(randf(), 0.4, 0.9))
+				[/codeblock]
+			</description>
+		</method>
+		<method name="ring_to_tiles" qualifiers="static">
+			<return type="Vector2" />
+			<param index="0" name="position" type="Vector2" />
+			<param index="1" name="inner_radius" type="float" />
+			<param index="2" name="around" type="int" />
+			<param index="3" name="spiral" type="int" default="0" />
+			<description>
+				Wraps a pattern of square tiles around a circle, such as a round arena or a portal, so that the tiles stay square everywhere. Outer tiles are larger. Returns the place in the pattern for a position relative to the center, where each tile is 1 wide.
+				There are [param around] tiles in a circle. If [param spiral] isn't [code]0[/code], the rows wind outward, and move by this many tiles each time around. In a shader, this is:
+				[codeblock lang=text]
+				vec2 polar = vec2(atan(p.y, p.x), log(length(p) / inner_radius)) / TAU;
+				vec2 tile = vec2(around * polar.x - spiral * polar.y, spiral * polar.x + around * polar.y);
+				[/codeblock]
+			</description>
+		</method>
+		<method name="simplify_corners" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="corners" type="int" />
+			<param index="1" name="mirror" type="bool" default="false" />
+			<description>
+				The same as [method simplify_tile] for pieces of a 3D cave or building that are chosen by which of the 8 corners of a cube are solid. Bit 0 of a corner's number says if it is on the positive side along X, bit 1 along Y, and bit 2 along Z. This leaves 23 of 256 pieces to model, or 22 with [param mirror].
+				Returns a dictionary with the [code]piece[/code] to model, and the [code]basis[/code] that turns it into place.
+			</description>
+		</method>
+		<method name="simplify_tile" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="neighbors" type="int" />
+			<param index="1" name="mirror" type="bool" default="false" />
+			<description>
+				Finds out which tiles are turned copies of each other, so that you draw 15 of the 47 usual tiles, or 14 with [param mirror].
+				[param neighbors] has one bit for each neighbor that is the same, clockwise, beginning with the one above: 1 for above, 2 for above right, 4 for right, and so on. Corners only count if both sides next to them are set. Without corners, 6 of 16 tiles are left.
+				Returns a dictionary with the [code]tile[/code] to draw, whether to flip it from left to right first ([code]mirrored[/code]), and how many quarter [code]turns[/code] clockwise to make then.
+			</description>
+		</method>
+		<method name="tiles_to_ring" qualifiers="static">
+			<return type="Vector2" />
+			<param index="0" name="tiles" type="Vector2" />
+			<param index="1" name="inner_radius" type="float" />
+			<param index="2" name="around" type="int" />
+			<param index="3" name="spiral" type="int" default="0" />
+			<description>
+				The opposite of [method ring_to_tiles]: returns the position of a place in the pattern.
+			</description>
+		</method>
+		<method name="turn_die" qualifiers="static">
+			<return type="Basis" />
+			<param index="0" name="faces" type="PackedVector3Array" />
+			<param index="1" name="landed" type="int" />
+			<param index="2" name="wanted" type="int" />
+			<description>
+				Returns how to turn the picture of a die, so that it shows the [param wanted] face where the [param landed] face would be. Because the die looks the same from outside, nobody can tell. Works for any regular die, and for coins.
+				Simulate the throw first without showing it, and see how it lands. Then turn the mesh inside the body, and play the same throw. Don't turn the body itself.
+				[codeblock]
+				var landed = MathdotShapes.find_die_face(faces, die.basis)
+				mesh.basis = MathdotShapes.turn_die(faces, landed, wanted)
+				[/codeblock]
+			</description>
+		</method>
+	</methods>
+</class>

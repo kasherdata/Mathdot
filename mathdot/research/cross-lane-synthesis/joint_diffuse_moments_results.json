@@ -1,0 +1,42 @@
+{
+  "correlated": {
+    "n": 6144,
+    "jointSSE": 5.975582838450277e-29,
+    "independentSSE": 0.14467922923964507,
+    "jointMax": 6.661338147750939e-16,
+    "independentMax": 0.02318281938316069,
+    "jointWins": 6120,
+    "jointRMS": 9.861989417010899e-17,
+    "independentRMS": 0.004852633474110405
+  },
+  "uncorrelated": {
+    "n": 6144,
+    "jointSSE": 5.818850659576043e-29,
+    "independentSSE": 0.014731855631111084,
+    "jointMax": 5.551115123125783e-16,
+    "independentMax": 0.02128159168104643,
+    "jointWins": 6126,
+    "jointRMS": 9.731796123397289e-17,
+    "independentRMS": 0.0015484711688606991
+  },
+  "identicalAlbedo": {
+    "n": 3072,
+    "jointSSE": 9.57216071309622e-30,
+    "independentSSE": 1.0129067430640094e-28,
+    "jointMax": 3.3306690738754696e-16,
+    "independentMax": 8.881784197001252e-16,
+    "jointWins": 0,
+    "jointRMS": 5.582058520051251e-17,
+    "independentRMS": 1.8158255618069398e-16
+  },
+  "constantNormal": {
+    "n": 3072,
+    "jointSSE": 3.84667913722407e-29,
+    "independentSSE": 2.615177901024651e-28,
+    "jointMax": 5.551115123125783e-16,
+    "independentMax": 1.3322676295501878e-15,
+    "jointWins": 0,
+    "jointRMS": 1.1190058973549365e-16,
+    "independentRMS": 2.917695819746229e-16
+  }
+}

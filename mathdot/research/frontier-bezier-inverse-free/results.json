@@ -1,0 +1,2018 @@
+{
+  "gated": [
+    {
+      "kind": "linear_time",
+      "seed": 77131,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 50,
+        "quad": 0,
+        "fallback": 0
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 6400,
+        "hybrid": 3200,
+        "maxBase": 0.0061295187822452135,
+        "maxNewton": 3.828972694464028e-10,
+        "maxHybrid": 3.828972694464028e-10,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 3200,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 3200,
+        "maxDispatchGodot": 3.828972694464028e-10,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 3200,
+        "strongNewton": 3200,
+        "exactTrivial": 50
+      }
+    },
+    {
+      "kind": "exact_line_warp",
+      "seed": 77131,
+      "eps": 1,
+      "count": {
+        "line": 50,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 0
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 21840,
+        "hybrid": 0,
+        "maxBase": 1.9917933968827128e-10,
+        "maxNewton": 0.1707858269001008,
+        "maxHybrid": 1.9917933968827128e-10,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 3200,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 0,
+        "maxDispatchGodot": 1.9917933968827128e-10,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 3200,
+        "strongNewton": 3200,
+        "exactTrivial": 50
+      }
+    },
+    {
+      "kind": "line_warp",
+      "seed": 77131,
+      "eps": 1,
+      "count": {
+        "line": 50,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 0
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 21144,
+        "hybrid": 0,
+        "maxBase": 0.000012264641327419668,
+        "maxNewton": 0.1339382370776434,
+        "maxHybrid": 0.34846113667299505,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 3200,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 0,
+        "maxDispatchGodot": 0.34846113667299505,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 3200,
+        "strongGodot": 44800,
+        "strongNewton": 21144,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "near_line",
+      "seed": 77131,
+      "eps": 1,
+      "count": {
+        "line": 14,
+        "cubic": 0,
+        "quad": 12,
+        "fallback": 24
+      },
+      "depth": [
+        8,
+        4,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 21628,
+        "hybrid": 11056,
+        "maxBase": 0.000025221662497187936,
+        "maxNewton": 0.13716663920388328,
+        "maxHybrid": 0.6751799920159556,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 1664,
+        "proofUnknown": 0,
+        "quadTest": 14,
+        "queries": 3200,
+        "dispatchGodot": 21504,
+        "maxDispatchGodot": 0.6751799920159556,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 1664,
+        "strongGodot": 44800,
+        "strongNewton": 21628,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "near_quadratic",
+      "seed": 77131,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 3,
+        "quad": 47,
+        "fallback": 0
+      },
+      "depth": [
+        46,
+        1,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 8986,
+        "hybrid": 192,
+        "maxBase": 0.0005911028883929248,
+        "maxNewton": 0.2431426190829029,
+        "maxHybrid": 0.6807632589959667,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 3200,
+        "proofUnknown": 0,
+        "quadTest": 47,
+        "queries": 3200,
+        "dispatchGodot": 192,
+        "maxDispatchGodot": 0.6807632589959667,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 2977,
+        "strongGodot": 42304,
+        "strongNewton": 8794,
+        "exactTrivial": 3
+      }
+    },
+    {
+      "kind": "larger_quad_warp",
+      "seed": 77131,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 4,
+        "fallback": 46
+      },
+      "depth": [
+        3,
+        1,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 12402,
+        "hybrid": 11456,
+        "maxBase": 0.0006524709722839361,
+        "maxNewton": 0.23926434593598422,
+        "maxHybrid": 0.6764976900725514,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 256,
+        "proofUnknown": 0,
+        "quadTest": 49,
+        "queries": 3200,
+        "dispatchGodot": 41216,
+        "maxDispatchGodot": 0.6764976900725514,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 256,
+        "strongGodot": 44800,
+        "strongNewton": 12402,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "flat_end",
+      "seed": 77131,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 92412,
+        "hybrid": 92412,
+        "maxBase": 0.045145608750431165,
+        "maxNewton": 0.12339272086819619,
+        "maxHybrid": 0.12339272086819619,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 15,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.045145608750431165,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 92412,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "flat_start",
+      "seed": 77131,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 42080,
+        "hybrid": 42080,
+        "maxBase": 0.0460157443172875,
+        "maxNewton": 0.00008958697958405537,
+        "maxHybrid": 0.00008958697958405537,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 22,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.0460157443172875,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 42080,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "cusp",
+      "seed": 77131,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 58726,
+        "hybrid": 58726,
+        "maxBase": 0.13987196279754244,
+        "maxNewton": 0.10893262058630171,
+        "maxHybrid": 0.10893262058630171,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 15,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.13987196279754244,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 58726,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "opposite",
+      "seed": 77131,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 21142,
+        "hybrid": 21142,
+        "maxBase": 0.018889137160726932,
+        "maxNewton": 0.21689277192581358,
+        "maxHybrid": 0.21689277192581358,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.018889137160726932,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 21142,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "random",
+      "seed": 77131,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 22060,
+        "hybrid": 22060,
+        "maxBase": 0.0611710977882467,
+        "maxNewton": 0.15563609116344423,
+        "maxHybrid": 0.15563609116344423,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 22,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.0611710977882467,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 22060,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "linear_time",
+      "seed": 52637,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 50,
+        "quad": 0,
+        "fallback": 0
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 6398,
+        "hybrid": 3200,
+        "maxBase": 0.0062396466989866894,
+        "maxNewton": 4.829416866414249e-10,
+        "maxHybrid": 4.829416866414249e-10,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 3200,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 3200,
+        "maxDispatchGodot": 4.829416866414249e-10,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 3200,
+        "strongNewton": 3200,
+        "exactTrivial": 50
+      }
+    },
+    {
+      "kind": "exact_line_warp",
+      "seed": 52637,
+      "eps": 1,
+      "count": {
+        "line": 50,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 0
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 21898,
+        "hybrid": 0,
+        "maxBase": 2.397086973360274e-10,
+        "maxNewton": 0.19074256828662328,
+        "maxHybrid": 2.39680275626597e-10,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 3200,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 0,
+        "maxDispatchGodot": 2.39680275626597e-10,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 3200,
+        "strongNewton": 3200,
+        "exactTrivial": 50
+      }
+    },
+    {
+      "kind": "line_warp",
+      "seed": 52637,
+      "eps": 1,
+      "count": {
+        "line": 50,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 0
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 21286,
+        "hybrid": 0,
+        "maxBase": 0.000007545633479821845,
+        "maxNewton": 0.17287324948688365,
+        "maxHybrid": 0.3549455350766948,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 3200,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 0,
+        "maxDispatchGodot": 0.3549455350766948,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 3199,
+        "strongGodot": 44800,
+        "strongNewton": 21286,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "near_line",
+      "seed": 52637,
+      "eps": 1,
+      "count": {
+        "line": 15,
+        "cubic": 0,
+        "quad": 10,
+        "fallback": 25
+      },
+      "depth": [
+        8,
+        1,
+        1
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 20520,
+        "hybrid": 10336,
+        "maxBase": 0.00002402350071406545,
+        "maxNewton": 0.18760529729502196,
+        "maxHybrid": 0.9404353938682561,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 1600,
+        "proofUnknown": 0,
+        "quadTest": 11,
+        "queries": 3200,
+        "dispatchGodot": 22400,
+        "maxDispatchGodot": 0.9404353938682561,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 1600,
+        "strongGodot": 44800,
+        "strongNewton": 20520,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "near_quadratic",
+      "seed": 52637,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 50,
+        "fallback": 0
+      },
+      "depth": [
+        49,
+        1,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 9172,
+        "hybrid": 0,
+        "maxBase": 0.0005872805018043437,
+        "maxNewton": 0.24227471526842237,
+        "maxHybrid": 0.567670980098228,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 3200,
+        "proofUnknown": 0,
+        "quadTest": 50,
+        "queries": 3200,
+        "dispatchGodot": 0,
+        "maxDispatchGodot": 0.567670980098228,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 3164,
+        "strongGodot": 44800,
+        "strongNewton": 9172,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "larger_quad_warp",
+      "seed": 52637,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 3,
+        "fallback": 47
+      },
+      "depth": [
+        0,
+        3,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 12382,
+        "hybrid": 11662,
+        "maxBase": 0.0006211587231064186,
+        "maxNewton": 0.2331191928874432,
+        "maxHybrid": 0.8023442827973213,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 192,
+        "proofUnknown": 0,
+        "quadTest": 50,
+        "queries": 3200,
+        "dispatchGodot": 42112,
+        "maxDispatchGodot": 0.8023442827973213,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 192,
+        "strongGodot": 44800,
+        "strongNewton": 12382,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "flat_end",
+      "seed": 52637,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 92354,
+        "hybrid": 92354,
+        "maxBase": 0.03909350646620169,
+        "maxNewton": 0.12318589215851716,
+        "maxHybrid": 0.12318589215851716,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 23,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.03909350646620169,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 92354,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "flat_start",
+      "seed": 52637,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 42080,
+        "hybrid": 42080,
+        "maxBase": 0.0460815858496062,
+        "maxNewton": 0.00009681640335656994,
+        "maxHybrid": 0.00009681640335656994,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 27,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.0460815858496062,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 42080,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "cusp",
+      "seed": 52637,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 57578,
+        "hybrid": 57578,
+        "maxBase": 0.14936430079433194,
+        "maxNewton": 0.09353705982698557,
+        "maxHybrid": 0.09353705982698557,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 16,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.14936430079433194,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 57578,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "opposite",
+      "seed": 52637,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 21588,
+        "hybrid": 21588,
+        "maxBase": 0.014656358272986836,
+        "maxNewton": 0.12786094404060577,
+        "maxHybrid": 0.12786094404060577,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.014656358272986836,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 21588,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "random",
+      "seed": 52637,
+      "eps": 1,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 22868,
+        "hybrid": 22868,
+        "maxBase": 0.09361431846718915,
+        "maxNewton": 0.17252161452114478,
+        "maxHybrid": 0.17252161452114478,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 23,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.09361431846718915,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 22868,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "linear_time",
+      "seed": 93881,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 50,
+        "quad": 0,
+        "fallback": 0
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 6398,
+        "hybrid": 3200,
+        "maxBase": 0.006274715923154872,
+        "maxNewton": 3.785771696129814e-10,
+        "maxHybrid": 3.785771696129814e-10,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 3200,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 3200,
+        "maxDispatchGodot": 3.785771696129814e-10,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 3200,
+        "strongNewton": 3200,
+        "exactTrivial": 50
+      }
+    },
+    {
+      "kind": "exact_line_warp",
+      "seed": 93881,
+      "eps": 0.0625,
+      "count": {
+        "line": 50,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 0
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 23352,
+        "hybrid": 0,
+        "maxBase": 2.4419932742603123e-10,
+        "maxNewton": 0.009821888550959557,
+        "maxHybrid": 2.4419932742603123e-10,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 3200,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 0,
+        "maxDispatchGodot": 2.4419932742603123e-10,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 3200,
+        "strongNewton": 3200,
+        "exactTrivial": 50
+      }
+    },
+    {
+      "kind": "line_warp",
+      "seed": 93881,
+      "eps": 0.0625,
+      "count": {
+        "line": 1,
+        "cubic": 0,
+        "quad": 14,
+        "fallback": 35
+      },
+      "depth": [
+        3,
+        7,
+        4
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 21502,
+        "hybrid": 15608,
+        "maxBase": 0.0000034453316857252503,
+        "maxNewton": 0.01239259703584139,
+        "maxHybrid": 0.057586950276004245,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 960,
+        "proofUnknown": 0,
+        "quadTest": 18,
+        "queries": 3200,
+        "dispatchGodot": 31360,
+        "maxDispatchGodot": 0.057586950276004245,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 960,
+        "strongGodot": 44800,
+        "strongNewton": 21502,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "near_line",
+      "seed": 93881,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 22666,
+        "hybrid": 22666,
+        "maxBase": 0.000028280239234845794,
+        "maxNewton": 0.008154047617381366,
+        "maxHybrid": 0.008154047617381366,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 17,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.000028280239234845794,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 22666,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "near_quadratic",
+      "seed": 93881,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 5,
+        "fallback": 45
+      },
+      "depth": [
+        1,
+        3,
+        1
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 12184,
+        "hybrid": 11008,
+        "maxBase": 0.0005911105333780142,
+        "maxNewton": 0.015127228983260466,
+        "maxHybrid": 0.053717076613452264,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 320,
+        "proofUnknown": 0,
+        "quadTest": 50,
+        "queries": 3200,
+        "dispatchGodot": 40320,
+        "maxDispatchGodot": 0.053717076613452264,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 315,
+        "strongGodot": 44800,
+        "strongNewton": 12184,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "larger_quad_warp",
+      "seed": 93881,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 1,
+        "fallback": 49
+      },
+      "depth": [
+        0,
+        1,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 12882,
+        "hybrid": 12630,
+        "maxBase": 0.0006167532151266641,
+        "maxNewton": 0.014647665384245556,
+        "maxHybrid": 0.04519931729714699,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 64,
+        "proofUnknown": 0,
+        "quadTest": 48,
+        "queries": 3200,
+        "dispatchGodot": 43904,
+        "maxDispatchGodot": 0.04519931729714699,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 64,
+        "strongGodot": 44800,
+        "strongNewton": 12882,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "flat_end",
+      "seed": 93881,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 109758,
+        "hybrid": 109758,
+        "maxBase": 0.04342572128177835,
+        "maxNewton": 0.007744086049569887,
+        "maxHybrid": 0.007744086049569887,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 27,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.04342572128177835,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 109758,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "flat_start",
+      "seed": 93881,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 41962,
+        "hybrid": 41962,
+        "maxBase": 0.05938892526160089,
+        "maxNewton": 0.00012228868808961124,
+        "maxHybrid": 0.00012228868808961124,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 19,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.05938892526160089,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 41962,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "cusp",
+      "seed": 93881,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 64996,
+        "hybrid": 64996,
+        "maxBase": 0.1400420455472613,
+        "maxNewton": 0.007160823746175993,
+        "maxHybrid": 0.007160823746175993,
+        "violBase": 46,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 25,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.1400420455472613,
+        "violDispatchGodot": 46,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 64996,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "opposite",
+      "seed": 93881,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 23574,
+        "hybrid": 23574,
+        "maxBase": 0.029201863219810775,
+        "maxNewton": 0.005588707779821789,
+        "maxHybrid": 0.005588707779821789,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.029201863219810775,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 23574,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "random",
+      "seed": 93881,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 24062,
+        "hybrid": 24062,
+        "maxBase": 0.07789827585065723,
+        "maxNewton": 0.01359672028240766,
+        "maxHybrid": 0.01359672028240766,
+        "violBase": 2,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 19,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.07789827585065723,
+        "violDispatchGodot": 2,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 24062,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "linear_time",
+      "seed": 42649,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 50,
+        "quad": 0,
+        "fallback": 0
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 6400,
+        "hybrid": 3200,
+        "maxBase": 0.005919961249674088,
+        "maxNewton": 3.89945853385143e-10,
+        "maxHybrid": 3.89945853385143e-10,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 3200,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 3200,
+        "maxDispatchGodot": 3.89945853385143e-10,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 3200,
+        "strongNewton": 3200,
+        "exactTrivial": 50
+      }
+    },
+    {
+      "kind": "exact_line_warp",
+      "seed": 42649,
+      "eps": 0.0625,
+      "count": {
+        "line": 50,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 0
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 23804,
+        "hybrid": 0,
+        "maxBase": 2.190745362895541e-10,
+        "maxNewton": 0.011498577047632352,
+        "maxHybrid": 2.190745362895541e-10,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 3200,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 0,
+        "maxDispatchGodot": 2.190745362895541e-10,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 3200,
+        "strongNewton": 3200,
+        "exactTrivial": 50
+      }
+    },
+    {
+      "kind": "line_warp",
+      "seed": 42649,
+      "eps": 0.0625,
+      "count": {
+        "line": 2,
+        "cubic": 0,
+        "quad": 13,
+        "fallback": 35
+      },
+      "depth": [
+        7,
+        4,
+        2
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 23786,
+        "hybrid": 17606,
+        "maxBase": 0.00000874741544976132,
+        "maxNewton": 0.010726628276628958,
+        "maxHybrid": 0.05585904104168549,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 960,
+        "proofUnknown": 0,
+        "quadTest": 22,
+        "queries": 3200,
+        "dispatchGodot": 31360,
+        "maxDispatchGodot": 0.05585904104168549,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 960,
+        "strongGodot": 44800,
+        "strongNewton": 23786,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "near_line",
+      "seed": 42649,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 3,
+        "fallback": 47
+      },
+      "depth": [
+        0,
+        2,
+        1
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 22598,
+        "hybrid": 21422,
+        "maxBase": 0.000018158105362431343,
+        "maxNewton": 0.009425689853514996,
+        "maxHybrid": 0.05294684348677947,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 192,
+        "proofUnknown": 0,
+        "quadTest": 25,
+        "queries": 3200,
+        "dispatchGodot": 42112,
+        "maxDispatchGodot": 0.05294684348677947,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 192,
+        "strongGodot": 44800,
+        "strongNewton": 22598,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "near_quadratic",
+      "seed": 42649,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 3,
+        "quad": 7,
+        "fallback": 40
+      },
+      "depth": [
+        2,
+        2,
+        3
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 11916,
+        "hybrid": 10028,
+        "maxBase": 0.0005933610416377633,
+        "maxNewton": 0.014915393505589236,
+        "maxHybrid": 0.05826935929331967,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 640,
+        "proofUnknown": 0,
+        "quadTest": 47,
+        "queries": 3200,
+        "dispatchGodot": 36032,
+        "maxDispatchGodot": 0.05826935929331967,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 443,
+        "strongGodot": 42304,
+        "strongNewton": 11724,
+        "exactTrivial": 3
+      }
+    },
+    {
+      "kind": "larger_quad_warp",
+      "seed": 42649,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 12766,
+        "hybrid": 12766,
+        "maxBase": 0.0006373749386625605,
+        "maxNewton": 0.0146782169006201,
+        "maxHybrid": 0.0146782169006201,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 50,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.0006373749386625605,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 12766,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "flat_end",
+      "seed": 42649,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 110246,
+        "hybrid": 110246,
+        "maxBase": 0.04515631445633517,
+        "maxNewton": 0.00728559180731736,
+        "maxHybrid": 0.00728559180731736,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 21,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.04515631445633517,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 110246,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "flat_start",
+      "seed": 42649,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 41832,
+        "hybrid": 41832,
+        "maxBase": 0.05839210790850302,
+        "maxNewton": 0.00012378377891764103,
+        "maxHybrid": 0.00012378377891764103,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 20,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.05839210790850302,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 41832,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "cusp",
+      "seed": 42649,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 67414,
+        "hybrid": 67414,
+        "maxBase": 0.16319680705964856,
+        "maxNewton": 0.0065852447247607415,
+        "maxHybrid": 0.0065852447247607415,
+        "violBase": 51,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 22,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.16319680705964856,
+        "violDispatchGodot": 51,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 67414,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "opposite",
+      "seed": 42649,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 24026,
+        "hybrid": 24026,
+        "maxBase": 0.028019323989326494,
+        "maxNewton": 0.008091351048733486,
+        "maxHybrid": 0.008091351048733486,
+        "violBase": 0,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 0,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.028019323989326494,
+        "violDispatchGodot": 0,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 24026,
+        "exactTrivial": 0
+      }
+    },
+    {
+      "kind": "random",
+      "seed": 42649,
+      "eps": 0.0625,
+      "count": {
+        "line": 0,
+        "cubic": 0,
+        "quad": 0,
+        "fallback": 50
+      },
+      "depth": [
+        0,
+        0,
+        0
+      ],
+      "records": {
+        "base": 44800,
+        "newton": 23764,
+        "hybrid": 23764,
+        "maxBase": 0.07358291731270583,
+        "maxNewton": 0.013324671888994999,
+        "maxHybrid": 0.013324671888994999,
+        "violBase": 1,
+        "violNewton": 0,
+        "violHybrid": 0,
+        "proof": 0,
+        "proofUnknown": 0,
+        "quadTest": 24,
+        "queries": 3200,
+        "dispatchGodot": 44800,
+        "maxDispatchGodot": 0.07358291731270583,
+        "violDispatchGodot": 1,
+        "specialistHigherThanGodot": 0,
+        "strongGodot": 44800,
+        "strongNewton": 23764,
+        "exactTrivial": 0
+      }
+    }
+  ],
+  "timing": [
+    {
+      "q": 4,
+      "seed": 7053,
+      "times": {
+        "strong": 8,
+        "hybrid": 8
+      },
+      "cs": {
+        "strong": {
+          "sum": 116362.87559684565,
+          "counts": {
+            "line": 80,
+            "cubic": 87,
+            "quad": 0,
+            "fallback": 713
+          }
+        },
+        "hybrid": {
+          "sum": 116362.87559684565,
+          "counts": {
+            "line": 80,
+            "cubic": 87,
+            "quad": 0,
+            "fallback": 713
+          }
+        }
+      }
+    },
+    {
+      "q": 4,
+      "seed": 12204,
+      "times": {
+        "hybrid": 10,
+        "strong": 11
+      },
+      "cs": {
+        "hybrid": {
+          "sum": 165963.6286997104,
+          "counts": {
+            "line": 80,
+            "cubic": 87,
+            "quad": 0,
+            "fallback": 713
+          }
+        },
+        "strong": {
+          "sum": 165963.6286997104,
+          "counts": {
+            "line": 80,
+            "cubic": 87,
+            "quad": 0,
+            "fallback": 713
+          }
+        }
+      }
+    },
+    {
+      "q": 4,
+      "seed": 17191,
+      "times": {
+        "strong": 14,
+        "hybrid": 10
+      },
+      "cs": {
+        "strong": {
+          "sum": 36983.26699287531,
+          "counts": {
+            "line": 80,
+            "cubic": 89,
+            "quad": 0,
+            "fallback": 711
+          }
+        },
+        "hybrid": {
+          "sum": 36983.26699287531,
+          "counts": {
+            "line": 80,
+            "cubic": 89,
+            "quad": 0,
+            "fallback": 711
+          }
+        }
+      }
+    },
+    {
+      "q": 24,
+      "seed": 7053,
+      "times": {
+        "strong": 51,
+        "hybrid": 57
+      },
+      "cs": {
+        "strong": {
+          "sum": -581709.8330561956,
+          "counts": {
+            "line": 80,
+            "cubic": 88,
+            "quad": 0,
+            "fallback": 712
+          }
+        },
+        "hybrid": {
+          "sum": -581709.8330561956,
+          "counts": {
+            "line": 80,
+            "cubic": 88,
+            "quad": 0,
+            "fallback": 712
+          }
+        }
+      }
+    },
+    {
+      "q": 24,
+      "seed": 12204,
+      "times": {
+        "hybrid": 46,
+        "strong": 50
+      },
+      "cs": {
+        "hybrid": {
+          "sum": -940376.8004617592,
+          "counts": {
+            "line": 80,
+            "cubic": 83,
+            "quad": 0,
+            "fallback": 717
+          }
+        },
+        "strong": {
+          "sum": -940376.8004617592,
+          "counts": {
+            "line": 80,
+            "cubic": 83,
+            "quad": 0,
+            "fallback": 717
+          }
+        }
+      }
+    },
+    {
+      "q": 24,
+      "seed": 17191,
+      "times": {
+        "strong": 47,
+        "hybrid": 40
+      },
+      "cs": {
+        "strong": {
+          "sum": 478155.3913971726,
+          "counts": {
+            "line": 80,
+            "cubic": 87,
+            "quad": 0,
+            "fallback": 713
+          }
+        },
+        "hybrid": {
+          "sum": 478155.3913971726,
+          "counts": {
+            "line": 80,
+            "cubic": 87,
+            "quad": 0,
+            "fallback": 713
+          }
+        }
+      }
+    },
+    {
+      "q": 64,
+      "seed": 7053,
+      "times": {
+        "strong": 103,
+        "hybrid": 101
+      },
+      "cs": {
+        "strong": {
+          "sum": -2076712.8737695862,
+          "counts": {
+            "line": 80,
+            "cubic": 85,
+            "quad": 0,
+            "fallback": 715
+          }
+        },
+        "hybrid": {
+          "sum": -2076739.9149158557,
+          "counts": {
+            "line": 181,
+            "cubic": 85,
+            "quad": 103,
+            "fallback": 511
+          }
+        }
+      }
+    },
+    {
+      "q": 64,
+      "seed": 12204,
+      "times": {
+        "hybrid": 103,
+        "strong": 120
+      },
+      "cs": {
+        "hybrid": {
+          "sum": 3132627.8777059717,
+          "counts": {
+            "line": 185,
+            "cubic": 87,
+            "quad": 96,
+            "fallback": 512
+          }
+        },
+        "strong": {
+          "sum": 3132710.1459278306,
+          "counts": {
+            "line": 80,
+            "cubic": 87,
+            "quad": 0,
+            "fallback": 713
+          }
+        }
+      }
+    },
+    {
+      "q": 64,
+      "seed": 17191,
+      "times": {
+        "strong": 118,
+        "hybrid": 100
+      },
+      "cs": {
+        "strong": {
+          "sum": 1879914.1335251655,
+          "counts": {
+            "line": 80,
+            "cubic": 84,
+            "quad": 0,
+            "fallback": 716
+          }
+        },
+        "hybrid": {
+          "sum": 1879764.9590340534,
+          "counts": {
+            "line": 183,
+            "cubic": 84,
+            "quad": 106,
+            "fallback": 507
+          }
+        }
+      }
+    },
+    {
+      "q": 256,
+      "seed": 7053,
+      "times": {
+        "strong": 486,
+        "hybrid": 339
+      },
+      "cs": {
+        "strong": {
+          "sum": -6320355.743644948,
+          "counts": {
+            "line": 80,
+            "cubic": 82,
+            "quad": 0,
+            "fallback": 718
+          }
+        },
+        "hybrid": {
+          "sum": -6320652.779660785,
+          "counts": {
+            "line": 188,
+            "cubic": 82,
+            "quad": 99,
+            "fallback": 511
+          }
+        }
+      }
+    },
+    {
+      "q": 256,
+      "seed": 12204,
+      "times": {
+        "hybrid": 378,
+        "strong": 459
+      },
+      "cs": {
+        "hybrid": {
+          "sum": 3985665.721149712,
+          "counts": {
+            "line": 184,
+            "cubic": 89,
+            "quad": 94,
+            "fallback": 513
+          }
+        },
+        "strong": {
+          "sum": 3984975.015790152,
+          "counts": {
+            "line": 80,
+            "cubic": 89,
+            "quad": 0,
+            "fallback": 711
+          }
+        }
+      }
+    },
+    {
+      "q": 256,
+      "seed": 17191,
+      "times": {
+        "strong": 455,
+        "hybrid": 352
+      },
+      "cs": {
+        "strong": {
+          "sum": 9627366.365484362,
+          "counts": {
+            "line": 80,
+            "cubic": 87,
+            "quad": 0,
+            "fallback": 713
+          }
+        },
+        "hybrid": {
+          "sum": 9627333.699103093,
+          "counts": {
+            "line": 185,
+            "cubic": 87,
+            "quad": 93,
+            "fallback": 515
+          }
+        }
+      }
+    }
+  ],
+  "negative": {
+    "unsupported": 6,
+    "steep": 15
+  }
+}

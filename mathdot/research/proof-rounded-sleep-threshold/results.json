@@ -1,0 +1,277 @@
+{
+  "seed": "0x628a031",
+  "result": [
+    {
+      "family": "random-threshold-near-boundary",
+      "cases": 34000,
+      "builds": 2000,
+      "admit": 34000,
+      "refuse": 0,
+      "hybridMismatch": 0,
+      "modelMismatch": 0,
+      "naiveRoundedMismatch": 1061,
+      "naiveDoubleMismatch": 2026,
+      "falseSleepNaive": 1061,
+      "falseAwakeNaive": 0,
+      "exactExamples": [
+        {
+          "t": 0.00004236936365487054,
+          "s": 1.795162907214376e-9,
+          "cut": 1.795162907214376e-9,
+          "legacy": false,
+          "oracle": false,
+          "naive": true,
+          "hybrid": false
+        },
+        {
+          "t": 2072969.375,
+          "s": 4297201811456,
+          "cut": 4297201811456,
+          "legacy": false,
+          "oracle": false,
+          "naive": true,
+          "hybrid": false
+        },
+        {
+          "t": 0.005322479642927647,
+          "s": 0.00002832878817571327,
+          "cut": 0.00002832878817571327,
+          "legacy": false,
+          "oracle": false,
+          "naive": true,
+          "hybrid": false
+        }
+      ]
+    },
+    {
+      "family": "ordinary-threshold-near-boundary",
+      "cases": 34000,
+      "builds": 2000,
+      "admit": 34000,
+      "refuse": 0,
+      "hybridMismatch": 0,
+      "modelMismatch": 0,
+      "naiveRoundedMismatch": 987,
+      "naiveDoubleMismatch": 2002,
+      "falseSleepNaive": 987,
+      "falseAwakeNaive": 0,
+      "exactExamples": [
+        {
+          "t": 3.864182233810425,
+          "s": 14.931903839111328,
+          "cut": 14.931903839111328,
+          "legacy": false,
+          "oracle": false,
+          "naive": true,
+          "hybrid": false
+        },
+        {
+          "t": 2.7327141761779785,
+          "s": 7.467726230621338,
+          "cut": 7.467726230621338,
+          "legacy": false,
+          "oracle": false,
+          "naive": true,
+          "hybrid": false
+        },
+        {
+          "t": 3.4592983722686768,
+          "s": 11.966744422912598,
+          "cut": 11.966744422912598,
+          "legacy": false,
+          "oracle": false,
+          "naive": true,
+          "hybrid": false
+        }
+      ]
+    },
+    {
+      "family": "arbitrary-squared",
+      "cases": 34000,
+      "builds": 2000,
+      "admit": 33854,
+      "refuse": 146,
+      "hybridMismatch": 0,
+      "modelMismatch": 0,
+      "naiveRoundedMismatch": 0,
+      "naiveDoubleMismatch": 0,
+      "falseSleepNaive": 0,
+      "falseAwakeNaive": 0,
+      "exactExamples": []
+    },
+    {
+      "family": "vector-near-threshold",
+      "cases": 34000,
+      "builds": 2000,
+      "admit": 34000,
+      "refuse": 0,
+      "hybridMismatch": 0,
+      "modelMismatch": 0,
+      "naiveRoundedMismatch": 669,
+      "naiveDoubleMismatch": 1387,
+      "falseSleepNaive": 669,
+      "falseAwakeNaive": 0,
+      "exactExamples": [
+        {
+          "t": 1.9388502836227417,
+          "s": 3.7591402530670166,
+          "cut": 3.7591402530670166,
+          "legacy": false,
+          "oracle": false,
+          "naive": true,
+          "hybrid": false
+        },
+        {
+          "t": 2.6828830242156982,
+          "s": 7.1978607177734375,
+          "cut": 7.1978607177734375,
+          "legacy": false,
+          "oracle": false,
+          "naive": true,
+          "hybrid": false
+        },
+        {
+          "t": 1.5456764698028564,
+          "s": 2.389115571975708,
+          "cut": 2.389115571975708,
+          "legacy": false,
+          "oracle": false,
+          "naive": true,
+          "hybrid": false
+        }
+      ]
+    },
+    {
+      "family": "extreme",
+      "cases": 34000,
+      "builds": 2000,
+      "admit": 17085,
+      "refuse": 16915,
+      "hybridMismatch": 0,
+      "modelMismatch": 0,
+      "naiveRoundedMismatch": 4126,
+      "naiveDoubleMismatch": 1017,
+      "falseSleepNaive": 533,
+      "falseAwakeNaive": 3593,
+      "exactExamples": [
+        {
+          "t": 1.9902768787753978e-22,
+          "s": 3.923635700109488e-44,
+          "cut": null,
+          "legacy": true,
+          "oracle": true,
+          "naive": false,
+          "hybrid": true
+        },
+        {
+          "t": 2650919,
+          "s": 7027371278336,
+          "cut": 7027371278336,
+          "legacy": false,
+          "oracle": false,
+          "naive": true,
+          "hybrid": false
+        },
+        {
+          "t": 1.29153175034224e-28,
+          "s": 0,
+          "cut": null,
+          "legacy": true,
+          "oracle": true,
+          "naive": false,
+          "hybrid": true
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "s": "0",
+      "t": "1",
+      "result": true,
+      "accept": true,
+      "oracle": true
+    },
+    {
+      "s": "-1",
+      "t": "1",
+      "result": false,
+      "accept": false,
+      "oracle": false
+    },
+    {
+      "s": "0",
+      "t": "0",
+      "result": false,
+      "accept": false,
+      "oracle": false
+    },
+    {
+      "s": "1",
+      "t": "-1",
+      "result": false,
+      "accept": false,
+      "oracle": false
+    },
+    {
+      "s": "NaN",
+      "t": "1",
+      "result": false,
+      "accept": false,
+      "oracle": false
+    },
+    {
+      "s": "Infinity",
+      "t": "1",
+      "result": false,
+      "accept": false,
+      "oracle": false
+    },
+    {
+      "s": "1",
+      "t": "Infinity",
+      "result": true,
+      "accept": false,
+      "oracle": true
+    },
+    {
+      "s": "1",
+      "t": "NaN",
+      "result": false,
+      "accept": false,
+      "oracle": false
+    },
+    {
+      "s": "1.401298464324817e-45",
+      "t": "1.401298464324817e-45",
+      "result": false,
+      "accept": false,
+      "oracle": false
+    },
+    {
+      "s": "0",
+      "t": "1.1754943508222875e-38",
+      "result": true,
+      "accept": false,
+      "oracle": true
+    },
+    {
+      "s": "3.4028234663852886e+38",
+      "t": "3.4028234663852886e+38",
+      "result": true,
+      "accept": false,
+      "oracle": true
+    },
+    {
+      "s": "0",
+      "t": "1",
+      "result": true,
+      "accept": true,
+      "oracle": true
+    }
+  ],
+  "stale": {
+    "result": true,
+    "accept": false
+  }
+}

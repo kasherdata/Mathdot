@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotSpin" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A body that tumbles in the air as it does in reality.
+	</brief_description>
+	<description>
+		A thrown book, sword or phone doesn't spin steadily. If it is spun around its middle axis, it flips over again and again. Godot's physics leaves this out, and so does turning a node by a constant angular velocity. Use it for thrown props, debris, and anything that floats in space.
+		It doesn't collide with anything. Its energy stays right for as long as you like, because each step is split into turns that are exact.
+	</description>
+	<tutorials>
+		<link title="McLachlan: Explicit Lie-Poisson integration and the Euler equations">https://doi.org/10.1103/PhysRevLett.71.3043</link>
+	</tutorials>
+	<methods>
+		<method name="advance">
+			<return type="Quaternion" />
+			<param index="0" name="delta" type="float" />
+			<description>
+				Moves the body by [param delta] seconds, and returns the new [member rotation].
+			</description>
+		</method>
+		<method name="apply_torque_impulse">
+			<return type="void" />
+			<param index="0" name="impulse" type="Vector3" />
+			<description>
+				Adds to the angular momentum, along the axes of the world.
+			</description>
+		</method>
+		<method name="box_inertia" qualifiers="static">
+			<return type="Vector3" />
+			<param index="0" name="size" type="Vector3" />
+			<param index="1" name="mass" type="float" />
+			<description>
+				Returns the [member inertia] of a solid box.
+			</description>
+		</method>
+		<method name="get_angular_momentum" qualifiers="const">
+			<return type="Vector3" />
+			<description>
+				Returns the angular momentum, along the axes of the world. It stays the same until something acts on the body.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="angular_velocity" type="Vector3" setter="set_angular_velocity" getter="get_angular_velocity" default="Vector3(0, 0, 0)">
+			How fast it turns now, in radians per second, along the axes of the world. It changes by itself while the body tumbles.
+		</member>
+		<member name="inertia" type="Vector3" setter="set_inertia" getter="get_inertia" default="Vector3(1, 1, 1)">
+			How hard it is to turn the body around each of its own axes. All three must be above 0. Changing this keeps the angular velocity.
+		</member>
+		<member name="rotation" type="Quaternion" setter="set_rotation" getter="get_rotation" default="Quaternion(0, 0, 0, 1)">
+			The rotation of the body. Changing this keeps the angular momentum.
+		</member>
+	</members>
+</class>

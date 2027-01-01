@@ -1,0 +1,10 @@
+config_version=5
+[application]
+config/name="Mathdot Character Focus Lab"
+run/main_scene="res://main.tscn"
+[display]
+window/size/viewport_width=1040
+window/size/viewport_height=740
+[rendering]
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="gl_compatibility"

@@ -1,0 +1,19 @@
+const output=(()=>{
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+let seed=978371;function rng(){return ((seed=Math.imul(seed,1664525)+1013904223>>>0)/2**32)}
+function hash(i,j,k){let h=Math.imul(i,0x1b873593)^Math.imul(j,0x85ebca6b)^Math.imul(k+1,0xc2b2ae35);h=Math.imul(h^(h>>>16),0x7feb352d);h=Math.imul(h^(h>>>15),0x846ca68b);return (h^(h>>>16))>>>0}
+function v(i,j,k){return hash(i,j,k)/4294967295*2-1}
+function ease(t){return t*t*t*(10+t*(-15+6*t))}
+function ant(t){return t**4*(2.5+t*(-3+t))}
+function noise(x,y,k){let i=Math.floor(x),j=Math.floor(y),u=ease(x-i),w=ease(y-j);return (1-w)*((1-u)*v(i,j,k)+u*v(i+1,j,k))+w*((1-u)*v(i,j+1,k)+u*v(i+1,j+1,k))}
+function weights(a,b){let i0=Math.floor(a);if(b-a<1e-6){let c=a+(b-a)/2;i0=Math.floor(c);let u=ease(c-i0);return [i0,new Float64Array([1-u,u])]}let i1=Math.ceil(b),w=new Float64Array(i1-i0+1);for(let i=i0;i<i1;i++){let l=Math.max(a-i,0),r=Math.min(b-i,1),z=(r-l)<1e-4?(r-l)*(.5*w3[0]*ease((l+r)/2+g3[0]*(r-l)/2)+.5*w3[1]*ease((l+r)/2)+.5*w3[2]*ease((l+r)/2+g3[2]*(r-l)/2)):ant(r)-ant(l);w[i-i0]+=r-l-z;w[i-i0+1]+=z}return [i0,w.map(z=>z/(b-a))]}
+function exact(x,y,hx,hy,k){let [i,a]=weights(x-hx/2,x+hx/2),[j,b]=weights(y-hy/2,y+hy/2),s=0;for(let m=0;m<a.length;m++)for(let n=0;n<b.length;n++)s+=a[m]*b[n]*v(i+m,j+n,k);return s}
+const g3=[-.7745966692414834,0,.7745966692414834],w3=[5/9,8/9,5/9],g4=[-.8611363115940526,-.3399810435848563,.3399810435848563,.8611363115940526],w4=[.34785484513745385,.6521451548625461,.6521451548625461,.34785484513745385];
+function ref(x,y,hx,hy,k){let s=0;for(let i=Math.floor(x-hx/2);i<Math.ceil(x+hx/2);i++)for(let j=Math.floor(y-hy/2);j<Math.ceil(y+hy/2);j++){let a=Math.max(i,x-hx/2),b=Math.min(i+1,x+hx/2),c=Math.max(j,y-hy/2),d=Math.min(j+1,y+hy/2);for(let m=0;m<3;m++)for(let n=0;n<3;n++)s+=w3[m]*w3[n]*(b-a)*(d-c)/4*noise((a+b)/2+g3[m]*(b-a)/2,(c+d)/2+g3[n]*(d-c)/2,k)}return s/hx/hy}
+function quad(x,y,hx,hy,k){let s=0;for(let m=0;m<4;m++)for(let n=0;n<4;n++)s+=w4[m]*w4[n]*noise(x+g4[m]*hx/2,y+g4[n]*hy/2,k)/4;return s}
+function count(x,y,hx,hy){return (Math.ceil(x+hx/2)-Math.floor(x-hx/2)+1)*(Math.ceil(y+hy/2)-Math.floor(y-hy/2)+1)}
+function hybrid(x,y,hx,hy,k){return count(x,y,hx,hy)<=64?exact(x,y,hx,hy,k):quad(x,y,hx,hy,k)}
+function fade(x,y,hx,hy,k){return noise(x,y,k)*clamp(2-2*Math.max(hx,hy),0,1)}
+function f(method,r){let s=0;for(let k=0;k<4;k++){let q=2**k;s+=method(r.x*q,r.y*q,r.hx*q,r.hy*q,k)/q}return s/1.875}
+function bench(){let groups=[[],[],[]];for(let q=0;q<36;q++){let x=40*rng()-20,y=40*rng()-20,dx=(rng()-.5)*.4,dy=(rng()-.5)*.4;let k=q%3,h=.08+.7*rng();if(k==1)h=.8+1.8*rng();if(k==2)h=.2+.35*rng();for(let t=0;t<24;t++)groups[k].push({x:x+dx*t,y:y+dy*t,hx:h*(k==2?(1+10*(.5+.5*Math.sin(t*.19+q))):1),hy:h*(.8+.2*Math.sin(t*.1)),t})}let methods=[fade,quad,exact,hybrid];return groups.map((g,i)=>{let baseline=g.map(r=>f(ref,r));let scores=methods.map(m=>{let e=[];for(let n=0;n<g.length;n++)e.push(f(m,g[n])-baseline[n]);let tt=[];for(let rep=0;rep<6;rep++){let tm=performance.now(),sink=0;for(let n=0;n<g.length;n++)sink+=f(m,g[n]);tt.push(performance.now()-tm)}let ms=tt.slice(1).sort((a,b)=>a-b)[2];return {rmse:Math.sqrt(e.reduce((s,z)=>s+z*z,0)/e.length),temporal:Math.sqrt(e.reduce((s,z,n)=>s+(g[n].t?(z-e[n-1])**2:0),0)/(e.length-e.length/24)),max:Math.max(...e.map(Math.abs)),ms}});let work={quad:0,exact:0,hybrid:0};for(let r of g)for(let k=0;k<4;k++){let q=2**k,c=count(r.x*q,r.y*q,r.hx*q,r.hy*q);work.quad+=64;work.exact+=c;work.hybrid+=Math.min(c,64)}return {group:i,n:g.length,scores,work}})};const groups=bench();let tiny=[];for(let h of [1e-4,1e-8,1e-12,1e-15]){let max=0,nonfinite=0;for(let j=0;j<128;j++){let x=10*rng()-5,y=10*rng()-5,z=exact(x,y,h,h,0),r=noise(x,y,0);if(!Number.isFinite(z))nonfinite++;else max=Math.max(max,Math.abs(z-r))}tiny.push({width:h,max,nonfinite})}return {groups,tiny}
+})();console.log(JSON.stringify(output,null,2));

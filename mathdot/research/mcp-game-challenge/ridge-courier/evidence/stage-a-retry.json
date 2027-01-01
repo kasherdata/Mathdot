@@ -1,0 +1,301 @@
+{
+  "started": "2026-12-28T19:40:17.403Z",
+  "stage": "MCP fixed component retry after no-change cell refusal",
+  "checks": {
+    "nativeCommit": true,
+    "desiredRow": true,
+    "exactPhysics": true,
+    "controlUnchanged": true,
+    "staleRefused": true,
+    "undoRestored": true,
+    "fixtureBytesUnchanged": true
+  },
+  "exit": 0,
+  "closeMarker": true,
+  "ended": "2026-12-28T19:40:20.662Z",
+  "events": [
+    {
+      "time": "2026-12-28T19:40:19.862Z",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "ridge-courier-challenge-agent",
+          "version": "1"
+        }
+      },
+      "result": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "mathdot-terrain-fixture",
+            "version": "0.1.0"
+          }
+        }
+      }
+    },
+    {
+      "time": "2026-12-28T19:40:19.863Z",
+      "method": "tools/list",
+      "params": {},
+      "result": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "tools": [
+            {
+              "name": "read_fixture_terrain",
+              "description": "Read disposable 4×3 native height grid.",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+              }
+            },
+            {
+              "name": "apply_fixture_terrain",
+              "description": "One native transaction on fixed fixture only. Current token required. No save.",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "token": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "cells": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "x": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 3
+                        },
+                        "z": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 2
+                        },
+                        "expected": {
+                          "type": "number",
+                          "minimum": -4,
+                          "maximum": 4
+                        },
+                        "height": {
+                          "type": "number",
+                          "minimum": -4,
+                          "maximum": 4
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "z",
+                        "expected",
+                        "height"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "token",
+                  "cells"
+                ]
+              },
+              "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "openWorldHint": false
+              }
+            },
+            {
+              "name": "undo_fixture_terrain",
+              "description": "Undo the fixture's single native transaction. No save.",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "token": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "token"
+                ]
+              },
+              "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "openWorldHint": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "time": "2026-12-28T19:40:20.016Z",
+      "method": "tools/call",
+      "params": {
+        "name": "read_fixture_terrain",
+        "arguments": {}
+      },
+      "result": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"alias\":true,\"control_heights\":[0,0,0,0,0,0.25,0.5,0,0,0,0,0],\"control_original\":true,\"depth\":3,\"fixture_bytes_unchanged\":true,\"heights\":[0,0,0,0,0,0.25,0.5,0,0,0,0,0],\"history_count\":0,\"history_version\":1,\"max_height\":0.5,\"min_height\":0,\"ok\":true,\"phase\":\"initial\",\"physics_heights\":[0,0,0,0,0,0.25,0.5,0,0,0,0,0],\"target_unsaved\":false,\"token\":\"<local revision token>\",\"width\":4}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "time": "2026-12-28T19:40:20.046Z",
+      "method": "tools/call",
+      "params": {
+        "name": "apply_fixture_terrain",
+        "arguments": {
+          "token": "<local revision token>",
+          "cells": [
+            {
+              "x": 0,
+              "z": 1,
+              "expected": 0,
+              "height": -0.5
+            },
+            {
+              "x": 1,
+              "z": 1,
+              "expected": 0.25,
+              "height": 0
+            },
+            {
+              "x": 3,
+              "z": 1,
+              "expected": 0,
+              "height": 1
+            }
+          ]
+        }
+      },
+      "result": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"committed\":true,\"ok\":true,\"reason\":\"\",\"saved\":false,\"snapshot\":{\"alias\":false,\"control_heights\":[0,0,0,0,0,0.25,0.5,0,0,0,0,0],\"control_original\":true,\"depth\":3,\"fixture_bytes_unchanged\":true,\"heights\":[0,0,0,0,-0.5,0,0.5,1,0,0,0,0],\"history_count\":1,\"history_version\":2,\"max_height\":1,\"min_height\":-0.5,\"ok\":true,\"phase\":\"committed\",\"physics_heights\":[0,0,0,0,-0.5,0,0.5,1,0,0,0,0],\"target_unsaved\":true,\"token\":\"<local revision token>\",\"width\":4}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "time": "2026-12-28T19:40:20.076Z",
+      "method": "tools/call",
+      "params": {
+        "name": "apply_fixture_terrain",
+        "arguments": {
+          "token": "<local revision token>",
+          "cells": [
+            {
+              "x": 0,
+              "z": 1,
+              "expected": 0,
+              "height": -0.5
+            },
+            {
+              "x": 1,
+              "z": 1,
+              "expected": 0.25,
+              "height": 0
+            },
+            {
+              "x": 3,
+              "z": 1,
+              "expected": 0,
+              "height": 1
+            }
+          ]
+        }
+      },
+      "result": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"committed\":false,\"ok\":false,\"reason\":\"stale\",\"snapshot\":{\"alias\":false,\"control_heights\":[0,0,0,0,0,0.25,0.5,0,0,0,0,0],\"control_original\":true,\"depth\":3,\"fixture_bytes_unchanged\":true,\"heights\":[0,0,0,0,-0.5,0,0.5,1,0,0,0,0],\"history_count\":1,\"history_version\":2,\"max_height\":1,\"min_height\":-0.5,\"ok\":true,\"phase\":\"committed\",\"physics_heights\":[0,0,0,0,-0.5,0,0.5,1,0,0,0,0],\"target_unsaved\":true,\"token\":\"<local revision token>\",\"width\":4}}"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "time": "2026-12-28T19:40:20.107Z",
+      "method": "tools/call",
+      "params": {
+        "name": "undo_fixture_terrain",
+        "arguments": {
+          "token": "<local revision token>"
+        }
+      },
+      "result": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"ok\":true,\"snapshot\":{\"alias\":true,\"control_heights\":[0,0,0,0,0,0.25,0.5,0,0,0,0,0],\"control_original\":true,\"depth\":3,\"fixture_bytes_unchanged\":true,\"heights\":[0,0,0,0,0,0.25,0.5,0,0,0,0,0],\"history_count\":1,\"history_version\":1,\"max_height\":0.5,\"min_height\":0,\"ok\":true,\"phase\":\"undone\",\"physics_heights\":[0,0,0,0,0,0.25,0.5,0,0,0,0,0],\"target_unsaved\":false,\"token\":\"<local revision token>\",\"width\":4}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "time": "2026-12-28T19:40:20.138Z",
+      "method": "tools/call",
+      "params": {
+        "name": "read_fixture_terrain",
+        "arguments": {}
+      },
+      "result": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"alias\":true,\"control_heights\":[0,0,0,0,0,0.25,0.5,0,0,0,0,0],\"control_original\":true,\"depth\":3,\"fixture_bytes_unchanged\":true,\"heights\":[0,0,0,0,0,0.25,0.5,0,0,0,0,0],\"history_count\":1,\"history_version\":1,\"max_height\":0.5,\"min_height\":0,\"ok\":true,\"phase\":\"undone\",\"physics_heights\":[0,0,0,0,0,0.25,0.5,0,0,0,0,0],\"target_unsaved\":false,\"token\":\"<local revision token>\",\"width\":4}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "stderr": "TERRAIN_MCP_NATIVE_CLOSE_OK source_and_copy_bytes_unchanged=true\n"
+}

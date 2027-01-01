@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mathdot cross-lab math coverage inventory v1",
+  "type": "object",
+  "required": [
+    "version",
+    "snapshot_utc",
+    "scope",
+    "collections",
+    "artifacts"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "snapshot_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "collections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/collection"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      }
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "object",
+      "required": [
+        "unit",
+        "count",
+        "status",
+        "source"
+      ],
+      "properties": {
+        "unit": {
+          "type": "string"
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "provider-reported",
+            "independently-text-counted",
+            "approximate-release",
+            "unknown"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "collection": {
+      "type": "object",
+      "required": [
+        "id",
+        "provider",
+        "name",
+        "kind",
+        "url",
+        "revision",
+        "inventory_counts",
+        "coverage_scope",
+        "owner_lane"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "research-manuscripts",
+            "paper-formalizations",
+            "shared-lean-library",
+            "statement-only",
+            "algorithmic-discovery",
+            "specific-formalization",
+            "audit-toolkit",
+            "metadata-standard"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inventory_counts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/count"
+          }
+        },
+        "coverage_scope": {
+          "enum": [
+            "indexed-primary-lane",
+            "representative-cross-audit",
+            "full-at-pinned-snapshot",
+            "not-enumerated"
+          ]
+        },
+        "owner_lane": {
+          "type": "string"
+        },
+        "metadata_format": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": [
+        "id",
+        "collection_id",
+        "kind",
+        "immutable_ref",
+        "path",
+        "blob",
+        "source",
+        "verification",
+        "semantic_audit",
+        "applicability",
+        "disposition",
+        "ingestion_stage"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "collection_id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "theorem",
+            "definition",
+            "conjecture-statement",
+            "megatheorem",
+            "conditional-theorem",
+            "manuscript",
+            "algorithm-certificate",
+            "algorithm-search-evaluator",
+            "audit-report",
+            "schema"
+          ]
+        },
+        "immutable_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "blob": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "declaration": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "citation",
+            "locator",
+            "relationship"
+          ],
+          "properties": {
+            "citation": {
+              "type": "string"
+            },
+            "locator": {
+              "type": "string"
+            },
+            "relationship": {
+              "enum": [
+                "formalizes",
+                "adapts",
+                "independently-proves",
+                "background",
+                "closeMatch",
+                "relatedMatch",
+                "provider-claim",
+                "original-certificate",
+                "metadata"
+              ]
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "verification": {
+          "type": "object",
+          "required": [
+            "status",
+            "evidence",
+            "axiom_scope",
+            "axioms"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not-run",
+                "source-statement-inspected",
+                "provider-reported-kernel",
+                "provider-reported-conditional",
+                "independent-kernel",
+                "independent-conditional-kernel",
+                "independent-finite-certificate",
+                "empirical-only",
+                "not-applicable"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            },
+            "axiom_scope": {
+              "enum": [
+                "unknown",
+                "not-applicable",
+                "module-union",
+                "paper-union",
+                "declaration-provider-reported",
+                "declaration-independently-checked"
+              ]
+            },
+            "axioms": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            },
+            "toolchain": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dependency_pins": {
+              "type": "object"
+            },
+            "sorry_count": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "semantic_audit": {
+          "type": "object",
+          "required": [
+            "status",
+            "notes"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not-reviewed",
+                "statement-source-compared",
+                "hypotheses-screened",
+                "definition-mismatch",
+                "conditional-domain-gap",
+                "provider-self-report",
+                "not-applicable"
+              ]
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "applicability": {
+          "type": "object",
+          "required": [
+            "domain",
+            "assumptions",
+            "evidence_level"
+          ],
+          "properties": {
+            "domain": {
+              "type": "string"
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "evidence_level": {
+              "enum": [
+                "none",
+                "analogy",
+                "mathematical-derivation",
+                "synthetic-cpu",
+                "actual-native",
+                "actual-gpu",
+                "production"
+              ]
+            },
+            "experiment_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "limits": {
+              "type": "string"
+            }
+          }
+        },
+        "disposition": {
+          "enum": [
+            "candidate",
+            "hold",
+            "negative",
+            "background",
+            "duplicate-primary-lane",
+            "statement-only",
+            "accepted-specified-domain"
+          ]
+        },
+        "ingestion_stage": {
+          "enum": [
+            "indexed",
+            "source-fetched",
+            "statement-screened",
+            "independently-audited",
+            "practical-experiment",
+            "blocked"
+          ]
+        }
+      }
+    }
+  }
+}

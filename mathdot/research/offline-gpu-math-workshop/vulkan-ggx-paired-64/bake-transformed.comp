@@ -1,0 +1,41 @@
+#version 450
+layout(local_size_x=64,local_size_y=1,local_size_z=1) in;
+struct Case { uvec4 range; vec4 params; };
+struct Gauss { vec4 p; vec4 q; };
+layout(set=0,binding=0,std430) readonly buffer Cases { Case cases[]; } cbuf;
+layout(set=0,binding=1,std430) readonly buffer Panels { vec4 panels[]; } pbuf;
+layout(set=0,binding=2,std430) readonly buffer GaussTable { Gauss rows[]; } gbuf;
+layout(set=0,binding=3,std430) writeonly buffer Output { vec2 pairs[]; } dst;
+shared vec2 sums[64];
+const float PI=3.14159265358979323846;
+void main(){
+ uint ci=gl_WorkGroupID.x,lane=gl_LocalInvocationIndex;
+ if(ci>=4237u)return;
+ Case c=cbuf.cases[ci];float v=c.params.x,a2=c.params.y,gv=c.params.z,vx=c.params.w,a=sqrt(a2);
+ uint n=c.range.w,outerCount=c.range.y*n;
+ precise vec2 acc=vec2(0.0);
+ for(uint j=lane;j<outerCount;j+=64u){
+   vec4 panel=pbuf.panels[c.range.x+j/n];Gauss g=gbuf.rows[c.range.z+j%n];
+   float y=fma(panel.z,g.p.z,panel.x),gap=fma(panel.z,g.p.w,panel.y);
+   float sy,cy;
+   if(y<=PI/4.0){sy=sin(y);cy=cos(y);}else{sy=cos(gap);cy=sin(gap);}
+   float ash=a*sy,d=sqrt(max(0.0,fma(ash,ash,cy*cy)));
+   if(!(d>0.0))continue;
+   float hz=cy/d,hs=ash/d;
+   float hv0=v*hz,hv1=vx*hs,nl0=v*((hz-hs)*(hz+hs)),nl1=(2.0*vx)*(hs*hz);
+   float phi=nl1>0.0?acos(clamp(-nl0/nl1,-1.0,1.0)):(nl0>0.0?PI:0.0);
+   float K=((((g.q.x*panel.z)*sy)*d)*phi)/PI;
+   if(!(phi>0.0&&K>0.0))continue;
+   for(uint k=0u;k<n;k++){
+    vec2 qw=gbuf.rows[c.range.z+k].p.xy;float cp=cos(phi*qw.x);
+    float hv=fma(hv1,cp,hv0),nl=fma(nl1,cp,nl0);
+    if(!(hv>0.0&&nl>0.0))continue;
+    float gl=sqrt(max(0.0,fma(1.0-a2,nl*nl,a2))),den=fma(nl,gv,v*gl);
+    float wt=(K*qw.y)*(nl*hv/den),f=1.0-min(1.0,hv),f2=f*f,fc=f2*f2*f;
+    acc+=vec2(wt*(1.0-fc),wt*fc);
+   }
+ }
+ sums[lane]=acc;barrier();
+ for(uint d=32u;d>0u;d>>=1u){if(lane<d)sums[lane]+=sums[lane+d];barrier();}
+ if(lane==0u)dst.pairs[ci]=sums[0];
+}

@@ -1,0 +1,107 @@
+{
+  "strictPhysicalGate": false,
+  "first": [],
+  "implementationPass": true,
+  "counts": [],
+  "practicalPhysicalGate": false,
+  "controls": {
+    "direct": {
+      "max": 0,
+      "repeat": 0,
+      "ramp": 0.0003906249999999778,
+      "mixedChanged": 19
+    },
+    "env": {
+      "max": 0.0001220703125,
+      "repeat": 0,
+      "ramp": 0.0003906249999999778,
+      "mixedChanged": 13
+    }
+  },
+  "physical": [
+    {
+      "worse005": 0,
+      "meanOld": 0.012052478392247792,
+      "name": "direct/high_f0",
+      "worse": 11,
+      "meanNew": 0.004064556157949067
+    },
+    {
+      "worse005": 0,
+      "meanOld": 0.07460011322990186,
+      "name": "direct/mid_f0",
+      "worse": 0,
+      "meanNew": 0.006122304997927009
+    },
+    {
+      "worse005": 10,
+      "meanOld": 0.019092895794907555,
+      "name": "direct/low_f0",
+      "worse": 27,
+      "meanNew": 0.012034448393535789
+    },
+    {
+      "worse005": 0,
+      "meanOld": 0.0387367086502742,
+      "name": "direct/mixed_channels",
+      "worse": 0,
+      "meanNew": 0.009531194862748468
+    },
+    {
+      "worse005": 2,
+      "meanOld": 0.04732181974019956,
+      "name": "direct/edge_negative",
+      "worse": 11,
+      "meanNew": 0.01991451505967509
+    },
+    {
+      "worse005": 1,
+      "meanOld": 0.006709508397438747,
+      "name": "env/high_f0",
+      "worse": 19,
+      "meanNew": 0.0033926369595845877
+    },
+    {
+      "worse005": 0,
+      "meanOld": 0.032041878385707295,
+      "name": "env/mid_f0",
+      "worse": 5,
+      "meanNew": 0.00256550679365391
+    },
+    {
+      "worse005": 11,
+      "meanOld": 0.00928303770901382,
+      "name": "env/low_f0",
+      "worse": 35,
+      "meanNew": 0.00859413475791383
+    },
+    {
+      "worse005": 0,
+      "meanOld": 0.01990138377584089,
+      "name": "env/mixed_channels",
+      "worse": 2,
+      "meanNew": 0.006687903714242779
+    },
+    {
+      "worse005": 5,
+      "meanOld": 0.031452936766897685,
+      "name": "env/edge_negative",
+      "worse": 15,
+      "meanNew": 0.01788814082514794
+    }
+  ],
+  "parity": {
+    "direct": {
+      "maxOff": 0.0005597313603374898,
+      "maxOn": 0.0005597313603374898,
+      "n": 450,
+      "offCalibrated": true
+    },
+    "env": {
+      "maxOff": 0,
+      "maxOn": 0.0004895733774227251,
+      "n": 450,
+      "offCalibrated": false
+    }
+  }
+}

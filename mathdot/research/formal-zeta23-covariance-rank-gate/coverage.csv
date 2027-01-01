@@ -1,0 +1,8 @@
+source,blob_sha,items,coverage
+zeta23/Challenge.lean,6da17cdcf6ca29c831279867fc9908850df90f8b,17 headline statements; counting definitions,actual signatures and hypotheses read; no proof dependency replay
+zeta23/Challenge/XiPrime.lean,631c0a3302b20c512f8e41bddba51cebd6a701a8,6 separate ξ′ challenge statements,actual signatures and definitions read; no proof dependency replay
+zeta23/Zeta23/ZeroSide/RankTraceMult.lean,56727106c5990a07e3f7e29eae3122be737a1cbc,rank_trace_mult,actual statement and selected proof beginning scalar inequalities inspected
+zeta23/Zeta23/ZeroSide/TightMult.lean,78d32636c75713a9abf67ded8af47bd416e4dc00,lemmaR_tight variants,source overview and theorem locations inspected; precise orthonormal atom setup
+zeta23/Zeta23/ZeroSide/Mult.lean,f53b61b1cf916bf7d51eed333567a22bb011e0d4,multiplicity-aware c=2/3,source overview and normalization hypotheses inspected
+zeta23/Zeta23/ThmD/Final.lean,abd5c3c9d4cc24df82a4209a913e7e6cb289bdbc,thmD_lam_abstract,actual statement and immediate proof setup inspected
+zeta23/Zeta23/XiPrime/Final.lean,e977c23ce5839e0cbd49741cf48f80606e3e8071,ξ′ pipeline and headline taxonomy,source overview inspected; remaining detailed proof modules pending

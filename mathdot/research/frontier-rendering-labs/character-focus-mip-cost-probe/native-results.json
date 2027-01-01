@@ -1,0 +1,345 @@
+{
+  "cost_rows": [
+    {
+      "cpu_crop_ms": {
+        "count": 0
+      },
+      "cpu_full_ms": {
+        "count": 24,
+        "max": 0.159999996423721,
+        "median": 0.101999998092651,
+        "p95": 0.133000001311302
+      },
+      "gpu_crop_ms": {
+        "count": 0
+      },
+      "gpu_full_ms": {
+        "count": 24,
+        "max": 0.0199999995529652,
+        "median": 0.0199999995529652,
+        "p95": 0.0199999995529652
+      },
+      "gpu_sum_proxy_ms": {
+        "count": 24,
+        "max": 0.0199999995529652,
+        "median": 0.0199999995529652,
+        "p95": 0.0199999995529652
+      },
+      "with_crop": false
+    },
+    {
+      "cpu_crop_ms": {
+        "count": 24,
+        "max": 0.0469999983906746,
+        "median": 0.0309999994933605,
+        "p95": 0.0439999997615814
+      },
+      "cpu_full_ms": {
+        "count": 24,
+        "max": 0.160999998450279,
+        "median": 0.115000002086163,
+        "p95": 0.152999997138977
+      },
+      "gpu_crop_ms": {
+        "count": 24,
+        "max": 0.0230000000447035,
+        "median": 0.0209999997168779,
+        "p95": 0.0219999998807907
+      },
+      "gpu_full_ms": {
+        "count": 24,
+        "max": 0.0209999997168779,
+        "median": 0.0199999995529652,
+        "p95": 0.0209999997168779
+      },
+      "gpu_sum_proxy_ms": {
+        "count": 24,
+        "max": 0.0439999997615814,
+        "median": 0.0409999992698431,
+        "p95": 0.0429999995976686
+      },
+      "with_crop": true
+    },
+    {
+      "cpu_crop_ms": {
+        "count": 24,
+        "max": 0.0430000014603138,
+        "median": 0.0299999993294477,
+        "p95": 0.0390000008046627
+      },
+      "cpu_full_ms": {
+        "count": 24,
+        "max": 0.13400000333786,
+        "median": 0.0979999974370003,
+        "p95": 0.123000003397465
+      },
+      "gpu_crop_ms": {
+        "count": 24,
+        "max": 0.0529999993741512,
+        "median": 0.0219999998807907,
+        "p95": 0.0509999990463257
+      },
+      "gpu_full_ms": {
+        "count": 24,
+        "max": 0.0489999987185001,
+        "median": 0.0199999995529652,
+        "p95": 0.0209999997168779
+      },
+      "gpu_sum_proxy_ms": {
+        "count": 24,
+        "max": 0.0739999990910292,
+        "median": 0.0419999994337559,
+        "p95": 0.0709999985992908
+      },
+      "with_crop": true
+    },
+    {
+      "cpu_crop_ms": {
+        "count": 0
+      },
+      "cpu_full_ms": {
+        "count": 24,
+        "max": 0.143999993801117,
+        "median": 0.104000002145767,
+        "p95": 0.114000000059605
+      },
+      "gpu_crop_ms": {
+        "count": 0
+      },
+      "gpu_full_ms": {
+        "count": 24,
+        "max": 0.0209999997168779,
+        "median": 0.0199999995529652,
+        "p95": 0.0209999997168779
+      },
+      "gpu_sum_proxy_ms": {
+        "count": 24,
+        "max": 0.0209999997168779,
+        "median": 0.0199999995529652,
+        "p95": 0.0209999997168779
+      },
+      "with_crop": false
+    }
+  ],
+  "cpu_compose_us": {
+    "count": 6,
+    "max": 7136,
+    "median": 6989,
+    "p95": 7136
+  },
+  "failures": [],
+  "mip_bytes_match": true,
+  "mip_coverage": [
+    {
+      "fraction_alpha_ge_half": 0.382442474365234,
+      "fraction_fractional_alpha": 0,
+      "level": 0,
+      "mean_alpha": 0.382442474365234,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "fraction_alpha_ge_half": 0.417617797851562,
+      "fraction_fractional_alpha": 0.0908203125,
+      "level": 1,
+      "mean_alpha": 0.382581404143669,
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "fraction_alpha_ge_half": 0.407958984375,
+      "fraction_fractional_alpha": 0.27276611328125,
+      "level": 2,
+      "mean_alpha": 0.382855344286171,
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "fraction_alpha_ge_half": 0.391357421875,
+      "fraction_fractional_alpha": 0.628662109375,
+      "level": 3,
+      "mean_alpha": 0.383404181985297,
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "fraction_alpha_ge_half": 0.3427734375,
+      "fraction_fractional_alpha": 0.9111328125,
+      "level": 4,
+      "mean_alpha": 0.38394224877451,
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "fraction_alpha_ge_half": 0.2578125,
+      "fraction_fractional_alpha": 0.953125,
+      "level": 5,
+      "mean_alpha": 0.384436274509804,
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "fraction_alpha_ge_half": 0.0625,
+      "fraction_fractional_alpha": 1,
+      "level": 6,
+      "mean_alpha": 0.384926470588235,
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "fraction_alpha_ge_half": 0,
+      "fraction_fractional_alpha": 1,
+      "level": 7,
+      "mean_alpha": 0.385049019607843,
+      "size": [
+        4,
+        4
+      ]
+    },
+    {
+      "fraction_alpha_ge_half": 0,
+      "fraction_fractional_alpha": 1,
+      "level": 8,
+      "mean_alpha": 0.385294117647059,
+      "size": [
+        2,
+        2
+      ]
+    },
+    {
+      "fraction_alpha_ge_half": 0,
+      "fraction_fractional_alpha": 1,
+      "level": 9,
+      "mean_alpha": 0.384313725490196,
+      "size": [
+        1,
+        1
+      ]
+    }
+  ],
+  "one_texture_guard_readback_us": {
+    "count": 6,
+    "max": 3004,
+    "median": 521,
+    "p95": 3004
+  },
+  "readback_us": {
+    "count": 6,
+    "max": 355,
+    "median": 306,
+    "p95": 355
+  },
+  "status": "PASS",
+  "timing_missing": 0,
+  "timing_status": "MEASURED",
+  "visual_rows": [
+    {
+      "base_rmse": 0.145992768315657,
+      "crop1_registration": 0,
+      "crop_magenta_samples": 5741,
+      "local_rmse": 0.000863014495109682,
+      "mode": "native",
+      "native4_pixel_rmse": 0,
+      "phase": 0,
+      "ratio": 0.00591135098721962,
+      "reference_magenta_samples": 5741
+    },
+    {
+      "base_rmse": 0.0774945608339006,
+      "crop1_registration": 0,
+      "crop_magenta_samples": 4916,
+      "local_rmse": 0.00071552114523493,
+      "mode": "gradient",
+      "native4_pixel_rmse": 0,
+      "native_vs_baseline_footprint_reference_rmse": 0.194414396115651,
+      "native_vs_unscaled_explicit_rmse": 0,
+      "phase": 0,
+      "ratio": 0.00923317891649913,
+      "reference_magenta_samples": 4916,
+      "same_shader_unscaled_vs_scaled_rmse": 0.194414396115651
+    },
+    {
+      "base_rmse": 0.141594029365441,
+      "crop1_registration": 0,
+      "crop_magenta_samples": 5346,
+      "local_rmse": 0.000867235416265895,
+      "mode": "native",
+      "native4_pixel_rmse": 0,
+      "phase": 1,
+      "ratio": 0.00612480215551774,
+      "reference_magenta_samples": 5346
+    },
+    {
+      "base_rmse": 0.0778177726697641,
+      "crop1_registration": 0,
+      "crop_magenta_samples": 5188,
+      "local_rmse": 0.000705293474504415,
+      "mode": "gradient",
+      "native4_pixel_rmse": 0,
+      "native_vs_baseline_footprint_reference_rmse": 0.189725976700554,
+      "phase": 1,
+      "ratio": 0.00906339837683963,
+      "reference_magenta_samples": 5188
+    },
+    {
+      "base_rmse": 0.143278493993297,
+      "crop1_registration": 0,
+      "crop_magenta_samples": 5400,
+      "local_rmse": 0.00085352359402423,
+      "mode": "native",
+      "native4_pixel_rmse": 0,
+      "phase": 2,
+      "ratio": 0.00595709495707123,
+      "reference_magenta_samples": 5400
+    },
+    {
+      "base_rmse": 0.0800463761123964,
+      "crop1_registration": 0,
+      "crop_magenta_samples": 5196,
+      "local_rmse": 0.000709765306589735,
+      "mode": "gradient",
+      "native4_pixel_rmse": 0,
+      "native_vs_baseline_footprint_reference_rmse": 0.19146059643082,
+      "phase": 2,
+      "ratio": 0.00886692616281747,
+      "reference_magenta_samples": 5196
+    },
+    {
+      "base_rmse": 0.149535549771233,
+      "crop1_registration": 0,
+      "crop_magenta_samples": 5739,
+      "local_rmse": 0.00085910993665095,
+      "mode": "native",
+      "native4_pixel_rmse": 0,
+      "phase": 3,
+      "ratio": 0.00574518860542029,
+      "reference_magenta_samples": 5739
+    },
+    {
+      "base_rmse": 0.0769111027979353,
+      "crop1_registration": 0,
+      "crop_magenta_samples": 5277,
+      "local_rmse": 0.000702875633678279,
+      "mode": "gradient",
+      "native4_pixel_rmse": 0,
+      "native_vs_baseline_footprint_reference_rmse": 0.199447178964841,
+      "phase": 3,
+      "ratio": 0.00913880581747617,
+      "reference_magenta_samples": 5277
+    }
+  ]
+}

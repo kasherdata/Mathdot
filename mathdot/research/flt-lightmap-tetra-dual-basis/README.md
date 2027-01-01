@@ -1,0 +1,32 @@
+
+# Lightmap tetrahedral barycentric coordinates: robust local dual map (HOLD cache; QA useful)
+
+Actual Mathdot `core/math/geometry_3d.h` L841–861 (blobedeb9db24c5903d8da931b2e91a4cf6370910484) computes four scalar triple volumes and reciprocal using real_t, returns Color of four weights; no explicit determinant-zero guard. `servers/rendering/renderer_rd/storage_rd/light_storage.cpp` L2223–2271 (blobc03644f24ff3d729179e580ac640a9be3b9fbe69) lightmap_tap_sh_light chooses tetra via BSP (not modeled here), calls helper, independently clamps each weight [0,1], then accumulates four vertices ×9 Color spherical harmonic coefficients in vertex-major order. No renormalization of clamped weights, including exterior BSP selections. Must preserve this behavior. Current setter lightmap_set_probe_capture_data L2164–2177 replaces points/tetrahedra; any persistent geometry map must be versioned to lightmap RID/data revision and invalidated atomically here and on free, not global node number. Neither cache nor source patch implemented.
+
+## Direct primary math
+Anthropic FLT pin6e837e75355538c7f80bab5b956861e86c4eacc2, three newly read selected modules (recent FLT43 distinct).
+- [Dual measurements and rational coordinates](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_Module_Basis_repr_mem_range_ratCast_of_forall_dual.lean#L136-L144): finite complex basis, separating family of linear functionals, rational evaluations of basis and vector imply rational basis coordinates. Proof finds finite separating subset L63–76, then solves rational linear system L91–108. Finite exact dual algebra, no numerical condition guarantee.
+- [Determinant of dual multiplication](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_Algebra_isUnit_det_dual_mul_of_bijective.lean#L48-L54): commutative rings/algebra finite basis, bijective dual functional multiplication map implies determinant of pairing matrix is unit. Algebraic invertibility not well-conditioning.
+- [Period basis](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_ModularCurve_exists_basis_periodLattice_linearIndependent_real_span_eq_top.lean#L225-L232): N≠0, integer period lattice basis real-linearly independent spanning real dual. Separate exact basis structure, no extra engineering result.
+
+Independent elementary affine coordinate interpretation: fixed stored tetra a,b,c,d; A columns b-a,c-a,d-a. Invert A via row duals cross(c-a,d-a)/det etc in F64 and evaluate three local-coordinate dot products; first weight 1−sum. A conventional partial-pivot 3x3 inverse is strong equivalent baseline. Widen subtraction from stored f32 before computing, cannot recover rounded-away world geometry. Empirical cache gate checks estimated ||A||∞||A^-1||∞ *64*epsilon64≤1e−6 and measured ||B A−I||∞≤1e−6. This is a conservative experimental selector, not rigorous forward error or degeneracy certificate; local query magnitude/extrapolation matters, measured residual itself rounded. On refusal test pivoted inversion as control only; real offline asset tool should independently validate degeneracy or refuse and never silently return fabricated weights. Do not change existing runtime invalid behavior without explicit decision. Source direct and unguarded dual can produce finite bogus values for exact zero determinant due rounding of triple products; see results. For valid outside points, retain per-weight clamp, no normalization (uniform sum can legitimately exceed1 under existing semantics).
+
+## Reproduction
+```sh
+python3 generate.py
+g++ -std=c++20 -O3 -ffp-contract=off -fno-fast-math probe.cpp -o probe
+./probe > run.log
+```
+25,600 queries, 1,600 tetra sets (2 seeds,8 families,100 tetra each,16 queries: exterior, vertex, triangular boundary, interior), exact stored float32 bit-patterns. Independent Python Fraction Cramer reference then double conversion to float32; not certified nearest rounding for all rationals. SHA256 cases.txt 4a283fd66167af67b76e11eaaeaab0043fe60ae0cbffcb97e2aead33bd85af2e. 6,416 degenerate controls (collapsed world positions, exact duplicate edges, some world), 19,184 valid. Modes 0 source-F32 emulation,1 same formula widened F64,2 cached cofactor dual,3 cached partial-pivot inverse (Gauss-Jordan),4 empirical gate then pivot fallback. 6,416 valid nonfinite F32 (huge/tiny and16 severe sliver); 6,073 additional finite errors >1e−5 weight, worst194.959; max clamped uniform radiance sum difference2, nonuniform scalar blend1.73494. Even ordinary regular 40 errors above threshold (max8.05e−5); sliver and severe sliver dominate. F64 direct and cached dual all valid finite no >1e−5 errors; max9.54e−7, clamp/weighted blend max1.19e−7. Pivot and gated fallback max4.77e−7; gate refused6,672 (all degenerate +256 severe sliver) and sample pivot rejects all exact degenerates. Source F32 produced finite bogus weights on2,080 degenerate controls, raw F64 and dual on1,392. Actual renderer's helper not exposed as Geometry3D scripting method; these are isolated source-transcription C++ results, not real SH shader/native Godot or GPU experiment.
+
+## Cost and cache adverse
+First isolated one-scalar blend (16 query reuse, setup every tetra): latest medians F32 49.14ms,F64 67.80ms, dual31.90ms,pivot48.00ms,gated dual31.96ms. But full source-like 36 scalar SH color channels (9 colors) removes apparent win; 5 rotating runs per reuse, 150×200 regular tetra. Median milliseconds for reuse1/4/16:
+- F32 source7.35/24.28/104.00
+- F64 direct7.10/43.04/107.54
+- cofactor cache setup each tetra7.89/23.95/112.16
+- partial-pivot setup9.61/33.57/112.25
+- empirical gate/setup7.71/23.80/107.12
+- precomputed persistent pivot cache6.76/22.97/100.39.
+Shared CPU noise; mode5 cache construction excluded, memory and invalidation not included; approximate 96B per tetra raw double basis/origin before alignment/version metadata. No reliable full-blend speed win over current float. Stale cache adversary tetra vertex moves from (1,0,0) to (2,0,0), query fixed (1,0,0): stale weights(0,1,..) vs fresh(.5,.5,..), mandatory invalidation. Repeated same baked simplex reusable but no actual call frequency known.
+
+**Decision:** HOLD cache/production. Numerically robust ordinary double/pivot or explicit offline tetra QA worth actual matched renderer review, especially degenerate/sliver bakes; no need new cache unless real call-site profiling justifies. No PC, no engine edit, no default change.

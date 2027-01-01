@@ -1,0 +1,160 @@
+{
+  "checks": 26,
+  "failures": 0,
+  "records": [
+    {
+      "detail": "bone",
+      "index": 0,
+      "path": "Armature:Hand",
+      "status": "bound",
+      "type": 1
+    },
+    {
+      "detail": "missing_bone",
+      "index": 1,
+      "path": "Armature:OldHand",
+      "status": "broken",
+      "type": 2
+    },
+    {
+      "detail": "node_transform",
+      "index": 2,
+      "path": "Armature",
+      "status": "bound",
+      "type": 3
+    },
+    {
+      "detail": "node_transform",
+      "index": 3,
+      "path": "Prop",
+      "status": "bound",
+      "type": 1
+    },
+    {
+      "detail": "missing_node",
+      "index": 4,
+      "path": "Absent",
+      "status": "broken",
+      "type": 1
+    },
+    {
+      "detail": "transform_requires_node3d",
+      "index": 5,
+      "path": "UI",
+      "status": "broken",
+      "type": 1
+    },
+    {
+      "detail": "blend_shape",
+      "index": 6,
+      "path": "Face:Blink",
+      "status": "bound",
+      "type": 4
+    },
+    {
+      "detail": "missing_blend_shape",
+      "index": 7,
+      "path": "Face:OldBlink",
+      "status": "broken",
+      "type": 4
+    },
+    {
+      "detail": "blend_shape_requires_mesh_instance3d",
+      "index": 8,
+      "path": "Prop:Blink",
+      "status": "broken",
+      "type": 4
+    },
+    {
+      "detail": "blend_shape_subname_required",
+      "index": 9,
+      "path": "Face",
+      "status": "broken",
+      "type": 4
+    },
+    {
+      "detail": "missing_blend_shape",
+      "index": 10,
+      "path": "NoMesh:Blink",
+      "status": "broken",
+      "type": 4
+    },
+    {
+      "detail": "unsupported_mesh_metadata",
+      "index": 11,
+      "path": "OtherMesh:Blink",
+      "status": "binding_unknown",
+      "type": 4
+    },
+    {
+      "detail": "root_motion",
+      "index": 12,
+      "path": "Armature:RootMotion",
+      "status": "binding_unknown",
+      "type": 1
+    },
+    {
+      "detail": "disabled",
+      "index": 13,
+      "path": "Armature:OldHand",
+      "status": "skipped",
+      "type": 2
+    },
+    {
+      "detail": "unsupported_track_type",
+      "index": 14,
+      "path": "Prop",
+      "status": "binding_unknown",
+      "type": 5
+    },
+    {
+      "detail": "empty_track",
+      "index": 15,
+      "path": "Armature:Hand",
+      "status": "binding_unknown",
+      "type": 2
+    },
+    {
+      "detail": "nonstandard_transform_subname",
+      "index": 16,
+      "path": "Prop:extra",
+      "status": "binding_unknown",
+      "type": 2
+    },
+    {
+      "detail": "noncanonical_path",
+      "index": 17,
+      "path": "../Outside:Hand",
+      "status": "binding_unknown",
+      "type": 2
+    },
+    {
+      "detail": "noncanonical_path",
+      "index": 18,
+      "path": "/root/Outside:Hand",
+      "status": "binding_unknown",
+      "type": 2
+    },
+    {
+      "detail": "noncanonical_path",
+      "index": 19,
+      "path": "%Outside:Hand",
+      "status": "binding_unknown",
+      "type": 2
+    },
+    {
+      "detail": "noncanonical_path",
+      "index": 20,
+      "path": "Armature:Hand:extra",
+      "status": "binding_unknown",
+      "type": 2
+    },
+    {
+      "detail": "node_transform",
+      "index": 21,
+      "path": ".",
+      "status": "bound",
+      "type": 1
+    }
+  ]
+}

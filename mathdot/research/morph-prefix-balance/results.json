@@ -1,0 +1,266 @@
+[
+  {
+    "family": "balanced",
+    "cases": 2880,
+    "fittedWins": 2476,
+    "fittedLoses": 336,
+    "fitVsPairWins": 2108,
+    "fitVsPairLoses": 443,
+    "stats": {
+      "original": {
+        "roundAbs": 0.0003300145309310665,
+        "realAbs": 0.00034417026054487244,
+        "maxRound": 0.0000011057709343731403,
+        "maxReal": 0.0000010792653849928113,
+        "exactRound": 3,
+        "prefix": 3983.6839789152145
+      },
+      "static_norm": {
+        "roundAbs": 0.00005953931068347629,
+        "realAbs": 0.00011085421105988251,
+        "maxRound": 1.1111842468380928e-7,
+        "maxReal": 1.9512022308987298e-7,
+        "exactRound": 12,
+        "prefix": 1603.6597809046507
+      },
+      "opposite": {
+        "roundAbs": 0.00006347342306867176,
+        "realAbs": 0.00010975881000859557,
+        "maxRound": 1.0820804163813591e-7,
+        "maxReal": 2.2132862161072797e-7,
+        "exactRound": 7,
+        "prefix": 1604.2186217457056
+      },
+      "fitted": {
+        "roundAbs": 0.00005927291405782853,
+        "realAbs": 0.00010834847380105067,
+        "maxRound": 1.1106021702289581e-7,
+        "maxReal": 2.0344794915416742e-7,
+        "exactRound": 9,
+        "prefix": 1604.5072713196278
+      },
+      "pairwise": {
+        "roundAbs": 0.00020228695555601917,
+        "realAbs": 0.0002228604238390285,
+        "maxRound": 5.628680810332298e-7,
+        "maxReal": 6.007353512832436e-7,
+        "exactRound": 1,
+        "prefix": 0
+      },
+      "kahan": {
+        "roundAbs": 0.0000832958039325149,
+        "realAbs": 0.000124052671450402,
+        "maxRound": 1.5256676988428808e-7,
+        "maxReal": 2.407312487120929e-7,
+        "exactRound": 8,
+        "prefix": 0
+      },
+      "neumaier": {
+        "roundAbs": 5.182953657367761e-7,
+        "realAbs": 0.00009149014547147314,
+        "maxRound": 1.6298145055770874e-9,
+        "maxReal": 1.6163543115066403e-7,
+        "exactRound": 1024,
+        "prefix": 0
+      }
+    }
+  },
+  {
+    "family": "wide",
+    "cases": 2880,
+    "fittedWins": 2421,
+    "fittedLoses": 421,
+    "fitVsPairWins": 1895,
+    "fitVsPairLoses": 318,
+    "stats": {
+      "original": {
+        "roundAbs": 5.227639054136274,
+        "realAbs": 5.488731038870738,
+        "maxRound": 0.030597556551470007,
+        "maxReal": 0.038819296629689005,
+        "exactRound": 0,
+        "prefix": 62235024.72651672
+      },
+      "static_norm": {
+        "roundAbs": 1.1126424950848377,
+        "realAbs": 1.8916638135612056,
+        "maxRound": 0.0046350234338206064,
+        "maxReal": 0.008789999754689007,
+        "exactRound": 0,
+        "prefix": 44428070.235256195
+      },
+      "opposite": {
+        "roundAbs": 1.032019664093072,
+        "realAbs": 1.7767818266830055,
+        "maxRound": 0.0037815284581483866,
+        "maxReal": 0.00895026427742424,
+        "exactRound": 0,
+        "prefix": 44452716.005067825
+      },
+      "fitted": {
+        "roundAbs": 1.1305606299026614,
+        "realAbs": 1.8573806855155726,
+        "maxRound": 0.00595204404839933,
+        "maxReal": 0.008789999754689007,
+        "exactRound": 0,
+        "prefix": 44464479.81119537
+      },
+      "pairwise": {
+        "roundAbs": 3.278053539546673,
+        "realAbs": 3.642597478868223,
+        "maxRound": 0.014547614774073736,
+        "maxReal": 0.02006616176185405,
+        "exactRound": 0,
+        "prefix": 0
+      },
+      "kahan": {
+        "roundAbs": 1.4592298842712783,
+        "realAbs": 2.0601216392982504,
+        "maxRound": 0.005770638079496848,
+        "maxReal": 0.011460204730604053,
+        "exactRound": 0,
+        "prefix": 0
+      },
+      "neumaier": {
+        "roundAbs": 0.010388633505435535,
+        "realAbs": 1.4853129757635235,
+        "maxRound": 0.000058545405750010104,
+        "maxReal": 0.009079833636854053,
+        "exactRound": 0,
+        "prefix": 0
+      }
+    }
+  },
+  {
+    "family": "positive",
+    "cases": 2880,
+    "fittedWins": 1078,
+    "fittedLoses": 1114,
+    "fitVsPairWins": 251,
+    "fitVsPairLoses": 1847,
+    "stats": {
+      "original": {
+        "roundAbs": 0.002307089898039294,
+        "realAbs": 0.002312176089589378,
+        "maxRound": 0.000004440313205122948,
+        "maxReal": 0.000004418795782945573,
+        "exactRound": 0,
+        "prefix": 24157.161274194717
+      },
+      "static_norm": {
+        "roundAbs": 0.0017535819658576202,
+        "realAbs": 0.0017574798960068292,
+        "maxRound": 0.000004034023731946945,
+        "maxReal": 0.000003945924941406442,
+        "exactRound": 0,
+        "prefix": 24157.16130590439
+      },
+      "opposite": {
+        "roundAbs": 0.0020113112658748378,
+        "realAbs": 0.002016643126681615,
+        "maxRound": 0.000004630768671631813,
+        "maxReal": 0.000004607740927670134,
+        "exactRound": 0,
+        "prefix": 24157.16136288643
+      },
+      "fitted": {
+        "roundAbs": 0.0023503234807265017,
+        "realAbs": 0.0023545610061302593,
+        "maxRound": 0.0000049803347792476416,
+        "maxReal": 0.000004970356745768317,
+        "exactRound": 0,
+        "prefix": 24157.16136622429
+      },
+      "pairwise": {
+        "roundAbs": 0.0008109208880853203,
+        "realAbs": 0.0008149601219746687,
+        "maxRound": 0.0000011880183592438698,
+        "maxReal": 0.00000127467016580729,
+        "exactRound": 0,
+        "prefix": 0
+      },
+      "kahan": {
+        "roundAbs": 0.0005526398651056752,
+        "realAbs": 0.0005543748429629715,
+        "maxRound": 5.596666596829891e-7,
+        "maxReal": 6.821899105613483e-7,
+        "exactRound": 0,
+        "prefix": 0
+      },
+      "neumaier": {
+        "roundAbs": 0.0005460387161804192,
+        "realAbs": 0.0005475116143608809,
+        "maxRound": 4.76837158203125e-7,
+        "maxReal": 5.746933360202544e-7,
+        "exactRound": 0,
+        "prefix": 0
+      }
+    }
+  },
+  {
+    "family": "shift",
+    "cases": 2880,
+    "fittedWins": 1813,
+    "fittedLoses": 725,
+    "fitVsPairWins": 1313,
+    "fitVsPairLoses": 1022,
+    "stats": {
+      "original": {
+        "roundAbs": 0.0003650810605506649,
+        "realAbs": 0.00037390395742860106,
+        "maxRound": 0.0000013849057722836733,
+        "maxReal": 0.0000013839632107466468,
+        "exactRound": 1,
+        "prefix": 4320.904114544392
+      },
+      "static_norm": {
+        "roundAbs": 0.00017773953439359502,
+        "realAbs": 0.00020237956184204997,
+        "maxRound": 5.810288712382317e-7,
+        "maxReal": 6.43568637728742e-7,
+        "exactRound": 3,
+        "prefix": 2961.860649228096
+      },
+      "opposite": {
+        "roundAbs": 0.0002374450153865837,
+        "realAbs": 0.000255227618633977,
+        "maxRound": 9.847863111644983e-7,
+        "maxReal": 0.0000010320129513602394,
+        "exactRound": 2,
+        "prefix": 2974.0715377926826
+      },
+      "fitted": {
+        "roundAbs": 0.00018232821517472075,
+        "realAbs": 0.0002051734573505717,
+        "maxRound": 4.6263448894023895e-7,
+        "maxReal": 4.935794019785e-7,
+        "exactRound": 4,
+        "prefix": 2942.473144829273
+      },
+      "pairwise": {
+        "roundAbs": 0.00021061317411863456,
+        "realAbs": 0.00022928628451784926,
+        "maxRound": 4.873145371675491e-7,
+        "maxReal": 5.172279990139916e-7,
+        "exactRound": 1,
+        "prefix": 0
+      },
+      "kahan": {
+        "roundAbs": 0.00009474595611891345,
+        "realAbs": 0.00013332861655058784,
+        "maxRound": 1.7398269847035408e-7,
+        "maxReal": 2.871637718171449e-7,
+        "exactRound": 3,
+        "prefix": 0
+      },
+      "neumaier": {
+        "roundAbs": 0.00003704412236515964,
+        "realAbs": 0.00009794093076152051,
+        "maxRound": 1.1065276339650154e-7,
+        "maxReal": 1.6795448226636367e-7,
+        "exactRound": 32,
+        "prefix": 0
+      }
+    }
+  }
+]

@@ -1,0 +1,141 @@
+{
+  "seedCount": 60,
+  "profilesPerCase": 3,
+  "methods": {
+    "shared": {
+      "admitted": 59,
+      "falseAdmit": 0,
+      "refusedGood": 0,
+      "independentAdmitted": 0,
+      "refusedAll": 1,
+      "selectedMean": 0.0055760608799455946,
+      "selectedWorst": 0.028299428618260083,
+      "hybridCost": 2398.4166666666665,
+      "stats": {
+        "shared": {
+          "meanNRMSE": 0.006263588522070086,
+          "worstNRMSE": 0.046827719407415085,
+          "meanCalls": 1200
+        },
+        "independent": {
+          "meanNRMSE": 0.010442578581558842,
+          "worstNRMSE": 0.038679217386059506,
+          "meanCalls": 1198.4166666666667
+        },
+        "fixed": {
+          "meanNRMSE": 0.18869259062747276,
+          "worstNRMSE": 0.5894236812492069,
+          "meanCalls": 3
+        }
+      }
+    },
+    "varying_widths": {
+      "admitted": 0,
+      "falseAdmit": 0,
+      "refusedGood": 0,
+      "independentAdmitted": 48,
+      "refusedAll": 12,
+      "selectedMean": 0.010276518806927178,
+      "selectedWorst": 0.0316989030250672,
+      "hybridCost": 2392.233333333333,
+      "stats": {
+        "shared": {
+          "meanNRMSE": 0.12931688981388365,
+          "worstNRMSE": 0.2222582373212081,
+          "meanCalls": 1199.5
+        },
+        "independent": {
+          "meanNRMSE": 0.014602647821017266,
+          "worstNRMSE": 0.06078969455769831,
+          "meanCalls": 1192.7333333333333
+        },
+        "fixed": {
+          "meanNRMSE": 0.31555114846808563,
+          "worstNRMSE": 0.677502070554871,
+          "meanCalls": 3
+        }
+      }
+    },
+    "third_lobe": {
+      "admitted": 0,
+      "falseAdmit": 0,
+      "refusedGood": 0,
+      "independentAdmitted": 0,
+      "refusedAll": 60,
+      "selectedMean": null,
+      "selectedWorst": null,
+      "hybridCost": 2340.8166666666666,
+      "stats": {
+        "shared": {
+          "meanNRMSE": 0.1602476490544277,
+          "worstNRMSE": 0.2248807230509795,
+          "meanCalls": 1155.5
+        },
+        "independent": {
+          "meanNRMSE": 0.06103244666147456,
+          "worstNRMSE": 0.09868875490184448,
+          "meanCalls": 1185.3166666666666
+        },
+        "fixed": {
+          "meanNRMSE": 0.6094280885289909,
+          "worstNRMSE": 0.6957980107750323,
+          "meanCalls": 3
+        }
+      }
+    },
+    "sparse_noisy": {
+      "admitted": 0,
+      "falseAdmit": 0,
+      "refusedGood": 1,
+      "independentAdmitted": 0,
+      "refusedAll": 60,
+      "selectedMean": null,
+      "selectedWorst": null,
+      "hybridCost": 2380.5333333333333,
+      "stats": {
+        "shared": {
+          "meanNRMSE": 0.12099796221914509,
+          "worstNRMSE": 0.5594557583259385,
+          "meanCalls": 1195.2
+        },
+        "independent": {
+          "meanNRMSE": 0.1904615717188367,
+          "worstNRMSE": 0.5219813446315372,
+          "meanCalls": 1185.3333333333333
+        },
+        "fixed": {
+          "meanNRMSE": 0.2449699097997849,
+          "worstNRMSE": 0.9141706575032819,
+          "meanCalls": 3
+        }
+      }
+    },
+    "near_coincident": {
+      "admitted": 60,
+      "falseAdmit": 0,
+      "refusedGood": 0,
+      "independentAdmitted": 0,
+      "refusedAll": 0,
+      "selectedMean": 0.0029939304800567367,
+      "selectedWorst": 0.007444938615450543,
+      "hybridCost": 2309.8,
+      "stats": {
+        "shared": {
+          "meanNRMSE": 0.0029939304800567367,
+          "worstNRMSE": 0.007444938615450543,
+          "meanCalls": 1155.65
+        },
+        "independent": {
+          "meanNRMSE": 0.0032901442904432294,
+          "worstNRMSE": 0.008351682794919036,
+          "meanCalls": 1154.15
+        },
+        "fixed": {
+          "meanNRMSE": 0.23871927557629763,
+          "worstNRMSE": 0.712370526350068,
+          "meanCalls": 3
+        }
+      }
+    }
+  }
+}

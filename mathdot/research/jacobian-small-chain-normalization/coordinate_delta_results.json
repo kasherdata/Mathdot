@@ -1,0 +1,35 @@
+{
+  "checks": 7000,
+  "wrong": 0,
+  "rawDropped": 2215,
+  "unchanged": 1000,
+  "tieExceptions": [],
+  "sample": {
+    "L": 0.001,
+    "link": 0.00025,
+    "theta": 0.02,
+    "displacement": 0.0000049999166670833326,
+    "oldUpdates": false,
+    "normalizedUpdates": true
+  },
+  "gates": [
+    {
+      "L": 0.001,
+      "maxPos": 0.001,
+      "machineEps": 1.1920928955078125e-7,
+      "eligible": true
+    },
+    {
+      "L": 0.001,
+      "maxPos": 1,
+      "machineEps": 1.1920928955078125e-7,
+      "eligible": false
+    },
+    {
+      "L": 0.001,
+      "maxPos": 100000000,
+      "machineEps": 2.220446049250313e-16,
+      "eligible": false
+    }
+  ]
+}

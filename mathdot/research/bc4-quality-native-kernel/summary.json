@@ -1,0 +1,238 @@
+{
+  "sse": {
+    "rows": 384,
+    "ideal_rmse": [
+      5.420024367308637,
+      3.3273258538009842,
+      3.127020796451004
+    ],
+    "actual_rmse": [
+      5.443543097866805,
+      3.3350744150868157,
+      3.136359561989558
+    ],
+    "actual_mse_worse": 0,
+    "actual_max_worse": 1,
+    "ideal_max_worse": 3,
+    "actual_strict_accepted": 268,
+    "local_wins": 102,
+    "actual_local_worse": 2,
+    "nodes": 4837204,
+    "leaves": 2155919,
+    "median_us": [
+      0.0194915,
+      14.6992,
+      676.426
+    ],
+    "timings": [
+      [
+        0.0179899,
+        14.6992,
+        691.015
+      ],
+      [
+        0.0194915,
+        11.6066,
+        623.775
+      ],
+      [
+        0.0308034,
+        22.5327,
+        856.341
+      ],
+      [
+        0.0217598,
+        19.1647,
+        676.426
+      ],
+      [
+        0.0129005,
+        14.2628,
+        633.864
+      ]
+    ]
+  },
+  "scalar": {
+    "rows": 384,
+    "ideal_rmse": [
+      5.39687645867534,
+      3.3273258538009842,
+      3.127020796451004
+    ],
+    "actual_rmse": [
+      5.416686698680907,
+      3.3350744150868157,
+      3.136359561989558
+    ],
+    "actual_mse_worse": 0,
+    "actual_max_worse": 1,
+    "ideal_max_worse": 3,
+    "actual_strict_accepted": 245,
+    "local_wins": 102,
+    "actual_local_worse": 2,
+    "nodes": 4837204,
+    "leaves": 2155919,
+    "median_us": [
+      0.0616822,
+      30.0784,
+      645.556
+    ],
+    "timings": [
+      [
+        0.0441137,
+        17.8718,
+        590.188
+      ],
+      [
+        0.0616822,
+        25.3352,
+        619.525
+      ],
+      [
+        0.0981634,
+        47.0401,
+        831.887
+      ],
+      [
+        0.0755293,
+        30.0784,
+        911.585
+      ],
+      [
+        0.0395744,
+        61.7184,
+        645.556
+      ]
+    ]
+  },
+  "byfamily_sse": [
+    {
+      "family": 0,
+      "actual_native_rmse": 1.528803317413111,
+      "actual_local_rmse": 1.0250762166785454,
+      "actual_exact_rmse": 1.0250762166785454,
+      "worse_sse": 0,
+      "worse_max": 0
+    },
+    {
+      "family": 1,
+      "actual_native_rmse": 1.1467799120435738,
+      "actual_local_rmse": 0.1692508000965825,
+      "actual_exact_rmse": 0.1692508000965825,
+      "worse_sse": 0,
+      "worse_max": 0
+    },
+    {
+      "family": 2,
+      "actual_native_rmse": 7.6810609889953785,
+      "actual_local_rmse": 4.82749287933188,
+      "actual_exact_rmse": 4.750822297244973,
+      "worse_sse": 0,
+      "worse_max": 0
+    },
+    {
+      "family": 3,
+      "actual_native_rmse": 0,
+      "actual_local_rmse": 0,
+      "actual_exact_rmse": 0,
+      "worse_sse": 0,
+      "worse_max": 0
+    },
+    {
+      "family": 4,
+      "actual_native_rmse": 5.2631284264525915,
+      "actual_local_rmse": 2.2801795433693375,
+      "actual_exact_rmse": 1.6305993274457913,
+      "worse_sse": 0,
+      "worse_max": 0
+    },
+    {
+      "family": 5,
+      "actual_native_rmse": 3.039882467574473,
+      "actual_local_rmse": 1.6161618627682892,
+      "actual_exact_rmse": 0.3498511588280555,
+      "worse_sse": 0,
+      "worse_max": 0
+    },
+    {
+      "family": 6,
+      "actual_native_rmse": 0,
+      "actual_local_rmse": 0,
+      "actual_exact_rmse": 0,
+      "worse_sse": 0,
+      "worse_max": 0
+    },
+    {
+      "family": 7,
+      "actual_native_rmse": 11.724540236188368,
+      "actual_local_rmse": 7.535679022711446,
+      "actual_exact_rmse": 7.229316761169989,
+      "worse_sse": 0,
+      "worse_max": 1
+    }
+  ],
+  "official_matches_sse": 384,
+  "official_matches_scalar": 343,
+  "official_decoder_mismatches": 0,
+  "independent_native_ideal_matches": true,
+  "kernel_sse": {
+    "blocks": 384,
+    "failures": 0,
+    "local_selected": 268,
+    "exact_beyond_local_selected": 80,
+    "forced_cap": 229,
+    "zero_noop": 114,
+    "oracle_checks": 23,
+    "nodes": 177149,
+    "ideal_sse": [
+      221100525,
+      83349107,
+      75216765
+    ],
+    "actual_sse": [
+      182060,
+      68378,
+      61821
+    ],
+    "actual_max": [
+      30,
+      18,
+      16
+    ]
+  },
+  "kernel_scalar": {
+    "blocks": 384,
+    "failures": 0,
+    "local_selected": 245,
+    "exact_beyond_local_selected": 80,
+    "forced_cap": 229,
+    "zero_noop": 137,
+    "oracle_checks": 23,
+    "nodes": 177149,
+    "ideal_sse": [
+      219216000,
+      83349107,
+      75216765
+    ],
+    "actual_sse": [
+      180268,
+      68378,
+      61821
+    ],
+    "actual_max": [
+      30,
+      18,
+      16
+    ]
+  },
+  "fast": {
+    "nodes": 177149,
+    "oldNodes": 4837204,
+    "sseMedianUs": [
+      0.0167651,
+      13.5117,
+      40.4177
+    ],
+    "unchanged384": true
+  }
+}

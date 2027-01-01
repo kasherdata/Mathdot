@@ -1,0 +1,5 @@
+# GRH source screen 15: Congruences / Galois representations, first-order and Selmer
+
+Pinned primary [source tree](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New). 28 additional source modules screened by declarations, selected formal hypotheses and selected argument openings. Exact cumulative 277/306 (90.5%) paths; 29 remain (20 Congruences, 9 Appendix). Not proof replay, complete theorem verification or Lib/compact variant audit.
+
+Distinct motifs are exact ideal congruence product cancellation, idempotent projection, matrix polynomial kernels encoding simultaneous twisted systems, and arithmetic determinant valuation length bounds. The polynomial kernel is valid for locally constant character/reduced representation and finite S, not arbitrary engine dynamics. Exact algebraic constraint caching and matrix rank mechanisms had previous coverage. Relations involving additive valuations and p-adic roots of unity do not produce Euclidean numerical-error guarantees. No strong distinct engine experiment warranted, no PC/main/engine changes.

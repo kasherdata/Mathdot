@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "bad": 0,
+  "refusalMismatch": 0,
+  "failures": 0,
+  "groups": {
+    "bright_equal": {
+      "n": 512,
+      "statusBad": 0,
+      "baseAgreementMax": 0.00002117739430727766,
+      "candidateAgreementMax": 0.00002873682975845364,
+      "baseTruthMean": 0.030664939947188136,
+      "candidateTruthMean": 0.0000015899507526510915,
+      "worse001": 0
+    },
+    "dark_equal": {
+      "n": 512,
+      "statusBad": 0,
+      "baseAgreementMax": 0.000006740382231984003,
+      "candidateAgreementMax": 0.000006741371929291749,
+      "baseTruthMean": 0.00047105109671360067,
+      "candidateTruthMean": 3.4629323548033115e-7,
+      "worse001": 0
+    },
+    "mixed_rough": {
+      "n": 512,
+      "statusBad": 0,
+      "baseAgreementMax": 0.0000237518260577423,
+      "candidateAgreementMax": 0.0000237518260577423,
+      "baseTruthMean": 0.04602371107069328,
+      "candidateTruthMean": 0.0000021360968090781578,
+      "worse001": 0
+    },
+    "random_equal": {
+      "n": 512,
+      "statusBad": 0,
+      "baseAgreementMax": 0.000014734363616523252,
+      "candidateAgreementMax": 0.000015035755127488121,
+      "baseTruthMean": 0.008787766309742956,
+      "candidateTruthMean": 0.0000012279906664252287,
+      "worse001": 0
+    },
+    "refuse_normal": {
+      "n": 512,
+      "statusBad": 0,
+      "baseAgreementMax": 0.000023829284943823513,
+      "candidateAgreementMax": 0.000023829284943823513,
+      "baseTruthMean": 0.0000013548976016690883,
+      "candidateTruthMean": 0.0000013548976016690883,
+      "worse001": 0
+    },
+    "refuse_zero": {
+      "n": 512,
+      "statusBad": 0,
+      "baseAgreementMax": 0.00002592051608930568,
+      "candidateAgreementMax": 0.00002592051608930568,
+      "baseTruthMean": 0.0000019774659980980994,
+      "candidateTruthMean": 0.0000019774659980980994,
+      "worse001": 0
+    },
+    "refuse_mismatch": {
+      "n": 512,
+      "statusBad": 0,
+      "baseAgreementMax": 0.00001483968714410032,
+      "candidateAgreementMax": 0.00001483968714410032,
+      "baseTruthMean": 0.0000012792551469224486,
+      "candidateTruthMean": 0.0000012792551469224486,
+      "worse001": 0
+    },
+    "refuse_disabled": {
+      "n": 512,
+      "statusBad": 0,
+      "baseAgreementMax": 0.00001886833173280716,
+      "candidateAgreementMax": 0.00001886833173280716,
+      "baseTruthMean": 0.0000012760758668406642,
+      "candidateTruthMean": 0.0000012760758668406642,
+      "worse001": 0
+    }
+  },
+  "worst": []
+}

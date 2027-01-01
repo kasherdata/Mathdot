@@ -1,0 +1,24 @@
+{
+  "sample": {
+    "rounded_trig": {
+      "total": 100000,
+      "accepted": 100000
+    },
+    "boundary_neighbors": {
+      "total": 100000,
+      "accepted": 29766
+    },
+    "random_components": {
+      "total": 100000,
+      "accepted": 0
+    },
+    "nearly_axis_aligned": {
+      "total": 4950,
+      "accepted": 281
+    }
+  },
+  "naive_disagree": 0,
+  "two_sum_disagree": 0,
+  "near_round_boundary": 1,
+  "example": null
+}

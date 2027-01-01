@@ -1,0 +1,7 @@
+config_version=5
+[application]
+config/name="Mathdot Animation Fixture"
+[editor_plugins]
+enabled=PackedStringArray("res://addons/mathdot_animation_probe/plugin.cfg")
+[rendering]
+renderer/rendering_method="gl_compatibility"

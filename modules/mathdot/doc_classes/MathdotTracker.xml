@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotTracker" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Follows a shaky signal without trailing behind it.
+	</brief_description>
+	<description>
+		Smooths something that is measured with noise, such as a VR hand, a pointer or a tracked marker. Ordinary smoothing lags behind the movement. This one also estimates the velocity, so that it can keep up, and it can say where the hand will be in a moment. It is a Kalman filter for things that move at a nearly constant velocity.
+	</description>
+	<tutorials>
+		<link title="Kalman: A New Approach to Linear Filtering and Prediction Problems">https://doi.org/10.1115/1.3662552</link>
+	</tutorials>
+	<methods>
+		<method name="get_position" qualifiers="const">
+			<return type="Vector3" />
+			<description>
+				Returns the best estimate of the position.
+			</description>
+		</method>
+		<method name="get_velocity" qualifiers="const">
+			<return type="Vector3" />
+			<description>
+				Returns the best estimate of the velocity.
+			</description>
+		</method>
+		<method name="predict" qualifiers="const">
+			<return type="Vector3" />
+			<param index="0" name="ahead" type="float" />
+			<description>
+				Returns where it will be in [param ahead] seconds. It doesn't change anything.
+			</description>
+		</method>
+		<method name="reset">
+			<return type="void" />
+			<description>
+				Forgets everything. The next measurement is taken as it is. Call this after a jump, such as a teleport.
+			</description>
+		</method>
+		<method name="skip">
+			<return type="Vector3" />
+			<param index="0" name="delta" type="float" />
+			<description>
+				Moves the estimate by [param delta] seconds without a measurement, for example while a hand is hidden. Returns the position.
+			</description>
+		</method>
+		<method name="update">
+			<return type="Vector3" />
+			<param index="0" name="measured" type="Vector3" />
+			<param index="1" name="delta" type="float" />
+			<description>
+				Takes a [param measured] position, made [param delta] seconds after the last one, and returns the best estimate.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="agility" type="float" setter="set_agility" getter="get_agility" default="5.0">
+			How suddenly the thing can change its velocity, in units per second squared. Higher values follow sudden moves better, and lower values are steadier.
+		</member>
+		<member name="noise" type="float" setter="set_noise" getter="get_noise" default="0.002">
+			The typical error of a measurement (the standard deviation).
+		</member>
+	</members>
+</class>

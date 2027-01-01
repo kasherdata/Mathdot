@@ -1,0 +1,637 @@
+{
+  "summary": {
+    "randomSpanChecks": 6000,
+    "guardedChecks": 188610,
+    "maxExcess": 1.7358317878124463e-16,
+    "violations": 0,
+    "energyBetter": 5356,
+    "energyWorse": 644,
+    "hidden": {
+      "endpointOnly": 0,
+      "trueMidpoint": 1,
+      "maxBound": 1,
+      "energyBound": 1.1547005383792515
+    }
+  },
+  "totals": {
+    "global": {
+      "count": 103413,
+      "fallback": 45331,
+      "checks": 440753,
+      "visits": 0,
+      "maxError": 0.01965777074047867,
+      "maxRatio": 0.996004318170255,
+      "observedUnsafe": 0
+    },
+    "max": {
+      "count": 60362,
+      "fallback": 16283,
+      "checks": 321747,
+      "visits": 0,
+      "maxError": 0.019755555647334725,
+      "maxRatio": 0.9988008008130862,
+      "observedUnsafe": 0
+    },
+    "energy": {
+      "count": 59767,
+      "fallback": 16501,
+      "checks": 316703,
+      "visits": 0,
+      "maxError": 0.019421375893720783,
+      "maxRatio": 0.9710687946860391,
+      "observedUnsafe": 0
+    },
+    "hybrid": {
+      "count": 58904,
+      "fallback": 15721,
+      "checks": 315289,
+      "visits": 0,
+      "maxError": 0.01975794231810012,
+      "maxRatio": 0.9988008008130862,
+      "observedUnsafe": 0
+    },
+    "sample8": {
+      "count": 54911,
+      "fallback": 14524,
+      "checks": 255247,
+      "visits": 6723788,
+      "maxError": 0.02003522831602511,
+      "maxRatio": 1.005560701305902,
+      "observedUnsafe": 48
+    }
+  },
+  "out": {
+    "smooth": {
+      "0.001": {
+        "global": {
+          "count": 7953,
+          "fallback": 0,
+          "checks": 55146,
+          "visits": 0,
+          "maxError": 0.000996004318170255,
+          "maxRatio": 0.996004318170255,
+          "observedUnsafe": 0
+        },
+        "max": {
+          "count": 6516,
+          "fallback": 0,
+          "checks": 45437,
+          "visits": 0,
+          "maxError": 0.0009988008008130862,
+          "maxRatio": 0.9988008008130862,
+          "observedUnsafe": 0
+        },
+        "energy": {
+          "count": 6838,
+          "fallback": 0,
+          "checks": 47625,
+          "visits": 0,
+          "maxError": 0.0008657574424910196,
+          "maxRatio": 0.8657574424910196,
+          "observedUnsafe": 0
+        },
+        "hybrid": {
+          "count": 6466,
+          "fallback": 0,
+          "checks": 45092,
+          "visits": 0,
+          "maxError": 0.0009988008008130862,
+          "maxRatio": 0.9988008008130862,
+          "observedUnsafe": 0
+        },
+        "sample8": {
+          "count": 6195,
+          "fallback": 0,
+          "checks": 24095,
+          "visits": 64803,
+          "maxError": 0.0010028999070694506,
+          "maxRatio": 1.0028999070694506,
+          "observedUnsafe": 9
+        }
+      },
+      "0.005": {
+        "global": {
+          "count": 3127,
+          "fallback": 0,
+          "checks": 22338,
+          "visits": 0,
+          "maxError": 0.004912711235762948,
+          "maxRatio": 0.9825422471525896,
+          "observedUnsafe": 0
+        },
+        "max": {
+          "count": 2726,
+          "fallback": 0,
+          "checks": 19443,
+          "visits": 0,
+          "maxError": 0.004957116627776085,
+          "maxRatio": 0.991423325555217,
+          "observedUnsafe": 0
+        },
+        "energy": {
+          "count": 2744,
+          "fallback": 0,
+          "checks": 19583,
+          "visits": 0,
+          "maxError": 0.004339104837367158,
+          "maxRatio": 0.8678209674734316,
+          "observedUnsafe": 0
+        },
+        "hybrid": {
+          "count": 2664,
+          "fallback": 0,
+          "checks": 18979,
+          "visits": 0,
+          "maxError": 0.004957116627776085,
+          "maxRatio": 0.991423325555217,
+          "observedUnsafe": 0
+        },
+        "sample8": {
+          "count": 2482,
+          "fallback": 0,
+          "checks": 20382,
+          "visits": 105280,
+          "maxError": 0.005000323713106868,
+          "maxRatio": 1.0000647426213736,
+          "observedUnsafe": 1
+        }
+      },
+      "0.02": {
+        "global": {
+          "count": 1513,
+          "fallback": 0,
+          "checks": 10913,
+          "visits": 0,
+          "maxError": 0.01965777074047867,
+          "maxRatio": 0.9828885370239334,
+          "observedUnsafe": 0
+        },
+        "max": {
+          "count": 1394,
+          "fallback": 0,
+          "checks": 10027,
+          "visits": 0,
+          "maxError": 0.019661656850761013,
+          "maxRatio": 0.9830828425380507,
+          "observedUnsafe": 0
+        },
+        "energy": {
+          "count": 1355,
+          "fallback": 0,
+          "checks": 9784,
+          "visits": 0,
+          "maxError": 0.017588725967120196,
+          "maxRatio": 0.8794362983560098,
+          "observedUnsafe": 0
+        },
+        "hybrid": {
+          "count": 1329,
+          "fallback": 0,
+          "checks": 9579,
+          "visits": 0,
+          "maxError": 0.01975794231810012,
+          "maxRatio": 0.987897115905006,
+          "observedUnsafe": 0
+        },
+        "sample8": {
+          "count": 1196,
+          "fallback": 0,
+          "checks": 19096,
+          "visits": 185508,
+          "maxError": 0.019996422996356823,
+          "maxRatio": 0.9998211498178411,
+          "observedUnsafe": 0
+        }
+      }
+    },
+    "burst": {
+      "0.001": {
+        "global": {
+          "count": 18000,
+          "fallback": 17467,
+          "checks": 20981,
+          "visits": 0,
+          "maxError": 0.0009316232215934022,
+          "maxRatio": 0.9316232215934022,
+          "observedUnsafe": 0
+        },
+        "max": {
+          "count": 4535,
+          "fallback": 2659,
+          "checks": 16061,
+          "visits": 0,
+          "maxError": 0.000998151231215938,
+          "maxRatio": 0.998151231215938,
+          "observedUnsafe": 0
+        },
+        "energy": {
+          "count": 4462,
+          "fallback": 2477,
+          "checks": 16685,
+          "visits": 0,
+          "maxError": 0.0008628267020934222,
+          "maxRatio": 0.8628267020934222,
+          "observedUnsafe": 0
+        },
+        "hybrid": {
+          "count": 4462,
+          "fallback": 2434,
+          "checks": 16930,
+          "visits": 0,
+          "maxError": 0.000998151231215938,
+          "maxRatio": 0.998151231215938,
+          "observedUnsafe": 0
+        },
+        "sample8": {
+          "count": 4043,
+          "fallback": 2187,
+          "checks": 19756,
+          "visits": 432773,
+          "maxError": 0.0010038741123692962,
+          "maxRatio": 1.0038741123692962,
+          "observedUnsafe": 6
+        }
+      },
+      "0.005": {
+        "global": {
+          "count": 17706,
+          "fallback": 9815,
+          "checks": 62217,
+          "visits": 0,
+          "maxError": 0.004583648204535995,
+          "maxRatio": 0.916729640907199,
+          "observedUnsafe": 0
+        },
+        "max": {
+          "count": 3673,
+          "fallback": 591,
+          "checks": 22802,
+          "visits": 0,
+          "maxError": 0.0048935660822579385,
+          "maxRatio": 0.9787132164515877,
+          "observedUnsafe": 0
+        },
+        "energy": {
+          "count": 3448,
+          "fallback": 463,
+          "checks": 22052,
+          "visits": 0,
+          "maxError": 0.004469027812257109,
+          "maxRatio": 0.8938055624514218,
+          "observedUnsafe": 0
+        },
+        "hybrid": {
+          "count": 3430,
+          "fallback": 452,
+          "checks": 22009,
+          "visits": 0,
+          "maxError": 0.0048935660822579385,
+          "maxRatio": 0.9787132164515877,
+          "observedUnsafe": 0
+        },
+        "sample8": {
+          "count": 2753,
+          "fallback": 345,
+          "checks": 20308,
+          "visits": 441459,
+          "maxError": 0.00502780350652951,
+          "maxRatio": 1.005560701305902,
+          "observedUnsafe": 5
+        }
+      },
+      "0.02": {
+        "global": {
+          "count": 13337,
+          "fallback": 1223,
+          "checks": 82934,
+          "visits": 0,
+          "maxError": 0.01892198356100122,
+          "maxRatio": 0.946099178050061,
+          "observedUnsafe": 0
+        },
+        "max": {
+          "count": 2240,
+          "fallback": 29,
+          "checks": 16405,
+          "visits": 0,
+          "maxError": 0.018887287726195457,
+          "maxRatio": 0.9443643863097728,
+          "observedUnsafe": 0
+        },
+        "energy": {
+          "count": 1991,
+          "fallback": 16,
+          "checks": 14705,
+          "visits": 0,
+          "maxError": 0.019421375893720783,
+          "maxRatio": 0.9710687946860391,
+          "observedUnsafe": 0
+        },
+        "hybrid": {
+          "count": 1983,
+          "fallback": 13,
+          "checks": 14668,
+          "visits": 0,
+          "maxError": 0.019421375893720783,
+          "maxRatio": 0.9710687946860391,
+          "observedUnsafe": 0
+        },
+        "sample8": {
+          "count": 1335,
+          "fallback": 9,
+          "checks": 19226,
+          "visits": 456076,
+          "maxError": 0.02003522831602511,
+          "maxRatio": 1.0017614158012556,
+          "observedUnsafe": 3
+        }
+      }
+    },
+    "rapid": {
+      "0.001": {
+        "global": {
+          "count": 17962,
+          "fallback": 14600,
+          "checks": 36944,
+          "visits": 0,
+          "maxError": 0.0009908189826477308,
+          "maxRatio": 0.9908189826477308,
+          "observedUnsafe": 0
+        },
+        "max": {
+          "count": 17817,
+          "fallback": 12007,
+          "checks": 50545,
+          "visits": 0,
+          "maxError": 0.0009910438422108864,
+          "maxRatio": 0.9910438422108864,
+          "observedUnsafe": 0
+        },
+        "energy": {
+          "count": 17793,
+          "fallback": 12361,
+          "checks": 48470,
+          "visits": 0,
+          "maxError": 0.0008657907385715358,
+          "maxRatio": 0.8657907385715358,
+          "observedUnsafe": 0
+        },
+        "hybrid": {
+          "count": 17781,
+          "fallback": 11867,
+          "checks": 51134,
+          "visits": 0,
+          "maxError": 0.0009910438422108864,
+          "maxRatio": 0.9910438422108864,
+          "observedUnsafe": 0
+        },
+        "sample8": {
+          "count": 17643,
+          "fallback": 11301,
+          "checks": 24300,
+          "visits": 31346,
+          "maxError": 0.0010049195322321739,
+          "maxRatio": 1.0049195322321738,
+          "observedUnsafe": 5
+        }
+      },
+      "0.005": {
+        "global": {
+          "count": 15791,
+          "fallback": 2226,
+          "checks": 92946,
+          "visits": 0,
+          "maxError": 0.004925255011061771,
+          "maxRatio": 0.9850510022123542,
+          "observedUnsafe": 0
+        },
+        "max": {
+          "count": 14290,
+          "fallback": 997,
+          "checks": 90428,
+          "visits": 0,
+          "maxError": 0.004938826872409375,
+          "maxRatio": 0.987765374481875,
+          "observedUnsafe": 0
+        },
+        "energy": {
+          "count": 14187,
+          "fallback": 1184,
+          "checks": 88691,
+          "visits": 0,
+          "maxError": 0.004341972090172186,
+          "maxRatio": 0.8683944180344372,
+          "observedUnsafe": 0
+        },
+        "hybrid": {
+          "count": 13973,
+          "fallback": 955,
+          "checks": 88673,
+          "visits": 0,
+          "maxError": 0.004938826872409375,
+          "maxRatio": 0.987765374481875,
+          "observedUnsafe": 0
+        },
+        "sample8": {
+          "count": 13162,
+          "fallback": 682,
+          "checks": 30382,
+          "visits": 53754,
+          "maxError": 0.005022892769494037,
+          "maxRatio": 1.0045785538988075,
+          "observedUnsafe": 14
+        }
+      },
+      "0.02": {
+        "global": {
+          "count": 7724,
+          "fallback": 0,
+          "checks": 53634,
+          "visits": 0,
+          "maxError": 0.01945621783595158,
+          "maxRatio": 0.972810891797579,
+          "observedUnsafe": 0
+        },
+        "max": {
+          "count": 6871,
+          "fallback": 0,
+          "checks": 47899,
+          "visits": 0,
+          "maxError": 0.019755555647334725,
+          "maxRatio": 0.9877777823667362,
+          "observedUnsafe": 0
+        },
+        "energy": {
+          "count": 6649,
+          "fallback": 0,
+          "checks": 46408,
+          "visits": 0,
+          "maxError": 0.017526266183378714,
+          "maxRatio": 0.8763133091689357,
+          "observedUnsafe": 0
+        },
+        "hybrid": {
+          "count": 6516,
+          "fallback": 0,
+          "checks": 45525,
+          "visits": 0,
+          "maxError": 0.019755555647334725,
+          "maxRatio": 0.9877777823667362,
+          "observedUnsafe": 0
+        },
+        "sample8": {
+          "count": 5802,
+          "fallback": 0,
+          "checks": 23702,
+          "visits": 65789,
+          "maxError": 0.020026045054465418,
+          "maxRatio": 1.001302252723271,
+          "observedUnsafe": 5
+        }
+      }
+    },
+    "affine": {
+      "0.001": {
+        "global": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 900,
+          "visits": 0,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 4.3355595091313667e-13,
+          "observedUnsafe": 0
+        },
+        "max": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 900,
+          "visits": 0,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 4.3355595091313667e-13,
+          "observedUnsafe": 0
+        },
+        "energy": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 900,
+          "visits": 0,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 4.3355595091313667e-13,
+          "observedUnsafe": 0
+        },
+        "hybrid": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 900,
+          "visits": 0,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 4.3355595091313667e-13,
+          "observedUnsafe": 0
+        },
+        "sample8": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 18000,
+          "visits": 1629000,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 4.3355595091313667e-13,
+          "observedUnsafe": 0
+        }
+      },
+      "0.005": {
+        "global": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 900,
+          "visits": 0,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 8.671119018262734e-14,
+          "observedUnsafe": 0
+        },
+        "max": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 900,
+          "visits": 0,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 8.671119018262734e-14,
+          "observedUnsafe": 0
+        },
+        "energy": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 900,
+          "visits": 0,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 8.671119018262734e-14,
+          "observedUnsafe": 0
+        },
+        "hybrid": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 900,
+          "visits": 0,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 8.671119018262734e-14,
+          "observedUnsafe": 0
+        },
+        "sample8": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 18000,
+          "visits": 1629000,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 8.671119018262734e-14,
+          "observedUnsafe": 0
+        }
+      },
+      "0.02": {
+        "global": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 900,
+          "visits": 0,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 2.1677797545656834e-14,
+          "observedUnsafe": 0
+        },
+        "max": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 900,
+          "visits": 0,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 2.1677797545656834e-14,
+          "observedUnsafe": 0
+        },
+        "energy": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 900,
+          "visits": 0,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 2.1677797545656834e-14,
+          "observedUnsafe": 0
+        },
+        "hybrid": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 900,
+          "visits": 0,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 2.1677797545656834e-14,
+          "observedUnsafe": 0
+        },
+        "sample8": {
+          "count": 100,
+          "fallback": 0,
+          "checks": 18000,
+          "visits": 1629000,
+          "maxError": 4.335559509131367e-16,
+          "maxRatio": 2.1677797545656834e-14,
+          "observedUnsafe": 0
+        }
+      }
+    }
+  }
+}

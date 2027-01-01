@@ -1,0 +1,16 @@
+glbs actual original ordinary fixture records 18 {'STRUCTURAL_AND_HEMISPHERE_PASS_NOT_NATIVE_CERTIFIED': 18}
+glbs actual original ordinary fixture records 24 {'STRUCTURAL_AND_HEMISPHERE_PASS_NOT_NATIVE_CERTIFIED': 24}
+independent actual original challenging fixture records 16 {'HALF_TURN_CLEARANCE': 12, 'STRUCTURAL_AND_HEMISPHERE_PASS_NOT_NATIVE_CERTIFIED': 4}
+constant omitted STRUCTURAL_AND_HEMISPHERE_PASS_NOT_NATIVE_CERTIFIED
+scale-only STRUCTURAL_AND_HEMISPHERE_PASS_NOT_NATIVE_CERTIFIED
+exact half-turn HALF_TURN_CLEARANCE
+antipodal same rotation STRUCTURAL_AND_HEMISPHERE_PASS_NOT_NATIVE_CERTIFIED
+sign-change SIGN_CHANGE
+zero ZERO_OR_INVALID_SCALE
+invalid scale ZERO_OR_INVALID_SCALE
+nonunit NONUNIT_OR_NOT_STORED_F32
+cubic UNSUPPORTED_INTERPOLATION
+step UNSUPPORTED_INTERPOLATION
+tiny input SUBNORMAL_INPUT
+tiny product TINY_PRODUCT
+PASS all represented-source preflight checks; no automatic rewrite or native end-to-end certification

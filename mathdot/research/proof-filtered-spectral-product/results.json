@@ -1,0 +1,333 @@
+{
+  "initialSeed": 1850552953,
+  "stats": [
+    {
+      "family": "uniform",
+      "trials": 24,
+      "masksActiveStages": 10,
+      "full": {
+        "pairs": 716052,
+        "muls": 716052,
+        "peak": 23053
+      },
+      "axis": {
+        "pairs": 316704,
+        "muls": 28088,
+        "peak": 1451
+      },
+      "residue": {
+        "pairs": 276290,
+        "muls": 24380,
+        "peak": 1451,
+        "checks": 11154,
+        "skips": 3708
+      },
+      "meet": {
+        "pairs": 140036,
+        "muls": 10080,
+        "peak": 420
+      },
+      "meetAxis": {
+        "pairs": 135162,
+        "muls": 9758,
+        "peak": 412
+      },
+      "meetResidue": {
+        "pairs": 135162,
+        "muls": 9758,
+        "peak": 412,
+        "build": 3047,
+        "terms": 5024,
+        "filterChecks": 0
+      },
+      "build": 11328,
+      "prepTerms": 5024,
+      "nonzeroOutputs": 743,
+      "mismatches": 0
+    },
+    {
+      "family": "comb_axis",
+      "trials": 24,
+      "masksActiveStages": 50,
+      "full": {
+        "pairs": 681442,
+        "muls": 681442,
+        "peak": 24797
+      },
+      "axis": {
+        "pairs": 298320,
+        "muls": 24626,
+        "peak": 1335
+      },
+      "residue": {
+        "pairs": 113924,
+        "muls": 10174,
+        "peak": 587,
+        "checks": 11948,
+        "skips": 2508
+      },
+      "meet": {
+        "pairs": 134144,
+        "muls": 9208,
+        "peak": 382
+      },
+      "meetAxis": {
+        "pairs": 111220,
+        "muls": 8050,
+        "peak": 338
+      },
+      "meetResidue": {
+        "pairs": 60734,
+        "muls": 5756,
+        "peak": 232,
+        "build": 2909,
+        "terms": 4936,
+        "filterChecks": 3562
+      },
+      "build": 9474,
+      "prepTerms": 4936,
+      "nonzeroOutputs": 594,
+      "mismatches": 0
+    },
+    {
+      "family": "comb_diagonal",
+      "trials": 24,
+      "masksActiveStages": 17,
+      "full": {
+        "pairs": 758776,
+        "muls": 758776,
+        "peak": 23605
+      },
+      "axis": {
+        "pairs": 311896,
+        "muls": 27002,
+        "peak": 1251
+      },
+      "residue": {
+        "pairs": 234614,
+        "muls": 20860,
+        "peak": 1251,
+        "checks": 5110,
+        "skips": 1286
+      },
+      "meet": {
+        "pairs": 135314,
+        "muls": 9746,
+        "peak": 398
+      },
+      "meetAxis": {
+        "pairs": 103548,
+        "muls": 7814,
+        "peak": 334
+      },
+      "meetResidue": {
+        "pairs": 98976,
+        "muls": 7022,
+        "peak": 314,
+        "build": 3218,
+        "terms": 5080,
+        "filterChecks": 1146
+      },
+      "build": 9094,
+      "prepTerms": 5080,
+      "nonzeroOutputs": 658,
+      "mismatches": 0
+    },
+    {
+      "family": "dense_small",
+      "trials": 24,
+      "masksActiveStages": 12,
+      "full": {
+        "pairs": 154268,
+        "muls": 154268,
+        "peak": 923
+      },
+      "axis": {
+        "pairs": 91484,
+        "muls": 39318,
+        "peak": 223
+      },
+      "residue": {
+        "pairs": 88992,
+        "muls": 38416,
+        "peak": 223,
+        "checks": 11021,
+        "skips": 898
+      },
+      "meet": {
+        "pairs": 94422,
+        "muls": 54477,
+        "peak": 270
+      },
+      "meetAxis": {
+        "pairs": 94332,
+        "muls": 54445,
+        "peak": 270
+      },
+      "meetResidue": {
+        "pairs": 94332,
+        "muls": 54443,
+        "peak": 270,
+        "build": 5351,
+        "terms": 4944,
+        "filterChecks": 378
+      },
+      "build": 8449,
+      "prepTerms": 4944,
+      "nonzeroOutputs": 854,
+      "mismatches": 0
+    },
+    {
+      "family": "cluster_cancel",
+      "trials": 24,
+      "masksActiveStages": 15,
+      "full": {
+        "pairs": 356313,
+        "muls": 356313,
+        "peak": 4017
+      },
+      "axis": {
+        "pairs": 174825,
+        "muls": 38947,
+        "peak": 531
+      },
+      "residue": {
+        "pairs": 161207,
+        "muls": 37075,
+        "peak": 531,
+        "checks": 18095,
+        "skips": 1872
+      },
+      "meet": {
+        "pairs": 121018,
+        "muls": 34833,
+        "peak": 336
+      },
+      "meetAxis": {
+        "pairs": 120946,
+        "muls": 34811,
+        "peak": 336
+      },
+      "meetResidue": {
+        "pairs": 120946,
+        "muls": 34811,
+        "peak": 336,
+        "build": 4952,
+        "terms": 4992,
+        "filterChecks": 0
+      },
+      "build": 9834,
+      "prepTerms": 4992,
+      "nonzeroOutputs": 854,
+      "mismatches": 0
+    },
+    {
+      "family": "strong_cancellation",
+      "trials": 24,
+      "masksActiveStages": 8,
+      "full": {
+        "pairs": 298433,
+        "muls": 298433,
+        "peak": 2245
+      },
+      "axis": {
+        "pairs": 148835,
+        "muls": 43947,
+        "peak": 431
+      },
+      "residue": {
+        "pairs": 144919,
+        "muls": 42937,
+        "peak": 431,
+        "checks": 8772,
+        "skips": 1010
+      },
+      "meet": {
+        "pairs": 125645,
+        "muls": 44948,
+        "peak": 364
+      },
+      "meetAxis": {
+        "pairs": 125627,
+        "muls": 44926,
+        "peak": 364
+      },
+      "meetResidue": {
+        "pairs": 125627,
+        "muls": 44926,
+        "peak": 364,
+        "build": 5553,
+        "terms": 5064,
+        "filterChecks": 0
+      },
+      "build": 10493,
+      "prepTerms": 5064,
+      "nonzeroOutputs": 852,
+      "mismatches": 0
+    },
+    {
+      "family": "wide_target",
+      "trials": 24,
+      "masksActiveStages": 0,
+      "full": {
+        "pairs": 730842,
+        "muls": 730842,
+        "peak": 24125
+      },
+      "axis": {
+        "pairs": 607514,
+        "muls": 224228,
+        "peak": 4015
+      },
+      "residue": {
+        "pairs": 607514,
+        "muls": 224228,
+        "peak": 4015,
+        "checks": 0,
+        "skips": 0
+      },
+      "meet": {
+        "pairs": 716618,
+        "muls": 197488,
+        "peak": 450
+      },
+      "meetAxis": {
+        "pairs": 716618,
+        "muls": 197488,
+        "peak": 450
+      },
+      "meetResidue": {
+        "pairs": 716618,
+        "muls": 197488,
+        "peak": 450,
+        "build": 0,
+        "terms": 0,
+        "filterChecks": 0
+      },
+      "build": 0,
+      "prepTerms": 0,
+      "nonzeroOutputs": 81422,
+      "mismatches": 0
+    }
+  ],
+  "bad": 0,
+  "negative": {
+    "full": [
+      [
+        0,
+        0,
+        "2"
+      ]
+    ],
+    "safe": [
+      [
+        0,
+        0,
+        "2"
+      ]
+    ],
+    "premature": []
+  },
+  "independentCases": 160,
+  "independentBad": 0
+}

@@ -1,0 +1,1782 @@
+{
+  "controls": {
+    "checked": 3584,
+    "violations": 0,
+    "squaredCounterexample": {
+      "client": 0,
+      "representative": 1,
+      "facility": 3,
+      "actualDelta": 5,
+      "claimedRadius": 1
+    }
+  },
+  "seed": 489090,
+  "summary": {
+    "tight": {
+      "count": 8,
+      "groups": 66,
+      "baselineWork": 5636196,
+      "candidateWork": 1071084,
+      "baselineDistance": 46080,
+      "candidateDistance": 50142,
+      "hybridWork": 1071084,
+      "hybridDistance": 50142,
+      "refused": 0,
+      "exactSets": 521,
+      "approxNonopt": 5,
+      "maxApproxRatio": 1.0175979888012798
+    },
+    "medium": {
+      "count": 8,
+      "groups": 289,
+      "baselineWork": 7545524,
+      "candidateWork": 2366444,
+      "baselineDistance": 46080,
+      "candidateDistance": 53487,
+      "hybridWork": 2366444,
+      "hybridDistance": 53487,
+      "refused": 0,
+      "exactSets": 602,
+      "approxNonopt": 6,
+      "maxApproxRatio": 1.0407071216450945
+    },
+    "wide": {
+      "count": 8,
+      "groups": 1876,
+      "baselineWork": 11746092,
+      "candidateWork": 10536724,
+      "baselineDistance": 46080,
+      "candidateDistance": 77292,
+      "hybridWork": 11746092,
+      "hybridDistance": 49152,
+      "refused": 8,
+      "exactSets": 203,
+      "approxNonopt": 0,
+      "maxApproxRatio": 1
+    },
+    "uniform": {
+      "count": 8,
+      "groups": 2907,
+      "baselineWork": 14091936,
+      "candidateWork": 15904388,
+      "baselineDistance": 46080,
+      "candidateDistance": 92757,
+      "hybridWork": 14091936,
+      "hybridDistance": 49152,
+      "refused": 8,
+      "exactSets": 21,
+      "approxNonopt": 0,
+      "maxApproxRatio": 1
+    },
+    "outlier": {
+      "count": 8,
+      "groups": 406,
+      "baselineWork": 7939088,
+      "candidateWork": 2967952,
+      "baselineDistance": 46080,
+      "candidateDistance": 55242,
+      "hybridWork": 2967952,
+      "hybridDistance": 55242,
+      "refused": 0,
+      "exactSets": 517,
+      "approxNonopt": 4,
+      "maxApproxRatio": 1.0091692954784437
+    },
+    "line": {
+      "count": 8,
+      "groups": 504,
+      "baselineWork": 11775624,
+      "candidateWork": 6228848,
+      "baselineDistance": 46080,
+      "candidateDistance": 56712,
+      "hybridWork": 6228848,
+      "hybridDistance": 56712,
+      "refused": 0,
+      "exactSets": 2652,
+      "approxNonopt": 4,
+      "maxApproxRatio": 1.0444460146975691
+    }
+  },
+  "cases": [
+    {
+      "kind": "tight",
+      "r": 0,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 518496,
+        "rows": 124056,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6249,
+        "lookups": 120504,
+        "rows": 20571,
+        "sets": 1365,
+        "groupCount": 7,
+        "exactSets": 62,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6249,
+        "lookups": 120504,
+        "rows": 20571,
+        "sets": 1365,
+        "groupCount": 7,
+        "exactSets": 62,
+        "distRows": 384
+      },
+      "best": 9255,
+      "approx": 9255,
+      "relativeBound": 0.2537007023230686
+    },
+    {
+      "kind": "tight",
+      "r": 1,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 365016,
+        "rows": 85686,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6249,
+        "lookups": 101828,
+        "rows": 15902,
+        "sets": 1365,
+        "groupCount": 7,
+        "exactSets": 51,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6249,
+        "lookups": 101828,
+        "rows": 15902,
+        "sets": 1365,
+        "groupCount": 7,
+        "exactSets": 51,
+        "distRows": 384
+      },
+      "best": 5879,
+      "approx": 5879,
+      "relativeBound": 0.7594829052559959
+    },
+    {
+      "kind": "tight",
+      "r": 2,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 947248,
+        "rows": 231244,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6249,
+        "lookups": 110364,
+        "rows": 18036,
+        "sets": 1365,
+        "groupCount": 7,
+        "exactSets": 51,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6249,
+        "lookups": 110364,
+        "rows": 18036,
+        "sets": 1365,
+        "groupCount": 7,
+        "exactSets": 51,
+        "distRows": 384
+      },
+      "best": 22256,
+      "approx": 22256,
+      "relativeBound": 0.136637311286844
+    },
+    {
+      "kind": "tight",
+      "r": 3,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 516628,
+        "rows": 123589,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6234,
+        "lookups": 98956,
+        "rows": 16549,
+        "sets": 1365,
+        "groupCount": 6,
+        "exactSets": 53,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6234,
+        "lookups": 98956,
+        "rows": 16549,
+        "sets": 1365,
+        "groupCount": 6,
+        "exactSets": 53,
+        "distRows": 384
+      },
+      "best": 6372,
+      "approx": 6473,
+      "relativeBound": 0.5365662272441933
+    },
+    {
+      "kind": "tight",
+      "r": 4,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1050448,
+        "rows": 257044,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6399,
+        "lookups": 228412,
+        "rows": 33898,
+        "sets": 1365,
+        "groupCount": 17,
+        "exactSets": 96,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6399,
+        "lookups": 228412,
+        "rows": 33898,
+        "sets": 1365,
+        "groupCount": 17,
+        "exactSets": 96,
+        "distRows": 384
+      },
+      "best": 20734,
+      "approx": 21028,
+      "relativeBound": 0.15491463297000096
+    },
+    {
+      "kind": "tight",
+      "r": 5,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 661008,
+        "rows": 159684,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6249,
+        "lookups": 127236,
+        "rows": 22254,
+        "sets": 1365,
+        "groupCount": 7,
+        "exactSets": 67,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6249,
+        "lookups": 127236,
+        "rows": 22254,
+        "sets": 1365,
+        "groupCount": 7,
+        "exactSets": 67,
+        "distRows": 384
+      },
+      "best": 8751,
+      "approx": 8905,
+      "relativeBound": 0.43435035995886184
+    },
+    {
+      "kind": "tight",
+      "r": 6,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 893964,
+        "rows": 217923,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6234,
+        "lookups": 132992,
+        "rows": 25058,
+        "sets": 1365,
+        "groupCount": 6,
+        "exactSets": 69,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6234,
+        "lookups": 132992,
+        "rows": 25058,
+        "sets": 1365,
+        "groupCount": 6,
+        "exactSets": 69,
+        "distRows": 384
+      },
+      "best": 22821,
+      "approx": 23097,
+      "relativeBound": 0.14355199158669646
+    },
+    {
+      "kind": "tight",
+      "r": 7,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 683388,
+        "rows": 165279,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6279,
+        "lookups": 150792,
+        "rows": 25413,
+        "sets": 1365,
+        "groupCount": 9,
+        "exactSets": 72,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6279,
+        "lookups": 150792,
+        "rows": 25413,
+        "sets": 1365,
+        "groupCount": 9,
+        "exactSets": 72,
+        "distRows": 384
+      },
+      "best": 11394,
+      "approx": 11564,
+      "relativeBound": 0.3361418290328243
+    },
+    {
+      "kind": "medium",
+      "r": 0,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 937308,
+        "rows": 228759,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6654,
+        "lookups": 294216,
+        "rows": 27144,
+        "sets": 1365,
+        "groupCount": 34,
+        "exactSets": 84,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6654,
+        "lookups": 294216,
+        "rows": 27144,
+        "sets": 1365,
+        "groupCount": 34,
+        "exactSets": 84,
+        "distRows": 384
+      },
+      "best": 25247,
+      "approx": 25476,
+      "relativeBound": 0.29971877846872896
+    },
+    {
+      "kind": "medium",
+      "r": 1,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 795156,
+        "rows": 193221,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6684,
+        "lookups": 275544,
+        "rows": 19746,
+        "sets": 1365,
+        "groupCount": 36,
+        "exactSets": 58,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6684,
+        "lookups": 275544,
+        "rows": 19746,
+        "sets": 1365,
+        "groupCount": 36,
+        "exactSets": 58,
+        "distRows": 384
+      },
+      "best": 22929,
+      "approx": 22934,
+      "relativeBound": 0.35688429499760127
+    },
+    {
+      "kind": "medium",
+      "r": 2,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 982028,
+        "rows": 239939,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6729,
+        "lookups": 327616,
+        "rows": 28669,
+        "sets": 1365,
+        "groupCount": 39,
+        "exactSets": 89,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6729,
+        "lookups": 327616,
+        "rows": 28669,
+        "sets": 1365,
+        "groupCount": 39,
+        "exactSets": 89,
+        "distRows": 384
+      },
+      "best": 19744,
+      "approx": 19744,
+      "relativeBound": 0.29497568881685576
+    },
+    {
+      "kind": "medium",
+      "r": 3,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1204968,
+        "rows": 295674,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6729,
+        "lookups": 363208,
+        "rows": 37567,
+        "sets": 1365,
+        "groupCount": 39,
+        "exactSets": 106,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6729,
+        "lookups": 363208,
+        "rows": 37567,
+        "sets": 1365,
+        "groupCount": 39,
+        "exactSets": 106,
+        "distRows": 384
+      },
+      "best": 35694,
+      "approx": 37147,
+      "relativeBound": 0.2694010197792346
+    },
+    {
+      "kind": "medium",
+      "r": 4,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 946840,
+        "rows": 231142,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6684,
+        "lookups": 259476,
+        "rows": 15729,
+        "sets": 1365,
+        "groupCount": 36,
+        "exactSets": 48,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6684,
+        "lookups": 259476,
+        "rows": 15729,
+        "sets": 1365,
+        "groupCount": 36,
+        "exactSets": 48,
+        "distRows": 384
+      },
+      "best": 20273,
+      "approx": 20546,
+      "relativeBound": 0.4027031026488433
+    },
+    {
+      "kind": "medium",
+      "r": 5,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 964124,
+        "rows": 235463,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6699,
+        "lookups": 261320,
+        "rows": 14825,
+        "sets": 1365,
+        "groupCount": 37,
+        "exactSets": 45,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6699,
+        "lookups": 261320,
+        "rows": 14825,
+        "sets": 1365,
+        "groupCount": 37,
+        "exactSets": 45,
+        "distRows": 384
+      },
+      "best": 24966,
+      "approx": 25332,
+      "relativeBound": 0.30269166065849556
+    },
+    {
+      "kind": "medium",
+      "r": 6,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 906600,
+        "rows": 221082,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6654,
+        "lookups": 319576,
+        "rows": 33484,
+        "sets": 1365,
+        "groupCount": 34,
+        "exactSets": 112,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6654,
+        "lookups": 319576,
+        "rows": 33484,
+        "sets": 1365,
+        "groupCount": 34,
+        "exactSets": 112,
+        "distRows": 384
+      },
+      "best": 17435,
+      "approx": 17435,
+      "relativeBound": 0.44886722110696875
+    },
+    {
+      "kind": "medium",
+      "r": 7,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 808500,
+        "rows": 196557,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6654,
+        "lookups": 265488,
+        "rows": 19962,
+        "sets": 1365,
+        "groupCount": 34,
+        "exactSets": 60,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6654,
+        "lookups": 265488,
+        "rows": 19962,
+        "sets": 1365,
+        "groupCount": 34,
+        "exactSets": 60,
+        "distRows": 384
+      },
+      "best": 22579,
+      "approx": 22855,
+      "relativeBound": 0.3656937862615705
+    },
+    {
+      "kind": "wide",
+      "r": 0,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1555780,
+        "rows": 383377,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 9729,
+        "lookups": 1359428,
+        "rows": 13622,
+        "sets": 1365,
+        "groupCount": 239,
+        "exactSets": 37,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1555780,
+        "rows": 383377,
+        "sets": 1365,
+        "groupCount": 239,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 50071,
+      "approx": 50071,
+      "relativeBound": 0.09506500768908151
+    },
+    {
+      "kind": "wide",
+      "r": 1,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1543496,
+        "rows": 380306,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 9864,
+        "lookups": 1377496,
+        "rows": 5854,
+        "sets": 1365,
+        "groupCount": 248,
+        "exactSets": 16,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1543496,
+        "rows": 380306,
+        "sets": 1365,
+        "groupCount": 248,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 53473,
+      "approx": 53473,
+      "relativeBound": 0.06612683036298693
+    },
+    {
+      "kind": "wide",
+      "r": 2,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1456500,
+        "rows": 358557,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 9849,
+        "lookups": 1374848,
+        "rows": 6557,
+        "sets": 1365,
+        "groupCount": 247,
+        "exactSets": 18,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1456500,
+        "rows": 358557,
+        "sets": 1365,
+        "groupCount": 247,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 52019,
+      "approx": 52019,
+      "relativeBound": 0.0831042503700571
+    },
+    {
+      "kind": "wide",
+      "r": 3,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1430408,
+        "rows": 352034,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 9489,
+        "lookups": 1253840,
+        "rows": 9065,
+        "sets": 1365,
+        "groupCount": 223,
+        "exactSets": 25,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1430408,
+        "rows": 352034,
+        "sets": 1365,
+        "groupCount": 223,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 49645,
+      "approx": 49645,
+      "relativeBound": 0.09578003827172928
+    },
+    {
+      "kind": "wide",
+      "r": 4,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1479060,
+        "rows": 364197,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 9399,
+        "lookups": 1238068,
+        "rows": 13312,
+        "sets": 1365,
+        "groupCount": 217,
+        "exactSets": 38,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1479060,
+        "rows": 364197,
+        "sets": 1365,
+        "groupCount": 217,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 45593,
+      "approx": 45593,
+      "relativeBound": 0.13480139495097931
+    },
+    {
+      "kind": "wide",
+      "r": 5,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1530924,
+        "rows": 377163,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 9819,
+        "lookups": 1374384,
+        "rows": 9171,
+        "sets": 1365,
+        "groupCount": 245,
+        "exactSets": 25,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1530924,
+        "rows": 377163,
+        "sets": 1365,
+        "groupCount": 245,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 56722,
+      "approx": 56722,
+      "relativeBound": 0.08014526991290857
+    },
+    {
+      "kind": "wide",
+      "r": 6,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1381216,
+        "rows": 339736,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 9489,
+        "lookups": 1256360,
+        "rows": 9695,
+        "sets": 1365,
+        "groupCount": 223,
+        "exactSets": 27,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1381216,
+        "rows": 339736,
+        "sets": 1365,
+        "groupCount": 223,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 47296,
+      "approx": 47296,
+      "relativeBound": 0.1090367050067659
+    },
+    {
+      "kind": "wide",
+      "r": 7,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1368708,
+        "rows": 336609,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 9654,
+        "lookups": 1302300,
+        "rows": 6165,
+        "sets": 1365,
+        "groupCount": 234,
+        "exactSets": 17,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1368708,
+        "rows": 336609,
+        "sets": 1365,
+        "groupCount": 234,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 45556,
+      "approx": 45556,
+      "relativeBound": 0.10295021511985249
+    },
+    {
+      "kind": "uniform",
+      "r": 0,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1753988,
+        "rows": 432929,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 11634,
+        "lookups": 2001428,
+        "rows": 767,
+        "sets": 1365,
+        "groupCount": 366,
+        "exactSets": 2,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1753988,
+        "rows": 432929,
+        "sets": 1365,
+        "groupCount": 366,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 103210,
+      "approx": 103210,
+      "relativeBound": 0.004989826567193102
+    },
+    {
+      "kind": "uniform",
+      "r": 1,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1795032,
+        "rows": 443190,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 11544,
+        "lookups": 1967136,
+        "rows": 384,
+        "sets": 1365,
+        "groupCount": 360,
+        "exactSets": 1,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1795032,
+        "rows": 443190,
+        "sets": 1365,
+        "groupCount": 360,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 105554,
+      "approx": 105554,
+      "relativeBound": 0.007418004054796597
+    },
+    {
+      "kind": "uniform",
+      "r": 2,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1770284,
+        "rows": 437003,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 11634,
+        "lookups": 2006028,
+        "rows": 1917,
+        "sets": 1365,
+        "groupCount": 366,
+        "exactSets": 5,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1770284,
+        "rows": 437003,
+        "sets": 1365,
+        "groupCount": 366,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 104665,
+      "approx": 104665,
+      "relativeBound": 0.007108393445755506
+    },
+    {
+      "kind": "uniform",
+      "r": 3,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1767008,
+        "rows": 436184,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 11559,
+        "lookups": 1972596,
+        "rows": 384,
+        "sets": 1365,
+        "groupCount": 361,
+        "exactSets": 1,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1767008,
+        "rows": 436184,
+        "sets": 1365,
+        "groupCount": 361,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 105717,
+      "approx": 105717,
+      "relativeBound": 0.00698090184170947
+    },
+    {
+      "kind": "uniform",
+      "r": 4,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1758388,
+        "rows": 434029,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 11544,
+        "lookups": 1967136,
+        "rows": 384,
+        "sets": 1365,
+        "groupCount": 360,
+        "exactSets": 1,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1758388,
+        "rows": 434029,
+        "sets": 1365,
+        "groupCount": 360,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 105607,
+      "approx": 105607,
+      "relativeBound": 0.007177554518166409
+    },
+    {
+      "kind": "uniform",
+      "r": 5,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1780104,
+        "rows": 439458,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 11619,
+        "lookups": 2003620,
+        "rows": 2680,
+        "sets": 1365,
+        "groupCount": 365,
+        "exactSets": 7,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1780104,
+        "rows": 439458,
+        "sets": 1365,
+        "groupCount": 365,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 102239,
+      "approx": 102239,
+      "relativeBound": 0.005751229961169417
+    },
+    {
+      "kind": "uniform",
+      "r": 6,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1770228,
+        "rows": 436989,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 11664,
+        "lookups": 2010816,
+        "rows": 384,
+        "sets": 1365,
+        "groupCount": 368,
+        "exactSets": 1,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1770228,
+        "rows": 436989,
+        "sets": 1365,
+        "groupCount": 368,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 105226,
+      "approx": 105226,
+      "relativeBound": 0.0038583620017866305
+    },
+    {
+      "kind": "uniform",
+      "r": 7,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1696904,
+        "rows": 418658,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 11559,
+        "lookups": 1975628,
+        "rows": 1142,
+        "sets": 1365,
+        "groupCount": 361,
+        "exactSets": 3,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6144,
+        "lookups": 1696904,
+        "rows": 418658,
+        "sets": 1365,
+        "groupCount": 361,
+        "exactSets": 1365,
+        "refused": true
+      },
+      "best": 100976,
+      "approx": 100976,
+      "relativeBound": 0.008368325146569482
+    },
+    {
+      "kind": "outlier",
+      "r": 0,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 900920,
+        "rows": 219662,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6894,
+        "lookups": 308980,
+        "rows": 8995,
+        "sets": 1365,
+        "groupCount": 50,
+        "exactSets": 24,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6894,
+        "lookups": 308980,
+        "rows": 8995,
+        "sets": 1365,
+        "groupCount": 50,
+        "exactSets": 24,
+        "distRows": 384
+      },
+      "best": 23775,
+      "approx": 23993,
+      "relativeBound": 0.1650893796004206
+    },
+    {
+      "kind": "outlier",
+      "r": 1,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1168800,
+        "rows": 286632,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6924,
+        "lookups": 461092,
+        "rows": 44293,
+        "sets": 1365,
+        "groupCount": 52,
+        "exactSets": 121,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6924,
+        "lookups": 461092,
+        "rows": 44293,
+        "sets": 1365,
+        "groupCount": 52,
+        "exactSets": 121,
+        "distRows": 384
+      },
+      "best": 29877,
+      "approx": 29941,
+      "relativeBound": 0.13187401680222244
+    },
+    {
+      "kind": "outlier",
+      "r": 2,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 926404,
+        "rows": 226033,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6894,
+        "lookups": 357312,
+        "rows": 21078,
+        "sets": 1365,
+        "groupCount": 50,
+        "exactSets": 60,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6894,
+        "lookups": 357312,
+        "rows": 21078,
+        "sets": 1365,
+        "groupCount": 50,
+        "exactSets": 60,
+        "distRows": 384
+      },
+      "best": 18187,
+      "approx": 18187,
+      "relativeBound": 0.2558420850057734
+    },
+    {
+      "kind": "outlier",
+      "r": 3,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1082292,
+        "rows": 265005,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6939,
+        "lookups": 385996,
+        "rows": 24154,
+        "sets": 1365,
+        "groupCount": 53,
+        "exactSets": 67,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6939,
+        "lookups": 385996,
+        "rows": 24154,
+        "sets": 1365,
+        "groupCount": 53,
+        "exactSets": 67,
+        "distRows": 384
+      },
+      "best": 21493,
+      "approx": 21493,
+      "relativeBound": 0.12259805518075653
+    },
+    {
+      "kind": "outlier",
+      "r": 4,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1075264,
+        "rows": 263248,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6864,
+        "lookups": 328700,
+        "rows": 16655,
+        "sets": 1365,
+        "groupCount": 48,
+        "exactSets": 45,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6864,
+        "lookups": 328700,
+        "rows": 16655,
+        "sets": 1365,
+        "groupCount": 48,
+        "exactSets": 45,
+        "distRows": 384
+      },
+      "best": 26730,
+      "approx": 26914,
+      "relativeBound": 0.11077441077441078
+    },
+    {
+      "kind": "outlier",
+      "r": 5,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 876780,
+        "rows": 213627,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6894,
+        "lookups": 359672,
+        "rows": 21668,
+        "sets": 1365,
+        "groupCount": 50,
+        "exactSets": 60,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6894,
+        "lookups": 359672,
+        "rows": 21668,
+        "sets": 1365,
+        "groupCount": 50,
+        "exactSets": 60,
+        "distRows": 384
+      },
+      "best": 23956,
+      "approx": 23956,
+      "relativeBound": 0.15403239271998664
+    },
+    {
+      "kind": "outlier",
+      "r": 6,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 907292,
+        "rows": 221255,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6924,
+        "lookups": 381764,
+        "rows": 24461,
+        "sets": 1365,
+        "groupCount": 52,
+        "exactSets": 68,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6924,
+        "lookups": 381764,
+        "rows": 24461,
+        "sets": 1365,
+        "groupCount": 52,
+        "exactSets": 68,
+        "distRows": 384
+      },
+      "best": 20675,
+      "approx": 20675,
+      "relativeBound": 0.135912938331318
+    },
+    {
+      "kind": "outlier",
+      "r": 7,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1001336,
+        "rows": 244766,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 6909,
+        "lookups": 384436,
+        "rows": 26494,
+        "sets": 1365,
+        "groupCount": 51,
+        "exactSets": 72,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 6909,
+        "lookups": 384436,
+        "rows": 26494,
+        "sets": 1365,
+        "groupCount": 51,
+        "exactSets": 72,
+        "distRows": 384
+      },
+      "best": 25743,
+      "approx": 25938,
+      "relativeBound": 0.14477722099211437
+    },
+    {
+      "kind": "line",
+      "r": 0,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1509200,
+        "rows": 371732,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 7059,
+        "lookups": 804912,
+        "rows": 117963,
+        "sets": 1365,
+        "groupCount": 61,
+        "exactSets": 357,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 7059,
+        "lookups": 804912,
+        "rows": 117963,
+        "sets": 1365,
+        "groupCount": 61,
+        "exactSets": 357,
+        "distRows": 384
+      },
+      "best": 14152,
+      "approx": 14781,
+      "relativeBound": 0.32779819106840025
+    },
+    {
+      "kind": "line",
+      "r": 1,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1491232,
+        "rows": 367240,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 7104,
+        "lookups": 820240,
+        "rows": 117700,
+        "sets": 1365,
+        "groupCount": 64,
+        "exactSets": 357,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 7104,
+        "lookups": 820240,
+        "rows": 117700,
+        "sets": 1365,
+        "groupCount": 64,
+        "exactSets": 357,
+        "distRows": 384
+      },
+      "best": 14651,
+      "approx": 14946,
+      "relativeBound": 0.2829158419220531
+    },
+    {
+      "kind": "line",
+      "r": 2,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1527580,
+        "rows": 376327,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 7104,
+        "lookups": 859876,
+        "rows": 127609,
+        "sets": 1365,
+        "groupCount": 64,
+        "exactSets": 382,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 7104,
+        "lookups": 859876,
+        "rows": 127609,
+        "sets": 1365,
+        "groupCount": 64,
+        "exactSets": 382,
+        "distRows": 384
+      },
+      "best": 15048,
+      "approx": 15048,
+      "relativeBound": 0.2977804359383307
+    },
+    {
+      "kind": "line",
+      "r": 3,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1458112,
+        "rows": 358960,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 7104,
+        "lookups": 812456,
+        "rows": 115754,
+        "sets": 1365,
+        "groupCount": 64,
+        "exactSets": 356,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 7104,
+        "lookups": 812456,
+        "rows": 115754,
+        "sets": 1365,
+        "groupCount": 64,
+        "exactSets": 356,
+        "distRows": 384
+      },
+      "best": 13042,
+      "approx": 13042,
+      "relativeBound": 0.2857690538261003
+    },
+    {
+      "kind": "line",
+      "r": 4,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1510188,
+        "rows": 371979,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 7089,
+        "lookups": 807336,
+        "rows": 115839,
+        "sets": 1365,
+        "groupCount": 63,
+        "exactSets": 351,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 7089,
+        "lookups": 807336,
+        "rows": 115839,
+        "sets": 1365,
+        "groupCount": 63,
+        "exactSets": 351,
+        "distRows": 384
+      },
+      "best": 14594,
+      "approx": 14594,
+      "relativeBound": 0.2975880498835138
+    },
+    {
+      "kind": "line",
+      "r": 5,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1464648,
+        "rows": 360594,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 7074,
+        "lookups": 760984,
+        "rows": 105616,
+        "sets": 1365,
+        "groupCount": 62,
+        "exactSets": 320,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 7074,
+        "lookups": 760984,
+        "rows": 105616,
+        "sets": 1365,
+        "groupCount": 62,
+        "exactSets": 320,
+        "distRows": 384
+      },
+      "best": 14178,
+      "approx": 14800,
+      "relativeBound": 0.3214839892791649
+    },
+    {
+      "kind": "line",
+      "r": 6,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1341264,
+        "rows": 329748,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 7089,
+        "lookups": 573044,
+        "rows": 57266,
+        "sets": 1365,
+        "groupCount": 63,
+        "exactSets": 186,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 7089,
+        "lookups": 573044,
+        "rows": 57266,
+        "sets": 1365,
+        "groupCount": 63,
+        "exactSets": 186,
+        "distRows": 384
+      },
+      "best": 12514,
+      "approx": 12514,
+      "relativeBound": 0.32875179798625537
+    },
+    {
+      "kind": "line",
+      "r": 7,
+      "n": 384,
+      "m": 15,
+      "k": 4,
+      "sets": 1365,
+      "baseline": {
+        "distance": 5760,
+        "lookups": 1473400,
+        "rows": 362782,
+        "sets": 1365
+      },
+      "candidate": {
+        "distance": 7089,
+        "lookups": 790000,
+        "rows": 111505,
+        "sets": 1365,
+        "groupCount": 63,
+        "exactSets": 343,
+        "distRows": 384
+      },
+      "hybrid": {
+        "distance": 7089,
+        "lookups": 790000,
+        "rows": 111505,
+        "sets": 1365,
+        "groupCount": 63,
+        "exactSets": 343,
+        "distRows": 384
+      },
+      "best": 14619,
+      "approx": 14868,
+      "relativeBound": 0.3258088788562829
+    }
+  ]
+}

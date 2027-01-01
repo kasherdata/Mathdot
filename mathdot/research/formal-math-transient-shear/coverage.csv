@@ -1,0 +1,10 @@
+source,blob_sha,coverage
+eth/MainResults.lean,1c62a550fa1e4cbec65bb7112f92ad67589afddc,definitions and actual propositions ETHIsFalse MainTheorem inspected; no practical runtime inference
+eth/Solution.lean,176892178e49792ae41368c13bb4973bae035b29,proof delegation wrapper and machine-count caveats inspected
+eth/proof/maintheorem/CountedRoute/Main.lean,c57963f3e805e7288cd6df28dbef1d25f3bbd25a,overview and initial proof chain inspected; dependency replay pending
+vp-vnp/Statement.lean,e64db90a929defe35d5b76d6eaa9bc0c87843ad3,all claimed definitions and signatures inspected
+vp-vnp/Solution.lean,f3244ce6578809af47489210bd270af0e0aef400,five proof delegation wrappers inspected
+vp-vnp/Paper/Approximate.lean,912956ff7bc12ae154e6dffdb98e20fb27b21739,formal Laurent approximation equivalence and lemma assumptions inspected
+isp-hilbert-spaces/Statement.lean,e45b1edc7cebccf330125c854400bb1d7b0626be,all three claim definitions inspected; finite-space no-use
+isp-hilbert-spaces/Solution.lean,ddca7686324814d3a1959b1a1388ef683fea42fd,three proof wrappers inspected
+isp-hilbert-spaces/Minimal/Main.lean,3d2e98aacf4a9f2d23d56b464c68e822aefcf7b5,actual existence statement and limit wrapper plus separability/infinite dimensionality proofs inspected; no dependency replay

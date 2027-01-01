@@ -1,0 +1,9 @@
+family QA 0 individually impossible at authored 2 mm cap 0 guarded error >2mm 0
+family 0 train RMS mm [8.35402820e+00 4.18983766e-15 4.18983766e-15 4.18983766e-15
+ 4.18529405e-15 4.18529405e-15] holdout RMS mm [1.04345870e+01 5.14696199e-15 5.14696199e-15 5.14696199e-15
+ 5.10431122e-15 5.10431122e-15] max correction mm [42.43886501 42.43886501 42.43886501 42.43886501 42.43886501] guard zero/reduced 0 0 train gap exact vs grid 4.566402238733698e-35
+family QA 1 individually impossible at authored 2 mm cap 2196 guarded error >2mm 2202
+family 1 train RMS mm [3.19754077e+01 2.94367929e-14 1.81336803e+01 1.78426515e+01
+ 1.78388017e+01 1.78388017e+01] holdout RMS mm [3.96636056e+01 3.55908247e-14 2.24707506e+01 2.19686386e+01
+ 2.19469153e+01 2.19469153e+01] max correction mm [134.77154145  45.          45.          45.          45.        ] guard zero/reduced 0 0 train gap exact vs grid 0.00016483978664749856
+Initial DQS control failed in scipy Rotation.apply: ValueError: buffer source array is read-only (np.broadcast_to); corrected by explicit copy. No acceptance threshold change.
