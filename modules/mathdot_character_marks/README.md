@@ -1,4 +1,34 @@
 # Mathdot Character Marks (opt-in)
+
+Mud, dust, water, soot and blood that stay on their spot of a moving character. Nothing changes in a scene that doesn't use the receiver.
+
+![Before and after](pictures/before-after.jpg)
+![With the talk skin](pictures/talk-new-skin.jpg)
+![Water, dust, soot; dried mud and blood](pictures/kinds.jpg)
+
+## Reviewed and repaired on top of 556130d5
+
+Built into the full editor on Linux and drawn with Forward+ on software Vulkan, on a skinned 6,500 vertex character (Microsoft Rocketbox, MIT, not included), running and talking. Not run on Windows, Direct3D 12 or a real graphics card yet; no time is claimed.
+
+- **Look.** Marks were smooth airbrushed patches. Now mud has lumps, a thin smear and a ragged edge and dries from dark to pale; blood is thin and glossy, soaks into cloth, runs down skin and dries brown; soot and dust are soft clouds; water darkens cloth and beads on skin, and dries in patches. Detail finer than a pixel fades out.
+- **Any material.** `attach()` refused a mesh unless every material contained the include. Now such meshes get `character_marks_overlay.gdshader` as `material_overlay`: no material is changed or copied, an overlay that was already there is kept, and the second draw exists only while there are marks. It is drawn after skin scattering, so blood stays sharp on skin. If all materials contain the include, they draw the marks themselves, without a second draw.
+- **Faces.** Meshes with blend shapes were refused. They are kept now, and marks follow them; only the search for the struck triangle ignores them (an offset of a few millimetres on an open mouth).
+- **Shape.** Marks were cut off at noses and folds (depth 0.24 of the radius). They reach 0.7 deep now, and the far side stays clean because surfaces facing away are left out.
+- **New settings on the receiver:** `fresh_half_life`, `surface_absorbency` (0 skin or metal, 1 cloth; set it before `attach()`), `overlay_skip_surfaces`.
+
+Limits: cut-out and transparent surfaces (hair cards) get no marks through the overlay, so their hair stays clean; list such surfaces in `overlay_skip_surfaces` if they use a ShaderMaterial. A water line is stored per vertex, so it is as fine as the mesh. With skin scattering on one material for the whole head, use the overlay instead of the include, or the marks blur with the skin. The struck triangle must lie within the radius of the given point.
+
+On a PC (from this folder; times need a real graphics card):
+
+    GODOT --headless --path demo --script res://test_character_marks.gd
+    GODOT --path demo --rendering-driver d3d12 --script res://time_marks.gd
+    GODOT --path demo --rendering-driver d3d12 --script res://time_marks.gd -- --overlay
+    GODOT --path demo --rendering-driver d3d12 --script res://time_marks.gd -- --overlay --close
+
+The scripts for the pictures are in `mathdot/checks/character-marks/`.
+
+The rest is Dots' original text; where it differs, the part above holds.
+
  
 **Validation status: graphical demo screenshots and compiled-class runtime are not available from this cloud.** The two native C++ translation units compiled warning-free and formed a static archive against the Mathdot source headers. The official Godot 4.8 stock build ran the actual receiver, shader-language parser, source mesh preparation and a deliberately slow GDScript reference implementation of the native geometry. Xvfb and Mesa Vulkan driver packages were downloaded and extracted; Xvfb was denied its local/unix display sockets, so no Forward+ picture, hardware timing, D3D12 run or full Mathdot executable run is claimed. The reference demo did execute the splash and soak jobs headlessly. See the validation section.
 
@@ -8,7 +38,7 @@ Mud, dust, water, soot and stylized blood marks on an opted-in material remain i
 A module build exposes the native `MathdotCharacterMarkGeometry` class. The provided receiver `demo/character_marks.gd` schedules its geometry operations and binds the authored shader include. No source material, engine default or existing skin, hair or cloth shader is changed.
 
 ## Setup in an ordinary project
-1. Copy `demo/character_mark_data.gd`, `demo/character_marks.gd`, `demo/character_marks.gdshaderinc`, and `demo/geometry_reference.gd` next to each other in the project. The last file is a stock-only test oracle referenced by the scripts, **not a recommended gameplay fallback**. Mathdot is required by default.
+1. Copy `demo/character_mark_data.gd`, `demo/character_marks.gd`, `demo/character_marks.gdshaderinc`, `demo/character_marks_overlay.gdshader`, and `demo/geometry_reference.gd` next to each other in the project. The last file is a stock-only test oracle referenced by the scripts, **not a recommended gameplay fallback**. Mathdot is required by default.
 2. Offline or in an editor/loading tool, prepare an ordinary triangle ArrayMesh that has a free CUSTOM3 channel. It creates a new mesh resource, does not modify the original, keeps all surface materials/names, LOD index buffers, normals, UVs, skin weights, custom0–2 and shadow mesh. Save the preparation resource so this work is not performed in gameplay:
 
     const Data = preload("res://character_mark_data.gd")
@@ -18,24 +48,26 @@ A module build exposes the native `MathdotCharacterMarkGeometry` class. The prov
         return
     ResourceSaver.save(prepared, "res://my_character_marks.res")
 
-3. Opt each intended active ShaderMaterial into the include. This can be done as part of authoring the material; source shaders are not rewritten. Exact shader call shape:
+3. Optional: opt each active ShaderMaterial into the include. This can be done as part of authoring the material; source shaders are not rewritten. Exact shader call shape:
 
     shader_type spatial;
     #include "res://character_marks.gdshaderinc"
     void vertex() {
         md_cm_rest = CUSTOM3.xyz;
-        md_cm_vertex_wet = md_cm_wet_at_vertex(CUSTOM3);
+        md_cm_soak = md_cm_soak_at_vertex(CUSTOM3);
         // existing vertex code, if any
     }
     void fragment() {
+        vec3 normal = NORMAL;
         vec3 c = vec3(0.65, 0.54, 0.4); // existing albedo
         float r = 0.6;                    // existing roughness
         vec3 n = vec3(0.5, 0.5, 1.0);    // existing tangent-space normal map [0,1]
         float wet;
-        md_cm_apply(c, r, n, wet);
-        ALBEDO = c; ROUGHNESS = r; NORMAL_MAP = n;
-        // optionally use wet for other material properties
+        md_cm_apply(VERTEX, normal, c, r, n, wet);
+        NORMAL = normal; ALBEDO = c; ROUGHNESS = r; NORMAL_MAP = n;
     }
+
+   Skip this step for materials that should stay as they are: the overlay draws the marks over them.
 
 4. Assign `prepared.mesh` to the MeshInstance3D (keep its Skin, Skeleton path, transform, material overrides). Add one receiver node per mesh during loading, not on each hit. Call `receiver.attach(mesh_instance, prepared)`. It first validates every active material and all resources, then duplicates each distinct ShaderMaterial once for that receiver. All shared original materials and other instances remain unchanged. Call receiver.detach() to restore the preceding instance overrides (only if still owned), or when unloading a character. A rigid weapon/armor mesh can also have a receiver (zero skin weights); one character with separate meshes can have several independent receivers.
 

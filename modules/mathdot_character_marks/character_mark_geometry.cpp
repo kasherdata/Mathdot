@@ -62,16 +62,17 @@ Dictionary MathdotCharacterMarkGeometry::prepare(const Ref<ArrayMesh> &p_mesh) c
     if (p_mesh.is_null() || p_mesh->get_surface_count() == 0) {
         return failure("ArrayMesh with triangle surfaces required.");
     }
-    // The supported vertex deformation is linear skinning, not blend shapes or
-    // custom shader displacement. Refuse instead of approximating unknown pose.
-    if (p_mesh->get_blend_shape_count() != 0) {
-        return failure("Blend shape meshes must be baked to a fixed shape before preparing.");
-    }
     Ref<ArrayMesh> copy;
     copy.instantiate();
     copy->set_custom_aabb(p_mesh->get_custom_aabb());
     copy->set_lightmap_size_hint(p_mesh->get_lightmap_size_hint());
     copy->set_shadow_mesh(p_mesh->get_shadow_mesh());
+    // Blend shapes are kept. Marks follow them, because they are stored per
+    // vertex; only the search for the struck triangle ignores them.
+    copy->set_blend_shape_mode(p_mesh->get_blend_shape_mode());
+    for (int b = 0; b < p_mesh->get_blend_shape_count(); b++) {
+        copy->add_blend_shape(p_mesh->get_blend_shape_name(b));
+    }
     PackedVector3Array rest;
     PackedInt32Array bones, triangles;
     PackedFloat32Array weights;
@@ -147,7 +148,7 @@ Dictionary MathdotCharacterMarkGeometry::prepare(const Ref<ArrayMesh> &p_mesh) c
         arrays[Mesh::ARRAY_CUSTOM3] = custom;
         format &= ~(uint64_t(Mesh::ARRAY_FORMAT_CUSTOM_MASK) << Mesh::ARRAY_FORMAT_CUSTOM3_SHIFT);
         format |= uint64_t(Mesh::ARRAY_CUSTOM_RGBA_FLOAT) << Mesh::ARRAY_FORMAT_CUSTOM3_SHIFT;
-        copy->add_surface_from_arrays(Mesh::PRIMITIVE_TRIANGLES, arrays, TypedArray<Array>(),
+        copy->add_surface_from_arrays(Mesh::PRIMITIVE_TRIANGLES, arrays, p_mesh->surface_get_blend_shape_arrays(s),
                 p_mesh->surface_get_lods(s), BitField<Mesh::ArrayFormat>(format));
         if (copy->get_surface_count() != s + 1) {
             return failure("Could not prepare surface.");
@@ -259,6 +260,7 @@ Dictionary MathdotCharacterMarkGeometry::splash(const PackedVector3Array &p_rest
     const Vector3 rn = f.cross(e).normalized(), pn = v.cross(u).normalized();
     // Exact affine tangent map at the selected triangle. Extend through depth
     // by a scale derived from the tangent-area ratio; not a volumetric solve.
+    // Deep enough for a nose or a fold; the shader keeps the far side clean.
     const real_t normal_scale = Math::sqrt(v.cross(u).length() / f.cross(e).length());
     const Basis rest_basis(e, f, rn);
     if (Math::abs(rest_basis.determinant()) < 1e-12) {
@@ -277,7 +279,10 @@ Dictionary MathdotCharacterMarkGeometry::splash(const PackedVector3Array &p_rest
     d["center"] = p_rest[i] * hit_weights.x + p_rest[j] * hit_weights.y + p_rest[k] * hit_weights.z;
     d["row_x"] = map.transposed().xform(tangent) / real_t(p_radius);
     d["row_y"] = map.transposed().xform(side) / minor;
-    d["row_z"] = map.transposed().xform(pn) / real_t(p_radius * 0.24);
+    d["row_z"] = map.transposed().xform(pn) / real_t(p_radius * 0.7);
+    // Which way fluids run, as an angle from row_x to row_y; 9 on level ground.
+    const Vector3 down = Vector3(0, -1, 0) + pn * pn.y;
+    d["down"] = down.length() > 0.5 ? Math::atan2(down.dot(side), down.dot(tangent)) : real_t(9);
     d["triangle"] = Vector3i(i, j, k);
     d["barycentric"] = hit_weights;
     return d;

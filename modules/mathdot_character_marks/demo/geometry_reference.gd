@@ -3,8 +3,8 @@
 extends RefCounted
 
 func prepare(source: ArrayMesh) -> Dictionary:
-	if source == null or source.get_surface_count() == 0 or source.get_blend_shape_count() != 0:
-		return {"ok": false, "error": "Expected nonempty triangle ArrayMesh without blend shapes."}
+	if source == null or source.get_surface_count() == 0:
+		return {"ok": false, "error": "Expected nonempty triangle ArrayMesh."}
 	var result := ArrayMesh.new()
 	result.custom_aabb = source.custom_aabb
 	result.lightmap_size_hint = source.lightmap_size_hint
@@ -14,6 +14,9 @@ func prepare(source: ArrayMesh) -> Dictionary:
 	var weights := PackedFloat32Array()
 	var triangles := PackedInt32Array()
 	var surfaces: Array = source.get("_surfaces")
+	result.blend_shape_mode = source.blend_shape_mode
+	for b in source.get_blend_shape_count():
+		result.add_blend_shape(source.get_blend_shape_name(b))
 	for s in source.get_surface_count():
 		var fmt := source.surface_get_format(s)
 		if source.surface_get_primitive_type(s) != Mesh.PRIMITIVE_TRIANGLES or (fmt & Mesh.ARRAY_FORMAT_CUSTOM3) != 0 or (fmt & Mesh.ARRAY_FLAG_USE_2D_VERTICES) != 0:
@@ -66,7 +69,7 @@ func prepare(source: ArrayMesh) -> Dictionary:
 			for off in range(0,bytes.size(),step):
 				idx.append(bytes.decode_u16(off) if step == 2 else bytes.decode_u32(off))
 			lods[raw[l]] = idx
-		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,[],lods,fmt)
+		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,source.surface_get_blend_shape_arrays(s),lods,fmt)
 		if result.get_surface_count() != s+1:
 			return {"ok": false,"error": "Could not create surface."}
 		result.surface_set_material(s, source.surface_get_material(s))
@@ -169,7 +172,7 @@ func splash(rest:PackedVector3Array,posed:PackedVector3Array,triangles:PackedInt
 	var side:=pn.cross(tangent).normalized()
 	var minor:=radius*clampf(-direction.dot(pn),0.45,1.0)
 	return {"ok":true,"center":rest[i]*hit_weights.x+rest[j]*hit_weights.y+rest[k]*hit_weights.z,
-		"row_x":mapping.transposed()*tangent/radius,"row_y":mapping.transposed()*side/minor,"row_z":mapping.transposed()*pn/(radius*0.24),
+		"down":atan2((Vector3.DOWN+pn*pn.y).dot(side),(Vector3.DOWN+pn*pn.y).dot(tangent)) if (Vector3.DOWN+pn*pn.y).length()>0.5 else 9.0,"row_x":mapping.transposed()*tangent/radius,"row_y":mapping.transposed()*side/minor,"row_z":mapping.transposed()*pn/(radius*0.7),
 		"triangle":Vector3i(i,j,k),"barycentric":hit_weights}
 
 func soak(posed:PackedVector3Array,height:float,previous:PackedByteArray,retained:float)->PackedByteArray:

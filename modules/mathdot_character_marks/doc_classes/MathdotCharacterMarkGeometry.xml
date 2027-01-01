@@ -4,7 +4,7 @@
 		Opt-in character mark mesh preparation and worker-safe posed geometry queries.
 	</brief_description>
 	<description>
-		Prepares a copy of a triangle [ArrayMesh], preserving surfaces, materials and LOD indices, with rest-space position and unique vertex ID in its free CUSTOM3 channel. Use editor or loading time for preparation. The other methods accept immutable CPU arrays, operate without scene or rendering access, and can run on a worker. Use the matching receiver and shader include supplied with the module for material binding, aging and request scheduling. This is linear-skinning support, not blend shape or arbitrary vertex displacement tracking.
+		Prepares a copy of a triangle [ArrayMesh], preserving surfaces, materials and LOD indices, with rest-space position and unique vertex ID in its free CUSTOM3 channel. Use editor or loading time for preparation. The other methods accept immutable CPU arrays, operate without scene or rendering access, and can run on a worker. Use the matching receiver and shader include supplied with the module for material binding, aging and request scheduling. Blend shapes are kept in the copy, but the search for the struck triangle ignores them.
 	</description>
 	<methods>
 		<method name="prepare" qualifiers="const">
@@ -34,7 +34,7 @@
 			<param index="4" name="direction" type="Vector3" />
 			<param index="5" name="radius" type="float" />
 			<description>
-				Selects the nearest front-facing posed triangle within the radius and returns its barycentric rest center and three rest-space ellipsoid metric rows, or an explicit refusal. Direction points toward the surface.
+				Selects the nearest front-facing posed triangle within the radius and returns its barycentric rest center and three rest-space ellipsoid metric rows, [code]down[/code] (the angle in which fluids run, 9 on level ground), or an explicit refusal. Direction points toward the surface.
 			</description>
 		</method>
 		<method name="soak" qualifiers="const">

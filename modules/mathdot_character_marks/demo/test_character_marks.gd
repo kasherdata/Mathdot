@@ -152,6 +152,7 @@ func _run()->void:
 			check(combined.receiver.last_error!="","Refusal reason reported")
 			combined.receiver.wash()
 			check(combined.receiver.get_stamp_count()==0,"Wash clears marks")
+	await _any_material(helper,reference)
 	var crowd: Array[Dictionary]=[]
 	for i in 30:
 		var c:=fixture.add_character(root,prep,Vector3(i*2.0,0,4),reference)
@@ -202,3 +203,64 @@ func _run()->void:
 	await process_frame
 	print("Character marks checks=",checks," failures=",failures)
 	quit(1 if failures else 0)
+
+# Ordinary game assets: faces with blend shapes, materials without the include,
+# cut-out hair, an overlay that is already there.
+func _any_material(helper:Object,reference:bool)->void:
+	var source:=ArrayMesh.new()
+	source.add_blend_shape("smile")
+	var box:=BoxMesh.new().get_mesh_arrays()
+	var moved:=[]
+	moved.resize(Mesh.ARRAY_MAX)
+	moved[Mesh.ARRAY_VERTEX]=box[Mesh.ARRAY_VERTEX].duplicate()
+	for i in moved[Mesh.ARRAY_VERTEX].size():
+		moved[Mesh.ARRAY_VERTEX][i]+=Vector3(0,0.1,0)
+	moved[Mesh.ARRAY_NORMAL]=box[Mesh.ARRAY_NORMAL]
+	moved[Mesh.ARRAY_TANGENT]=box[Mesh.ARRAY_TANGENT]
+	moved.resize(3)
+	for s in 2:
+		source.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,box,[moved])
+	var skin:=StandardMaterial3D.new()
+	skin.subsurf_scatter_enabled=true
+	skin.subsurf_scatter_skin_mode=true
+	var hair:=StandardMaterial3D.new()
+	hair.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	source.surface_set_material(0,skin)
+	source.surface_set_material(1,hair)
+	var data:=DATA.new()
+	check(data.prepare(source,reference),"Blend shapes accepted: "+data.last_error)
+	if data.mesh==null:
+		return
+	check(data.mesh.get_blend_shape_count()==1 and data.mesh.get_blend_shape_name(0)==&"smile","Blend shape kept")
+	check(data.mesh.surface_get_blend_shape_arrays(0)[0][Mesh.ARRAY_VERTEX]==source.surface_get_blend_shape_arrays(0)[0][Mesh.ARRAY_VERTEX],"Blend shape data kept")
+	var mesh:=MeshInstance3D.new()
+	mesh.mesh=data.mesh
+	var previous:=StandardMaterial3D.new()
+	mesh.material_overlay=previous
+	root.add_child(mesh)
+	var receiver:=RECEIVER.new()
+	root.add_child(receiver)
+	check(receiver.attach(mesh,data,reference),"Unchanged materials accepted: "+receiver.last_error)
+	check(receiver.uses_overlay(),"Overlay is used")
+	check(mesh.get_active_material(0)==skin and mesh.get_surface_override_material(0)==null,"Materials untouched")
+	check(mesh.material_overlay==previous,"No extra draw without marks")
+	var bytes:PackedByteArray=receiver._surface_bytes(mesh,false,true)
+	check(bytes[0]==1 and bytes[bytes.size()-1]==0,"Skin beads water, cut-out hair is left out")
+	receiver.fresh_half_life=0.05
+	check(receiver.add_splash(Vector3(0,0,0.6),0.3,Vector3(0,0,-1),RECEIVER.Kind.BLOOD)>0,"Splash queued")
+	var expires:=Time.get_ticks_msec()+10000
+	while receiver.get_stamp_count()==0 and Time.get_ticks_msec()<expires:
+		await process_frame
+	check(mesh.material_overlay!=previous and mesh.material_overlay.next_pass==previous,"Overlay shown, earlier one kept")
+	check(absf(wrapf(receiver.get_stamp(0).get("down",9.0),-PI,PI))<=PI and receiver.get_stamp(0).down<8.0,"Wall has a way down")
+	receiver.advance(1.0)
+	check(receiver.get_stamp(0).fresh==0.0 and receiver.get_stamp(0).strength==1.0,"Blood dries but stays")
+	receiver.wash()
+	check(mesh.material_overlay==previous,"Overlay goes with the last mark")
+	receiver.detach()
+	check(mesh.material_overlay==previous,"Detach keeps the earlier overlay")
+	var level:Dictionary=helper.splash(data.rest,data.rest,data.triangles,Vector3(0,0.5,0),Vector3.DOWN,0.3)
+	check(level.get("down",0.0)>8.0,"Nothing runs on level ground")
+	mesh.mesh=null
+	mesh.queue_free()
+	receiver.queue_free()
