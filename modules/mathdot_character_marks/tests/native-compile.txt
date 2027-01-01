@@ -1,0 +1,10 @@
+Both character_mark_geometry.cpp and register_types.cpp compiled, warning-free,
+as separate objects with GNU++17 using the downloaded Mathdot source headers
+and generated build headers (Linux debug configuration).
+
+g++ -std=gnu++17 -fno-exceptions -fPIE -ffp-contract=off -Wall -Wextra -Wno-unused-parameter -Wshadow -DDEBUG_ENABLED -DTHREADS_ENABLED -DUNIX_ENABLED -DLINUXBSD_ENABLED -I. -Ithirdparty/linuxbsd_headers -Iplatform/linuxbsd -c modules/mathdot_character_marks/character_mark_geometry.cpp -o geometry.o
+g++ (same flags) -c modules/mathdot_character_marks/register_types.cpp -o register.o
+ar rcs libmodule_mathdot_character_marks.a geometry.o register.o
+
+Archive SHA256 d5a8b0cf02368255a0bbad0c6a8d716c8b3bde87333e8424ed5d1524ec189ce5
+No engine link or compiled-class runtime run. Both native compile logs empty.
