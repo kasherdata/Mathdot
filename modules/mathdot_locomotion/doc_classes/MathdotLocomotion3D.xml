@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotLocomotion3D" inherits="SkeletonModifier3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>
+  Visual animation pose inertialization across abrupt clip switches.
+ </brief_description>
+ <description>
+  Add as the first locomotion modifier under a Skeleton3D, preceding foot planting and body reactions. Configure the visual bones, including the animated visual root bone if desired. Call begin_transition just before switching the target AnimationPlayer or AnimationTree state with zero ordinary blend duration. No gameplay node transform, root motion controller, collision, animation playback speed or position is written. Part one implements only pose transition smoothing.
+ </description>
+ <methods>
+  <method name="configure">
+   <return type="bool" />
+   <param index="0" name="bones" type="PackedStringArray" />
+   <description>Configure 1–256 bone names in the current skeleton. Resets history. Select a reduced list for a distant visual rig. Failure leaves prior configuration unchanged.</description>
+  </method>
+  <method name="begin_transition">
+   <return type="bool" />
+   <param index="0" name="seconds" type="float" default="0.22" />
+   <description>Queue an inertial transition before the target clip switch. Requires two previous positive-delta output samples, active and full influence. The first two samples preserve the observed outgoing velocity; the correction then decays within seconds (0.04–2). An interrupted transition uses the latest displayed pose history.</description>
+  </method>
+  <method name="reset_history">
+   <return type="void" />
+   <description>Discards pose history and any transition. Use after a teleport, clip seek without a transition, or discontinuous animation data.</description>
+  </method>
+  <method name="get_last_error" qualifiers="const">
+   <return type="String" />
+   <description>Last error, or empty if the latest accepted operation was valid.</description>
+  </method>
+  <method name="is_configured" qualifiers="const">
+   <return type="bool" />
+   <description>Whether a bone list is ready.</description>
+  </method>
+  <method name="is_transitioning" qualifiers="const">
+   <return type="bool" />
+   <description>Whether a transition is queued, measuring the target rate, or decaying.</description>
+  </method>
+  <method name="get_channel_count" qualifiers="const">
+   <return type="int" />
+   <description>Number of configured bone channels.</description>
+  </method>
+ </methods>
+</class>
+
