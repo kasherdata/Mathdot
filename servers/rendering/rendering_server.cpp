@@ -3741,6 +3741,7 @@ void RenderingServer::init() {
 
 	GLOBAL_DEF_RST("rendering/mathdot/correct_anisotropy_flow", false);
 	GLOBAL_DEF_RST("rendering/mathdot/correct_clearcoat_probes", false);
+	GLOBAL_DEF_RST("rendering/mathdot/correct_lamp_size_reflections", false);
 	GLOBAL_DEF_RST("rendering/mathdot/correct_cutout_coverage", false);
 	GLOBAL_DEF_RST("rendering/mathdot/match_filtered_cutout_area", false);
 	GLOBAL_DEF_RST("rendering/mathdot/correct_decal_mipmaps", false);

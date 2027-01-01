@@ -1367,6 +1367,7 @@ MaterialStorage::MaterialStorage() {
 		actions.renames["LIGHT_COLOR"] = "light_color";
 		actions.renames["LIGHT_IS_DIRECTIONAL"] = "is_directional";
 		actions.renames["LIGHT_IS_AREA"] = "is_area";
+		actions.renames["LIGHT_DISC"] = "light_disc_highp";
 		actions.renames["LIGHT_AREA_DIFFUSE_MULTIPLIER"] = "area_diffuse";
 		actions.renames["LIGHT_AREA_SPECULAR_MULTIPLIER"] = "area_specular";
 		actions.renames["LIGHT"] = "light";

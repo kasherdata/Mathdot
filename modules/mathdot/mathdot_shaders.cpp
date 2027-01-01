@@ -410,6 +410,104 @@ float mathdot_leaf_gloss(vec3 normal, vec3 light, vec3 view, float roughness) {
 	return a2 / (PI * d * d) * shadowed * mix(0.04, 1.0, edge) * n_l;
 }
 )SHADER" },
+	{ "glinting_floor",
+			"Polished stone, marble and wet ground sparkle around lamps, as in a slow offline renderer, without flicker from single bright pixels.",
+			"Glossy floors with a normal map, seen from a few meters away, under lamps with a light_size.",
+			"Eight simple reads of the normal map per pixel. A lamp costs a few operations where its mirror image is far away, and one short formula for all eight places where it is near. Put it on the floor only.",
+			R"SHADER(// Tiny lamp glints on polished floors. From afar one pixel covers several bumps of the normal map. Averaging the bumps
+// first turns their glints into a dull patch; this adds up the light of eight places in the pixel instead.
+//   varying mat4 glint_slopes;
+//   varying vec3 glint_range;
+//   varying mat3 glint_frame;
+//   void fragment() {
+//       glint_slopes = mathdot_glint_slopes(normal_texture, UV, vec2(textureSize(normal_texture, 0)), 1.0);
+//       glint_range = mathdot_glint_range(glint_slopes);
+//       glint_frame = mat3(TANGENT, BINORMAL, NORMAL);
+//       NORMAL_MAP = texture(normal_texture, UV).rgb; // As usual, along with ALBEDO and ROUGHNESS.
+//   }
+//   void light() {
+//       DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * max(dot(NORMAL, LIGHT), 0.0) / PI;
+//       SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * SPECULAR_AMOUNT *
+//               mathdot_glints(glint_slopes, glint_range, glint_frame, LIGHT, VIEW, ROUGHNESS, LIGHT_DISC, vec3(0.04));
+//   }
+// The last value is the color of the mirror image: 0.04 for stone and water, the metal's color for metals.
+// Lamps need a light_size above 0, as big as the glowing part. Glowing meshes that such a lamp stands for should not
+// show up in screen-space reflections a second time. Made for flat floors and gentle bumps, up to about 20 degrees.
+
+// The slope of the normal map at eight places spread over the pixel: x in the first two columns, y in the others.
+// `strength` works like NORMAL_MAP_DEPTH, `size` is the texture's size in texels.
+mat4 mathdot_glint_slopes(sampler2D normal_map, vec2 uv, vec2 size, float strength) {
+	vec2 dx = dFdx(uv);
+	vec2 dy = dFdy(uv);
+	// Each place stands for an eighth of the pixel.
+	float level = max(0.5 * log2(max(abs(dx.x * dy.y - dx.y * dy.x) * size.x * size.y, 0.000001)) - 1.5, 0.0);
+	mat4 slopes;
+	for (int i = 0; i < 8; i++) {
+		// An even spread over the pixel (R2 sequence).
+		vec2 place = fract(vec2(0.7548777, 0.5698403) * float(i) + 0.5) - 0.5;
+		vec2 bump = textureLod(normal_map, uv + dx * place.x + dy * place.y, level).xy * 2.0 - 1.0;
+		bump *= strength / sqrt(max(1.0 - dot(bump, bump), 0.05));
+		slopes[i / 4][i % 4] = bump.x;
+		slopes[2 + i / 4][i % 4] = bump.y;
+	}
+	return slopes;
+}
+
+// The middle of the eight slopes, and how far they reach from it.
+vec3 mathdot_glint_range(mat4 slopes) {
+	vec2 middle = vec2(dot(slopes[0] + slopes[1], vec4(0.125)), dot(slopes[2] + slopes[3], vec4(0.125)));
+	vec4 x1 = slopes[0] - middle.x;
+	vec4 x2 = slopes[1] - middle.x;
+	vec4 y1 = slopes[2] - middle.y;
+	vec4 y2 = slopes[3] - middle.y;
+	vec4 reach = max(x1 * x1 + y1 * y1, x2 * x2 + y2 * y2);
+	return vec3(middle, sqrt(max(max(reach.x, reach.y), max(reach.z, reach.w))));
+}
+
+// How much of a round lamp four places mirror, added up. Seen from the mirror direction, the gloss is an evenly covered
+// sphere and the lamp a circle on it, so its share is the area of a cap: no loop over the lamp.
+float mathdot_glint_four(vec4 x, vec4 y, vec2 plane, float bend, float v_h, float alpha2, float size2) {
+	vec4 along = x * plane.x + y * plane.y;
+	vec4 tilt2 = (x * x + y * y) * bend;
+	vec4 around = 4.0 * (v_h * v_h * tilt2 + (bend - v_h * v_h * bend) * along * along + v_h * alpha2);
+	vec4 lobe2 = around / (tilt2 + alpha2) * alpha2;
+	vec4 q = around - size2;
+	vec4 r = sqrt(q * q + 4.0 * size2 * lobe2);
+	vec4 share = 2.0 * lobe2 / (r * max(r + q, 0.000000000001));
+	return dot(share * (4.0 * v_h * size2 + lobe2 * lobe2 / alpha2) / (lobe2 + size2), vec4(1.0));
+}
+
+vec3 mathdot_glints(mat4 slopes, vec3 range, mat3 frame, vec3 light, vec3 view, float roughness, float disc, vec3 mirror_color) {
+	vec3 l = light * frame;
+	vec3 v = view * frame;
+	vec3 halfway = l + v;
+	if (l.z <= 0.0 || halfway.z <= 0.001) {
+		return vec3(0.0);
+	}
+	vec2 h = halfway.xy / halfway.z; // The slope that mirrors the lamp's middle into the eye.
+	float v_h = sqrt(clamp(0.5 + 0.5 * dot(l, v), 0.0001, 1.0));
+	float edge = max(1.0 - disc, 0.01);
+	float size2 = 1.0 / (edge * edge) - 1.0;
+	float alpha = max(roughness * roughness, 0.0001);
+	// Too far from the mirror image: less than a hundredth of what a gray floor scatters anyway.
+	vec2 off = h - range.xy;
+	float reach = range.z + 0.5 * sqrt(size2) / v_h + 1.3 * sqrt(alpha);
+	if (dot(off, off) > reach * reach * (1.0 + dot(h, h))) {
+		return vec3(0.0);
+	}
+	vec3 across = l - v;
+	vec2 plane = across.xy - h * across.z;
+	plane /= max(length(plane), 0.000001);
+	float bend = 1.0 / (1.0 + dot(h, h));
+	float sum = mathdot_glint_four(slopes[0] - h.x, slopes[2] - h.y, plane, bend, v_h, alpha * alpha, size2);
+	sum += mathdot_glint_four(slopes[1] - h.x, slopes[3] - h.y, plane, bend, v_h, alpha * alpha, size2);
+	float n_v = max(v.z, 0.0001);
+	float shadowed = 0.5 / mix(2.0 * l.z * n_v, l.z + n_v, alpha);
+	float rim = 1.0 - v_h;
+	float rim2 = rim * rim;
+	return mix(mirror_color, vec3(1.0), rim2 * rim2 * rim) * (sum * shadowed * l.z / (8.0 * PI));
+}
+)SHADER" },
 	{ "deep_relief",
 			"Gives flat walls and floors real depth from a height texture, without steps or missed edges.",
 			"Brick, carvings, cobbles and scales seen up close at a slant.",

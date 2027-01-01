@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="Lamp reflections"
+run/main_loop_type="SceneTree"
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/vsync/vsync_mode=0
+[rendering]
+renderer/rendering_method="forward_plus"
+mathdot/correct_lamp_size_reflections=false

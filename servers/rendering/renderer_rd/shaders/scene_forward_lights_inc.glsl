@@ -149,6 +149,37 @@ vec3 hair_strand(vec3 L, vec3 V, vec3 color, float roughness, out vec3 forward) 
 }
 #endif
 
+#ifdef MATHDOT_LAMP_SIZE_REFLECTIONS
+// How much of a round lamp a glossy surface mirrors, as a value to use in place of D.
+// Seen from the mirror direction, GGX is the picture of an evenly covered sphere (stereographic projection),
+// and a round lamp is a circle on that sphere, so its share is the area of a spherical cap: exact, without a loop.
+// p_size is 1 - cos(half angle of the lamp), p_alpha is roughness squared.
+float mathdot_lamp_ggx(vec3 N, vec3 L, vec3 V, vec3 H, float p_alpha, float p_size) {
+	float cos_h = max(dot(N, H), 1e-3);
+	vec3 cross_h = cross(N, H);
+	float tilt2 = dot(cross_h, cross_h) / (cos_h * cos_h); // Squared slope from the normal to the half vector.
+	float v_dot_h = clamp(dot(V, H), 1e-3, 1.0);
+	float alpha2 = max(p_alpha * p_alpha, 1e-8);
+	float cos_size = max(1.0 - p_size, 1e-2);
+	float size2 = 1.0 / (cos_size * cos_size) - 1.0;
+
+	// The mirrored direction moves two times as far as the half vector in one direction, and less across it.
+	vec3 R = reflect(-V, N);
+	float cos_r = max(dot(R, L), 1e-2);
+	vec3 cross_r = cross(R, L);
+	float stretch2 = dot(cross_r, cross_r) / (cos_r * cos_r * max(tilt2, 1e-9));
+	stretch2 = mix(4.0 * v_dot_h, clamp(stretch2, 4.0 * v_dot_h * v_dot_h, 4.0), tilt2 / (tilt2 + alpha2));
+
+	float lobe2 = stretch2 * alpha2;
+	float q = lobe2 + stretch2 * tilt2 - size2;
+	float r = sqrt(q * q + 4.0 * lobe2 * size2);
+	// The share divided by size2, written so that it stays precise for tiny lamps.
+	float share = q > 0.0 ? 2.0 * lobe2 / (r * (r + q)) : 0.5 * (1.0 - q / r) / size2;
+	float cos_h2 = cos_h * cos_h;
+	return share * mix(4.0 * v_dot_h, stretch2, lobe2 / (lobe2 + size2)) / (float(M_PI) * cos_h2 * cos_h2);
+}
+#endif
+
 void light_compute(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, bool is_directional, half attenuation, hvec3 f0, half roughness, half metallic, half specular_amount, hvec3 albedo MATHDOT_F82_PARAM, inout half alpha, vec2 screen_uv, hvec3 energy_compensation,
 #ifdef LIGHT_BACKLIGHT_USED
 		hvec3 backlight,
@@ -214,6 +245,7 @@ void light_compute(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, bool is
 	vec3 diffuse_light_highp = vec3(diffuse_light);
 	vec3 specular_light_highp = vec3(specular_light);
 	bool is_area = false;
+	float light_disc_highp = float(A);
 	vec3 area_diffuse = vec3(1.0);
 	vec3 area_specular = vec3(1.0);
 	vec3 area_diffuse_tex_color = vec3(1.0);
@@ -365,7 +397,11 @@ void light_compute(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, bool is
 			half D = D_GGX_anisotropic(cNdotH, ax, ay, XdotH, YdotH);
 			half G = V_GGX_anisotropic(ax, ay, dot(T, V), dot(T, L), dot(B, V), dot(B, L), cNdotV, cNdotL);
 #else // LIGHT_ANISOTROPY_USED
+#ifdef MATHDOT_LAMP_SIZE_REFLECTIONS
+			half D = A > half(0.0) ? half(mathdot_lamp_ggx(vec3(N), vec3(L), vec3(V), vec3(H), float(alpha_ggx), float(A))) : D_GGX(cNdotH, alpha_ggx, N, H);
+#else
 			half D = D_GGX(cNdotH, alpha_ggx, N, H);
+#endif
 			half G = V_GGX(cNdotL, cNdotV, alpha_ggx);
 #endif // LIGHT_ANISOTROPY_USED
 	   // F
@@ -1450,6 +1486,7 @@ void light_process_area(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 	vec3 specular_light_highp = vec3(specular_light);
 	bool is_directional = false;
 	bool is_area = true;
+	float light_disc_highp = 0.0;
 	vec3 area_diffuse = ltc_diffuse * ltc_diffuse_tex_color;
 	vec3 area_specular = ltc_specular * vec3(fresnel_color) * ltc_specular_tex_color;
 
