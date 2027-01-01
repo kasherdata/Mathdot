@@ -47,3 +47,7 @@ Instanced static mesh instances use the world transform API (not multiplied by c
 - [Godot GLTFDocument](https://docs.godotengine.org/en/stable/classes/class_gltfdocument.html)
 
 Only original code and generated synthetic fixtures. No third-party source or content bundled.
+
+### Stage 4: tracked source updates
+
+Use [STAGE4.md](STAGE4.md) for safe preview/apply reimports of explicitly tracked source placements. Local authored nodes and edited source leaves are retained; changed protected groups are refused and named, not guessed. Current stage4 stock-reference checks only; hosted linked renderer acceptance pending. Stage3 actual native evidence is in [STAGE3.md](STAGE3.md).

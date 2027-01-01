@@ -63,6 +63,10 @@ jobs:
           mkdir -p "$DOTS_ARTIFACT_DIR"
           xvfb-run -a -s "-screen 0 960x540x24" timeout 180 "$DOTS_ENGINE" --path modules/mathdot_unreal_bridge/demo --rendering-method forward_plus --rendering-driver vulkan --resolution 960x540 -- --capture 2>&1 | tee artifacts/render.log
           test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 5
+          "$DOTS_ENGINE" --headless --path modules/mathdot_unreal_bridge/demo --script res://test_reimport.gd 2>&1 | tee artifacts/reimport-headless.log
+          xvfb-run -a -s "-screen 0 960x540x24" timeout 240 "$DOTS_ENGINE" --path modules/mathdot_unreal_bridge/demo --rendering-method forward_plus --rendering-driver vulkan --resolution 960x540 --script res://test_reimport.gd 2>&1 | tee artifacts/reimport-native-render.log
+          xvfb-run -a -s "-screen 0 960x540x24" timeout 240 "$DOTS_ENGINE" --path modules/mathdot_unreal_bridge/demo --rendering-method forward_plus --rendering-driver vulkan --resolution 960x540 --script res://capture_reimport.gd 2>&1 | tee artifacts/reimport-pictures.log
+          test "$(find "$DOTS_ARTIFACT_DIR" -name 'reimport_*.png' | wc -l)" -eq 6
       - uses: actions/upload-artifact@v4
         if: always()
         with:
