@@ -440,3 +440,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [GLn: stale polynomial jets and geometry derivatives](gln-stale-polynomial-jet/README.md)
 - +12 explicit845 lines canonical unchanged; calculated normal RMS2.341° stale Taylor vs .394° ordinary Hermite. HOLD, ordinary local refresh.
+
+## 2027-01-01 — [GRH Lib: grazing-contact sampling](grh-lib-grazing-contact/README.md)
+- +8 proposed246/495,1864 lines; calculated .316ms contact at60Hz sampled miss98.1%, ordinary continuous collision detection HOLD.
+
+## 2027-01-01 — [GLn: calibration Gram contraction](gln-calibration-gram-contraction/README.md)
+- +12 explicit1055 lines canonical unchanged; calculated individual energy .81 yet combination energy×3.215, ordinary span SVD HOLD.
+
+## 2027-01-01 — [Google P2: local surface projection guard](google-p2-chart-projection-32/README.md)
+- +32 proposed3961/11003,29276 lines; calculated chart separation .15359 under guard, outside it exact fold has distinct .06-separated points with same projection. Ordinary Jacobian and overlap checks HOLD.
