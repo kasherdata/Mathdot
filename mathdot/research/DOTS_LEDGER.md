@@ -485,3 +485,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [google-p2-fractional-relaxation-32](google-p2-fractional-relaxation-32/README.md)
 - +32 proposed4089/11003,29223 lines; calculated fractional tails slower than exponential but ordinary Prony/Maxwell HOLD.
+
+## 2027-01-01 — [grh-lib-steep-tail-packing](grh-lib-steep-tail-packing/README.md)
+- +8 proposed286/495,1999 lines; calculated separated steep-tail bound tighter than dyadic 8/9 but loose; ordinary finite-cluster bounds HOLD.
+
+## 2027-01-01 — [gln-shift-factor-notch](gln-shift-factor-notch/README.md)
+- +12 explicit1248 lines canonical unchanged; calculated conventional three-tap notch matches factor method to2.19e−14, general detail loss HOLD.
+
+## 2027-01-01 — [google-p2-point-light-bound-32](google-p2-point-light-bound-32/README.md)
+- +32 proposed4121/11003,28625 lines; calculated 3D inverse-square field has interior minimum, reject 4D harmonic transfer; ordinary distance bounds HOLD.
