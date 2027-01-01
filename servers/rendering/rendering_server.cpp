@@ -2595,6 +2595,7 @@ void RenderingServer::_bind_methods() {
 	BIND_ENUM_CONSTANT(RSE::LIGHT_BAKE_DISABLED);
 	BIND_ENUM_CONSTANT(RSE::LIGHT_BAKE_STATIC);
 	BIND_ENUM_CONSTANT(RSE::LIGHT_BAKE_DYNAMIC);
+	BIND_ENUM_CONSTANT(RSE::LIGHT_BAKE_INSTANT);
 
 	BIND_ENUM_CONSTANT(RSE::LIGHT_OMNI_SHADOW_DUAL_PARABOLOID);
 	BIND_ENUM_CONSTANT(RSE::LIGHT_OMNI_SHADOW_CUBE);
@@ -3702,6 +3703,10 @@ void RenderingServer::init() {
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/lamp_shadows/steps", PROPERTY_HINT_RANGE, "8,64,1"), 24);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/lamp_shadows/thickness", PROPERTY_HINT_RANGE, "0.05,2,0.01,or_greater,suffix:m"), 0.4f);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/lamp_shadows/lamp_size", PROPERTY_HINT_RANGE, "0,1,0.01,or_greater,suffix:m"), 0.08f);
+
+	GLOBAL_DEF_RST("rendering/mathdot/spell_bounce/enabled", false);
+	GLOBAL_DEF_RST(PropertyInfo(Variant::INT, "rendering/mathdot/spell_bounce/max_lights", PROPERTY_HINT_RANGE, "1,8,1"), 4);
+	GLOBAL_DEF_RST(PropertyInfo(Variant::INT, "rendering/mathdot/spell_bounce/rays", PROPERTY_HINT_RANGE, "64,2048,32"), 384);
 
 	GLOBAL_DEF("rendering/mathdot/clean_edges/enabled", false);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/clean_edges/frames", PROPERTY_HINT_RANGE, "4,32,1"), 16.0f);

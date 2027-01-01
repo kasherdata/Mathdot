@@ -203,7 +203,22 @@ void DetailGI::render(Ref<RenderSceneBuffersRD> p_render_buffers, const Volumes 
 		scene.max_radiance = 64.0f;
 		scene.has_last_frame = p_last_frame_slices != nullptr && data->frame > 0;
 		scene.has_motion = p_last_motion_slices != nullptr && data->frame > 0;
-		scene.pad0 = scene.pad2 = 0;
+		scene.pad2 = 0;
+		scene.spell_count = 0;
+		for (const LocalVector<SpellBounce::Light> *lights : { p_volumes.spell_lights, p_volumes.last_spell_lights }) {
+			for (uint32_t i = 0; lights && i < lights->size(); i++) {
+				const SpellBounce::Light &light = (*lights)[i];
+				float *to = scene.spells[scene.spell_count++];
+				const Vector3 position = light.position - p_cam_transform.origin;
+				to[0] = position.x;
+				to[1] = position.y;
+				to[2] = position.z;
+				to[3] = light.color.dot(Vector3(0.2126, 0.7152, 0.0722));
+				to[4] = light.range;
+				to[5] = light.decay;
+				to[6] = to[7] = 0.0;
+			}
+		}
 
 		if (data->scene_ubo[v].is_null()) {
 			data->scene_ubo[v] = rd->uniform_buffer_create(sizeof(SceneData));

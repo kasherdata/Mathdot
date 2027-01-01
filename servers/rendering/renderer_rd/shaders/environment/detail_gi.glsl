@@ -61,9 +61,11 @@ layout(set = 0, binding = 3, std140) uniform SceneData {
 	float max_radiance;
 
 	bool has_last_frame;
-	uint pad0;
+	uint spell_count;
 	bool has_motion;
 	uint pad2;
+
+	vec4 spells[32]; // Two for each light of spell_bounce.glsl: position and strength, range and decay.
 }
 scene;
 
@@ -358,6 +360,22 @@ bool trace_screen(vec3 origin, vec3 dir, float max_distance, float jitter, out f
 	return false;
 }
 
+// How bright a spell can make a place, now or in the last frame. Its bounced light is worked out in spell_bounce.glsl without
+// any delay. Here it would stay for many frames, so places that it lights up must not be taken from the last frame.
+float spell_light(vec3 world_pos) {
+	float sum = 0.0;
+	for (uint i = 0u; i < scene.spell_count; i++) {
+		vec4 a = scene.spells[i * 2u];
+		vec4 b = scene.spells[i * 2u + 1u];
+		float far = max(distance(a.xyz, world_pos), 0.05);
+		float falloff = far / b.x;
+		falloff *= falloff;
+		falloff = max(1.0 - falloff * falloff, 0.0);
+		sum += a.w * falloff * falloff * pow(far, -b.y);
+	}
+	return sum;
+}
+
 // The light that a visible place sends toward the origin of the ray. The last frame knows its color best. But it also shows
 // what shines there, and only the camera gets that. So the light in the voxels, which has no shine, sets a limit for dull
 // surfaces and replaces the last frame for glossy ones. `plain` is that light if `known`, otherwise it's looked up here.
@@ -393,9 +411,13 @@ bool visible_light(vec3 seen, vec4 surface, bool known, vec3 plain, out vec3 lig
 		return false;
 	}
 	light = textureLod(sampler2D(last_frame, linear_sampler), uv, 0.0).rgb;
+	float spell = scene.spell_count > 0u ? spell_light(mat3(scene.cam_transform) * seen) : 0.0;
 	if (known) {
-		// The voxels are coarse, so leave some room above them.
-		light = mix(plain, min(light, plain * 1.6), dull);
+		// The voxels are coarse, so leave some room above them. They don't know about spells, so leave none where one shines.
+		float room = spell > 0.0 ? mix(1.6, 1.0, clamp(spell * 4.0 / max(luminance(plain), 1e-6), 0.0, 1.0)) : 1.6;
+		light = mix(plain, min(light, plain * room), dull);
+	} else if (spell * 0.5 > luminance(light) * 0.2) {
+		return false; // Something that moves, in the light of a spell.
 	}
 	return true;
 }

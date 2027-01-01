@@ -35,6 +35,7 @@
 #include "servers/rendering/environment/renderer_gi.h"
 #include "servers/rendering/renderer_compositor.h"
 #include "servers/rendering/renderer_rd/environment/detail_gi.h"
+#include "servers/rendering/renderer_rd/environment/spell_bounce.h"
 #include "servers/rendering/renderer_rd/environment/sky.h"
 #include "servers/rendering/renderer_rd/pipeline_deferred_rd.h"
 #include "servers/rendering/renderer_rd/shaders/environment/gi.glsl.gen.h"
@@ -616,6 +617,8 @@ public:
 			RID scroll_occlusion_uniform_set;
 			RID integrate_uniform_set;
 			RID lights_buffer;
+			RID spell_colors; // The colors of the voxels, only once there was a light that needs them.
+			bool spell_colors_dirty = true;
 
 			float baked_exposure_normalization = 1.0;
 
@@ -687,6 +690,8 @@ public:
 		RID integrate_sky_uniform_set;
 		DetailGI::Sky detail_gi_sky; // The sky as the probes last read it.
 		RID detail_gi_blocks; // The light that arrives at the voxels, only with detailed bounced light.
+		LocalVector<SpellBounce::Light> spell_lights; // The lights whose bounced light is worked out in each frame.
+		LocalVector<SpellBounce::Light> last_spell_lights; // The same in the last frame.
 
 		virtual void configure(RenderSceneBuffersRD *p_render_buffers) override {}
 		virtual void free_data() override;
@@ -703,6 +708,7 @@ public:
 		void debug_draw(uint32_t p_view_count, const Projection *p_projections, const Transform3D &p_transform, int p_width, int p_height, RID p_render_target, RID p_texture, const Vector<RID> &p_texture_views);
 		void debug_probes(RID p_framebuffer, const uint32_t p_view_count, const Projection *p_camera_with_transforms);
 
+		void find_spell_lights(const Transform3D &p_transform, RenderDataRD *p_render_data, LocalVector<RID> &r_instances);
 		void pre_process_gi(const Transform3D &p_transform, RenderDataRD *p_render_data);
 		void render_region(Ref<RenderSceneBuffersRD> p_render_buffers, int p_region, const PagedArray<RenderGeometryInstance *> &p_instances, float p_exposure_normalization);
 		void render_static_lights(RenderDataRD *p_render_data, Ref<RenderSceneBuffersRD> p_render_buffers, uint32_t p_cascade_count, const uint32_t *p_cascade_indices, const PagedArray<RID> *p_positional_light_cull_result);
@@ -830,6 +836,7 @@ public:
 
 	bool half_resolution = false;
 	DetailGI detail_gi;
+	SpellBounce spell_bounce;
 	GiShaderRD shader;
 	RID shader_version;
 	PipelineDeferredRD pipelines[SHADER_SPECIALIZATION_VARIATIONS][MODE_MAX];
