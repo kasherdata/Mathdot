@@ -1,0 +1,127 @@
+{
+  "matching_accepted_frames": 41,
+  "overlap_metrics": {
+    "volume_centroid_delta_m": {
+      "max_abs_difference": 7.998727767700192e-05,
+      "n2_max_abs": 7.998727767700478e-05,
+      "n3_max_abs": 6.494804694057165e-17
+    },
+    "max_local_speed_m_s": {
+      "max_abs_difference": 0.043324133988389316,
+      "n2_max_abs": 0.043324133988389316,
+      "n3_max_abs": 0.0
+    },
+    "max_world_speed_m_s": {
+      "max_abs_difference": 0.061594704272283717,
+      "n2_max_abs": 0.06159470427228434,
+      "n3_max_abs": 6.218302073673441e-16
+    },
+    "volume_ratio": {
+      "max_abs_difference": 0.000266359033391228,
+      "n2_min": 0.9997336409666081,
+      "n2_max": 1.0000000000000002,
+      "n3_min": 0.9999999999999993,
+      "n3_max": 0.9999999999999993
+    },
+    "min_J": {
+      "max_abs_difference": 0.006641413700067544,
+      "n2_min": 0.993358586299931,
+      "n2_max": 0.9999999999999991,
+      "n3_min": 0.9999999999999986,
+      "n3_max": 0.9999999999999986
+    },
+    "stationarity_inf": {
+      "max_abs_difference": 1.8882428467936128e-09,
+      "n2_min": 1.7073264964094853e-15,
+      "n2_max": 1.8882443572573827e-09,
+      "n3_min": 1.510463770003061e-15,
+      "n3_max": 1.510463770003061e-15
+    },
+    "complementarity": {
+      "max_abs_difference": 3.3917814784086855e-10,
+      "n2_min": 0.0,
+      "n2_max": 3.3917814784086855e-10,
+      "n3_min": 0.0,
+      "n3_max": 0.0
+    },
+    "min_physical_sample_gap_R": {
+      "max_abs_difference": 0.016501779332978084,
+      "n2_min": 9.457905958409896e-08,
+      "n2_max": 0.10764135107452816,
+      "n3_min": 0.0077616112929208,
+      "n3_max": 0.11605951744424842
+    },
+    "min_buffered_sample_gap_R": {
+      "max_abs_difference": 0.016501779332978084,
+      "n2_min": -5.420940415901039e-09,
+      "n2_max": 0.10764125107452815,
+      "n3_min": 0.0077615112929208,
+      "n3_max": 0.11605941744424841
+    }
+  },
+  "sample_diagnosis": {
+    "nodes": {
+      "count": 196,
+      "min_physical_gap_R": 0.00807698354810682,
+      "min_buffered_gap_R": 0.00807688354810682,
+      "min_index": 113,
+      "min_point": [
+        0.23031164275285732,
+        -0.934135358015972,
+        0.23191700477860216
+      ],
+      "buffered_violators": 0
+    },
+    "working": {
+      "count": 23,
+      "min_physical_gap_R": 5.22796752555621e-08,
+      "min_buffered_gap_R": -4.77203247444379e-08,
+      "min_index": 21,
+      "min_point": [
+        0.3084327761395703,
+        -0.8762806452818941,
+        0.31007819098850375
+      ],
+      "buffered_violators": 3
+    },
+    "catalog": {
+      "count": 6,
+      "min_physical_gap_R": 5.22796752555621e-08,
+      "min_buffered_gap_R": -4.77203247444379e-08,
+      "min_index": 4,
+      "min_point": [
+        0.3084327761395703,
+        -0.8762806452818941,
+        0.31007819098850375
+      ],
+      "buffered_violators": 3
+    }
+  },
+  "refusal": {
+    "t": 0.7,
+    "support_load": 0.1400366374923672,
+    "optimizer_success": false,
+    "optimizer_message": "Iteration limit reached",
+    "optimizer_iterations": 150,
+    "constraint_count": 23,
+    "catalog_count": 6,
+    "retry": false,
+    "refinement": 3,
+    "gate": {
+      "accept": false,
+      "reason": "sample_primal",
+      "min_physical_sample_gap_R": 5.22796752555621e-08,
+      "min_buffered_sample_gap_R": -4.77203247444379e-08,
+      "numerical_witness_gap_R": 0.0,
+      "sample_count": 202,
+      "violating_tets": 0,
+      "uncertain_tets": 0,
+      "witness_candidates": 39,
+      "possible_self_contacts": 0,
+      "volume_ratio": 0.9997393957966779,
+      "min_J": 0.9891244089221728
+    },
+    "success": false
+  },
+  "node_count": 196
+}
