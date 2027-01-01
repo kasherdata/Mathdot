@@ -1,0 +1,1029 @@
+{
+  "scope": "offline only, exact rational hull weights; float64 mass/area integration and sums",
+  "cases": [
+    {
+      "h": 0.0252,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "tiny": 0,
+      "admitted": 0,
+      "refused": 0,
+      "refused_examples": {},
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 0,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751742552031044,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0252,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "tiny": 0,
+      "admitted": 0,
+      "refused": 0,
+      "refused_examples": {},
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 0,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751742552031045,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0252,
+      "shift": [
+        0.009324,
+        0.005292,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "tiny": 1,
+      "admitted": 0,
+      "refused": 1,
+      "refused_examples": {
+        "(-6, -3)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -6,
+              -2
+            ],
+            [
+              -5,
+              -3
+            ]
+          ],
+          "signed_integer_cross": -1
+        }
+      },
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 1,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751742225838216,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0252,
+      "shift": [
+        0.009324,
+        0.005292,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "tiny": 0,
+      "admitted": 0,
+      "refused": 0,
+      "refused_examples": {},
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 0,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751742226032016,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0126,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "tiny": 0,
+      "admitted": 0,
+      "refused": 0,
+      "refused_examples": {},
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 0,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751733825672641,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0126,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "tiny": 0,
+      "admitted": 0,
+      "refused": 0,
+      "refused_examples": {},
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 0,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751733825672641,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0126,
+      "shift": [
+        0.004662,
+        0.002646,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "tiny": 1,
+      "admitted": 0,
+      "refused": 1,
+      "refused_examples": {
+        "(-2, 5)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -1,
+              4
+            ],
+            [
+              -3,
+              5
+            ]
+          ],
+          "signed_integer_cross": -1
+        }
+      },
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 1,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751733842740453,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0126,
+      "shift": [
+        0.004662,
+        0.002646,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "tiny": 2,
+      "admitted": 0,
+      "refused": 2,
+      "refused_examples": {
+        "(8, -6)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              7,
+              -6
+            ],
+            [
+              9,
+              -5
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(11, -3)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              10,
+              -4
+            ],
+            [
+              11,
+              -2
+            ]
+          ],
+          "signed_integer_cross": -1
+        }
+      },
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 2,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751733842769535,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0084,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "tiny": 2,
+      "admitted": 0,
+      "refused": 2,
+      "refused_examples": {
+        "(-17, -2)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -17,
+              -1
+            ],
+            [
+              -16,
+              -4
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(-17, 2)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -16,
+              4
+            ],
+            [
+              -17,
+              1
+            ]
+          ],
+          "signed_integer_cross": -1
+        }
+      },
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 2,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751732947456988,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0084,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "tiny": 2,
+      "admitted": 0,
+      "refused": 2,
+      "refused_examples": {
+        "(17, -2)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              16,
+              -4
+            ],
+            [
+              17,
+              -1
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(17, 2)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              17,
+              1
+            ],
+            [
+              16,
+              4
+            ]
+          ],
+          "signed_integer_cross": -1
+        }
+      },
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 2,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751732947456988,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0084,
+      "shift": [
+        0.0031079999999999997,
+        0.0017639999999999997,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "tiny": 4,
+      "admitted": 0,
+      "refused": 4,
+      "refused_examples": {
+        "(-5, 8)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -4,
+              7
+            ],
+            [
+              -6,
+              8
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(-1, -5)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -2,
+              -6
+            ],
+            [
+              -1,
+              -4
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(0, -1)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -1,
+              -4
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(0, 1)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              4
+            ]
+          ],
+          "signed_integer_cross": -1
+        }
+      },
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 4,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751732943988944,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0084,
+      "shift": [
+        0.0031079999999999997,
+        0.0017639999999999997,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "tiny": 4,
+      "admitted": 0,
+      "refused": 4,
+      "refused_examples": {
+        "(0, 4)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(1, -6)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              0,
+              -4
+            ],
+            [
+              2,
+              -7
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(15, -6)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              14,
+              -7
+            ],
+            [
+              16,
+              -4
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(16, 4)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              16,
+              3
+            ],
+            [
+              15,
+              5
+            ]
+          ],
+          "signed_integer_cross": -1
+        }
+      },
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 4,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751732943963492,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0063,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "tiny": 2,
+      "admitted": 0,
+      "refused": 2,
+      "refused_examples": {
+        "(-22, -4)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -22,
+              -3
+            ],
+            [
+              -21,
+              -6
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(-22, 4)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -21,
+              6
+            ],
+            [
+              -22,
+              3
+            ]
+          ],
+          "signed_integer_cross": -1
+        }
+      },
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 2,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751732718970718,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0063,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "tiny": 2,
+      "admitted": 0,
+      "refused": 2,
+      "refused_examples": {
+        "(22, -4)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              21,
+              -6
+            ],
+            [
+              22,
+              -3
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(22, 4)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              22,
+              3
+            ],
+            [
+              21,
+              6
+            ]
+          ],
+          "signed_integer_cross": -1
+        }
+      },
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 2,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751732718970718,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0063,
+      "shift": [
+        0.002331,
+        0.001323,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "tiny": 4,
+      "admitted": 0,
+      "refused": 4,
+      "refused_examples": {
+        "(-21, -7)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -22,
+              -5
+            ],
+            [
+              -20,
+              -8
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(-17, 10)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -13,
+              11
+            ],
+            [
+              -16,
+              10
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(-6, 10)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -5,
+              9
+            ],
+            [
+              -7,
+              10
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(-2, -7)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              -3,
+              -8
+            ],
+            [
+              -1,
+              -5
+            ]
+          ],
+          "signed_integer_cross": -1
+        }
+      },
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 4,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.5751732717496755,
+      "full_volume_mass_change_kg": 0.0
+    },
+    {
+      "h": 0.0063,
+      "shift": [
+        0.002331,
+        0.001323,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "tiny": 6,
+      "admitted": 0,
+      "refused": 6,
+      "refused_examples": {
+        "(0, 4)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(13, 11)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              16,
+              10
+            ],
+            [
+              12,
+              11
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(15, -11)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              14,
+              -11
+            ],
+            [
+              17,
+              -10
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(18, 9)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              19,
+              8
+            ],
+            [
+              16,
+              10
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(20, 7)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              21,
+              5
+            ],
+            [
+              19,
+              8
+            ]
+          ],
+          "signed_integer_cross": -1
+        },
+        "(22, 2)": {
+          "reason": "outside convex hull",
+          "edge": [
+            [
+              22,
+              1
+            ],
+            [
+              21,
+              5
+            ]
+          ],
+          "signed_integer_cross": -1
+        }
+      },
+      "global_representable": 0,
+      "global_maps": {},
+      "strictly_inside_pad_representable": 0,
+      "remaining_tiny": 6,
+      "mapped_tiny_mass_kg": 0.0,
+      "mapped_tiny_area_m2": 0.0,
+      "maps": {},
+      "separate_mass_area_moment_errors": {
+        "area": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundary_mass": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "full_volume_mass_total_kg": 0.575173271749915,
+      "full_volume_mass_change_kg": 0.0
+    }
+  ],
+  "seconds": 5.973077601000114
+}
