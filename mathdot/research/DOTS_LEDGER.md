@@ -378,3 +378,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - +8 proposed182/495,1728 lines. Calculated equal-variance thickness distributions yield .2303/.0582/-.1423 harmonic factors; established thin-film BRDF HOLD.
 ## 2027-01-01 — [GLn round versus anisotropic Laplacian filtering](gln-round-laplacian-filter/README.md)
 - +12 explicit1182 lines no canonical increment. Calculated zero-Laplacian polynomial yields ellipse average 1.5b² at a=2b; ordinary EWA/aniso HOLD.
+
+## 2027-01-01 — [Google P2 signed directional source compression](google-p2-signed-source-multipoles-32/README.md)
+- +32 proposed3737/11003,30535 lines; calculated unsigned approximation error >=32/225, ordinary signed multipoles HOLD.
+## 2027-01-01 — [GRH Lib weighted diffuse bounce budget](grh-lib-weighted-bounce-bound/README.md)
+- +8 proposed190/495,2160 lines; calculated max-row bound15.4756 versus weighted .0123938, exact .0104211; ordinary radiosity HOLD, no shared renderer changes.
+## 2027-01-01 — [GLn spherical harmonic tail](gln-spherical-harmonic-tail/README.md)
+- +12 explicit1134 lines no canonical increment; calculated l>=8 scalar attenuation .16777 at .8R vs .85076 at .98R, ordinary SH and source-free condition HOLD.
