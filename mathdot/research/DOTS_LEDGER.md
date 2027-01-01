@@ -410,3 +410,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [GLn slow-variation versus local temporal coverage](gln-local-coverage-reuse/README.md)
 - +12 explicit987 lines, canonical unchanged; calculated .2px shift yields51 local codes despite .0001042 frame-average mismatch, ordinary local rejection HOLD.
+
+## 2027-01-01 — [Google P2: sparse derivative recovery](google-p2-sparse-derivative-32/README.md)
+- +32 proposed3865/11003,27524 lines; calculated 7/27 sparse derivative seed groups, ordinary sparse AD HOLD.
+
+## 2027-01-01 — [GRH Lib: spectrally identical transient amplification](grh-lib-transient-amplification/README.md)
+- +8 proposed222/495,2000 lines; calculated identical spectra but norm3.9126 vs .3874 at9; ordinary energy/sequence checks HOLD.
+
+## 2027-01-01 — [GLn ordered matrix convolution and correlated rotations](gln-ordered-rotation-filter/README.md)
+- +12 explicit1158 lines canonical unchanged; rotation order5.43°, correlated mean error16.10°, ordinary ordered composition HOLD.
