@@ -15,6 +15,11 @@ uniform sampler3D minus_map : filter_linear, repeat_disable, hint_default_transp
 uniform sampler3D detail_noise : filter_linear, repeat_enable;
 uniform highp sampler2D depth_map : hint_depth_texture, filter_nearest, repeat_disable;
 
+#ifdef SORTED_LAYERS
+uniform sampler3D speed_map : filter_linear, repeat_disable, hint_default_transparent;
+uniform float speed_scale = 1.0;
+#endif
+
 uniform vec3 box_min;
 uniform vec3 box_size;
 uniform float cell;
@@ -105,6 +110,11 @@ void fragment() {
 	}
 #endif
 
+#ifdef SORTED_LAYERS
+	// Where along the line most of what is seen lies, and how far it is spread.
+	vec3 spread = vec3(0.0);
+#endif
+
 	float clear = 1.0;
 	vec3 shine = vec3(0.0);
 	float seen = 0.0;
@@ -143,6 +153,10 @@ void fragment() {
 #endif
 			plus += p.xyz * mine;
 			minus += m * mine;
+#ifdef SORTED_LAYERS
+			float weight = clear * (1.0 - pass) + 0.3 * dot(flame, vec3(0.333)) * hot * share;
+			spread += weight * vec3(1.0, at, at * at);
+#endif
 			clear *= pass;
 			if (clear < 0.015) {
 				clear = 0.0;
@@ -154,6 +168,16 @@ void fragment() {
 	if (clear > 0.998 && dot(shine, vec3(1.0)) < 0.002) {
 		discard;
 	}
+#ifdef SORTED_LAYERS
+	{
+		// An even cloud with the same middle and spread, so that other things can stand in it.
+		float center = spread.y / max(spread.x, 1e-6);
+		float wide = max(1.732 * sqrt(max(spread.z / max(spread.x, 1e-6) - center * center, 0.0)), stride);
+		LAYER_SPAN = -eye_view.z - way_view.z * vec2(max(center - wide, from), min(center + wide, to));
+		vec3 uvw = (eye + way * center - box_min) / box_size;
+		LAYER_VELOCITY = mat3(MODEL_MATRIX) * textureLod(speed_map, uvw, 0.0).xyz * speed_scale;
+	}
+#endif
 	float one = 1.0 / max(seen, 1e-5);
 	open_plus = plus * one;
 	open_minus = minus * one;

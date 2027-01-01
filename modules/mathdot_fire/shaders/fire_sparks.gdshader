@@ -8,6 +8,9 @@ uniform float spark_energy;
 uniform float spark_size;
 uniform float spark_stretch;
 varying float glow;
+#ifdef SORTED_LAYERS
+varying vec3 flying;
+#endif
 
 void vertex() {
 	ivec2 at = ivec2(int(UV2.x + 0.5), 0);
@@ -15,6 +18,9 @@ void vertex() {
 	vec4 b = texelFetch(spark_map, at + ivec2(0, 1), 0);
 	vec3 place = (MODEL_MATRIX * vec4(a.xyz, 1.0)).xyz;
 	vec3 speed = (MODEL_MATRIX * vec4(b.xyz, 0.0)).xyz;
+#ifdef SORTED_LAYERS
+	flying = speed;
+#endif
 	vec3 to_eye = normalize(CAMERA_POSITION_WORLD - place);
 	vec3 along = speed - to_eye * dot(speed, to_eye);
 	float fast = length(along);
@@ -32,4 +38,7 @@ void fragment() {
 	float r = clamp(1.0 - dot(UV, UV), 0.0, 1.0);
 	ALBEDO = mix(spark_color, vec3(1.0), 0.25 * r) * spark_energy * r * r * glow;
 	ALPHA = 1.0;
+#ifdef SORTED_LAYERS
+	LAYER_VELOCITY = flying;
+#endif
 }

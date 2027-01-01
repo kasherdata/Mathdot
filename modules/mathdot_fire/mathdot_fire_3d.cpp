@@ -52,6 +52,12 @@ static const double SHORTEST_STEP = 1.0 / 72.0;
 // Gas that several nodes use, by everything that shapes it. The nodes own it, this only finds it.
 static HashMap<String, ObjectID> shared_gas;
 
+// Whether the renderer sorts see-through things for each pixel. It can't change while running.
+static bool _sorts_layers() {
+	static const bool sorted = GLOBAL_GET("rendering/mathdot/sorted_layers/enabled") && RenderingServer::get_singleton()->get_current_rendering_method() == "forward_plus";
+	return sorted;
+}
+
 static Ref<Shader> _get_shader(int p_which) {
 	// The nodes' materials keep the shaders alive.
 	static ObjectID kept[4];
@@ -64,6 +70,9 @@ static Ref<Shader> _get_shader(int p_which) {
 		String code = String::utf8((const char *)codes[p_which]);
 		if (smoke_light) {
 			code = code.replace_first("shader_type spatial;", "shader_type spatial;\n#define SMOKE_LIGHT");
+		}
+		if (_sorts_layers()) {
+			code = code.replace_first("shader_type spatial;", "shader_type spatial;\n#define SORTED_LAYERS");
 		}
 		shader->set_code(code);
 		kept_smoke_light[p_which] = smoke_light;
@@ -148,10 +157,10 @@ void MathdotFire3D::_build() {
 		shadow_material->set_shader(_get_shader(1));
 		spark_material.instantiate();
 		spark_material->set_shader(_get_shader(2));
-		spark_material->set_render_priority(1);
+		spark_material->set_render_priority(_sorts_layers() ? 0 : 1);
 		haze_material.instantiate();
 		haze_material->set_shader(_get_shader(3));
-		haze_material->set_render_priority(-1);
+		haze_material->set_render_priority(_sorts_layers() ? 0 : -1);
 	}
 
 	// Fires that burn forever and stand still can use the same gas. Turning them hides it.
@@ -264,6 +273,7 @@ void MathdotFire3D::_update_look() {
 	m->set_shader_parameter("detail_size", MAX(detail_size, 0.001f));
 	m->set_shader_parameter("detail_rise", detail_rise);
 	m->set_shader_parameter("max_steps", max_steps);
+	m->set_shader_parameter("speed_scale", speed_scale);
 	shadow_material->set_shader_parameter("shadow_amount", smoke_shadow);
 	caster->set_visible(smoke_shadow > 0.0f);
 	if ((heat_haze > 0.0f) != gas->has_air()) {

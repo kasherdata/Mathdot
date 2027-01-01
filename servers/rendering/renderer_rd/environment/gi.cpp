@@ -32,6 +32,7 @@
 
 #include "core/config/project_settings.h"
 #include "core/math/geometry_3d.h"
+#include "servers/rendering/renderer_rd/effects/sorted_layers.h"
 #include "servers/rendering/renderer_rd/environment/fog.h"
 #include "servers/rendering/renderer_rd/renderer_scene_render_rd.h"
 #include "servers/rendering/renderer_rd/storage_rd/material_storage.h"
@@ -4365,6 +4366,9 @@ void GI::process_gi(Ref<RenderSceneBuffersRD> p_render_buffers, const RID *p_nor
 			reflection[v] = p_render_buffers->get_texture_slice(RB_SCOPE_GI, RB_TEX_REFLECTION, v, 0);
 			if (has_motion) {
 				motion[v] = p_render_buffers->get_velocity_buffer(false, v);
+				if (v == 0 && SortedLayers::get_solid_motion(p_render_buffers).is_valid()) {
+					motion[v] = SortedLayers::get_solid_motion(p_render_buffers);
+				}
 			}
 		}
 		detail_gi.render(p_render_buffers, volumes, sdfgi->detail_gi_sky, p_normal_roughness_slices, ambient, reflection, p_last_frame_slices, has_motion ? motion : nullptr, p_view_count, p_projections, p_cam_transform);

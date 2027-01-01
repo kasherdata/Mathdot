@@ -347,7 +347,7 @@ void RendererSceneRenderRD::_render_buffers_ensure_screen_texture(const RenderDa
 	}
 }
 
-void RendererSceneRenderRD::_render_buffers_copy_screen_texture(const RenderDataRD *p_render_data) {
+void RendererSceneRenderRD::_render_buffers_copy_screen_texture(const RenderDataRD *p_render_data, const Rect2i &p_layers_region) {
 	Ref<RenderSceneBuffersRD> rb = p_render_data->render_buffers;
 	ERR_FAIL_COND(rb.is_null());
 
@@ -383,6 +383,10 @@ void RendererSceneRenderRD::_render_buffers_copy_screen_texture(const RenderData
 		} else {
 			RID fb = FramebufferCacheRD::get_singleton()->get_cache(dest);
 			copy_effects->copy_to_fb_rect(texture, fb, Rect2i(0, 0, size.x, size.y));
+		}
+
+		if (p_layers_region.has_area()) {
+			_lay_layers_behind(p_render_data, texture, dest, p_layers_region);
 		}
 
 		for (int i = 1; i < mipmaps; i++) {

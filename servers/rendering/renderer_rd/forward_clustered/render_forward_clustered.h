@@ -38,6 +38,7 @@
 #include "servers/rendering/renderer_rd/effects/fsr2.h"
 #include "servers/rendering/renderer_rd/effects/lamp_shadows.h"
 #include "servers/rendering/renderer_rd/effects/motion_vectors_store.h"
+#include "servers/rendering/renderer_rd/effects/sorted_layers.h"
 #include "servers/rendering/renderer_rd/effects/ss_effects.h"
 #include "servers/rendering/renderer_rd/effects/taa.h"
 #include "servers/rendering/renderer_rd/effects/traced_reflections.h"
@@ -200,7 +201,7 @@ private:
 
 	void _update_render_base_uniform_set();
 	RID _setup_sdfgi_render_pass_uniform_set(RID p_albedo_texture, RID p_emission_texture, RID p_emission_aniso_texture, RID p_geom_facing_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index);
-	RID _setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas = false, bool p_use_transparency_moments = false, RID p_depth_texture = RID());
+	RID _setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas = false, bool p_use_transparency_moments = false, RID p_depth_texture = RID(), bool p_use_sorted_layers = false);
 
 	struct BestFitNormal {
 		BestFitNormalShaderRD shader;
@@ -240,6 +241,7 @@ private:
 		COLOR_PASS_FLAG_MOTION_VECTORS = 1 << 3,
 		COLOR_PASS_FLAG_MOMENTS = 1 << 4,
 		COLOR_PASS_FLAG_HALF_SIZE = 1 << 5,
+		COLOR_PASS_FLAG_SORTED_LAYERS = 1 << 6,
 	};
 
 	struct GeometryInstanceSurfaceDataCache;
@@ -256,6 +258,7 @@ private:
 		uint32_t view_count = 1;
 		RID render_pass_uniform_set;
 		bool force_wireframe = false;
+		bool force_depth = false; // In a depth pass: write depth, whatever the materials say.
 		Vector2 uv_offset;
 		float lod_distance_multiplier = 0.0;
 		float screen_mesh_lod_threshold = 0.0;
@@ -804,6 +807,27 @@ private:
 
 	void _setup_moment_transparency(RenderDataRD *p_render_data);
 
+	// Sorted layers: see-through surfaces whose fragments are sorted for each pixel. First those that only cover
+	// or shine, then those that bend the view, in groups that don't overlap on the screen, farthest group first.
+	struct SortedLayersList {
+		struct Group {
+			uint32_t from = 0;
+			uint32_t count = 0;
+			Rect2 rect; // On the screen, from 0 to 1.
+		};
+		LocalVector<GeometryInstanceSurfaceDataCache *> bent;
+		LocalVector<GeometryInstanceSurfaceDataCache *> rest;
+		LocalVector<Group> groups;
+		LocalVector<uint32_t> depth_writers;
+		uint32_t from = 0;
+		uint32_t plain_count = 0;
+		uint32_t count = 0;
+		bool rest_reads_screen = false;
+	} sorted_layers_list;
+
+	void _setup_sorted_layers(RenderDataRD *p_render_data);
+	virtual void _lay_layers_behind(const RenderDataRD *p_render_data, RID p_source, RID p_dest, const Rect2i &p_region) override;
+
 	// Smoke, fire and spells at half size: the part of the transparent render list that is drawn into a smaller picture.
 	struct HalfSizeEffects {
 		LocalVector<GeometryInstanceSurfaceDataCache *> effects;
@@ -825,6 +849,7 @@ private:
 	RendererRD::SSEffects *ss_effects = nullptr;
 	RendererRD::TracedReflections *traced_reflections = nullptr;
 	RendererRD::LampShadows *lamp_shadows = nullptr;
+	RendererRD::SortedLayers *sorted_layers = nullptr;
 
 #ifdef METAL_MFXTEMPORAL_ENABLED
 	RendererRD::MFXTemporalEffect *mfx_temporal_effect = nullptr;

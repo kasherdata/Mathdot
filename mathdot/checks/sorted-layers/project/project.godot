@@ -1,0 +1,11 @@
+config_version=5
+
+[application]
+
+config/name="See-through things in the right order"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=0

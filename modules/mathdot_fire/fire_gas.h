@@ -159,6 +159,7 @@ private:
 	RID sets[PASS_MAX];
 	RID pressure_back;
 	RID server_gas;
+	RID server_speed;
 	RID server_plus;
 	RID server_minus;
 	RID server_sparks;

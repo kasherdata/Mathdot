@@ -87,6 +87,9 @@ void fragment() {
 	if (-to_view(uv, INV_PROJECTION_MATRIX).z < -(eye_view.z + way_view.z * middle)) {
 		uv = SCREEN_UV;
 	}
+#ifdef SORTED_LAYERS
+	LAYER_SPAN = vec2(0.0); // None: it bends all that lies behind the back of its box.
+#endif
 	ALBEDO = textureLod(picture, clamp(uv, vec2(0.0), vec2(1.0)), 0.0).rgb;
 	ALPHA = smoothstep(0.01, 0.15, all);
 }

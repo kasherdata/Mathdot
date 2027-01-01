@@ -32,6 +32,7 @@
 
 #include "core/config/project_settings.h"
 #include "core/math/math_defs.h"
+#include "servers/rendering/renderer_rd/effects/sorted_layers.h"
 #include "servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.h"
 #include "servers/rendering/renderer_rd/renderer_compositor_rd.h"
 #include "servers/rendering/renderer_rd/storage_rd/material_storage.h"
@@ -84,6 +85,8 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	uses_world_coordinates = false;
 	uses_particle_trails = false;
 	uses_z_clip_scale = false;
+	uses_layer_span = false;
+	writes_depth = false;
 
 	int depth_drawi = DEPTH_DRAW_OPAQUE;
 
@@ -157,6 +160,8 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	actions.write_flag_pointers["TANGENT"] = &writes_tangent;
 	actions.write_flag_pointers["BINORMAL"] = &writes_tangent;
 	actions.write_flag_pointers["Z_CLIP_SCALE"] = &uses_z_clip_scale;
+	actions.write_flag_pointers["LAYER_SPAN"] = &uses_layer_span;
+	actions.write_flag_pointers["DEPTH"] = &writes_depth;
 
 	actions.stencil_mode_values["read"] = Pair<int *, int>(&stencil_readi, STENCIL_FLAG_READ);
 	actions.stencil_mode_values["write"] = Pair<int *, int>(&stencil_writei, STENCIL_FLAG_WRITE);
@@ -234,6 +239,9 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	print_line("\n**vertex_globals:\n" + gen_code.stage_globals[ShaderCompiler::STAGE_VERTEX]);
 	print_line("\n**fragment_globals:\n" + gen_code.stage_globals[ShaderCompiler::STAGE_FRAGMENT]);
 #endif
+	if (gen_code.uses_screen_texture) {
+		gen_code.defines.push_back("#define LAYER_READS_SCREEN\n");
+	}
 	SceneShaderForwardClustered::singleton->shader.version_set_code(version, gen_code.code, gen_code.uniforms, gen_code.stage_globals[ShaderCompiler::STAGE_VERTEX], gen_code.stage_globals[ShaderCompiler::STAGE_FRAGMENT], gen_code.defines);
 
 	ubo_size = gen_code.uniform_total_size;
@@ -300,6 +308,10 @@ uint16_t SceneShaderForwardClustered::ShaderData::_get_shader_version(PipelineVe
 		case PIPELINE_VERSION_DEPTH_PASS_WITH_SDF:
 			return ShaderVersion::SHADER_VERSION_DEPTH_PASS_WITH_SDF + ubershader_base;
 		case PIPELINE_VERSION_COLOR_PASS: {
+			if (p_color_pass_flags & PIPELINE_COLOR_PASS_FLAG_SORTED_LAYERS) {
+				return SHADER_VERSION_SORTED_LAYERS + (p_ubershader ? 1 : 0) + ((p_color_pass_flags & PIPELINE_COLOR_PASS_FLAG_LIGHTMAP) ? 2 : 0);
+			}
+
 			int shader_flags = 0;
 
 			if (p_ubershader) {
@@ -461,7 +473,7 @@ void SceneShaderForwardClustered::ShaderData::_create_pipeline(PipelineKey p_pip
 				blend_state.attachments.write[0].src_alpha_blend_factor = RD::BLEND_FACTOR_ZERO;
 			}
 
-			if (depth_draw == DEPTH_DRAW_OPAQUE) {
+			if (depth_draw == DEPTH_DRAW_OPAQUE || (p_pipeline_key.color_pass_flags & PIPELINE_COLOR_PASS_FLAG_SORTED_LAYERS)) {
 				depth_stencil_state.enable_depth_write = false; //alpha does not draw depth
 			}
 		} else {
@@ -476,6 +488,12 @@ void SceneShaderForwardClustered::ShaderData::_create_pipeline(PipelineKey p_pip
 			}
 		}
 	} else {
+		if (p_pipeline_key.color_pass_flags & PIPELINE_COLOR_PASS_FLAG_SORTED_LAYERS) {
+			depth_stencil_state.enable_depth_test = true;
+			depth_stencil_state.enable_depth_write = true;
+			depth_stencil_state.depth_compare_operator = RD::COMPARE_OP_GREATER_OR_EQUAL;
+		}
+
 		switch (p_pipeline_key.version) {
 			case PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS:
 			case PIPELINE_VERSION_DEPTH_PASS_WITH_NORMAL_AND_ROUGHNESS_MULTIVIEW:
@@ -708,6 +726,14 @@ void SceneShaderForwardClustered::init(const String p_defines) {
 			shader_versions.push_back(ShaderRD::VariantDefine(group, version, false));
 		}
 
+		const bool sorted_layers = RendererRD::SortedLayers::is_enabled();
+		for (uint32_t i = 0; i < SHADER_VERSION_SORTED_LAYERS_COUNT; i++) {
+			String version_defines = "\n#define SORTED_LAYERS\n#define MOTION_VECTORS\n";
+			version_defines += (i & 1) ? "\n#define UBERSHADER\n" : "";
+			version_defines += (i & 2) ? "\n#define USE_LIGHTMAP\n" : "";
+			shader_versions.push_back(ShaderRD::VariantDefine(SHADER_GROUP_SORTED_LAYERS, version_defines, sorted_layers));
+		}
+
 		Vector<uint64_t> dynamic_buffers;
 		dynamic_buffers.push_back(ShaderRD::DynamicBuffer::encode(RenderForwardClustered::RENDER_PASS_UNIFORM_SET, 2));
 		shader.initialize(shader_versions, p_defines, Vector<RD::PipelineImmutableSampler>(), dynamic_buffers);
@@ -807,6 +833,8 @@ void SceneShaderForwardClustered::init(const String p_defines) {
 		actions.renames["CUSTOM3"] = "custom3_attrib";
 		actions.renames["LIGHT_VERTEX"] = "light_vertex";
 		actions.renames["LIGHT_SPOTS"] = "light_spots";
+		actions.renames["LAYER_SPAN"] = "layer_span";
+		actions.renames["LAYER_VELOCITY"] = "layer_velocity";
 
 		actions.renames["NODE_POSITION_WORLD"] = "read_model_matrix[3].xyz";
 		actions.renames["CAMERA_POSITION_WORLD"] = "inv_view_matrix[3].xyz";
@@ -862,6 +890,8 @@ void SceneShaderForwardClustered::init(const String p_defines) {
 		actions.usage_defines["POSITION"] = "#define OVERRIDE_POSITION\n";
 		actions.usage_defines["LIGHT_VERTEX"] = "#define LIGHT_VERTEX_USED\n";
 		actions.usage_defines["LIGHT_SPOTS"] = "#define LIGHT_SPOTS_USED\n";
+		actions.usage_defines["LAYER_SPAN"] = "#define LAYER_SPAN_USED\n";
+		actions.usage_defines["LAYER_VELOCITY"] = "#define LAYER_VELOCITY_USED\n";
 		actions.usage_defines["Z_CLIP_SCALE"] = "#define Z_CLIP_SCALE_USED\n";
 		actions.usage_defines["LIGHT_AREA_DIFFUSE_MULTIPLIER"] = "#define AREA_LIGHT_CODE_USED\n";
 		actions.usage_defines["LIGHT_AREA_SPECULAR_MULTIPLIER"] = "@LIGHT_AREA_DIFFUSE_MULTIPLIER";
@@ -900,6 +930,10 @@ void SceneShaderForwardClustered::init(const String p_defines) {
 		actions.render_mode_defines["cull_disabled"] = "#define DO_SIDE_CHECK\n";
 		actions.render_mode_defines["particle_trails"] = "#define USE_PARTICLE_TRAILS\n";
 		actions.render_mode_defines["depth_prepass_alpha"] = "#define USE_OPAQUE_PREPASS\n";
+
+		actions.render_mode_defines["blend_add"] = "#define LAYER_BLEND_ADD\n";
+		actions.render_mode_defines["blend_mul"] = "#define LAYER_BLEND_MUL\n";
+		actions.render_mode_defines["blend_premul_alpha"] = "#define LAYER_BLEND_PREMUL\n";
 
 		actions.render_mode_defines["depth_draw_never"] = "#define DEPTH_DRAW_NEVER_USED\n";
 		actions.render_mode_defines["depth_draw_always"] = "#define DEPTH_DRAW_ALWAYS_USED\n";

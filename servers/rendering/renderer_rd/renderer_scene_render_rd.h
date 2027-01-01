@@ -113,7 +113,9 @@ protected:
 	bool _has_compositor_effect(RSE::CompositorEffectCallbackType p_callback_type, const RenderDataRD *p_render_data);
 	void _process_compositor_effects(RSE::CompositorEffectCallbackType p_callback_type, const RenderDataRD *p_render_data);
 	void _render_buffers_ensure_screen_texture(const RenderDataRD *p_render_data);
-	void _render_buffers_copy_screen_texture(const RenderDataRD *p_render_data);
+	// With a region, see-through layers behind the surfaces that are drawn next are in the copy too.
+	void _render_buffers_copy_screen_texture(const RenderDataRD *p_render_data, const Rect2i &p_layers_region = Rect2i());
+	virtual void _lay_layers_behind(const RenderDataRD *p_render_data, RID p_source, RID p_dest, const Rect2i &p_region) {}
 	void _render_buffers_ensure_depth_texture(const RenderDataRD *p_render_data);
 	void _render_buffers_copy_depth_texture(const RenderDataRD *p_render_data, bool p_use_msaa = false);
 	void _render_buffers_post_process_and_tonemap(const RenderDataRD *p_render_data, bool p_use_msaa = false);

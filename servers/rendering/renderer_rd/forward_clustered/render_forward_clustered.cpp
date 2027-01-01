@@ -530,6 +530,10 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 					pipeline_specialization.moment_pass = (p_color_pass_flags & COLOR_PASS_FLAG_SEPARATE_SPECULAR) != 0 ? 1 : 2;
 				}
 
+				if constexpr ((p_color_pass_flags & COLOR_PASS_FLAG_SORTED_LAYERS) != 0) {
+					pipeline_key.color_pass_flags |= SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_SORTED_LAYERS;
+				}
+
 				if constexpr ((p_color_pass_flags & COLOR_PASS_FLAG_HALF_SIZE) != 0) {
 					pipeline_key.color_pass_flags |= SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_HALF_SIZE;
 				}
@@ -563,6 +567,9 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 
 		pipeline_key.framebuffer_format_id = framebuffer_format;
 		pipeline_key.wireframe = p_params->force_wireframe;
+		if constexpr (p_pass_mode == PASS_MODE_DEPTH) {
+			pipeline_key.color_pass_flags = p_params->force_depth ? SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_SORTED_LAYERS : 0;
+		}
 		pipeline_key.ubershader = 0;
 
 		bool emulate_point_size = shader->uses_point_size && scene_shader.emulate_point_size;
@@ -727,6 +734,7 @@ void RenderForwardClustered::_render_list(RenderingDevice::DrawListID p_draw_lis
 				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_MOMENTS | COLOR_PASS_FLAG_SEPARATE_SPECULAR);
 				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_MOMENTS);
 				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_HALF_SIZE);
+				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_MOTION_VECTORS | COLOR_PASS_FLAG_SORTED_LAYERS);
 				default: {
 					ERR_FAIL_MSG("Invalid color pass flag combination " + itos(p_params->color_pass_flags));
 				}
@@ -775,7 +783,7 @@ void RenderForwardClustered::_setup_moment_transparency(RenderDataRD *p_render_d
 	p_render_data->scene_data->transparency_depth_range = 0;
 
 	Ref<RenderSceneBuffersRD> rb = p_render_data->render_buffers;
-	if (!GLOBAL_GET_CACHED(bool, "rendering/transparency/order_independent") || rb.is_null() || !rb->has_custom_data(RB_SCOPE_FORWARD_CLUSTERED) || p_render_data->reflection_probe.is_valid() || p_render_data->scene_data->view_count > 1 || get_debug_draw_mode() != RSE::VIEWPORT_DEBUG_DRAW_DISABLED) {
+	if (sorted_layers_list.count > 0 || !GLOBAL_GET_CACHED(bool, "rendering/transparency/order_independent") || rb.is_null() || !rb->has_custom_data(RB_SCOPE_FORWARD_CLUSTERED) || p_render_data->reflection_probe.is_valid() || p_render_data->scene_data->view_count > 1 || get_debug_draw_mode() != RSE::VIEWPORT_DEBUG_DRAW_DISABLED) {
 		return;
 	}
 
@@ -851,13 +859,112 @@ static float _get_box_coverage(const Projection &p_view_projection, const AABB &
 	return rect.intersection(Rect2(-1, -1, 2, 2)).get_area() / 4.0;
 }
 
+static Rect2 _get_box_screen_rect(const Projection &p_view_projection, const AABB &p_box) {
+	Rect2 rect;
+	for (int i = 0; i < 8; i++) {
+		const Vector3 end = p_box.get_endpoint(i);
+		const Vector4 corner = p_view_projection.xform(Vector4(end.x, end.y, end.z, 1.0));
+		if (corner.w <= 1e-4) {
+			return Rect2(0, 0, 1, 1);
+		}
+		const Vector2 point = Vector2(corner.x, -corner.y) / corner.w * 0.5 + Vector2(0.5, 0.5);
+		if (i == 0) {
+			rect.position = point;
+		} else {
+			rect.expand_to(point);
+		}
+	}
+	return rect.intersection(Rect2(0, 0, 1, 1));
+}
+
+void RenderForwardClustered::_setup_sorted_layers(RenderDataRD *p_render_data) {
+	SortedLayersList &list = sorted_layers_list;
+	list.from = 0;
+	list.plain_count = 0;
+	list.count = 0;
+	list.groups.clear();
+	list.depth_writers.clear();
+	list.rest_reads_screen = false;
+
+	Ref<RenderSceneBuffersRD> rb = p_render_data->render_buffers;
+	if (sorted_layers == nullptr || rb.is_null() || !rb->has_custom_data(RB_SCOPE_FORWARD_CLUSTERED) || p_render_data->reflection_probe.is_valid() || p_render_data->transparent_bg || p_render_data->scene_data->view_count > 1 || p_render_data->render_region != Rect2i() || get_debug_draw_mode() != RSE::VIEWPORT_DEBUG_DRAW_DISABLED || !rb->get_can_be_storage()) {
+		return;
+	}
+
+	// Surfaces with a lower priority stay in front of the list and are drawn before all others, as usual.
+	LocalVector<GeometryInstanceSurfaceDataCache *> &elements = render_list[RENDER_LIST_ALPHA].elements;
+	const uint32_t default_priority = -RSE::MATERIAL_RENDER_PRIORITY_MIN;
+	list.bent.clear();
+	list.rest.clear();
+	uint32_t place = 0;
+	for (GeometryInstanceSurfaceDataCache *surf : elements) {
+		const SceneShaderForwardClustered::ShaderData *shader = surf->shader;
+		if (surf->sort.priority < default_priority) {
+			elements[place++] = surf;
+			list.from = place;
+		} else if (surf->sort.priority > default_priority || !shader->supports_sorted_layers()) {
+			list.rest.push_back(surf);
+			list.rest_reads_screen = list.rest_reads_screen || shader->uses_screen_texture;
+		} else if (shader->uses_screen_texture) {
+			list.bent.push_back(surf);
+		} else {
+			if (shader->depth_draw == SceneShaderForwardClustered::ShaderData::DEPTH_DRAW_ALWAYS) {
+				list.depth_writers.push_back(place);
+			}
+			elements[place++] = surf;
+		}
+	}
+	list.plain_count = place - list.from;
+	list.count = list.plain_count + list.bent.size();
+
+	// What bends the view has to see what lies behind it, other such surfaces included. Those that don't overlap can share one look.
+	const Projection view_projection = p_render_data->scene_data->cam_projection * Projection(p_render_data->scene_data->cam_transform.affine_inverse());
+	for (GeometryInstanceSurfaceDataCache *surf : list.bent) {
+		const Rect2 rect = _get_box_screen_rect(view_projection, surf->owner->transformed_aabb);
+		bool fits = !list.groups.is_empty();
+		if (fits) {
+			const SortedLayersList::Group &group = list.groups[list.groups.size() - 1];
+			for (uint32_t i = group.from; i < group.from + group.count && fits; i++) {
+				fits = !_get_box_screen_rect(view_projection, elements[i]->owner->transformed_aabb).intersects(rect);
+			}
+		}
+		if (!fits) {
+			SortedLayersList::Group group;
+			group.from = place;
+			group.rect = rect;
+			list.groups.push_back(group);
+		}
+		SortedLayersList::Group &group = list.groups[list.groups.size() - 1];
+		group.count++;
+		group.rect = group.rect.merge(rect);
+		if (surf->shader->depth_draw == SceneShaderForwardClustered::ShaderData::DEPTH_DRAW_ALWAYS) {
+			list.depth_writers.push_back(place);
+		}
+		elements[place++] = surf;
+	}
+	// Each group costs a look. If there are too many, the farthest ones have to share.
+	const uint32_t most = MAX(int(GLOBAL_GET_CACHED(int, "rendering/mathdot/sorted_layers/bent_layers")), 1);
+	while (list.groups.size() > most) {
+		list.groups[0].count += list.groups[1].count;
+		list.groups[0].rect = list.groups[0].rect.merge(list.groups[1].rect);
+		list.groups.remove_at(1);
+	}
+	for (GeometryInstanceSurfaceDataCache *surf : list.rest) {
+		elements[place++] = surf;
+	}
+}
+
+void RenderForwardClustered::_lay_layers_behind(const RenderDataRD *p_render_data, RID p_source, RID p_dest, const Rect2i &p_region) {
+	sorted_layers->lay_behind(p_render_data->render_buffers, p_source, p_dest, p_region, p_render_data->scene_data->cam_projection);
+}
+
 void RenderForwardClustered::_setup_half_size_effects(RenderDataRD *p_render_data) {
 	half_size_effects.from = 0;
 	half_size_effects.count = 0;
 
 	const int mode = GLOBAL_GET_CACHED(int, "rendering/mathdot/half_size_effects/mode");
 	Ref<RenderSceneBuffersRD> rb = p_render_data->render_buffers;
-	if (mode == 0 || rb.is_null() || !rb->has_custom_data(RB_SCOPE_FORWARD_CLUSTERED) || p_render_data->reflection_probe.is_valid() || p_render_data->scene_data->view_count > 1 || p_render_data->render_region != Rect2i() || get_debug_draw_mode() != RSE::VIEWPORT_DEBUG_DRAW_DISABLED) {
+	if (mode == 0 || sorted_layers_list.count > 0 || rb.is_null() || !rb->has_custom_data(RB_SCOPE_FORWARD_CLUSTERED) || p_render_data->reflection_probe.is_valid() || p_render_data->scene_data->view_count > 1 || p_render_data->render_region != Rect2i() || get_debug_draw_mode() != RSE::VIEWPORT_DEBUG_DRAW_DISABLED) {
 		return;
 	}
 
@@ -1174,6 +1281,14 @@ void RenderForwardClustered::_fill_instance_data(RenderListType p_render_list, i
 		scene_state.curr_gpu_ptr[p_render_list][i + p_offset] = instance_data;
 
 		const bool cant_repeat = instance_data.flags & INSTANCE_DATA_FLAG_MULTIMESH || inst->mesh_instance.is_valid();
+
+		if (p_render_list == RENDER_LIST_ALPHA) {
+			for (const SortedLayersList::Group &group : sorted_layers_list.groups) {
+				if (group.from == i + p_offset) {
+					prev_surface = nullptr; // Drawn on its own.
+				}
+			}
+		}
 
 		if (prev_surface != nullptr && !cant_repeat && prev_surface->sort.sort_key1 == surface->sort.sort_key1 && prev_surface->sort.sort_key2 == surface->sort.sort_key2 && prev_surface->uses_lightmap_specular == surface->uses_lightmap_specular && inst->mirror == prev_surface->owner->mirror && repeats < RenderElementInfo::MAX_REPEATS) {
 			//this element is the same as the previous one, count repeats to draw it using instancing
@@ -2405,6 +2520,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 	render_list[RENDER_LIST_OPAQUE].sort_by_key();
 	render_list[RENDER_LIST_MOTION].sort_by_key();
 	render_list[RENDER_LIST_ALPHA].sort_by_reverse_depth_and_priority();
+	_setup_sorted_layers(p_render_data);
 	_setup_moment_transparency(p_render_data);
 	_setup_half_size_effects(p_render_data);
 
@@ -2917,6 +3033,21 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 
 	rp_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_ALPHA, p_render_data, is_multiview, radiance_texture, samplers, transparent_pass_uniform_buffer_index, true);
 
+	bool lay_layers_over = false;
+	bool solid_motion_kept = false;
+	auto finish_sorted_layers = [&]() {
+		RID motion;
+		if (p_render_data->scene_data->calculate_motion_vectors && GLOBAL_GET_CACHED(bool, "rendering/mathdot/sorted_layers/own_motion") && rb->has_velocity_buffer(false)) {
+			motion = rb->get_velocity_buffer(false);
+			if (_uses_detail_gi(rb)) {
+				// The bounced light of the next frame follows the solid things.
+				copy_effects->copy_to_rect(motion, RendererRD::SortedLayers::ensure_solid_motion(rb), Rect2i(Point2i(), rb->get_internal_size()));
+				solid_motion_kept = true;
+			}
+		}
+		sorted_layers->lay_over(rb, rb->get_internal_texture(), motion);
+	};
+
 	{
 		uint32_t transparent_color_pass_flags = (color_pass_flags | uint32_t(COLOR_PASS_FLAG_TRANSPARENT)) & ~uint32_t(COLOR_PASS_FLAG_SEPARATE_SPECULAR);
 		// Motion vectors should not be overwritten by transparent objects.
@@ -2930,7 +3061,56 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 		};
 
 		uint32_t from = 0;
-		if (moment_transparency.count > 0) {
+		if (sorted_layers_list.count > 0 && sorted_layers->begin(rb, 1 << rb->get_texture_samples())) {
+			const SortedLayersList &list = sorted_layers_list;
+			RD::get_singleton()->draw_command_begin_label("Sorted Layers");
+			RENDER_TIMESTAMP("Sorted Layers");
+			if (list.from > 0) {
+				render_part(0, list.from, transparent_color_pass_flags, rp_uniform_set, alpha_framebuffer, RD::DRAW_DEFAULT_ALL, Vector<Color>());
+			}
+			from = list.from + list.count;
+
+			const uint32_t layer_flags = COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_MOTION_VECTORS | COLOR_PASS_FLAG_SORTED_LAYERS;
+			RID layers_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_ALPHA, p_render_data, is_multiview, radiance_texture, samplers, transparent_pass_uniform_buffer_index, true, false, RID(), true);
+			if (list.plain_count > 0) {
+				render_part(list.from, list.plain_count, layer_flags, layers_uniform_set, alpha_framebuffer, RD::DRAW_DEFAULT_ALL, Vector<Color>());
+			}
+
+			auto render_depth = [&](uint32_t p_from, uint32_t p_count, RID p_framebuffer, BitField<RD::DrawFlags> p_draw_flags) {
+				RenderListParameters render_list_params(alpha_list.elements.ptr() + p_from, alpha_list.element_info.ptr() + p_from, p_count, reverse_cull, PASS_MODE_DEPTH, 0, true, false, rp_uniform_set, false, Vector2(), p_render_data->scene_data->lod_distance_multiplier, p_render_data->scene_data->screen_mesh_lod_threshold, p_render_data->scene_data->view_count, p_from, base_specialization);
+				render_list_params.force_depth = true;
+				_render_list_with_draw_list(&render_list_params, p_framebuffer, p_draw_flags, Vector<Color>(), 0.0f);
+			};
+
+			// Surfaces that bend the view read a picture with everything that lies behind them in it.
+			const Size2i size = rb->get_internal_size();
+			for (const SortedLayersList::Group &group : list.groups) {
+				if (list.plain_count > 0 || &group != &list.groups[0]) {
+					render_depth(group.from, group.count, sorted_layers->get_bent_framebuffer(rb), RD::DRAW_CLEAR_DEPTH);
+					// What they show may come from beside them.
+					Rect2i region = Rect2i(Point2i((group.rect.position * size).floor()), Size2i((group.rect.size * size).ceil()));
+					region = region.grow(size.y / 8).intersection(Rect2i(Point2i(), size));
+					if (region.has_area()) {
+						_render_buffers_copy_screen_texture(p_render_data, region);
+					}
+				}
+				render_part(group.from, group.count, layer_flags, layers_uniform_set, alpha_framebuffer, RD::DRAW_DEFAULT_ALL, Vector<Color>());
+			}
+
+			lay_layers_over = true;
+			if (!use_msaa) {
+				finish_sorted_layers();
+			}
+			if (!list.depth_writers.is_empty()) {
+				for (uint32_t i : list.depth_writers) {
+					render_depth(i, 1, rb_data->get_depth_fb(), RD::DRAW_DEFAULT_ALL);
+				}
+			}
+			if (list.rest_reads_screen && !use_msaa) {
+				_render_buffers_copy_screen_texture(p_render_data);
+			}
+			RD::get_singleton()->draw_command_end_label();
+		} else if (moment_transparency.count > 0) {
 			// Surfaces with a lower priority are drawn before.
 			if (moment_transparency.from > 0) {
 				render_part(0, moment_transparency.from, transparent_color_pass_flags, rp_uniform_set, alpha_framebuffer, RD::DRAW_DEFAULT_ALL, Vector<Color>());
@@ -3019,8 +3199,16 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 			}
 		}
 
+		if (lay_layers_over) {
+			finish_sorted_layers();
+		}
+
 		RENDER_TIMESTAMP("< Resolve MSAA (Post-Transparent)");
 		RD::get_singleton()->draw_command_end_label();
+	}
+
+	if (sorted_layers && rb_data.is_valid()) {
+		RendererRD::SortedLayers::set_solid_motion_kept(rb, solid_motion_kept);
 	}
 
 	RD::get_singleton()->draw_command_begin_label("Copy Framebuffer for SSIL/SSR");
@@ -3973,7 +4161,7 @@ void RenderForwardClustered::_update_render_base_uniform_set() {
 	}
 }
 
-RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas, bool p_use_transparency_moments, RID p_depth_texture) {
+RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas, bool p_use_transparency_moments, RID p_depth_texture, bool p_use_sorted_layers) {
 	RendererRD::TextureStorage *texture_storage = RendererRD::TextureStorage::get_singleton();
 	RendererRD::LightStorage *light_storage = RendererRD::LightStorage::get_singleton();
 
@@ -4397,6 +4585,12 @@ RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_rend
 		u.uniform_type = RD::UNIFORM_TYPE_TEXTURE;
 		u.append_id(RendererRD::LampShadows::has_result(rb) ? RendererRD::LampShadows::get_result(rb) : texture_storage->texture_rd_get_default(RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_WHITE));
 		uniforms.push_back(u);
+	}
+	if (sorted_layers) {
+		RD::Uniform u_heads(RD::UNIFORM_TYPE_IMAGE, 52, p_use_sorted_layers ? sorted_layers->get_heads(rb) : sorted_layers->get_default_heads());
+		uniforms.push_back(u_heads);
+		RD::Uniform u_layers(RD::UNIFORM_TYPE_STORAGE_BUFFER, 53, p_use_sorted_layers ? sorted_layers->get_layers(rb) : sorted_layers->get_default_layers());
+		uniforms.push_back(u_layers);
 	}
 #ifdef MODULE_TEXTURE_STREAMING_ENABLED
 	{
@@ -5861,6 +6055,10 @@ RenderForwardClustered::RenderForwardClustered() {
 		if (is_using_radiance_octmap_array()) {
 			defines += "\n#define USE_RADIANCE_OCTMAP_ARRAY \n";
 		}
+		if (RendererRD::SortedLayers::is_enabled()) {
+			defines += "\n#define MATHDOT_SORTED_LAYERS\n";
+			sorted_layers = memnew(RendererRD::SortedLayers);
+		}
 		if (int(GLOBAL_GET("rendering/global_illumination/gi/mathdot_detailed_bounce")) != 0) {
 			defines += "\n#define MATHDOT_DETAILED_BOUNCE\n";
 		}
@@ -6024,6 +6222,11 @@ RenderForwardClustered::~RenderForwardClustered() {
 	if (lamp_shadows != nullptr) {
 		memdelete(lamp_shadows);
 		lamp_shadows = nullptr;
+	}
+
+	if (sorted_layers) {
+		memdelete(sorted_layers);
+		sorted_layers = nullptr;
 	}
 
 	if (ss_effects != nullptr) {

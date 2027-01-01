@@ -307,6 +307,7 @@ void MathdotFireGas::_start(const Vector3i &p_grid, int p_sparks, bool p_walls, 
 
 	RenderingServer *rs = RenderingServer::get_singleton();
 	server_gas = rs->texture_rd_create(gas[1]);
+	server_speed = rs->texture_rd_create(speed[0]);
 	server_plus = rs->texture_rd_create(plus);
 	server_minus = rs->texture_rd_create(minus);
 	server_sparks = rs->texture_rd_create(sparks);
@@ -324,6 +325,7 @@ void MathdotFireGas::_attach(const TypedArray<RID> &p_materials) {
 	for (int i = 0; i < p_materials.size(); i++) {
 		const RID material = p_materials[i];
 		rs->material_set_param(material, "gas_map", server_gas);
+		rs->material_set_param(material, "speed_map", server_speed);
 		rs->material_set_param(material, "plus_map", server_plus);
 		rs->material_set_param(material, "minus_map", server_minus);
 		rs->material_set_param(material, "spark_map", server_sparks);
@@ -464,7 +466,7 @@ MathdotFireGas::~MathdotFireGas() {
 		device.push_back(rid);
 	}
 	TypedArray<RID> server;
-	for (const RID &rid : { server_gas, server_plus, server_minus, server_sparks, server_air }) {
+	for (const RID &rid : { server_gas, server_speed, server_plus, server_minus, server_sparks, server_air }) {
 		if (rid.is_valid()) {
 			server.push_back(rid);
 		}

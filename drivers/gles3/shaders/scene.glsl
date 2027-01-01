@@ -2386,6 +2386,12 @@ void main() {
 #ifdef LIGHT_SPOTS_IGNORED
 	highp mat4 light_spots = mat4(0.0); // Only Forward+ uses it.
 #endif
+#ifdef LAYER_SPAN_IGNORED
+	highp vec2 layer_span = vec2(0.0);
+#endif
+#ifdef LAYER_VELOCITY_IGNORED
+	highp vec3 layer_velocity = vec3(0.0);
+#endif
 
 	highp mat3 model_normal_matrix;
 	if (bool(model_flags & uint(FLAGS_NON_UNIFORM_SCALE))) {

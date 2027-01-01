@@ -3706,6 +3706,11 @@ void RenderingServer::init() {
 	GLOBAL_DEF("rendering/mathdot/smoke_light/enabled", false);
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/smoke_light/fog_steps", PROPERTY_HINT_RANGE, "0,16,1"), 6);
 
+	GLOBAL_DEF_RST("rendering/mathdot/sorted_layers/enabled", false);
+	GLOBAL_DEF("rendering/mathdot/sorted_layers/own_motion", true);
+	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/sorted_layers/bent_layers", PROPERTY_HINT_RANGE, "1,8,1"), 3);
+	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/sorted_layers/memory_limit_mb", PROPERTY_HINT_RANGE, "32,1024,1,suffix:MB"), 256);
+
 	GLOBAL_DEF("rendering/mathdot/clean_edges/enabled", false);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/clean_edges/frames", PROPERTY_HINT_RANGE, "4,32,1"), 16.0f);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/clean_edges/sharpness", PROPERTY_HINT_RANGE, "0,2,0.05"), 0.2f);

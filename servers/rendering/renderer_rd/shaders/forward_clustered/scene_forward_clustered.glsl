@@ -900,10 +900,15 @@ void main() {
 #define TEXTURE_STREAMING_NO_DEPTH_WRITE
 #endif
 
-#if !defined(DEPTH_USED) && (!defined(TEXTURE_STREAMING_MAY_DISCARD) || (defined(TEXTURE_STREAMING_NO_DEPTH_WRITE) && !defined(STENCIL_WRITE_USED)))
+#if !defined(DEPTH_USED) && (defined(SORTED_LAYERS) || !defined(TEXTURE_STREAMING_MAY_DISCARD) || (defined(TEXTURE_STREAMING_NO_DEPTH_WRITE) && !defined(STENCIL_WRITE_USED)))
 layout(early_fragment_tests) in;
 #endif
 #endif // TEXTURE_STREAMING
+
+#if defined(SORTED_LAYERS) && !defined(TEXTURE_STREAMING)
+// What solid things hide must not get into the lists. None of these surfaces writes its own depth.
+layout(early_fragment_tests) in;
+#endif
 
 #if defined(DEPTH_USED) && defined(DEPTH_ONLY_BEHIND_USED)
 // Depth is reversed, so behind means less. The graphics card may skip what the mesh itself already hides.
@@ -1012,6 +1017,20 @@ layout(set = MATERIAL_UNIFORM_SET, binding = 0, std140) uniform MaterialUniforms
 
 #GLOBALS
 
+#if defined(MATHDOT_SORTED_LAYERS) && !defined(MODE_RENDER_SDF)
+// In all variants, because they share the uniform set. Only the one that defines SORTED_LAYERS uses them.
+layout(r32ui, set = 1, binding = 52) uniform restrict uimage2D sorted_layer_heads;
+
+layout(set = 1, binding = 53, std430) buffer restrict SortedLayers {
+	uint count;
+	uint limit;
+	float one_sample; // One over the number of samples in a pixel.
+	float pad;
+	uint data[];
+}
+sorted_layers;
+#endif
+
 #ifdef MODE_RENDER_DEPTH
 
 #ifdef MODE_RENDER_MATERIAL
@@ -1045,8 +1064,28 @@ layout(location = 0) out vec4 frag_color;
 
 #endif // RENDER DEPTH
 
-#ifdef MOTION_VECTORS
+#ifdef SORTED_LAYERS
+#include "../sorted_layers_inc.glsl"
+
+vec2 motion_vector; // Kept with the layer.
+#ifdef LAYER_SPAN_USED
+// Where the thing that is shown begins and ends, as distances from the camera along its view direction.
+vec2 layer_span = vec2(0.0);
+#endif
+#ifdef LAYER_VELOCITY_USED
+vec3 layer_velocity = vec3(0.0); // In meters per second, in the world.
+#endif
+#elif defined(MOTION_VECTORS)
 layout(location = 2) out vec2 motion_vector;
+#endif
+
+#ifndef SORTED_LAYERS
+#ifdef LAYER_SPAN_USED
+vec2 layer_span = vec2(0.0);
+#endif
+#ifdef LAYER_VELOCITY_USED
+vec3 layer_velocity = vec3(0.0);
+#endif
 #endif
 
 #include "../scene_forward_aa_inc.glsl"
@@ -1235,6 +1274,94 @@ void write_moments(float alpha, uint depth_range) {
 	specular_buffer = vec4(absorbance);
 }
 #endif
+
+#ifdef SORTED_LAYERS
+// Puts the finished fragment into the list of its pixel, in place of blending it over the picture.
+void keep_layer(SceneData scene_data) {
+	vec3 color;
+	vec3 cover;
+	// What the blend mode would do: color + picture * (1.0 - cover).
+#if defined(LAYER_BLEND_ADD)
+	color = frag_color.rgb * frag_color.a;
+	cover = vec3(0.0);
+	const vec4 nothing = vec4(0.0);
+#elif defined(LAYER_BLEND_MUL)
+	color = vec3(0.0);
+	cover = vec3(1.0) - frag_color.rgb;
+	const vec4 nothing = vec4(1.0);
+#elif defined(LAYER_BLEND_PREMUL)
+	color = frag_color.rgb;
+	cover = vec3(frag_color.a);
+	const vec4 nothing = vec4(0.0);
+#else
+	color = frag_color.rgb * frag_color.a;
+	cover = vec3(frag_color.a);
+	const vec4 nothing = vec4(0.0);
+#endif
+	cover = clamp(cover, vec3(0.0), vec3(1.0));
+	// With multisampling, a triangle may cover only a part of the pixel.
+	float part = sorted_layers.one_sample < 1.0 ? float(bitCount(gl_SampleMaskIn[0])) * sorted_layers.one_sample : 1.0;
+	color *= part;
+	cover *= part;
+	if (max(max(max(color.r, color.g), color.b), max(max(cover.r, cover.g), cover.b)) < 0.0015) {
+		frag_color = nothing;
+		return;
+	}
+
+#ifdef OVERRIDE_POSITION
+	// The vertex shader has put it somewhere else than its vertices say.
+	vec2 depth = vec2(-(scene_data.inv_projection_matrix_view[0][2][2] * gl_FragCoord.z + scene_data.inv_projection_matrix_view[0][3][2]) / (scene_data.inv_projection_matrix_view[0][2][3] * gl_FragCoord.z + scene_data.inv_projection_matrix_view[0][3][3]));
+#else
+	vec2 depth = vec2(-vertex_interp.z);
+#endif
+#if defined(LAYER_SPAN_USED) || defined(LAYER_VELOCITY_USED)
+	bool moves_itself = false;
+#ifdef LAYER_SPAN_USED
+	if (layer_span.y > 0.0) {
+		// The mesh is only the box around it. What is shown lies between these two, and that is what moves.
+		depth = max(vec2(layer_span.x, max(layer_span.x, layer_span.y)), vec2(1e-3));
+		moves_itself = true;
+	}
+#endif
+#ifdef LAYER_VELOCITY_USED
+	moves_itself = true;
+#endif
+	if (moves_itself) {
+		vec4 place = scene_data.inv_projection_matrix_view[0] * vec4(gl_FragCoord.xy * scene_data.screen_pixel_size * 2.0 - 1.0, 0.5, 1.0);
+		place.xyz /= place.w;
+		float middle = (depth.x + depth.y) * 0.5;
+		place = projection_matrix[3][3] == 0.0 ? vec4(place.xyz * (middle / -place.z), 1.0) : vec4(place.xy, -middle, 1.0);
+		vec3 world = place * scene_data.inv_view_matrix; // Stored by rows.
+#ifdef LAYER_VELOCITY_USED
+		world -= layer_velocity * clamp(scene_data.time - scene_data_block.prev_data.time, 0.0, 0.1);
+#endif
+		vec4 now = scene_data.projection_matrix_view[0] * place;
+		vec4 before = scene_data_block.prev_data.projection_matrix_view[0] * vec4(vec4(world, 1.0) * scene_data_block.prev_data.view_matrix, 1.0);
+		motion_vector = (before.xy / before.w - scene_data_block.prev_data.taa_jitter - now.xy / now.w + scene_data.taa_jitter) * 0.5;
+	}
+#endif
+
+	if (gl_HelperInvocation) {
+		return;
+	}
+	uint mine = atomicAdd(sorted_layers.count, 1u);
+	if (mine >= sorted_layers.limit) {
+		return; // No room, so it's blended as usual, behind all that are kept.
+	}
+	uint next = imageAtomicExchange(sorted_layer_heads, ivec2(gl_FragCoord.xy), mine + 1u);
+#ifdef LAYER_READS_SCREEN
+	next |= LAYER_BENT;
+#endif
+	uint place = mine * LAYER_SIZE;
+	sorted_layers.data[place] = next;
+	sorted_layers.data[place + 1] = floatBitsToUint(depth.x);
+	sorted_layers.data[place + 2] = floatBitsToUint(depth.y);
+	sorted_layers.data[place + 3] = layer_pack(color);
+	sorted_layers.data[place + 4] = layer_pack(cover);
+	sorted_layers.data[place + 5] = packHalf2x16(motion_vector);
+	frag_color = nothing;
+}
+#endif // SORTED_LAYERS
 
 void fragment_shader(in SceneData scene_data) {
 	uint instance_index = instance_index_interp;
@@ -3554,6 +3681,10 @@ void fragment_shader(in SceneData scene_data) {
 	vec2 prev_position_uv = prev_position_clip * vec2(0.5, 0.5);
 
 	motion_vector = prev_position_uv - position_uv;
+#endif
+
+#ifdef SORTED_LAYERS
+	keep_layer(scene_data);
 #endif
 }
 

@@ -48,6 +48,7 @@ public:
 		SHADER_GROUP_ADVANCED,
 		SHADER_GROUP_MULTIVIEW,
 		SHADER_GROUP_ADVANCED_MULTIVIEW,
+		SHADER_GROUP_SORTED_LAYERS,
 	};
 
 	// Not an enum because these values are constants that are processed as numbers
@@ -74,6 +75,10 @@ public:
 		SHADER_COLOR_PASS_FLAG_COUNT = 1 << 5
 	};
 
+	// After all color passes: see-through surfaces that go into the lists of sorted layers. For ubershader and lightmap only.
+	constexpr static uint16_t SHADER_VERSION_SORTED_LAYERS = ShaderVersion::SHADER_VERSION_COLOR_PASS * 2 + SHADER_COLOR_PASS_FLAG_COUNT;
+	constexpr static uint16_t SHADER_VERSION_SORTED_LAYERS_COUNT = 4;
+
 	enum PipelineVersion {
 		PIPELINE_VERSION_DEPTH_PASS,
 		PIPELINE_VERSION_DEPTH_PASS_DP,
@@ -96,7 +101,8 @@ public:
 		PIPELINE_COLOR_PASS_FLAG_MOTION_VECTORS = 1 << 4,
 		PIPELINE_COLOR_PASS_FLAG_MOMENTS = 1 << 5, // Order-independent transparency. SEPARATE_SPECULAR selects the first of its two passes.
 		PIPELINE_COLOR_PASS_FLAG_HALF_SIZE = 1 << 6, // Effects drawn at half size, whose alpha is how much they cover.
-		PIPELINE_COLOR_PASS_FLAG_OPTIONS = 7,
+		PIPELINE_COLOR_PASS_FLAG_SORTED_LAYERS = 1 << 7, // Kept in a list for each pixel. In a depth pass: writes depth whatever the material says.
+		PIPELINE_COLOR_PASS_FLAG_OPTIONS = 8,
 		PIPELINE_COLOR_PASS_FLAG_COMBINATIONS = 1 << PIPELINE_COLOR_PASS_FLAG_OPTIONS,
 	};
 
@@ -225,7 +231,7 @@ public:
 
 		RID version;
 
-		static const uint32_t VERTEX_INPUT_MASKS_SIZE = ShaderVersion::SHADER_VERSION_COLOR_PASS * 2 + SHADER_COLOR_PASS_FLAG_COUNT;
+		static const uint32_t VERTEX_INPUT_MASKS_SIZE = SHADER_VERSION_SORTED_LAYERS + SHADER_VERSION_SORTED_LAYERS_COUNT;
 		std::atomic<uint64_t> vertex_input_masks[VERTEX_INPUT_MASKS_SIZE] = {};
 
 		Vector<ShaderCompiler::GeneratedCode::Texture> texture_uniforms;
@@ -275,6 +281,8 @@ public:
 		bool uses_world_coordinates = false;
 		bool uses_screen_texture_mipmaps = false;
 		bool uses_z_clip_scale = false;
+		bool uses_layer_span = false;
+		bool writes_depth = false;
 		RSE::CullMode cull_mode = RSE::CULL_MODE_DISABLED;
 
 		bool stencil_enabled = false;
@@ -298,6 +306,14 @@ public:
 		// Whether surfaces with this shader can be blended in any order, because all they do is cover what is behind them.
 		_FORCE_INLINE_ bool supports_order_independent_transparency() const {
 			return blend_mode == BLEND_MODE_MIX && depth_draw != DEPTH_DRAW_ALWAYS && depth_test == DEPTH_TEST_ENABLED && !uses_screen_texture && !stencil_enabled && !wireframe;
+		}
+
+		// Whether surfaces with this shader can be kept in lists and sorted for each pixel. A shader that
+		// says where the thing it shows begins and ends has already stopped at solid things itself.
+		_FORCE_INLINE_ bool supports_sorted_layers() const {
+			bool blends = blend_mode == BLEND_MODE_MIX || blend_mode == BLEND_MODE_ADD || blend_mode == BLEND_MODE_PREMULTIPLIED_ALPHA || blend_mode == BLEND_MODE_MUL;
+			bool tested = depth_test == DEPTH_TEST_ENABLED || (depth_test == DEPTH_TEST_DISABLED && uses_layer_span);
+			return blends && tested && !writes_depth && !uses_alpha_antialiasing && !uses_point_size && !stencil_enabled && !wireframe;
 		}
 
 		// Whether surfaces with this shader can be drawn into a picture of their own that is put over the scene later.
