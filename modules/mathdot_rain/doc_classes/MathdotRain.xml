@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotRain" inherits="Node3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+    <brief_description>
+        Local, world-anchored rainfall with collider-sampled shelter, splashes, roof drips and opt-in ground wetness.
+    </brief_description>
+    <description>
+        Creates two internal reusable MultiMeshes only when this node enters a running scene. A CPU top-down depth picture samples static collider geometry at deterministic world-cell positions. Its origin snaps to whole cells; overlapping samples retain their exact identity as the camera moves. Configure [member cover_mask] for static ground, roof, tree canopy and prop colliders. Put moving characters and props on [member moving_mask], separately from static cover. Rain impacts first-hit collider positions and uses [member fall_speed] times [member shutter_time] for streak length. Call [method invalidate_depth] after editing or moving a static cover collider. Call [method update_ground_material] on explicitly opted-in ShaderMaterials containing [method get_ground_shader_code]. Unscanned or outside cells are dry. This is a vertical-rain visual system, not a fluid simulation; it requires collision proxies for shelter and splash surfaces, and shelter boundaries have depth-raster resolution. The Y scan interval is authored in world coordinates.
+    </description>
+    <tutorials>
+    </tutorials>
+    <methods>
+        <method name="invalidate_depth">
+            <return type="void" />
+            <description>Mark the static depth picture stale. It will be refreshed under the scan budget in physics ticks.</description>
+        </method>
+        <method name="is_depth_ready" qualifiers="const">
+            <return type="bool" />
+            <description>Returns whether every cell in the current window is scanned.</description>
+        </method>
+        <method name="get_depth_texture" qualifiers="const">
+            <return type="ImageTexture" />
+            <description>Returns the reusable RGBAF depth image texture. R is world-space highest static collider Y, G is validity and B is scanned. It is null before initialization.</description>
+        </method>
+        <method name="get_map_origin" qualifiers="const">
+            <return type="Vector2" />
+            <description>Returns the world XZ coordinate of the lower corner of the depth picture.</description>
+        </method>
+        <method name="get_depth_at" qualifiers="const">
+            <return type="Dictionary" />
+            <param index="0" name="world_position" type="Vector3" />
+            <description>Returns scanned, valid, height, exposed, sample_xz, and, for cells inside an active depth picture, current impact_valid, impact_position and impact_normal diagnostics. The height is static; the impact also accounts for the latest moving-layer ray when rainfall is active.</description>
+        </method>
+        <method name="is_exposed" qualifiers="const">
+            <return type="bool" />
+            <param index="0" name="world_position" type="Vector3" />
+            <description>Returns whether this position is on or above the sampled static top surface, within [member surface_tolerance]. False outside the scanned area.</description>
+        </method>
+        <method name="get_wetness" qualifiers="const">
+            <return type="float" />
+            <description>Returns the current weather wetness level, exponentially approaching the rain target or zero. Ground shading also requires local exposure.</description>
+        </method>
+        <method name="get_rain_time" qualifiers="const">
+            <return type="float" />
+            <description>Returns the rain clock in seconds.</description>
+        </method>
+        <method name="get_last_scan_rays" qualifiers="const">
+            <return type="int" />
+            <description>Returns the number of static column rays in the previous scan, excluding edge refinement and moving hits.</description>
+        </method>
+        <method name="get_total_scan_rays" qualifiers="const">
+            <return type="int" />
+            <description>Returns cumulative static column and edge-refinement rays; excludes moving hits.</description>
+        </method>
+        <method name="get_drop_at" qualifiers="const">
+            <return type="Dictionary" />
+            <param index="0" name="world_position" type="Vector3" />
+            <param index="1" name="time" type="float" />
+            <description>Returns the selected column's analytical rendering state at the specified nonnegative rain time: selected, visible, bottom, top and splash_age. Uses the same calculation as the visual buffer, and latest sampled collision state. Useful to verify camera-window invariance and shutter clipping.</description>
+        </method>
+        <method name="get_visible_streaks" qualifiers="const">
+            <return type="int" />
+            <description>Returns the active rain streak and spray instance count in the last rendering update, excluding drips.</description>
+        </method>
+        <method name="get_visible_splashes" qualifiers="const">
+            <return type="int" />
+            <description>Returns the active splash-ring instance count.</description>
+        </method>
+        <method name="get_visible_drips" qualifiers="const">
+            <return type="int" />
+            <description>Returns the active edge-drip streak count.</description>
+        </method>
+        <method name="update_ground_material" qualifiers="const">
+            <return type="void" />
+            <param index="0" name="material" type="ShaderMaterial" />
+            <description>Explicitly updates this material's depth texture, world origin, span, rain time, wetness and intensity uniforms. Use only materials containing this rain node's shader functions. Duplicate a shared material if two independent rain nodes need different parameters.</description>
+        </method>
+        <method name="get_ground_shader_code" qualifiers="static">
+            <return type="String" />
+            <description>Returns the shader include source defining mathdot_rain_exposure, mathdot_rain_wetness and mathdot_rain_ripple. Add these to an explicitly chosen ground shader, optionally feeding the existing wet_ground shader piece.</description>
+        </method>
+    </methods>
+    <members>
+        <member name="enabled" type="bool" setter="set_enabled" getter="is_enabled" default="true">Enable this node's visuals and wetness. Disable to hide visuals and clear wetness immediately.</member>
+        <member name="follow_target" type="NodePath" setter="set_follow_target" getter="get_follow_target" default="NodePath(&quot;&quot;)">Optional Node3D to follow. Uses active viewport Camera3D if empty, otherwise own position if no camera exists.</member>
+        <member name="grid_size" type="int" setter="set_grid_size" getter="get_grid_size" default="64">Number of depth cells along each axis.</member>
+        <member name="span" type="float" setter="set_span" getter="get_span" default="30.0">Width of depth picture in meters.</member>
+        <member name="ceiling_y" type="float" setter="set_ceiling_y" getter="get_ceiling_y" default="12.0">Highest world Y of vertical rain and ray origin.</member>
+        <member name="floor_y" type="float" setter="set_floor_y" getter="get_floor_y" default="-6.0">Lowest world Y of depth queries and rain travel.</member>
+        <member name="scan_budget" type="int" setter="set_scan_budget" getter="get_scan_budget" default="512">Maximum newly scanned static columns per physics tick. Roof-edge refinements are separate and bounded.</member>
+        <member name="cover_mask" type="int" setter="set_cover_mask" getter="get_cover_mask" default="1">Static terrain, roofs, trees and static props collision mask.</member>
+        <member name="moving_mask" type="int" setter="set_moving_mask" getter="get_moving_mask" default="2">Moving collision mask tested only in active rainfall columns; set to zero to avoid moving rays.</member>
+        <member name="surface_tolerance" type="float" setter="set_surface_tolerance" getter="get_surface_tolerance" default="0.12">Vertical tolerance in meters for terrain and shader exposure.</member>
+        <member name="rain_amount" type="float" setter="set_rain_amount" getter="get_rain_amount" default="0.45">Fraction of stable rainfall columns used. Set to zero to stop rain while wet surfaces gradually dry.</member>
+        <member name="fall_speed" type="float" setter="set_fall_speed" getter="get_fall_speed" default="10.0">Vertical rain speed in meters per second.</member>
+        <member name="shutter_time" type="float" setter="set_shutter_time" getter="get_shutter_time" default="0.025">Streak exposure time in seconds, multiplied by speed to determine length, clipped by the rain ceiling.</member>
+        <member name="streak_width" type="float" setter="set_streak_width" getter="get_streak_width" default="0.009">Streak width in meters.</member>
+        <member name="seed" type="int" setter="set_seed" getter="get_seed" default="1337">Stable deterministic distribution and phase seed.</member>
+        <member name="rain_color" type="Color" setter="set_rain_color" getter="get_rain_color" default="Color(0.65, 0.78, 0.9, 0.4)">Unshaded rain and splash color, with alpha.</member>
+        <member name="wet_time" type="float" setter="set_wet_time" getter="get_wet_time" default="18.0">Time constant in seconds while weather wetness increases.</member>
+        <member name="dry_time" type="float" setter="set_dry_time" getter="get_dry_time" default="50.0">Time constant in seconds while weather wetness decreases.</member>
+    </members>
+</class>
+
