@@ -1,0 +1,7 @@
+Pinned engine headers: mathdot-4.8 a3d52a8b4e5a5c717b7abcc857d21bdb1833d42c, cloud existing source checkout.
+Linux separate translation unit build (no full engine linkage):
+g++ -O2 -std=gnu++17 -fno-exceptions -fPIE -ffp-contract=off -Wall -Wextra -Wno-unused-parameter -Wshadow -DDEBUG_ENABLED -DTHREADS_ENABLED -DUNIX_ENABLED -DLINUXBSD_ENABLED -I. -Ithirdparty/linuxbsd_headers -Iplatform/linuxbsd -c MODULE/mathdot_body_reactions.cpp -o body_reactions.o
+g++ (same flags) -c MODULE/register_types.cpp -o register_types.o
+ar rcs libmodule_mathdot_body_reactions.a body_reactions.o register_types.o
+Both succeeded with no compiler diagnostics.
+SHA256 f461687387837ad4ba99f057abb65bf73f93f4395778ec79fd38690afa96c724

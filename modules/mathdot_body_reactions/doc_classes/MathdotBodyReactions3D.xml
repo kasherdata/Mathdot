@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotBodyReactions3D" inherits="SkeletonModifier3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Adds bounded upper-body hit reactions and movement lean after existing animation and foot-placement modifiers.
+	</brief_description>
+	<description>
+		Configure explicit reaction bones and protected pelvis/foot bones. The modifier writes only local rotations of selected bones, excluding protected bones and their ancestors. Add incoming world-space hits and feed movement acceleration and turning from gameplay. No lower-body solver or root motion is provided. Add this child after existing foot-placement modifiers.
+	</description>
+	<methods>
+		<method name="configure">
+			<return type="bool" />
+			<param index="0" name="reaction_bones" type="PackedStringArray" />
+			<param index="1" name="protected_bones" type="PackedStringArray" />
+			<param index="2" name="offset_degrees" type="PackedFloat32Array" />
+			<param index="3" name="total_degrees" type="PackedFloat32Array" />
+			<param index="4" name="hit_weights" type="PackedFloat32Array" />
+			<param index="5" name="lean_weights" type="PackedFloat32Array" />
+			<description>
+				Configures one to twelve reaction bones with matching additive and rest-relative total angle bounds and per-bone hit and lean weights. Provide distinct protected names including the pelvis and both feet. Invalid configuration is refused without replacing the previous one.
+			</description>
+		</method>
+		<method name="add_hit">
+			<return type="bool" />
+			<param index="0" name="world_place" type="Vector3" />
+			<param index="1" name="world_direction" type="Vector3" />
+			<param index="2" name="strength" type="float" />
+			<param index="3" name="radius" type="float" default="0.8" />
+			<description>
+				Queues a hit with nonzero incoming direction, normalized strength from zero to one, and world radius from 0.05 to 5 meters. Returns false for invalid data or a full queue. At most four commands per update are consumed in order.
+			</description>
+		</method>
+		<method name="set_motion">
+			<return type="bool" />
+			<param index="0" name="world_velocity" type="Vector3" />
+			<param index="1" name="world_acceleration" type="Vector3" />
+			<param index="2" name="yaw_radians_per_second" type="float" />
+			<description>
+				Sets world-space movement and angular velocity used for lean. Supply zero when stopping. Rejects nonfinite or unreasonably large values.
+			</description>
+		</method>
+		<method name="clear_reactions">
+			<return type="void" />
+			<description>
+				Resets queued hits and lean and spring states, without changing the input animation.
+			</description>
+		</method>
+		<method name="is_configured" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns whether a valid configuration is currently stored.
+			</description>
+		</method>
+		<method name="get_last_error" qualifiers="const">
+			<return type="String" />
+			<description>
+				Returns a diagnostic for the last refusal or invalid configuration.
+			</description>
+		</method>
+		<method name="get_pending_hits" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of queued hits awaiting a modifier update.
+			</description>
+		</method>
+		<method name="get_last_consumed_hits" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of hits consumed in the last nonempty batch.
+			</description>
+		</method>
+		<method name="get_last_effective_hits" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns how many consumed hits had positive torque and weight at a configured bone in the last nonempty batch. Angular limits can still suppress the visible effect.
+			</description>
+		</method>
+	</methods>
+</class>
