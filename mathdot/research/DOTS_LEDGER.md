@@ -458,3 +458,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [Google P2: pullback IK and singularity](google-p2-pullback-ik-32/README.md)
 - +32 proposed3993/11003,24955 lines; calculated damped solve loses99.01% weak direction but bounds joint excursion, ordinary constrained IK HOLD.
+
+## 2027-01-01 — [GRH Lib: geometric layer sum](grh-lib-geometric-layer-sum/README.md)
+- +8 proposed262/495,2000 lines; calculated near-unity pair doubling relative2.92e−8 vs naive3.05e−5 but loses at .999; ordinary stable compositing HOLD.
+
+## 2027-01-01 — [GLn: temporal L1 tether](gln-temporal-l1-tether/README.md)
+- +12 explicit1130 lines (one import-only), canonical unchanged; calculated deadband removes jitter but retains3cm step error, ordinary exponential/damped tracking HOLD.
+
+## 2027-01-01 — [Google P2: translated tetrahedron uniform escape](google-p2-tetrahedral-escape-32/README.md)
+- +32 proposed4025/11003,30837 lines; calculated 450/4913 boundary errors in conditional branch form, ordinary unconditional simplex overlap exact. HOLD aggregate uniform only.
