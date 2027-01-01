@@ -28,6 +28,8 @@ Those authors are not involved in Mathdot.
 
 The test figure in `mathdot/checks/soft-flesh` is made from the MakeHuman project's base mesh, targets and skeleton, which are under CC0.
 
+The add-on `mathdot/addons/mathdot_upscaler` works with two files from AMD's FSR SDK. They are not in this repository. Where they are passed on, AMD's license goes with them (`AMD_FSR_LICENSE.md` in that folder).
+
 ## Godot name and logo
 
 GODOT and GODOT ENGINE are trademarks of the Godot Foundation. They are used here only to say what Mathdot is based on. The Foundation's [trademark policy](https://godot.foundation/policies-and-procedures/trademark-policy) doesn't allow another engine to use the logo as its own, so the editor shows the name Mathdot and a logo of its own. `mathdot/logo/make_logo.gd` draws it, and it is offered under the same MIT license as the rest. The word next to it is set in Inter Bold, which comes with Godot.
