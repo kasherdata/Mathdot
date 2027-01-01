@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotSurfaceWearData" inherits="Resource" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Separate static-prop wear mesh, atlas image and bake metadata.
+	</brief_description>
+	<description>
+		The atlas R and G values represent distances to exposed and sheltered crease segments respectively, normalized by [member bake_distance]. A value of 1 represents the maximum bake range or no eligible crease. B stores the positive local Y component of the triangle's geometric normal. CUSTOM0.xy in [member mesh] contains atlas coordinates. This result is independent of the original mesh; source materials are shared read-only until the caller elects to assign a separate wear ShaderMaterial.
+	</description>
+	<methods>
+		<method name="get_atlas" qualifiers="const">
+			<return type="ImageTexture" />
+			<description>
+				Lazily creates or returns a cached texture from [member atlas_image]. Use a linear non-sRGB sampler, no mipmapping or repetition. Create the texture on the main thread.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="mesh" type="ArrayMesh" setter="set_mesh" getter="get_mesh">
+			New geometry-identical triangle mesh with atlas coordinates.
+		</member>
+		<member name="atlas_image" type="Image" setter="set_atlas_image" getter="get_atlas_image">
+			Persisted CPU RGBA8 atlas without mipmaps.
+		</member>
+		<member name="bake_distance" type="float" setter="set_bake_distance" getter="get_bake_distance" default="0.25">
+			Local mesh-space distance represented by a normalized atlas distance of 1.
+		</member>
+		<member name="statistics" type="Dictionary" setter="set_statistics" getter="get_statistics">
+			Triangle, edge and skipped-indeterminate counts, atlas dimensions and logical bytes.
+		</member>
+	</members>
+</class>
