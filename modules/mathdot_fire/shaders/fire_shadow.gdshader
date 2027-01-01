@@ -6,6 +6,7 @@ uniform sampler3D gas_map : filter_linear, repeat_disable, hint_default_transpar
 uniform vec3 box_min;
 uniform vec3 box_size;
 uniform float shadow_amount;
+uniform vec4 own_lamp = vec4(1e6);
 varying vec3 local_vertex;
 
 void vertex() {
@@ -23,7 +24,12 @@ void fragment() {
 	if (PROJECTION_MATRIX[3][3] != 0.0) {
 		way = (to_local * vec4(INV_VIEW_MATRIX[2].xyz, 0.0)).xyz;
 	} else {
-		way = (to_local * vec4(INV_VIEW_MATRIX[3].xyz, 1.0)).xyz - local_vertex;
+		vec3 eye = (to_local * vec4(INV_VIEW_MATRIX[3].xyz, 1.0)).xyz;
+		// The node's own light stands for flames all over the smoke, so this smoke doesn't hold it back.
+		if (distance(eye, own_lamp.xyz) < 0.02) {
+			discard;
+		}
+		way = eye - local_vertex;
 	}
 	way /= length((MODEL_MATRIX * vec4(way, 0.0)).xyz);
 	vec3 inv = 1.0 / (way + vec3(equal(way, vec3(0.0))) * 1e-6);

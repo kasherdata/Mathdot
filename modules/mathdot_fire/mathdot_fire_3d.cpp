@@ -490,6 +490,7 @@ void MathdotFire3D::_update_lamp(double p_delta) {
 	}
 	const Vector3 in_box = lamp->get_position() - volume->get_position();
 	volume_material->set_shader_parameter("own_lamp", Vector4(in_box.x, in_box.y, in_box.z, MIN(box_size.x, box_size.z) * 0.35));
+	shadow_material->set_shader_parameter("own_lamp", Vector4(in_box.x, in_box.y, in_box.z, MIN(box_size.x, box_size.z) * 0.35));
 }
 
 void MathdotFire3D::_notification(int p_what) {
