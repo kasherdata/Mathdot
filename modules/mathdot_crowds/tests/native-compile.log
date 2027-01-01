@@ -1,0 +1,6 @@
+Linux exact pinned engine-header compile; no linked engine execution.
+g++ -O2 -std=gnu++17 -fno-exceptions -fPIE -ffp-contract=off -Wall -Wextra -Wno-unused-parameter -Wshadow -DDEBUG_ENABLED -DTHREADS_ENABLED -DUNIX_ENABLED -DLINUXBSD_ENABLED -I. -Ithirdparty/linuxbsd_headers -Iplatform/linuxbsd -c MODULE/mathdot_crowds.cpp
+g++ same flags -c MODULE/register_types.cpp
+ar rcs libmodule_mathdot_crowds.a crowd.o register.o
+Final native C++ compile and archive completed without diagnostics.
+SHA256 50388cf318bfe8f40c21baa3efcf219e32ba5f45317c3755cdcc03aa841a1c26

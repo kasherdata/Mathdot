@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotCrowd3D" inherits="Node3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Opt-in, cosmetic deterministic crowd solver with bounded asynchronous updates and MultiMesh buffer output.
+	</brief_description>
+	<description>
+		Simulates pedestrians on a local flat square; it never creates a collision body or writes an authoritative actor transform. Author route, stall, conversation, seat and density markers in the accompanying layout tool. Swept disk clearance conservatively prevents modeled body centers crossing, but not full mesh contact, arbitrary terrain or obstructive geometry. Configure and bake at load/editor time. Automatic updates step at 20 Hz on a worker; a delayed worker never blocks a gameplay frame. For smooth rendering interpolate on the segment between previous and current snapshots. The accompanying VAT shader and full-character fixture illustrate low and high detail. No cost if unused.
+	</description>
+	<tutorials></tutorials>
+	<methods>
+		<method name="configure">
+			<return type="bool" />
+			<param index="0" name="count" type="int" />
+			<param index="1" name="half_extent" type="float" />
+			<param index="2" name="seed" type="int" />
+			<param index="3" name="points" type="PackedVector3Array" default="PackedVector3Array()" />
+			<param index="4" name="kinds" type="PackedInt32Array" default="PackedInt32Array()" />
+			<param index="5" name="weights" type="PackedFloat32Array" default="PackedFloat32Array()" />
+			<description>Atomically configure a population from 1–512 in local horizontal coordinates. Marker kinds 0 route, 1 stall, 2 group, 3 seat, 4 density. Invalid, crowded, or busy input returns false. No scene writes.</description>
+		</method>
+		<method name="set_hero">
+			<return type="bool" />
+			<param index="0" name="local_position" type="Vector3" />
+			<param index="1" name="local_velocity" type="Vector3" />
+			<param index="2" name="enabled" type="bool" default="true" />
+			<description>Supply the hero's already authoritative local position and velocity; crowd steers away and never obstructs the hero. Teleported or excessively fast heroes can overlap; see the overlap diagnostic.</description>
+		</method>
+		<method name="alarm">
+			<return type="bool" />
+			<param index="0" name="local_position" type="Vector3" />
+			<param index="1" name="radius" type="float" />
+			<param index="2" name="seconds" type="float" />
+			<description>Queue a visible fight alert. Nearby pedestrians flee, then return. False means malformed or pending alarm; caller can retry.</description>
+		</method>
+		<method name="advance">
+			<return type="int" />
+			<param index="0" name="steps" type="int" />
+			<description>Manual deterministic testing only: execute 1 to 1200 fixed steps, or return -1 when automatic, busy or invalid. Do not call bulk advance inside gameplay.</description>
+		</method>
+		<method name="get_count" qualifiers="const"><return type="int" /><description>Current number of configured characters.</description></method>
+		<method name="get_ticks" qualifiers="const"><return type="int" /><description>Number of completed fixed steps.</description></method>
+		<method name="get_hero_overlap_samples" qualifiers="const"><return type="int" /><description>Number of sampled hero-disk overlaps; no hero-position changes are made to hide them.</description></method>
+		<method name="get_dropped_ticks" qualifiers="const"><return type="int" /><description>Completed whole steps dropped by bounded backlog handling.</description></method>
+		<method name="is_pending" qualifiers="const"><return type="bool" /><description>Whether one immutable numeric worker job is outstanding.</description></method>
+		<method name="get_snapshot" qualifiers="const"><return type="PackedFloat32Array" /><param index="0" name="alpha" type="float" default="1.0" /><description>12 floats per actor: interpolated X,Z,yaw,phase, scale, body style, tint, action, speed, radius, previous X,Z. Interpolation alpha is clamped to 0–1.</description></method>
+		<method name="get_render_buffer" qualifiers="const"><return type="PackedFloat32Array" /><param index="0" name="local_camera" type="Vector3" /><param index="1" name="close_distance" type="float" /><param index="2" name="fade_distance" type="float" /><param index="3" name="positive_z" type="bool" default="false" /><param index="4" name="alpha" type="float" default="1.0" /><description>20 floats per actor for a 3D MultiMesh with colors and custom data: 12 transform floats, 4 color floats and phase, action plus fractional body style, speed blend, far fraction. Positive Z turns a +Z-authored mesh to match the same movement. Caller selects near pool; nonselected actors should use full far fraction.</description></method>
+	</methods>
+	<members>
+		<member name="automatic" type="bool" setter="set_automatic" getter="is_automatic" default="true">Use bounded asynchronous 20 Hz solver updates.</member>
+		<member name="autostart" type="bool" setter="set_autostart" getter="get_autostart" default="false">Configure an unpainted population at ready. Use only when scene loading can afford editor-style setup. Defaults to off.</member>
+		<member name="population" type="int" setter="set_population" getter="get_population" default="300">Autostart population.</member>
+		<member name="half_extent" type="float" setter="set_extent" getter="get_extent" default="16.0">Autostart simulation extent in metres, from center to edge.</member>
+		<member name="spawn_seed" type="int" setter="set_spawn_seed" getter="get_spawn_seed" default="2026">Autostart deterministic seed.</member>
+	</members>
+	<signals><signal name="snapshot_changed"><description>Emitted when configuration or a new completed simulation snapshot becomes available. Main thread only.</description></signal></signals>
+</class>
