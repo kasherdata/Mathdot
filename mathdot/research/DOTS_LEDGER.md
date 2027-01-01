@@ -343,3 +343,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - +8 proposed142/495 dedicated,3096 selected lines. Calculated .000455731 cumulative error for α=.98, ε=1e−5,120 fixed steps. Conventional Krylov/modal/multigrid HOLD.
 ## 2027-01-01 — [GLn XOR-aligned Fourier masks](gln-xor-mask-fourier/README.md)
 - +12 explicit distinct905 lines, no cumulative add. Calculated aligned {0,1,2,3} support fails ordinary shifted {1,2,3,4}; SAT/mips/Haar ordinary preferred. HOLD.
+
+## 2027-01-01 — [Google P2 next32 eye motion and filtering](google-p2-eye-motion-32/README.md)
+- +32 proposed3577/11003,32109 primary+1300 support lines. Listing-law endpoint quaternion SLERP, ordinary filtering. HOLD (animation QA only).
+## 2027-01-01 — [GRH Lib rotation error budget](grh-lib-rotation-error-budget/README.md)
+- +8 proposed150/495,2040 selected lines; calculated accumulated rotation error .01061° at 2rad/s60Hz vs2.71624° at8rad/s30Hz, exact ordinary exp preferred. HOLD.
+## 2027-01-01 — [GLn phase histogram cancellation](gln-phase-histogram-cancellation/README.md)
+- +12 explicit1071 lines, no canonical increment. Calculated 2η+π|m|/B bound fails for m=B; direct moments/mips stronger. HOLD.
