@@ -1,0 +1,22 @@
+{
+  "scope": "fixed-frame mechanical spring, mathematical comparison only",
+  "random_matrix_cases": 12000,
+  "max_rel_speed_error": 3.475208985261589e-15,
+  "max_abs_speed_error": 5.522452883942131e-15,
+  "equal_hold_reassociation_abs": 3.76822190084106e-15,
+  "normal_component_error": 1.6987073085689265e-15,
+  "zero_force_energy_steps": 10000,
+  "max_energy_increase": 0.0,
+  "tangent_plane_curve_example": {
+    "radius_m": 0.32,
+    "tangent_shift_m": 0.065,
+    "outward_gap_m": 0.0065348373451138975
+  },
+  "cylindrical_chart_qa": {
+    "cases": 10000,
+    "max_relative_gradient_error": 1.1036162302625642e-08,
+    "max_radius_change_m": 2.220446049250313e-16,
+    "max_cap_excess_m": 8.326672684688674e-17
+  },
+  "limits": "changing normal, nonlinear skin, collision, active cap, pose and finite precision not tested; native legacy path unchanged"
+}

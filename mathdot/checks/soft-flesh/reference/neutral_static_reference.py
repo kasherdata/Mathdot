@@ -256,6 +256,7 @@ class Specimen:
             x=result.x.reshape(-1,3)
             if np.min(self.deformation(x)[2])<=.05:
                 raise RuntimeError('inverted or extended-energy element accepted')
+        self.last_solution=x.copy()
         return self.result(x,pull,angle,plane,result.success,result.message,result.nit,bounds,check_boundary)
 
 

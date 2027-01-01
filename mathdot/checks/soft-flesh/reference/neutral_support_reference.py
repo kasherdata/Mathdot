@@ -13,7 +13,8 @@ import json
 import numpy as np
 from scipy.optimize import minimize
 from neutral_static_reference import Specimen
-from slanted_support_witness import capsule, a, r, hs
+from slanted_support_witness import capsule, cylinder, a, r, hs, hc
+from finite_cylinder_witness import clip_witness
 
 
 def segment_tet_distance(X,A,B):
@@ -87,7 +88,33 @@ def segment_tet_distance(X,A,B):
     return np.sqrt(np.maximum(best,0)),weights,axis_t
 
 
-def run(n,radius,anchor,slip=.5,active_contact=False):
+def cylinder_tet_violations(X,c,a,tol=1e-5):
+    # Inside original cylinder, SDF = -min(side depth, cap depth).
+    # Intersection with the cylinder shrunk by tol along both axes detects
+    # points with penetration > tol, rather than treating cap tangency as
+    # volume intersection. Conservative broad phase plus full static witness.
+    p=X-c;zz=p@a;ef=np.eye(3)[np.argmin(np.abs(a))];u=np.cross(a,ef);u/=np.linalg.norm(u);v=np.cross(a,u)
+    proj=np.stack([p@u,p@v],axis=-1);lo=proj.min(axis=1);hi=proj.max(axis=1)
+    rect_gap=np.linalg.norm(np.maximum(np.maximum(lo,-hi),0.),axis=1)
+    hp=hc-tol;rp=r-tol
+    candidate=np.flatnonzero((zz.min(axis=1)<=hp+1e-10)&(zz.max(axis=1)>=-hp-1e-10)&(rect_gap<=rp+1e-10))
+    bad=[];weights=[];uncertain=0;min_sample_gap=0.
+    for k in candidate:
+        d=clip_witness(X[k],c,a,hp,rp)
+        if d['status']=='degenerate':raise RuntimeError('degenerate cylinder/tet witness')
+        if d['status'].startswith('uncertain'):
+            # Near the shrunk boundary there is no exact numerical sign.
+            # Record explicitly; do not claim a certified all-clear.
+            uncertain+=1
+        if d['w'] is not None:
+            q=d['w']@X[k];g=float(cylinder(q[None,:],c,a)[0][0]);min_sample_gap=min(min_sample_gap,g)
+            if d['status']=='interior' or g < -tol:
+                bad.append(k);weights.append(d['w'])
+    return np.asarray(bad,dtype=np.int64),np.asarray(weights,dtype=float).reshape(-1,4),uncertain,min_sample_gap,len(candidate)
+
+
+def run(n,radius,anchor,slip=.5,active_contact=False,shape='capsule'):
+    fn=capsule if shape=='capsule' else cylinder
     s=Specimen(n,radius,anchor,50);x=s.p.copy();gravity=np.zeros(3)
     nodes=np.arange(len(x))
     ids=np.repeat(nodes[:,None],4,axis=1);weights=np.zeros((len(x),4));weights[:,0]=1.
@@ -102,7 +129,7 @@ def run(n,radius,anchor,slip=.5,active_contact=False):
         # optimization. Re-evaluate full closed-tet constraints after every
         # solve. An omitted sample may not certify a penetrated result.
         if active_contact:
-            points=np.einsum('nk,nkj->nj',weights,x[ids]);keep=capsule(points,c,a)[0] < .25
+            points=np.einsum('nk,nkj->nj',weights,x[ids]);keep=fn(points,c,a)[0] < .25
             ids=ids[keep];weights=weights[keep]
             if len(ids)==0:
                 raise RuntimeError('empty capsule working set')
@@ -110,10 +137,10 @@ def run(n,radius,anchor,slip=.5,active_contact=False):
         for refine in range(9):
             def constraint(flat):
                 pts=np.einsum('nk,nkj->nj',weights,flat.reshape(-1,3)[ids])
-                return capsule(pts,c,a)[0]
+                return fn(pts,c,a)[0]
             def jac(flat):
                 pts=np.einsum('nk,nkj->nj',weights,flat.reshape(-1,3)[ids])
-                g=capsule(pts,c,a)[1]
+                g=fn(pts,c,a)[1]
                 out=np.zeros((len(ids),flat.size));rows=np.arange(len(ids))
                 for k in range(4):
                     for q in range(3):out[rows,ids[:,k]*3+q]+=weights[:,k]*g[:,q]
@@ -123,26 +150,30 @@ def run(n,radius,anchor,slip=.5,active_contact=False):
                          options={'maxiter':300,'ftol':1e-9})
             x=res.x.reshape(-1,3);_,_,J=s.deformation(x)
             if np.min(J)<=.05 or not np.isfinite(J).all():raise RuntimeError('invalid tetra in support reference')
-            dist,w,_=segment_tet_distance(x[s.t],c-hs*a,c+hs*a);gap=dist-r
-            bad=np.flatnonzero(gap< -1e-5)
+            if shape=='capsule':
+                dist,w,_=segment_tet_distance(x[s.t],c-hs*a,c+hs*a);gap=dist-r
+                bad=np.flatnonzero(gap< -1e-5);badw=w[bad];min_gap=float(gap.min());uncertain=0;candidate_count=len(gap)
+            else:
+                bad,badw,uncertain,min_gap,candidate_count=cylinder_tet_violations(x[s.t],c,a)
+                dist=None
             if not len(bad) and res.success:break
             # A material point on the capsule axis has undefined outward
             # gradient; never invent a direction or pass an infeasible state.
-            if np.min(dist)<=1e-9:
+            if shape=='capsule' and np.min(dist)<=1e-9:
                 status='UNRESOLVED_AXIS_INTERSECTION';break
             add=[]
-            for k in bad:
-                key=(int(k),tuple(np.round(w[k],8)))
+            for index,k in enumerate(bad):
+                key=(int(k),tuple(np.round(badw[index],8)))
                 if key not in keys:
-                    keys.add(key);add.append(k)
+                    keys.add(key);add.append(index)
             if not add:
                 status='UNRESOLVED_CONTACT_OR_OPTIMIZER';break
-            ids=np.concatenate([ids,s.t[add]])
-            weights=np.concatenate([weights,w[add]])
+            ids=np.concatenate([ids,s.t[bad[add]]])
+            weights=np.concatenate([weights,badw[add]])
         else:status='UNRESOLVED_CONTACT_REFINEMENT'
         records.append({'load':float(load),'samples':len(ids),'optimizer_success':bool(res.success),
-                        'optimizer_message':str(res.message),'min_gap_R':float(gap.min()),
-                        'violating_tets':int(np.count_nonzero(gap< -1e-5)),
+                        'optimizer_message':str(res.message),'min_gap_R':min_gap,'uncertain_shrunk_boundary':uncertain,'candidate_tets':candidate_count,
+                        'violating_tets':len(bad),
                         'volume_ratio':float(np.dot(s.vol,J)/s.rest_volume),
                         'min_J':float(J.min()),'refinements':refine})
         if status!='STATIC_SUPPORT_CANDIDATE':break
@@ -169,9 +200,9 @@ def run(n,radius,anchor,slip=.5,active_contact=False):
              'stationarity_per_mass_rms':float(np.sqrt(np.average(per_mass**2,weights=s.mass)))}
     result.update(status=status,n=n,R_m=radius,anchor=anchor,base_slip_per_axis_R=slip,
                   achieved_load=records[-1]['load'],continuous_path_records=records,
-                  min_tet_axis_gap_m=float(gap.min()*radius),
+                  min_tet_axis_gap_m=float(min_gap*radius),shape=shape,
                   contact_adjusted_kkt=kkt,
-                  active_contact=active_contact, scope='one neutral mechanical specimen; numerical closed-tet capsule clearance, discrete static continuation; not actual cylinder, paired, dynamic or native result')
+                  active_contact=active_contact, scope=('one neutral mechanical specimen; numerical closed-tet capsule clearance' if shape=='capsule' else 'one neutral mechanical specimen; numerical shrunk-cylinder intersection diagnostic; min gap is sampled witness not exact minimum')+'; discrete static continuation; not paired, dynamic or native result')
     return result
 
 
@@ -180,7 +211,8 @@ def main():
     p.add_argument('--n',type=int,choices=[2,3,4],required=True)
     p.add_argument('--radius',type=float,choices=[.065,.10],default=.065)
     p.add_argument('--anchor',type=float,choices=[.2,8.],default=.2)
+    p.add_argument('--shape',choices=['capsule','cylinder'],default='capsule')
     p.add_argument('--active-contact',action='store_true',help='refine a local working set with full tet clearance witness')
     a=p.parse_args()
-    print(json.dumps(run(a.n,a.radius,a.anchor,active_contact=a.active_contact),allow_nan=False))
+    print(json.dumps(run(a.n,a.radius,a.anchor,active_contact=a.active_contact,shape=a.shape),allow_nan=False))
 if __name__=='__main__':main()
