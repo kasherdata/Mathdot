@@ -503,3 +503,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [google-p2-gaussian-footprint-moments-32](google-p2-gaussian-footprint-moments-32/README.md)
 - +32 proposed4153/11003,28962 lines; calculated guarded Gaussian 2185/5184 accepted RMS.000244; ordinary exact CDF/stronger quadrature HOLD.
+
+## 2027-01-01 — [gln-planar-boundary-coverage](gln-planar-boundary-coverage/README.md)
+- +12 explicit1277 lines canonical unchanged; exact planar coverage matches ordinary clip to3.33e−16, derivative approximation RMS.040096; specialist HOLD.
+
+## 2027-01-01 — [grh-lib-periodic-line-filter](grh-lib-periodic-line-filter/README.md)
+- +8 proposed302/495,1999 lines; calculated narrow periodic line exact box integral, strong ordinary preintegrated-table comparator HOLD.
+
+## 2027-01-01 — [google-p2-weighted-proximal-root-32](google-p2-weighted-proximal-root-32/README.md)
+- +32 proposed4185/11003,26448 lines; calculated ordinary lower Newton 17629 root evaluations vs hybrid22223, REJECT hybrid.
