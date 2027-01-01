@@ -169,9 +169,13 @@ AnimationNode::NodeTimeInfo AnimationNodeAnimation::_process(ProcessState &p_pro
 		} else {
 			if (!Math::is_zero_approx(cur_len)) {
 				if (Animation::is_greater_or_equal_approx(prev_time, 0) && Animation::is_less_approx(cur_time, 0)) {
-					cur_backward = !cur_backward;
+					if (AnimationMixer::is_pingpong_turned(-cur_time, cur_len)) {
+						cur_backward = !cur_backward;
+					}
 				} else if (Animation::is_less_or_equal_approx(prev_time, cur_len) && Animation::is_greater_approx(cur_time, cur_len)) {
-					cur_backward = !cur_backward;
+					if (AnimationMixer::is_pingpong_turned(cur_time - cur_len, cur_len)) {
+						cur_backward = !cur_backward;
+					}
 				}
 				cur_time = Math::pingpong(cur_time, cur_len);
 			}
@@ -288,9 +292,12 @@ AnimationNode::NodeTimeInfo AnimationNodeAnimation::_process(ProcessState &p_pro
 		pi.end = playback_end;
 		if (play_mode == PLAY_MODE_FORWARD) {
 			pi.time = cur_playback_time;
+			pi.previous_time = prev_playback_time;
 		} else {
 			pi.time = anim_size - cur_playback_time;
+			pi.previous_time = anim_size - prev_playback_time;
 		}
+		pi.has_previous_time = cur_loop_mode == Animation::LOOP_PINGPONG;
 		if (node_backward ? cur_backward : !cur_backward) {
 			pi.delta = cur_delta;
 		} else {

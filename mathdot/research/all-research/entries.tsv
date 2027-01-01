@@ -1,0 +1,1060 @@
+key|topic|scope|status|what it is and what came out
+adaptive-f32-basis-inverse-qa|math|A|paper|Compute a 3x3 determinant exactly only when rounding could decide its sign. Fast test first, exact sum second. For near-singular transforms.
+affine-area-projector-moments|mat|A|paper|A textured area light sampled at one point can miss detail; linear terms of the polygon integral give a better average in moderate views only.
+affine-chart-skinning-differential|anim|A|minor|Reuse bone blend derivatives across small patches when transforming normals. Exact, no clear gain.
+affine-periodic-stripe-footprint|tex|A|paper|Exact pixel average of stripes with any direction, by integrating the pattern twice. For grills, stripes and decks without aliasing.
+agent-game-challenge-plan|tool|G|idea|Plan for letting several agents each build a small game through Mathdot's agent interface.
+agent-rig-validation|tool|G|paper|A small, closed test that a rig, its skin and a clip fit together before use.
+agent-scheduler-model|tool|A|paper|Model of how several agents share one PC: declare what you read and write, run what doesn't collide.
+alpha8-single-cell-hardware-fixture|aa|A|failed|Share alpha reads between 8 MSAA samples when they land in one texel. Correct, but the shader overhead eats the gain in general.
+analytic-msaa-coverage-mask-lut|aa|A|paper|Turn an MSAA sample mask back into the true coverage of a straight edge. Better edges for certified single edges; saves little at 4 samples.
+analytic-tint-strata|shadow|A|failed|Exact sampling of colored cells for the sun's disk; a reused list of ordinary directions is faster.
+angular-btf-brushed-material|mat|A|failed|Captured angular tables for brushed bronze. A larger ordinary normal map looks better for less memory.
+angular-glint-vulkan-acceptance|mat|A|gpu|Compact angular glint profile checked in Vulkan: 45 % less error and 49 % less flicker than the ordinary filtered lobe at 8 numbers. Numbers only, no scene.
+animation-binding-diagnostics|anim|G|paper|Offline report of broken or ambiguous animation targets. Led to native-animation-binding.
+anisotropic-area-ltc-local-warp|mat|A|paper|Area light reflections on brushed metal seen nearly head-on, by warping the light and using the normal isotropic table. Only for that view range.
+anisotropic-ggx-half-product|mat|A|paper|On phones, half precision breaks stretched highlights. Keep a few products in full precision. Doesn't concern Forward+.
+anisotropy-signed-flow-grazing-guard|mat|G|merged|Negative anisotropy and empty flow maps are mishandled. Built as a switch in batch 3.
+anthropic-grh-dof-zero-tail|post|A|paper|Skip depth of field samples that provably add nothing. Same picture; gain depends on the scene.
+anthropic-grh-lightmap-atlas|gi|A|paper|Bounds and better sorting for lightmap packing. Only worth it for big bakes.
+anthropic-modal-band-commutator|phys|A|paper|Split vibration modes into weakly coupled groups and check cheaply that the error stays small. 85 % less work in an example.
+aperture-covariance-layered-bokeh|post|A|paper|Blur of two layers in depth of field isn't independent; keep their overlap across the lens. For square cinematic lenses.
+arbitrary-meshlet-convex-witness|geo|A|paper|Level-of-detail hierarchy for any mesh with proven bounds from convex hulls. Not better than current cluster systems so far.
+area-light-kinetic-silhouettes|shadow|A|paper|Exact soft shadows of a rectangular lamp behind convex things, reusing the outline between neighbor points. Narrow.
+area-light-relative-attenuation|mat|G|paper|Compute area light corners relative to the lit point to avoid cancellation for small lamps far from the origin, and attenuate from the true shape.
+authored-angular-critical-fresnel|refl|A|paper|Average glass reflection over a cone right across the total-reflection angle, by splitting there. Three times fewer operations than an adaptive method.
+authored-correlated-morph-bounds|anim|A|paper|Tighter boxes for blend shapes whose weights are tied together. No violation in 38 million samples. Helps culling only.
+authored-curved-carving-detail-tiers|geo|A|paper|How many triangles a carved column needs, 4,096 to a million. Measures shadow, outline and shading separately.
+authored-emission-protected-bloom|post|A|paper|Keep small bright lamps from flickering or vanishing in glow by carrying their exact covered area. Needs author data.
+authored-eye-caustic-transport|char|A|paper|Light focused by the cornea onto the iris, from a small angular table. Several nodes give .8 % error, against 1.7 % for one point.
+authored-eyelid-wetline-optics|char|A|failed|Real geometry for the wet line at the eyelid: an ordinary glossy strip does nearly as well.
+authored-fiber-multipath-pigment-transport|char|A|paper|Color of light hair after many bounces with fewer stored path groups; error about .1 to .5 %. Not a full hair model.
+authored-height-detail-chart|mat|A|paper|Add detail bumps in real height units, so strength fits stretched textures. For new materials only.
+authored-hue-sector-lut|post|A|minor|Color tables are exact within hue sectors with fewer reads. Specialist, no gain over one hardware read.
+authored-layered-hair-lock-fidelity|char|A|paper|Curves, cards and solid locks compared in a path tracer; soft light and mixed strands matter as much as strand count.
+authored-layered-nail-plate|char|A|failed|Full glass-like fingernails: painted glossy material looks cleaner.
+authored-layered-patina-flakes|mat|A|paper|Real flaking layers on bronze armor for hero close-ups, 1.6 times the triangles.
+authored-layered-scale-armor-fidelity|geo|A|known|Scale armor: normal maps plus real outlines are enough in play; full scales only for hero shots.
+authored-leather-welt-stitch-detail|geo|A|paper|Modeled stitches and seam edges beat strong bump maps in close-ups. An asset technique, not an engine feature.
+authored-normal-jet-certificate|math|A|paper|Better normals from a height grid by local polynomial fits with an error bound.
+authored-optical-source-moments|gi|A|paper|Light added inside a fog step with smoothly changing density has a closed form; fewer steps for the same error.
+authored-radial-pore-transport|char|A|paper|Light in skin pores averaged over the pixel, .1 to .6 % off with eight rings. Compared with fitted highlights.
+authored-reentrant-ruin-fidelity|geo|A|known|Ruined masonry with undercuts: real geometry shows what relief maps can't; how many triangles are enough.
+authored-scratch-cavity-footprint|mat|A|paper|V-shaped scratches with several bounces, exact when near, averaged when far (from .1 % error at two groove widths). For polished authored grooves.
+authored-sequin-embroidery-detail|mat|A|failed|Real sequins against a bump map: at game size the bump map wins.
+authored-slab-internal-reflection|refl|A|paper|Light that bounces inside a glass slab shifts the picture behind it; grouped by texel cells. Optional.
+authored-tangent-alignment|math|G|paper|Turning a direction by exactly 180 degrees has no unique axis; needs an explicit rule instead of a random twist.
+authored-tinted-clearcoat-visual-gate|mat|A|failed|Colored clearcoat with an extra angle term: can't be told from a baked tint at game size.
+authored-vellus-skin-detail|char|A|paper|Fine peach fuzz and micro bumps make close-up skin look natural; about 4 hairs per square millimeter. Subtle version recommended.
+authored-water-bead-optics|nature|A|paper|Water drops on a leaf as real caps against a clearcoat bump: better in close-ups only.
+authored-weave-compact-conditional|mat|A|paper|Woven cloth highlights in a 22 to 24 KB table with conditional ranks; silk works, narrow glints fail (over 100 % worst case).
+authored-weave-halfvector-transport|mat|A|paper|Highlights of woven yarns with their own shadows, tabulated by half vector. Low-rank error 3 to 12 %; ordinary normal maps are off by 28 to 138 %. Parent of the two weave entries above.
+authored-woven-yarn-microgeometry|geo|A|paper|Real twisted yarn geometry against cards and relief maps for a hero textile. Shows what close-ups gain.
+authored-wrinkle-birth-phase-segments|char|A|paper|Wrinkles that appear and vanish along a sleeve without folding over, with proven contact bounds. Offline authoring.
+auto-exposure-coverage-arithmetic|post|G|paper|Auto exposure shrinks by 8 with rounding down, so at 1080p only 76 % of the picture counts. Worth checking in any engine with such a chain.
+axis-prefix-filter|tex|A|failed|Exact line average of a texture along one axis from running sums. Exact, but not cheaper in general.
+baked-spectral-microtiles|tex|A|paper|Add fine material detail by blending small baked tiles with preserved statistics and slopes. 40 bytes of decoding data per material.
+bc1-linear-light-quality|tex|A|paper|Search BC1 color blocks by error in linear light: 19 to 25 % less error, same size and speed in the game.
+bc3-composite-alpha-quality|tex|A|paper|Pick BC3 color and alpha so the error after blending is smallest, over any background.
+bc4-quality-editor-wrapper|tool|G|paper|Editor tool around the better BC4 search; never registered in the engine.
+bc4-quality-native-kernel|tex|A|paper|Better BC4 blocks (masks, heights, roughness), never worse than the engine's own. Verified on 384 real blocks.
+bc5-footprint-certificate|tex|A|failed|Bound on BC5 normal error for one footprint doesn't carry over to others.
+bc5-joint-normal-quality|tex|A|minor|Search both BC5 channels together by the angle of the normal. Less error, not visible (see cleaner-normals).
+bc5-normal-gameplay-visibility-gate|tex|A|failed|Exact BC5 normals can't be told from the ordinary ones at game size.
+bent-normal-cosine-lens-gpu|mat|A|paper|Reflection hiding from bent normals through a 10 to 73 KB table without any arc cosine, error under .005.
+bent-normal-spherical-lens|mat|A|merged|Exact overlap of two cones on a sphere for how much a crevice hides a reflection, in a tiny table (5 KB, error .0036). Built as the bent normals switch.
+best-fit-normal-filtering|mat|G|paper|Normals stored with best-fit length lose accuracy when blended, because lengths differ. Correct per point, biased when filtered.
+bfn-startup-incumbent-pruning|perf|G|paper|Build the best-fit normal table at startup with 40 % fewer tests. Startup time only.
+bilinear-pom-first-root|geo|A|merged|Parallax mapping that solves the exact first hit in each texel's curved surface. The idea inside deep_relief, where error and holes at steep views vanish.
+binary-direct-lighting-filmstrip|mat|A|paper|If each texel is one of two known materials, shade both and mix by share, instead of mixing roughness and normals. Exact for direct light.
+bosun-15-presentation-boundary-review|phys|A|known|Review of smoothing corrections in online play: a fade that restarts mid-fade jumps, unless it starts from its present value.
+bosun-affine-sign-stress|math|A|paper|The sign of a determinant is unreliable for nearly flat transforms (124 of 1,000 wrong at 1e-8), so mirrored tangents can flip.
+bosun-mathlab|anim|A|known|Rerun of Bosun's rounding of skin weights to whole numbers with the right sum. Confirmed on 128,750 cases.
+bosun-mathlab/filtered-alpha-chain-guard|tex|A|paper|Guarding a whole mipmap chain of a cutout: coverage error down 89 %, but a checkerboard can't be saved by one threshold.
+bosun-mathlab/native-filtered-alpha-cutout|tex|A|merged|Cutout mipmaps matched to the filtered area: error .24 points against 9.4 for plain averaging on fences and leaves. Became batch 4's switch.
+bosun-mathlab/native-skin-weight-packing|anim|G|merged|Import skin weights with exact totals. Ran on a Radeon RX 9060 XT. Optional exact packing exists; the difference is invisible in practice.
+bosun-mathlab/recoverable-scene-transactions|tool|A|paper|Edits by several agents as safe, repeatable, undoable transactions. Small model.
+bosun-native-face3-audit|math|G|paper|Closest point on a thin triangle can be badly off in single precision (226 cases over the tolerance).
+bosun-pr12-14-independent-numerical|phys|A|known|Two number faults in the proposed online play scheduler, found by rerunning it. Read before using pull requests 12 to 14.
+bounded-deep-rgb-visibility|shadow|A|paper|Colored shadows through several glass layers in fixed memory, compressed only where a bound allows it.
+box-uv2-chart-axis-corrections|gi|G|paper|Lightmap charts of BoxMesh overlap for some shapes, because width and depth are swapped twice. A small, clear engine fault.
+brushed-metal-direct-parity-fixture|mat|G|paper|Found on the way: the stored reflection table uses an approximate shadowing term, so it isn't the exact energy of the direct light.
+brushed-metal-energy-appearance|mat|A|paper|Energy that rough brushed metal loses to repeated bounces, by direction. Small at game size.
+budgeted-pcf|shadow|A|paper|How far a shadow average can still move after the first few reads. Mathematically right; use ordinary stratified reads.
+burley-diffuse-halfvector-free|mat|A|paper|Burley diffuse light without computing the half vector. Same result, tiny saving.
+c/adaptive-shading|perf|G|merged|Variable rate shading did nothing on Direct3D 12 because of three driver-layer faults; all fixed. On a Radeon RX 9060 XT it now saves about as much as on Vulkan.
+c/alpha-edge-bounded|tex|A|paper|Fill the hidden color of transparent texels from the nearest visible one with a linear-time distance transform (Meijster), giving the same bytes as Godot's slow square search. Import speed only.
+c/animation-rotation-optimize|anim|G|merged|Test for a repaired rotation optimizer in animation import (drops keys without exceeding the allowed angle). Script only, no write-up.
+c/applied-research-1|perf|G|merged|Eleven engine switches from this research: skip SSIL samples without effect, skip unused sun shadow reads, narrow shadow blend, correct sheared objects and more. All off gives pixel-equal pictures in 12 scenes. Two paid off when timed and are on by default.
+c/applied-research-2|mat|G|merged|Six switches (fog speed, cutout coverage, normals of primitives, bent normals, color tables, TAA at the screen edge) and shader pieces: random tiling, height blend, triplanar normals, bending grass, cloth sheen. Triplanar normal error falls strongly from the common way's 4.0 degrees.
+c/applied-research-3|mat|G|merged|Always-on engine repairs (looping root motion, stale collision triangles, occluders from lines), switches for decal mipmaps, anisotropy flow and clearcoat in probes, and shader pieces: wet ground, thin film, backlit leaf, deep relief, eye iris.
+c/applied-research-4|tex|G|merged|Cutout mipmaps that keep their visible area (error mostly under 0.2 points, up to 0.76, against up to 8.3 before) and trees that sway by their own vibration modes.
+c/applied-research-5|shadow|A|merged|Relief mapping hands the found hit position to the shadow lookup, so shadows bend over stones. Against real geometry the error falls from 2.78 to 1.51 of 255. Nearly free; writing depth costs more.
+c/area-light-angles|mat|G|branch|The area light reflection table is spaced by sqrt(1 - cos angle) but read by the angle. Reading it right moves floor reflections from 36 % to 21 % off the exact answer, at no measurable cost on Direct3D 12 or Vulkan.
+c/authored-weave-native-fixture|mat|A|paper|A 24 KB table for woven cloth highlights, packed for real hardware sampling. Error about 3.4 to 6.5 % on the cases it accepts; best for silk. Ready to run on a graphics card, not run.
+c/bc5-normal-hardware-fixture|tex|A|minor|Searching all BC5 end points cuts normal-map error several times (wood .95 to .17 degrees). A later picture test found the gain invisible (see cleaner-normals).
+c/bosun-lifting|math|A|merged|Checks for Bosun's lifting ideas. Scripts only, no write-up.
+c/clean-edges|aa|A|branch|Replacement for TAA that knows when its history is wrong: sharp in motion, fewer trails, about TAA's price. Written so it can be rebuilt in another engine. Off by default.
+c/cleaner-normals|tex|A|minor|Better BC5 blocks for normal maps, built and compared: fewer degrees of error, but no visible gain, so dropped. Patch kept.
+c/cloth|char|A|branch|Simulated capes and robes on characters (points and threads, kept off the body). Six figures cost 0.3 ms of the frame after moving the work to other cores, from 52 to 54 ms before.
+c/coverage-mask|tex|A|paper|Mipmaps for cutouts as exact integer counts of covered pixels, so no rounding builds up. Standalone tests pass; as fast as ordinary sampling in a small test. Never built into the engine.
+c/deadline-walk|phys|A|merged|Random wandering that is certain to arrive in time: condition each step on the chance of still reaching the goal (Doob transform). Exact against path enumeration. Optional class.
+c/delaunay-circle|math|G|merged|Test for a more reliable in-circle check in Delaunay triangulation. Script only.
+c/detailed-bounce|gi|A|branch|Finer bounced light on top of SDFGI, by a final gather with traces through the screen, voxels and sky. Walls come within a few percent of the path tracer where plain SDFGI is far off (for example 1.04 against 0.75 on one wall). From published talks.
+c/earlier-tests|tool|G|gpu|Audit of the recorded results: pictures and correctness hold up in a rerun, many speed claims don't (some couldn't have shown a loss under 25 %). 116 checks lack data to verify.
+c/eon-bmap-native-fixture|mat|A|paper|Mipmaps of rough matte materials (EON diffuse) lose color; storing one extra compressed map with the right averaged coefficient cuts far-away error (LOD 4: .32 to .03 %). Small to begin with. Hardware test ready, not run.
+c/eon-coefficient-native-fixture|mat|A|paper|Same idea with full coefficient maps: correlated color and roughness at LOD 4 is off by .05 % instead of 2.7 %. Hardware test ready, not run.
+c/eyes|char|A|branch|Eye material with a clear cornea: the iris lies deeper, light bends on the way in and lights the far edge. Compared with a path tracer. Off unless used.
+c/fiber-coarea-native-fixture|char|A|paper|Table for the light of many hair fibers with varied directions, packed for the graphics card. Modeled error .9 to 2 % against 4 million rays. Not run on hardware.
+c/final-picture|post|A|branch|One optional chain for metering, local exposure (bilateral grid), glow and tone curve, set per level. Takes back most of the hue shift that per-channel tone curves cause.
+c/fire|nature|A|branch|Fire, smoke and spells as a small real gas simulation in a box, with light inside and shadows outside, instead of flat cards. Clearly better pictures; no frame times recorded in the check.
+c/groom-directions|char|A|merged|Brush a few strokes on a mesh and get a smooth direction field for hair or brushed metal over the whole surface. Offline tool; reports unavoidable swirl points.
+c/hair|char|A|branch|Hair material for ordinary cards: reflection, transmission and backlight of colored strands, soft shadowing inside the hair. Compared with a path tracer.
+c/height-affine-hardware-fixture|geo|A|paper|Hardware test for skipping height-map reads where a tile is flat or a plane. Prepared, never run.
+c/heightfield-hardware-fixture|geo|A|paper|Hardware test for adaptive real relief geometry against a full grid. Prepared, never run.
+c/isotropic-dust-native-fixture|mat|A|paper|A thin dust layer on a material from a small transport table; matched table error at most .32 %, but mixing up tables gives up to 10 %. Not run on hardware.
+c/k-nearest-labels|phys|A|merged|For each point of a graph, the nearest K different owners (territories, shops) in one search instead of K searches. Exact on 12,000 random graphs.
+c/lamp-shadows|shadow|A|branch|Shadows for every lamp without a shadow map each: one shared ray budget through the depth buffer plus small maps. First version was timed on a Radeon RX 9060 XT.
+c/leaves|nature|A|branch|Leaf material with real two-sided light: glows against the sun without turning sunny sides lime green. Compared with a path tracer.
+c/living-clothing|nature|G|branch|Plants that grow, wither and heal on a character's clothes and follow the bones, sun and wind.
+c/look-test|tool|A|branch|The same yard and hall in Godot, Mathdot and a path tracer, with one script, so any change can be judged against the right answer.
+c/matchups|math|A|merged|Test for judging how good game characters or weapons are from match results with intransitive (rock-paper-scissors) structure. Scripts only.
+c/metal-fresnel|mat|A|merged|Metal reflections with the dip near 82 degrees (F82), including environment light through a third table value. Off by default.
+c/motion-blur|post|A|branch|Motion blur from the engine's motion vectors with a tile maximum, so moving things streak over their edges. Compared with 64 added-up pictures.
+c/native-animation-binding|anim|G|paper|Report which animation tracks really hit a node or bone before playing. Tested; review only.
+c/npot-linear-light|tex|A|paper|Mipmaps of odd-sized pictures drop the last row or column (3x1 with a red edge turns black). Exact area weights fix it at moderate import cost.
+c/parabolic-morphology|tex|A|paper|Grow and shrink height maps with a parabola in linear time (exact, separable), for wear, cavities and rounded edges. Standalone tests pass.
+c/particles|nature|G|merged|Test for particle changes. Scripts only, no write-up.
+c/periodic-edt|tex|A|merged|Exact distance to the nearest marked pixel in a texture that wraps around. 0.5 ms instead of 104 ms at 128 by 128. By Bosun.
+c/picture-quality-136|aa|A|merged|Sharper TAA history filter. In a model all 15 moving pictures improve, 13 of them by 1.5 dB or more; still pictures are unchanged. Off by default.
+c/picture-quality-138|gi|G|merged|SDFGI integrates its probe directions wrongly. Fixed, the error under a white sky falls from 27.7 % to 0.1 % at no cost. Switch.
+c/regex-linear|tool|A|merged|Text search with a finite automaton that can't run out of steps as backtracking does. Optional.
+c/relief|geo|A|branch|Stone with real depth on floors and walls, also with world-projected (triplanar) textures; things sink into the joints and shadows fit.
+c/render|tool|G|merged|Shared render test scripts, no write-up.
+c/ring-simplification|geo|A|failed|A curve-based method for simplifying columns and rings is about even with the quadric simplifier. Letting points move (meshopt_simplifyWithUpdate) is 10 to 50 % closer at the same count, but each level needs its own vertices.
+c/roughness-footprints|tex|G|merged|Import fault: the first row and column of the summed table are skipped, so roughness from normal maps is wrong there (114 instead of 51). Fixed with exact footprints.
+c/round17-18-integration|tool|G|known|Which of briefs 133 to 137 were taken: wandering, surface flow and offline tools yes, two shaders no.
+c/round18-render-audit|aa|G|known|Review that held back the first sharper TAA and sun shadow versions until they were measured.
+c/round19-render-audit|gi|G|known|Review of the corrected SDFGI, reflection and spot lamp briefs before they were built as switches.
+c/scent-tracker|phys|A|merged|Test for tracking a scent through wind. Scripts only.
+c/scratch-cavity-native-fixture|mat|A|paper|Compact table for metal scratches with several bounces in the groove. Selected error near zero, against 20 to 146 % for a whole-groove shortcut. For authored scratches only; not run on hardware.
+c/sdfgi-sky-energy|gi|G|merged|SDFGI multiplies the sky by the background energy twice. Switch that corrects it.
+c/seamless-noise-contrast|tex|G|merged|Test for seamless noise that keeps its contrast across the seam. Scripts only.
+c/skin|char|A|branch|Skin scattering with a real size in millimeters, so close-ups and far views agree, and ears glow against the sun.
+c/skin-weight-size|anim|G|minor|Skin weights are cut off instead of rounded on import: at most 0.12 mm on 40 characters, invisible.
+c/skinning|anim|G|merged|Test for skinning changes. Scripts only.
+c/sky-look|gi|A|branch|Sky, clouds and haze from one model of the air. Clear sky on average 4 % off an exact simulation with the sun at 35 degrees, 7 % at 3 degrees.
+c/sparse-portal-route-oracle|phys|A|paper|Exact shortest paths when a few portals change, with a landmark table: 3 to 4 times faster than Dijkstra on big graphs, slower on a real 143-node level.
+c/spatial-pages|perf|A|merged|Split big crowds of instances into spatial pages: 63 to 69 % fewer instances to test, but 25 to 44 times more batches. Only for the right scenes.
+c/spot-softness|shadow|G|merged|Spot lamp shadow softness ignores perspective; corrected behind a switch.
+c/ssil-distances|gi|A|branch|Screen-space bounced light reads a blurred last frame, so near lamps color walls far behind them. Keeping a near and a far average per block cuts that false light from 4.76 to 0.43 of 255. First version cost 0.24 to 0.49 ms at 1080p; the leaner one isn't timed.
+c/ssr-edges|refl|G|failed|Cleaner edges for half-size screen reflections: invisible, and worse in one scene. Record and patch only.
+c/stained-glass|nature|A|branch|The sun throws a whole row of colored windows into a room with one light and one shadow map.
+c/stained-glass-daylight|nature|A|branch|Soft colored light from the sky through stained glass, also when the sun is elsewhere, from the measured view of sky and ground. One ray for the sun's patch is 21 to 41 % off; several rays fix it.
+c/surface-flow|phys|A|merged|Swirling flow directly on a closed mesh that keeps energy and total spin, for patterns on spheres and blobs. Processor class.
+c/tile-symmetry-and-sprt|math|A|branch|Symmetry of square tile sets, exact error rates for tests that may stop early, and small test sets that cover all pairs of options.
+c/together|tool|G|branch|All new picture features in one build with a list of timing rows for Direct3D 12 and Vulkan.
+c/traced-reflections|refl|A|branch|Glossy reflections by tracing screen, voxels and sky with a denoiser, for things outside the screen too. From published talks.
+c/uv-aware-lods|geo|A|paper|Let the simplifier also protect texture coordinates. Works on synthetic meshes; held back.
+c/water|nature|A|branch|Water surface with waves, depth color, foam and shores, against a plain water plane.
+c/workload-performance|perf|G|failed|Crowd neighbor lists and timer wheels: faster in large synthetic loads only, and they change behavior. Not built.
+capped-bvh-layer-summary|phys|G|paper|Skip branches of the collision tree when their first results can't matter for the asked layer.
+capsule-capsule-missed-contact|phys|G|merged|Two nearly parallel long capsules can touch without a contact. A narrow rescue for this one caller; the global fix was unsafe.
+capsule-contact-shadow-angular-slices|shadow|A|paper|Soft contact shadow of a body made of capsules, exact per angular slice. For characters without shadow maps.
+certified-aniso-footprints|tex|A|failed|Anisotropic filtering with a guaranteed error; slower than ordinary filtering.
+certified-authored-wrinkle-transport|char|A|paper|Move authored wrinkles with the pose through a small table of phases (6 KB), so they slide instead of fading.
+certified-bilinear-displacement-tessellation|geo|A|paper|Crack-free adaptive mesh from a height map with a proven error everywhere, not only at samples. The bound is the useful part.
+certified-block-assignment|math|A|paper|Match many sources to many targets by whole blocks when their boxes prove it is optimal. Good for separated groups.
+certified-collapse-geomorph|geo|A|paper|Smooth change between two detail levels of the same simplified mesh, without flips or cracks. For static opaque things.
+certified-directional-relief-micromesh|geo|A|paper|Grooves and flutes as real thin triangles along their direction: 128 triangles replace 8,192 with 8 micrometers of error on a 1 m panel. A strong ordinary directional grid ties in quality.
+certified-height-texture-block-codec|tex|A|paper|16-bit heights in 8 bits plus a small header per 16x16 block, readable at random. Half the memory of R16, twice BC4.
+certified-heightfield-relief-import|geo|A|paper|Turn a height map into a real mesh with a proven error; up to 45 % fewer triangles than the usual simplifier on waves, no gain on noise.
+certified-hermite-quadric-tessellation|geo|A|paper|Curved surface from corner normals with shared edges and a bound 4 to 7 times tighter than the usual. Not for general meshes.
+certified-oblique-vector-displacement|geo|A|paper|Overhangs in a displacement map stay free of self-crossings if one matrix test holds.
+certified-repeated-relief-dictionary|geo|A|paper|Repeat a few real relief motifs with variation and a bound for the change of detail level.
+certified-skinned-residual-micromesh|geo|A|paper|Fine sculpted detail as small offsets on a skinned coarse mesh, with bounds for position and normal in every pose.
+certified-swept-prop-micromesh|geo|A|paper|Columns, hilts and ropes as swept profiles. Good silhouettes, but shading errors stay large close up.
+cinematic-4d-aperture-detail|post|A|paper|Depth of field needs what lies hidden behind the front layer; store partial hidden layers instead of adding clever rays.
+circular-bokeh-moment-cubature|post|A|paper|Lens sample points with balanced moments: more even blur disks at the same count.
+circular-sun-pane-footprints|nature|A|paper|Exact share of the round sun seen through each pane of colored glass, for crisp colored edges that widen correctly.
+clean-edges|aa|A|branch|How the TAA replacement works: 16 jittered places, motion of the nearest neighbor, and rules for when history must be dropped (moved differently, 4 to 10 % nearer, outside the picture). The last rule did more than all others.
+clearcoat-probe-direction-no-sky|refl|G|merged|Clearcoat reflections from probes had no direction when the sky was off. Built as a switch in batch 3.
+closed-patch-integer-micromesh|geo|A|paper|Closed sculpted meshes as small patches with whole-number offsets: 33 to 49 % smaller positions.
+closeup-gem-dynamic-exit-native|refl|A|paper|Close-up faceted gem from a small precomputed texture with four reads per pixel; the two largest exits carry 95 % of the light. For close-ups only.
+closeup-gem-static-art-baseline|refl|A|paper|A baked picture of the gem's inside for one fixed view, as a cheap baseline.
+cloth|char|A|branch|How the cloth works: points and threads, five small steps, each solved forward and backward, with bending links. Description complete enough to rebuild.
+cloth-sheen-certified-basis|mat|A|merged|Cloth sheen as one normalized term with a guaranteed energy limit. Became the cloth_sheen shader piece.
+coherent-pbr-exemplar-detail|tex|A|paper|Make fine detail for color, normal and roughness together from an example texture, so edges line up. Offline art tool.
+color-lut-endpoint-coordinates|post|G|merged|Color tables are read half a texel off at the ends, so black and white shift. Exact after remapping; built as a switch.
+compact-directional-temporal-anchors|aa|A|paper|Store shaded detail on the material and reuse it over time, instead of on the screen. General use held back; a guarded cubic read helps at once.
+conditional-medial-joint-deformation|anim|A|paper|Keep volume at bent elbows and knees with pivot points from the inside of the limb.
+conditional-normalmap-microglints|mat|A|paper|Sparkle from real normal maps: filtering the shaded light beats compact statistics of normals.
+conditioned-jacobian-ik|anim|G|paper|Inverse kinematics gets stuck on a straight chain and for small scales; scale the tests and bend a pair of joints to escape.
+conforming-vector-chart-adaptive-lod|geo|A|failed|Adaptive triangles for overhanging displacement: saves nothing on ornate shapes, only on flat regions.
+constrained-corrective-morph-qa|anim|A|paper|Compute corrective shapes for bent poses, and detect poses where no correction can work.
+contact-envelope-relief|geo|A|paper|Use real mesh only where feet and props touch the ground, relief mapping elsewhere.
+convex-cap-source-receipt-v3|phys|G|paper|Safest plan for the lost convex contacts: let the hull builder report which faces it cut off.
+convex-contact-face-cap-diagnosis|phys|G|paper|Godot Physics keeps only 16 points of a big flat face, so 760 overlapping cases gave no contact. Jolt isn't affected.
+convex-contact-face-cap-fallback|phys|G|paper|Recover only those lost contacts by clipping the full face.
+convex-contact-face-cap-world-guard|phys|G|paper|Stricter test for the recovery after a counterexample.
+convex-face-cap-independent-world|phys|G|failed|Counterexample: far from the origin the face's plane becomes zero.
+convex-face-cap-v2-independent-structure|phys|G|paper|Second check: all found cases recovered, still held back.
+convex-geometry-screening-notes|math|A|failed|Convex geometry theorems screened for use: nothing usable.
+convex-morph-orientation|anim|A|paper|Find triangles that fold over only when three shapes are mixed, which pair tests miss. Offline check.
+convex-segment-near-plane|phys|G|paper|A ray nearly parallel to a face of a convex shape can miss it, because of a fixed threshold.
+convex-spectral-route-transport|refl|A|paper|Glass and gems with true colors: trace one wavelength, reuse its path for the others while they hit the same faces. 35 % of the work, no errors in 57,831 hits.
+correlated-alpha-sample-masks|aa|A|paper|Compute which MSAA samples a cutout covers from one cell's formula. 53 % fewer reads at 16 samples, nothing when far.
+coupled-weight-field-seam-qa|anim|A|failed|Fitting skin weights over the whole mesh at once is no better than smoothing afterwards. Equal weights along seams do work.
+cross-lab-heightfield-exact-error|geo|A|paper|Exact largest error of a coarse terrain patch against the smooth height texture.
+cross-lane-synthesis|math|A|idea|Dots' running list of ideas that combine several studies.
+csg-autosmooth-incidence|geo|G|paper|Smooth CSG normals by finding equal corners first: 99.8 % fewer comparisons, 27 to 129 ms down to about 1 ms.
+curvature-bounded-height-ray|geo|A|paper|Step along a height map as far as its largest curvature allows. Fewer steps on smooth heights.
+curved-hair-opacity-cone|char|A|paper|Shadow inside curved hair locks as cones of density, without assuming parallel strands.
+curved-microgeometry-ray-prisms|geo|A|paper|Trace rays against curved, folded fine detail in shared triangular prisms. A fallback where simple relief can't be used.
+curved-tissue-adaptive-diffusion|char|A|paper|Light spreading in curved, layered tissue, solved on a graph and cached. 1 to 8 % off; the cache breaks when the pose changes.
+cutout-mip-spatial-challenge|tex|A|failed|Matching cutout area at several thresholds can keep the area and still ruin the shape.
+cutscene-dof-ordinary-gate|post|A|known|For cutscenes, ordinary depth of field with the right lens values is good enough against a path tracer.
+cyclic-jitter-spectral-balance|aa|A|minor|Better order of TAA jitter by its spectrum: a few percent, no general win.
+cylinder-azimuth-normal-cache|perf|G|minor|Reuse sine and cosine when building cylinders. Startup only, and hard to keep bit-equal.
+cylinder-near-axis-segment|phys|G|paper|Rays along a cylinder's axis can miss it in Godot Physics.
+cylindrical-chart-degree-challenge|geo|A|paper|Proof that a simplified ring still goes exactly once around, under stated conditions.
+decal-atlas-linear-premultiplication-roles|tex|G|merged|Decal pictures are averaged in the wrong color space (57 % too dark in a black and white case). First half built as correct_decal_mipmaps; premultiplied alpha isn't.
+decal-normal-overlay-semantics|mat|A|paper|Let a decal add its bumps to the surface instead of replacing them.
+decal-zero-weight-companion-samples|perf|G|merged|Skip a decal's normal and roughness reads where its alpha is exactly zero. Same picture.
+desktop-bc-microtiles|tex|A|paper|The microtile detail idea in desktop compressed formats, with matched error.
+desktop-exact-cutout-coverage|tex|A|paper|Cutouts in BC formats that keep exact texel counts per mipmap. Counts right, outlines not guaranteed.
+detailed-bounce|gi|A|branch|How detailed bounced light works. Third version: .4 to .5 ms faster than SDFGI with SSAO and SSIL on Direct3D 12, at 1080p on a Radeon RX 9060 XT. Lists faults found in SDFGI.
+dfg-coupled-log|mat|A|paper|Better spacing for the reflection table near grazing views. Mixed results; held back.
+dipole-competing-survival-sampling|char|A|paper|Draw exact distances for light under skin from two competing exponentials. No rejected samples.
+direct-clip-delta-motion|aa|A|minor|More exact motion vectors for tiny movements; mostly below what the format stores.
+direct-ggx-invariant-hoist|perf|A|minor|Compute parts of the highlight once instead of per lamp. Same picture; compilers may do it already.
+directional-detail-budget-sampling|aa|A|paper|Spend shading samples along the direction of detail inside a fixed budget. Specialist.
+directional-foliage-visibility|nature|A|paper|Precomputed visibility of leaf clusters by direction with a margin for wind: a fifth to a third of the checks.
+directional-material-symmetry-real-gate|mat|A|failed|Using symmetry to shrink directional material tables breaks for real stretched highlights.
+directional-pcf-zero-weight-pruning|shadow|G|merged|Don't read the second sun shadow map when its weight is zero. Same picture; on by default since it was timed.
+discrete-wave-local-replay|phys|A|paper|Replay a local edit of a wave grid only where it can have reached. 1.6 to 7 times faster when it applies.
+displacement-rtin-independent-challenge|geo|A|failed|The new adaptive layout for height maps is no better than the known right-triangle terrain method; keep only the error bound.
+dissipative-visual-oscillator|anim|A|paper|A springy visual motion that never gains energy at any frame rate.
+dynamic-diffuse-residual-cv|gi|A|paper|Trace only the difference to an old bounced light solution. 44 to 62 times less noise work for small moves, worse after big ones (a lamp moved 2 m).
+dynamic-direction-microglint-cache|mat|A|paper|Sparkle cache that rebuilds a few tiles when the light turns. Specialist.
+dynamic-mesh-face-cache-invalidation|phys|G|merged|Changed meshes kept their old collision triangles. Fixed in batch 3.
+dynamic-microglint-native-fixture|mat|A|paper|Hardware test for the sparkle cache; never run.
+edge-latent-moment-aa|aa|A|paper|Exact area of a pixel covered by a triangle plus the average of the material inside, for smooth edges and sparkle together.
+editor-doc-lifecycle|tool|G|paper|The editor can crash on exit when documentation is still being built. Reproduced and patched in a test.
+efficiency-memory-portfolio|perf|A|known|Dots' ranked list of speed and memory ideas, with a warning not to add up their percentages.
+enamel-diffuse-port-transport|char|A|paper|Teeth: light that enters, wanders and leaves the enamel, reduced to a small transfer; 1 to 6 % off.
+engraved-inlay-projected-lod|geo|A|failed|Choosing detail for fine gold inlay by projected size alone fails exactly on the inlay.
+environment-refraction-layered-trace|refl|A|paper|Refraction that bends the ray properly and traces it on the screen, with a second layer where the background is hidden.
+environment-spectral-field|nature|A|paper|A soft temperature or fog field as a few waves carried by wind, 39 to 77 % less work.
+eon-bc7-positive-coefficients|mat|A|paper|Compressed coefficient maps for rough matte materials: .04 % instead of .33 % error far away, slightly worse up close.
+exact-bc4-endpoint-search|tex|A|paper|Search all BC4 end points: 37 % less error than the default, 6 % less than a good local search.
+exact-f32-polygon-parity|math|A|paper|Exact point-in-polygon test for points near edges.
+exact-planar-uv-lod-selector|geo|A|paper|Choose per level between simplification with and without texture-coordinate weight by the exact stretch. UV weight helps at first and hurts at very low counts.
+extruded-relief-exact-horizon|shadow|A|paper|Exact share of a round sun visible from inside straight grooves. For authored grooves near the camera.
+eye-conic-optics|char|A|paper|Exact refraction through a cornea shaped as a conic, with safe refusal at the rim. Basis of the eye materials.
+eyes|char|A|branch|How the eye works: cornea of 7.8 mm on a 12 mm ball, exact surface per pixel, refraction to the iris, light focused at its far edge.
+f82-direct-band-certificate|mat|A|minor|Skip the F82 dip where it can't be seen, with a bound. Tiny saving.
+f82-native-calibration|mat|G|gpu|The F82 metal term matched its formula on a Radeon in 450 color channels, direct light and environment.
+fabric-sheen-ordinary-gate|mat|A|failed|Velvet costume at game size: a tuned ordinary material is as good as a new sheen shader.
+faceted-caustic-direction-cache|refl|A|paper|Light patterns of a crystal, reused for nearby light directions within a strict bound. No general speedup.
+faceted-gemstone-optical-paths|refl|A|paper|Trace the inside of a gem and spend bounces only on rays that still carry light. Convincing, but far too costly for play.
+faceted-gemstone-path-atlas|refl|A|failed|Path atlas for gems loses to a plain vectorized test of all facets.
+faceted-spectral-caustic|refl|A|paper|Colored light patterns below a crystal, by projecting each facet's beam and measuring exact overlaps with pixels. Keeps energy.
+feature-aligned-inlay-triangulation|geo|A|failed|Triangles along the edges of an inlay: the ordinary attribute-aware simplifier is much better at the same count.
+fiber-orientation-coarea-transport|char|A|paper|Light of many tilted hair fibers in one integral over their directions. Parent of the hardware fixture.
+filter-aware-bc5|tex|A|minor|Choose BC5 steps so that filtered normals fit, not only single texels. Not proven useful.
+filtered-bc5-normal-encoding|tex|A|minor|Offline joint search for BC5 normals. Better numbers, no visible gain.
+filtered-srgb-bc7-albedo|tex|A|paper|Score BC7 color blocks in linear light and after filtering. Linear light is worth it, the filter term isn't.
+finite-cone-hg|gi|A|paper|Fog scattering of a light with a real size, by shrinking the terms of the Henyey-Greenstein series. Keeps energy.
+finite-grating-fejer-footprint|mat|A|paper|Rainbow colors of a disc or engraved grating, averaged over the pixel in closed form.
+finite-source-droplet-reflection|nature|A|paper|Highlights of sparse round drops under a lamp with size.
+fire|nature|A|branch|How the fire works: a small gas simulation in compute shaders on up to 115x32x115 cells; fuel becomes heat and smoke, drawn as a volume.
+flt-authored-grid-plane-feasibility|math|A|minor|Whole-number test for which three planes make a corner of a convex body. Plain doubles do as well.
+flt-authored-shear-rotation|math|A|paper|Take a rotation out of a sheared matrix in a stable way, if the shear order is known.
+flt-centered-matrix-power|math|A|failed|Skip many steps of a constant 2x2 update at once: with its safety test it's slower than stepping.
+flt-golden-field-orientation|math|A|paper|Exact orientation tests for icosahedron-like shapes, using whole numbers and the square root of 5.
+flt-harmonic-gaussian-stamp|tex|A|paper|Exact filtering of stamps made of a Gaussian times a swirl.
+flt-lightmap-tetra-dual-basis|gi|G|paper|Steadier weights in thin tetrahedra between light probes. A cache of them isn't worth it.
+flt-polygon-quadratic-area-filter|tex|A|paper|Exact pixel average of a quadratic color inside a polygon.
+flt-rational-denominator-cert|math|A|minor|Prove that a polynomial has no rational root from remainders. A tool for exact checks only.
+flt-vector-angle-widen|math|G|paper|Angles between very long or very short vectors overflow in single precision; compute them in double.
+fluorescence-depth-spectral-factor|mat|A|paper|Glowing dyes: light absorbed at one color and sent out at another, split into depth and color parts.
+fluted-panel-check|geo|A|failed|Check of the 128-triangle fluted panel: true but trivial. The original had slices along the groove that nothing needed, and turning the grooves by half a degree breaks it. Leave it.
+focus-centered-physical-dof|post|G|paper|Compute lens blur from the distance to the focus plane, which avoids lost digits far away.
+foliage-coverage-bonferroni|nature|A|paper|Coverage of overlapping far leaves with an upper and lower limit from overlaps of two and three. Too costly at runtime.
+foliage-coverage-hardware-fixture|nature|A|paper|Hardware test for it, not run; the shader is heavy.
+foliage-elastica-wind-normals|nature|A|merged|Grass and stems that bend in wind without stretching, with fitting normals. Became bending_grass.
+formal-math-minplus-frontier|math|A|paper|Faster lookups of the smallest sum of two lists in dense tables; about 23 % fewer candidates.
+formal-math-transient-shear|math|A|paper|A damped two-part system can grow before it decays; compute how much, to catch bad spring settings.
+formal-zeta23-covariance-rank-gate|tex|A|paper|Reject a compression rank early from two sums over the data, before the full decomposition.
+forward-cluster-exact-range|perf|G|paper|Forward+ light lists: cut each 32-bit word to the lights really in the depth range. Same picture, fewer candidates; not timed.
+forward-cluster-packed-occupancy|perf|G|paper|Store two depth intervals per light word in the same 32 bits: 7 to 13 % fewer candidates than one range.
+forward-opaque-material-texture-presence|perf|G|idea|Leave out material texture code that isn't used. Unclear gain after the depth pass.
+forward-screen-mip-demand-audit|perf|G|idea|Build only the screen mipmaps that a shader asks for. Needs proof that nothing else reads them.
+forward-transient-texture-lifetimes|perf|G|idea|Two render textures could be created later or shared to save memory (SSIL importance maps outside Ultra).
+fractional-linear-coverage|tex|A|paper|Mipmaps of soft masks as exact whole-number sums, so nothing drifts.
+fractional-linear-coverage-native|tex|A|paper|The same as an engine class; tests pass, not merged.
+frontier-affine-local-inertia|phys|A|paper|Mass and inertia of a stretched or moved mesh from its local values, without touching vertices. Stays exact far from the origin.
+frontier-alpha-cutout-cdf|tex|A|paper|Store how opacity is distributed inside a texel (not its average), so a cutout threshold gives the right share far away.
+frontier-animation-continuous-bound|anim|A|paper|Drop rotation keys with a proven error between keys, not only at them.
+frontier-beckmann-mixture|mat|A|paper|Combine several small slopes into one highlight with the right energy.
+frontier-bezier-inverse-free|anim|A|paper|Evaluate some Bezier animation curves without solving for time, inside a tolerance.
+frontier-chain-constraint|phys|A|paper|Solve a rope's lengths in one linear pass per step instead of many sweeps.
+frontier-conservative-rotated-footprint|tex|A|paper|Fine procedural detail that keeps each coarse cell's average, filtered for any pixel shape.
+frontier-conservative-support-proxy|perf|A|paper|Pick the tightest culling volume (sphere, box or slabs) by its mean width.
+frontier-crossed-ridge-modes|mat|A|paper|Crossed brush lines store four slopes and their shares, instead of one blurred average.
+frontier-cubic-swept-sphere|phys|A|paper|Sphere moving along a cubic curve: 37 % less work, and no missed hits between samples.
+frontier-disk-visibility|shadow|A|paper|Exact share of a round lamp behind round blockers. Fast for a few blockers, not above eight.
+frontier-exact-lod-budget|geo|A|paper|Spend a triangle budget over many objects with the exact smallest total error. Offline.
+frontier-exact-mesh-index|geo|A|failed|Finding equal vertices by position first: slower in bad cases.
+frontier-filtered-value-noise|tex|A|paper|Value noise averaged exactly over the pixel, so it never shimmers.
+frontier-fourier-shutter|post|A|paper|Motion blur of periodic patterns from their waves instead of many samples.
+frontier-gaussian-tile-feather|tex|A|paper|Blend tiles with cut-off Gaussian weights that always add up to one.
+frontier-harmonic-cap|gi|A|paper|Averages of spherical harmonics over a cone, and when the highest band can be dropped safely.
+frontier-hdr-exposure-consensus|post|A|paper|Steadier exposure by agreeing over several points in time. Needs a known reference.
+frontier-hermite-error-gate|anim|A|paper|Error between curve keys bounded by the curve's acceleration.
+frontier-hierarchy-key-minimax|anim|A|paper|Place shared pose keys by the error at the hands and feet, not per bone: 199 mm worst instead of 251 at 8 keys.
+frontier-integral-textures|tex|A|paper|Box averages of any size from a few stored 1D sums (528 bytes per rank). For grid-like patterns.
+frontier-inverse-quad-probe|gi|A|paper|Between light probes, blend the reciprocal of the light: exact for a single point lamp, with a test for when it doesn't fit.
+frontier-layered-optics|mat|A|paper|The order of see-through layers matters; a small correction term keeps front and back different.
+frontier-microdetail-band|tex|A|paper|Drop waves too fine for the pixel, but keep their roughness and direction.
+frontier-microdetail-conservative|tex|A|paper|Extra detail that is zero at cell edges and on average, so it doesn't change the look from afar.
+frontier-mip-area-lsq|tex|A|minor|Fit mipmaps to the real surface area under each texel. Mixed results.
+frontier-mip-joint-material|tex|A|paper|Average slope and gloss together in mipmaps: 96 % less highlight error when they go together.
+frontier-mip-spectral-lod|tex|A|paper|Two neighbor mipmap levels aren't independent; blending roughness between them needs the cross term.
+frontier-multipath-reprojection|aa|A|paper|Check old frames over several paths: 18 % more wrong pixels rejected for 1.4 % fewer good ones.
+frontier-multistencil-navigation|phys|A|paper|Distance fields for path finding with diagonal steps; about half the error of 16-neighbor Dijkstra.
+frontier-palette-voronoi-selector|tex|A|minor|Nearest palette color by cells: about 7 % less work.
+frontier-periodic-gaussian-adaptive|math|A|paper|Sum a repeating Gaussian in space or in waves, whichever is shorter.
+frontier-perspective-uv-error-gate|tex|A|paper|When a triangle is small enough that plain texture interpolation is within a set error; exact test.
+frontier-phase-continuous-hybrid|tex|A|paper|Switch between filter qualities without a visible jump.
+frontier-phase-footprint|tex|A|paper|Average of a wave pattern over a curved surface patch, with an error bound.
+frontier-phase-second-order|tex|A|paper|Second-order correction for it; fails for strong curvature.
+frontier-positive-emitter-profile|mat|A|paper|Brightness across a lamp's disk as a curve that can't go negative.
+frontier-projected-area-mip|tex|A|paper|Weight mipmaps by the area that faces the viewer, from stored sums. Known idea with a guard.
+frontier-rendering-followup|refl|A|failed|Many-bounce reflections as a sparse linear system: only easy cases pay off.
+frontier-rendering-labs|tool|G|known|Folder of small Godot test projects for the ideas below.
+frontier-rendering-labs/character-focus|perf|G|idea|Draw the hero in a separate, finer small picture and paste it into the frame. Test project.
+frontier-rendering-labs/character-focus-adaptive-pressure|perf|G|gpu|Its first load test on the Radeon gave no clear answer: the load was too small.
+frontier-rendering-labs/character-focus-adaptive-pressure-large|perf|G|gpu|Second, larger load test for it.
+frontier-rendering-labs/character-focus-alpha-crop-guard|perf|G|gpu|The same for cutout hair, with a strict guard at the edges.
+frontier-rendering-labs/character-focus-authored-cell|perf|G|idea|Design for using it in a real scene. Not built.
+frontier-rendering-labs/character-focus-gpu-acceptance|perf|G|gpu|Picture test on a Radeon passed: fine pattern error falls to 11 %, normal detail to 38 %, flicker from .177 to .020.
+frontier-rendering-labs/character-focus-gpu-composite|perf|G|gpu|Pasting without going through the processor; exact outside the crop.
+frontier-rendering-labs/character-focus-mip-cost-probe|perf|G|paper|Cutouts at coarse mipmaps differ between the fine and the normal picture; measures how much.
+frontier-rendering-labs/character-focus-perspective-crop-heldout|perf|G|gpu|Test with a perspective camera, planned before the run.
+frontier-rendering-labs/character-focus-placement-fast|perf|G|paper|Faster placement of the crop with cached corners.
+frontier-rendering-labs/character-focus-render-load-adapter|perf|G|paper|Measures it next to a real game's load.
+frontier-rendering-labs/character-focus-revision-seal|perf|G|gpu|Safety wrapper; pasting costs about .013 ms, all of it .087 ms in the small test.
+frontier-rendering-labs/character-focus-rid-only|perf|G|gpu|Smallest version with the low-level server only: 99 % less local error, exact outside.
+frontier-rendering-labs/character-focus-world-crop|perf|G|gpu|First shared-world test failed its own color rule at saturated edges.
+frontier-rendering-labs/character-focus-world-crop-heldout|perf|G|gpu|Independent repeat of that test with a corrected rule.
+frontier-rendering-labs/procedural-veins|mat|G|idea|Small demo project of procedural marble veins. No write-up.
+frontier-rendering-labs/reflection-cavity|refl|G|idea|Small demo of reflections inside a cavity. No write-up.
+frontier-rendering-labs/research|tool|G|known|Scripts behind the demos.
+frontier-reprojection-image-patches|aa|A|paper|Trust an old frame only if small picture patches agree over several paths. Rejects, doesn't correct.
+frontier-ridge-moment-packing|tex|A|paper|Store the share of two known slopes in 8 bits instead of a signed average.
+frontier-ridge-normal-moments|tex|A|paper|A surface with only two slopes needs one number per texel for exact filtering.
+frontier-rig-pose-information|anim|A|paper|Which test poses tell most about skin weights: choose by the determinant of their moments.
+frontier-rotated-value-noise|tex|A|paper|Place samples along the long side of a slanted pixel footprint; fixed patterns beat switching ones.
+frontier-rotation-cap-cull|perf|A|paper|Exact culling limit for a sphere that may turn by up to an angle.
+frontier-scalar-key-corridor|anim|A|paper|Fewest linear keys for a set error, exactly. Offline.
+frontier-scalar-key-specialist|anim|A|paper|Picks a quicker method where it is proven to give the same result.
+frontier-separable-path-order|tex|A|paper|When a varying blur may be split into rows and columns: 88 to 94 % of smooth cases, 1 % of random ones.
+frontier-sg-cap|shadow|A|paper|Share of a soft light lobe hidden behind a round blocker, in one integral.
+frontier-shutter-coverage|post|A|paper|Exact coverage of a moving thin strip over the shutter time: 85 to 93 % less error than one middle sample.
+frontier-skinny-barycentric|math|A|paper|Weights in very thin triangles with the lost digits restored where needed.
+frontier-sphere-box-sweep|phys|A|paper|Exact time at which a moving ball hits a box.
+frontier-stochastic-tiling|tex|A|merged|Hide texture repetition with random offsets while keeping contrast. Later became the random_tiling shader piece.
+frontier-swept-skinning|anim|A|paper|Bend tubes (tails, arms) along a smooth center line, so they keep their volume.
+frontier-tensor-dynamic-replay|perf|A|paper|Replay of measured data to choose a memory order per frame; gains shrink to about 7 %.
+frontier-tensor-fast-selector|perf|A|paper|A detector of about .01 ms picks a tile order by where the source data lies: 6.6 ms instead of 7.2 to 8.2 on a processor.
+frontier-tensor-native-workload|perf|A|paper|Order of small tiles measured in real C++: grouping by where the source data lies helps scattered reads, not ordinary ones.
+frontier-tensor-output-tradeoff|perf|A|paper|The same with writes counted: some of the gain disappears.
+frontier-tensor-tile-geometry|perf|A|paper|Cache model: warped or shared inputs miss 28 % less with a source-based tile order.
+frontier-uv-overlap-axis-selector|tool|A|paper|Find overlapping UV triangles faster by picking the best sweep direction; 94 % less work for long diagonals.
+frontier-virtual-detail-dictionary|tex|A|paper|Small shared set of detail patches for many textures, against plain upscaling at equal memory.
+frontier-volume-lod|geo|A|paper|Simplify closed meshes so their volume stays the same. Known quadrics with one added constraint; not better everywhere.
+frontier-weighted-disk|shadow|A|paper|Share of an unevenly bright round lamp behind round blockers. Fast for one blocker only.
+frosted-surface-positive-footprint|refl|A|paper|Frosted glass from a small table with weights that stay positive, for a flat picture behind the glass.
+game-scale-normalmap-glint-gate|mat|A|failed|Sparkle cache at game size: not worth it against ordinary materials.
+game-size-gem-baseline-acceptance|refl|A|failed|Small gems at game size: ordinary glossy material is enough.
+game-size-gem-shifted-layers|refl|A|failed|Two or three shifted inner layers for gems: tiny benefit at 16 to 128 pixels.
+gameplay-gem-dynamic-exit-metadata|refl|A|paper|Store the two strongest exit directions of a gem per view, so lighting may change. Close-up with a fixed camera only.
+gameplay-gemstone-cheap-exit|refl|A|failed|One extra bounce for small gems saves about 1 to 3 % of the error.
+gameplay-gemstone-direction-atlas|refl|A|paper|Gem pictures baked for 24 view directions, at most four reads. Good for close-ups with fixed light, not for play.
+gameplay-size-gem-native-baseline|refl|A|failed|Compared ordinary gem materials first; no extra shader justified.
+gaussian-slope-hex-cubature|math|A|paper|Six- and seven-point sample patterns for a Gaussian of slopes. Small menu of quality against cost.
+ggx-cap-mobius-guard|mat|A|paper|How much of a highlight stays visible inside a cone, by a sphere transform without a table. For polished, frontal views.
+ggx-cap-radiance-guard|mat|A|failed|Error bound for that under uneven light: too weak for general use.
+ggx-cone-roughness-moment|mat|A|paper|One stored value gives the average highlight over a small round lamp. Specialist.
+ggx-multiple-scatter-azimuth|mat|A|paper|Repeated bounces on rough metal by direction, always positive. Better for uneven light, some cases worse.
+ggx-table-format-interpolation|mat|A|paper|What table size, number format and blending each add to the error of the reflection table.
+gln-alpha-order-diameter|nature|A|paper|Limit on how wrong a picture of unsorted transparent sprites can be; skip sorting when it is small.
+gln-balanced-spectral-wind|nature|A|paper|Wind or turbulence from a few waves with a speed limit, instead of 4D noise.
+gln-bilinear-cutout-area|tex|G|merged|Godot's cutout coverage reads odd-sized pictures wrongly; exact area of the blended texture instead. Basis of the cutout coverage switches.
+gln-bilinear-relief-crossing|geo|G|paper|Exact relief hit and shadow, and a fault: parallax shifts the second UV set even at height zero.
+gln-corpus-heat-transfer|math|A|known|List of a public proof collection and one idea from it: averages of spreading heat over a time span.
+gln-deeper-analysis-identities|math|A|known|Ten more proof files screened; no direct use.
+gln-fractional-lod-remap|tex|A|failed|Blend two mipmaps by their spread instead of linearly: no general gain.
+gln-ggx-authored-cap|refl|A|paper|Exact reflection of a round sun by a rough surface, to replace noisy sampling of the bright spot in sky mipmaps.
+gln-gram-shear-lod-normals|geo|G|merged|Sheared or unevenly scaled objects get wrong detail levels and normals. Built as correct_sheared_objects.
+gln-heat-coarse-residual|math|A|paper|Spread values over a big graph through a coarse one, with an error bound.
+gln-heat-sparse-challenge|math|A|failed|Against a strong ordinary method (Chebyshev) the coarse way loses.
+gln-jacobian-suffix-composition|anim|A|paper|Long, nearly straight chains in inverse kinematics: combine rotations from the end. Fewer point turns for long chains only.
+gln-ltc-stable-view-basis|mat|G|paper|Area light reflection seen exactly head-on has no defined side direction and can give invalid pixels; a safe fallback fixes it.
+gln-luminance-finite-coverage|post|G|paper|Auto exposure ignores picture edges and reads only a corner of each tile; full coverage for the same number of samples.
+gln-maxvol-probe-compression|gi|A|paper|Store a block of light probes as a few real probes and mixing weights. Not tried on hardware.
+gln-morph-dictionary-certificate|anim|A|paper|Pack blend shapes as mixes of a few, with a test that refuses bad fits; about 61 % fewer reads when shapes are related.
+gln-morph-pair-omission|anim|A|minor|Leave out pairs of blend shapes that cancel. Little left after skipping zeros.
+gln-nearest-pcf-pushforward|shadow|A|paper|Several shadow samples that land in one texel need one read, weighted.
+gln-oct-spherical-energy|gi|A|paper|Sky mipmaps on an octahedral map weighted by true solid angle. Keeps energy; some rough reflections get worse.
+gln-particle-drag-displacement|nature|A|paper|Exact distance of a particle slowed by air drag, not only its speed.
+gln-periodic-gaussian-microtexture|tex|A|paper|Repeating texture of Gaussian spots with exact filtering for any pixel shape.
+gln-periodic-texture-fold|tex|A|minor|Detect textures that repeat inside themselves and store one tile. Real textures rarely do.
+gln-positive-aperture-psf-atoms|post|A|failed|Glare of a rectangular lens by color as a few products: doesn't fit well enough.
+gln-radial-ornament-footprint|tex|A|paper|Round ornaments averaged over the pixel, exact inside and numeric at the rim.
+gln-sdf-physical-gradient|nature|G|paper|Particle collision with a distance field: take slopes in real units and across the cell, so stretched boxes work.
+gln-skin-differential-covariance|anim|A|paper|Better normals on bent skin from how weights change along the surface.
+gln-skin-transmission-profile|char|A|paper|Cheaper formula for light through skin, close to the six exponentials.
+gln-solid-sdf-prefix-parity|geo|A|paper|Inside or outside for a whole row of a distance field with one count per row. Refuses open meshes.
+gln-ssil-signed-gauge|gi|G|paper|The bright-spot limit in screen-space bounced light can break on negative colors; a safe version keeps the hue.
+gln-stable-spring-coefficients|anim|A|paper|Spring bones with exact step coefficients at any frame time, also near critical damping.
+gln-uv-chart-quantization-certificate|tex|A|paper|Prove that rounding UV coordinates flips or overlaps nothing.
+gln-voxel-ray-residue-certificate|geo|A|paper|Prove by remainders that rays through voxel centers never hit a mesh edge exactly.
+glossy-sample-space-residual|refl|A|paper|Reuse old light of a glossy two-bounce path only as a guess to subtract, so stale data adds noise but no error.
+glow-dark-tile-certificate|perf|G|paper|Skip glow work in tiles that are provably too dark. Same picture; gain depends on the scene.
+glow-spline-refinement|perf|G|paper|Compute smooth glow upsampling in cheaper steps that give the same curve.
+gltf-camera-color-pointer-units|tool|G|paper|Import fault: animated orthographic size and colors use the wrong units.
+gltf-core-material-defaults-and-specgloss|tool|G|paper|Import and export differ from the glTF standard for occlusion strength, emission and old gloss materials; repeated export can brighten dark values strongly.
+gltf-cubic-tangent-qa|anim|G|paper|Cubic animation tracks with equal keys but curved tangents are dropped as constant: up to 51 mm error.
+gltf-exact-skin-weight-packing-native|anim|G|merged|Optional exact packing of skin weights at import (mathdot_exact_skin_weight_packing).
+gltf-local-origin-precision-qa|tool|A|paper|Characters exported far from the origin lose vertices: 24 points became 15 at a million units. Export near the origin.
+gltf-morph-index-default-export-integrity|anim|G|paper|Blend shape numbers and default weights can shift on export: up to 36 mm in the example.
+gltf-normal-scale-backface-semantics|mat|G|paper|glTF normal strength above 1 and back faces are treated differently than the standard says. Still worth a try.
+gltf-punctual-light-unit-consistency|tool|G|paper|Animated glTF lamps mix radians and degrees, so cones collapse; the still picture is fine.
+gltf-sampler-wrap-export-role|tool|G|paper|Texture repeat settings get lost on glTF export.
+gltf-signed-scale-channel-qa|anim|G|paper|Mirrored bones with partly missing tracks import wrongly.
+gltf-signed-scale-halfturn-independent|anim|G|failed|Proposed fix is unsafe near half turns.
+gltf-step-grid-qa|anim|G|paper|Stepped animation is moved to a fixed frame grid, so short pulses vanish.
+gltf-uv-binding-transform-consistency|tool|G|paper|Texture transforms and second UV sets are ignored or mixed up in some glTF materials.
+godotphysics-soft-contact-index-audit|phys|G|idea|Slow search for contact nodes in Godot Physics soft bodies. Not measured; Jolt isn't affected.
+golden-axisymmetric-free-top|phys|A|paper|Exact spin of a symmetric free body (coin, spear) in closed form.
+golden-closed-loop-linking|math|A|paper|Count how often two closed ropes are linked, exactly. For checking rope and chain assets.
+golden-mutation-mesh-qa|geo|A|paper|Independent cross-check of edge flips on a mesh through signed neighbor counts.
+google-atomic-translucent-sheet|mat|A|paper|Thin leaves or paper of varied thickness: replace the spread by a few thickness values with positive weights.
+google-chapman-ground-asymptotic|gi|A|paper|Air mass along a slanted ray from the ground by a formula instead of a table.
+google-cloth-global-bounds-half-shift|char|A|paper|Implicit cloth step with a proven energy limit and a safer starting matrix. General use held back.
+google-cluster-affine-lights|perf|A|paper|Replace a group of far, weak lamps by one term plus slope, with an error limit. Diffuse light only.
+google-contact-chain-schur-queue|phys|A|paper|Solve a stack of contacts in linear time instead of many sweeps. Simple stacks only.
+google-jnlm-shared-weights|gi|G|paper|The lightmap denoiser computes the same weights for each light channel; share them for faster bakes with the same result.
+google-l2-sh-positivity-certificate|gi|A|paper|Test whether a baked second-order light probe is negative anywhere. Offline check.
+google-layered-fog-transport|gi|A|paper|Light bouncing many times in layered fog or clouds; single scattering alone is off by 71 % on average.
+google-math-corpus-inventory/anisotropic-triangle-error|geo|A|paper|Error of a flat triangle under a curved field, with a counterexample for thin ones.
+google-math-corpus-inventory/block-logdet-pose-selection|anim|A|failed|Choosing poses by joint determinant has no steady gain over simpler sums.
+google-math-corpus-inventory/common-rgb-tile-subspace|tex|A|paper|Shared basis for the three colors of a texture tile, about a third of raw size. Not compared with BC6H/BC7 hardware formats.
+google-math-corpus-inventory/conservative-field-remap|tex|A|paper|Refine a coarse map while keeping totals and limits.
+google-math-corpus-inventory/guarded-proper-rotation|math|A|paper|Nearest true rotation of a slightly bent matrix, with an error limit.
+google-math-corpus-inventory/hull-interior-filter|math|A|paper|2D convex hull with inner points removed first: about 3 to 4 times faster on filled sets, guarded by a small test.
+google-math-corpus-inventory/interval-dft-zonotope|math|A|paper|Tighter limits for wave strength and phase from uncertain samples.
+google-math-corpus-inventory/mirror-pair-block-solve|math|A|paper|Split symmetric equation systems in two halves: 4 times less work.
+google-math-corpus-inventory/positive-directional-subframe|gi|A|minor|Nine of many directions can carry the same light moments. No use found.
+google-math-corpus-inventory/progressive-triangle-sampling|math|A|minor|Evenly spread points on a triangle that can be extended; helps in some shapes only.
+google-math-corpus-inventory/radial-diffraction-profile|post|A|paper|Glare rings of a round lens with small errors, from a short series.
+google-math-corpus-inventory/range-safe-bicubic|tex|A|paper|Smooth cubic texture filter that never overshoots, by repairing only the bad patches.
+google-math-corpus-inventory/raster-zernike-edge|math|A|failed|Shape moments along edges lose to plain row sums.
+google-math-corpus-inventory/rpchol-landmark-selection|math|A|failed|Random pivots for low-rank approximation help only with outliers.
+google-math-corpus-inventory/simplex-gradient-recovery|math|A|failed|Tighter worst case inside a triangle, but larger average error.
+google-math-corpus-inventory/softened-ring-field|phys|A|paper|Exact pull of a ring (portals, puzzles) with constant work.
+google-math-corpus-inventory/squared-distance-variance-guard|geo|A|paper|Safe lower limit when filtering squared distances; plain filtering overshoots in 90 % of cells.
+google-math-corpus-inventory/tetra-shape-condition|gi|A|paper|Find badly shaped tetrahedra between probes from cheap limits.
+google-math-corpus-inventory/two-row-contact-projection|phys|A|known|Solving two contacts at once equals the known Box2D block solver.
+google-math-corpus-inventory/variable-projection-rgb-profile|char|A|paper|Fit the red, green and blue spread of skin light with shared widths.
+google-math-corpus-inventory/weighted-sampler|math|A|paper|Exact weighted random choice with whole numbers, for repeated draws.
+google-morph-support-tiles|anim|A|paper|Store blend shapes only where they move something: up to 87 % less memory for local shapes, same result.
+google-particle-sortedness-guard|perf|G|paper|Skip sorting particle blocks that are already sorted.
+google-particle-volume-quantiles|nature|A|paper|Even filling of ring and cone emitters by exact formulas.
+google-pl-height-topology-preflight|geo|A|paper|Check that compressing a height map creates no new peaks or pits.
+google-qmc-lightmapper|gi|A|paper|Better spread rays for lightmaps: use the known scrambled Sobol points, not the new construction.
+google-quadratic-film-footprint|mat|A|paper|Soap-film colors averaged over changing thickness in the pixel.
+google-shared-quaternion-phase|anim|A|paper|Several joints that share one motion store it once: 60 % smaller than separate hinges.
+google-skin-destination-epochs|perf|A|paper|Recompute skinned vertices only where a bone changed. 50 to 64 % skipped for local moves, nothing for whole-body animation.
+google-spectral-palette-projection|mat|A|paper|Right colors of known pigments under colored lamps, from stored spectra; RGB alone can't know them.
+google-wet-porous-rational-moments|mat|A|paper|Why wet stone and cloth look darker, with all inner bounces, in filterable maps.
+google-whitecap-jacobian-cdf|nature|A|paper|Share of ocean foam per pixel from wave statistics: 27 to 77 % less error than a threshold on averages.
+gpu-acceptance-shortlist|perf|G|known|Which ideas to test on the card first, and what counts as success.
+gpu-bottleneck-receipt-triage|perf|G|known|Summary of real timings; advises measuring the opaque pass before inventing more.
+gradient-stop-transform-cache|perf|G|minor|Reuse converted colors when building gradient textures.
+granular-glint-range-index|mat|A|paper|Exact glitter count per pixel and shutter time from an index over angle and place.
+graphics-first-handoff|tool|G|known|Dots' handoff of 2026-12-29: 9 of 12 hardware tests passed, 3 failed (later shown to be faults of the tests).
+graphics-gpu-budget-handoff|tool|G|known|Long handoff list of rendering ideas with links and commits.
+grh-adjoint-cage-mass|phys|A|paper|Move forces and mass between a coarse cage and the fine mesh consistently.
+grh-affine-tetra-volume|anim|A|paper|Exact test whether a tetrahedron keeps positive volume while its corners move in straight lines. Very small volumes need an authored margin.
+grh-gaussian-rbf-tree|anim|A|paper|Sum many Gaussian influences through a tree with an error limit: 27 to 45 % fewer exponentials on clustered sets, almost nothing on even ones.
+grh-grid-owner-cell|phys|A|paper|Box pairs that share several grid cells are tested only in their first common cell, so none is counted twice. Sparse scenes lose to an ordinary sweep.
+grh-joint-uncertain-lod-gram|tex|A|paper|Error limit for a texture result when the exact detail level is uncertain, by a small matrix sum.
+grh-quadric-fiber-volume|geo|A|paper|Volume that a sphere shares with a box cell, by slices with proven lower and upper limits.
+grh-weighted-schur-transfer|math|A|paper|Error limit when small entries of a light or heat transfer matrix are dropped, from a weighted row sum.
+guarded-2d-detail-reconstruction|aa|A|paper|Rebuild fine shading from fewer samples as pixel averages, with an error limit. Tighter limits in 76 % of the tested pixels.
+guarded-adaptive-visibility|shadow|A|paper|Shadow of a lamp made of many points: stop tracing once the unknown share is small. 12 to 58 % fewer rays in the model, slightly larger error.
+guarded-barycentric-precompute|math|A|paper|Reusable triangle coordinates with a safe fallback for thin triangles. Not a general replacement.
+guarded-bilinear-parallax-root|geo|A|paper|Exact first hit inside a height map cell after the ordinary parallax search: 75 % smaller error than the default. Not run on a graphics card.
+guarded-character-shading-budget|aa|A|paper|Spend more shading samples on characters and rebuild the rest. Not compared with a real temporal upscaler.
+guarded-curve-arc-length|math|A|paper|Length of a cubic curve with a proven error, where fixed sampling misses the tolerance in about a third to a half of hard cases.
+guarded-frame-interpolation|perf|A|paper|In-between frames from a visibility pass: reuse shading only where the same surface is provably visible in both frames, shade the rest anew. Processor model only.
+guarded-frame-pregate|perf|A|paper|Cheap first test for that, from stored slopes, before any color is read. Processor model only.
+guarded-gaussian-slope-closure|mat|A|paper|Highlight on fine bumps from the mean and spread of slopes, used only where the slopes are close to a bell curve: 89 to 95 % less error on accepted cases.
+guarded-implicit-mask-coverage|tex|A|paper|Pixel coverage of straight and round mask edges by formula, also under linear motion, error at most 0.01 on accepted cases.
+guarded-local-diffusion|anim|A|paper|After a local edit, update spread weights only nearby and check the whole result, else solve again.
+guarded-morph-area|anim|A|paper|Prove that a triangle keeps its true 3D area over all mixes of blend shapes.
+guarded-point-triangle-distance|math|A|paper|Distance from a point to a triangle with proven limits, also for thin triangles.
+guarded-point-triangle-native|math|G|branch|The same as an optional checking class in Mathdot.
+guarded-polynomial-normal-recovery|geo|A|paper|Normals of height charts from a small fitted curve instead of averaged faces, with an error limit.
+guarded-projected-ellipsoid|perf|A|paper|Tight screen area of an ellipsoid, 47 to 76 % of its box, for work limited to a region around particles or characters.
+guarded-segment-distance|phys|A|paper|Distance between two line segments with proven limits; Godot's test for nearly parallel ones is a fixed cutoff.
+guarded-sh-normal-moments|gi|A|paper|Baked diffuse light averaged over a bumpy normal map, from stored normal moments, instead of one average normal.
+guarded-smith-visibility-means|mat|A|paper|Compares Godot's cheap highlight shadowing term with the full one: at most 5.7 % apart. No change advised.
+guarded-spectral-microtexture|tex|A|paper|Fine texture from a few waves with exact pixel averages and a check at import that refuses bad fits.
+guarded-transmittance-footprint|nature|A|paper|Light through uneven fog or smoke within one pixel: average the light that gets through, not the thickness.
+guarded-volume-chain-skinning|anim|A|paper|Smooth bends that keep the volume for tubes such as tails, tentacles or hoses. Only for straight, connected bone chains.
+hair|char|A|branch|Cloud Claude: strand hair light: white surface reflection, light through the strand, and a colored inner reflection, each a short formula fitted to the geometry of a thread.
+hair-correlated-strip-profiles|char|A|paper|Gaps and overlaps of parallel strands in one pixel by exact strips, instead of averaged coverage, for clean fur edges.
+hair-trt-caustic-aligned-cdf|char|A|paper|The narrow bright glint inside a hair: store its energy per bin, so the table doesn't miss the peak.
+hair-tt-farfield-lut|char|A|paper|Light through a colored strand from a small table fitted to its peak.
+hamls-directional-light-reconstruction|gi|A|failed|Rebuild light from uneven directions by a new local fit: an ordinary regularized fit wins most equal tests.
+headless-editor-tests|tool|G|known|A test file for the editor without a window; no write-up.
+headless-preview-callbacks|tool|G|branch|Editor without a window: preview requests never answered and kept resources in memory. After the repair 515 of 515 answered and about 64 MB less retained in the test.
+headless-save-preview|tool|G|branch|Saving a scene without a window gave an error from the thumbnail; the repair skips the thumbnail there.
+heldout-rig-pose-selection|anim|A|paper|Choose the poses for fitting skin weights so that they tell the most, then test on other poses.
+hemisphere-hard-rim-normal-split|geo|G|paper|Godot's half sphere shares normals between dome and flat cap, so the rim is shaded wrongly; split them.
+heterogeneous-marble-volume-veins|mat|A|paper|Light through veined marble, compared on a carved medallion: a direction-dependent average is better than a plain one, a fitted surface profile best of all.
+hierarchical-feather-vane-detail|char|A|paper|Feathers with modeled barbs and small side fibers, compared in offline renders. A close-up specialist.
+history-gamut-hardware-fixture|aa|G|paper|Test for a graphics card: limit old TAA colors by their real color range. Moving many-colored parts 17 % better, but more flicker.
+hybrid-sparse-material-codec|tex|A|paper|Compressed material tiles: shared directions plus small corrections, ordinary blocks where that fails.
+hzb-mixed-level-certificate|perf|G|paper|Occlusion test with odd picture sizes from depth levels of mixed size, without overlap. More culling still to be checked by eye.
+independent-checks|tool|G|known|Repeats of other results: stored normal packing holds in 102,604 trials.
+isotropic-dust-layer-transport|mat|A|paper|A thin dust layer over stone or metal: what it scatters plus what passes through both ways. Needs an authored test.
+jacobian-small-chain-normalization|anim|G|branch|Optional repair for inverse kinematics on tiny bone chains (normalize scale before the step). Off by default.
+jnlm-omitted-mass-challenge|gi|G|failed|Skip small weights in the lightmap denoiser: against a strong shared cache not enough gain shown.
+joint-affine-material-codec|tex|A|paper|Color, normal and roughness of a tile in one shared low-rank form with an error limit: about 45 % smaller than full BC formats, 31 % smaller than ASTC.
+joint-cutout-mip-coverage|tex|A|paper|Why thin wires vanish between two mipmaps: each level alone is right, their blend isn't. Needs partial coverage instead of a hard cut.
+joint-glass-shadow-sampling|shadow|A|paper|Colored glass and solid blockers in front of a wide sun must be sampled together, spread by tint. Visible quality chance; no speed claim.
+joint-material-latent-quadrature|mat|A|paper|When normal, roughness and color vary together, average the light at two typical states instead of averaging the maps.
+joint-material-mip-moments|mat|A|paper|Metal next to paint in one pixel must not become half metal: keep both materials and their share.
+joint-sh-packed-independent-review|gi|G|known|Second check of packed normal moments for baked light, with all rounding included.
+keep-volume-sign-order-qa|anim|G|paper|Volume-keeping skinning can jump when bones are more than half a turn apart; shows the trade between jumps and volume.
+l2-sh-neutral-additive-challenge|gi|A|failed|Repair negative baked light by adding neutral light: the known damping is stronger overall.
+lamp-shadows|shadow|A|branch|Cloud Claude: shadows for any number of lamps from one shared budget. Each pixel picks one lamp by chance, brighter ones more often, and the result is smoothed.
+lanczos-coefficient-traversal|perf|A|paper|Image resizing: compute weights once per row and walk memory in order, with the same result.
+layered-leaf-angular-transport|nature|A|paper|Light through layers of leaves by direction from a small cache; accurate where it applies, cost too high so far.
+layered-skin-spectral-transmission|char|A|paper|Skin lit from behind, from layers computed by wavelength and stored in a small table per skin type.
+layered-spectral-pigment-transport|mat|A|paper|Layers of pigment by wavelength; plain RGB multiplication is off by 9 % on average and up to 37 %.
+leaf-btdf-hardware-fixture|nature|A|paper|Prepared graphics card test for a leaf table of light sent back and let through. Not run.
+leather-bptc-hardware-fixture|tex|A|paper|Prepared graphics card test for leather detail in BC7. Not run.
+leaves|nature|A|branch|Cloud Claude: light through leaves with two real sides, and how far inside the crown the light has come from the sun's shadow map. Godot's backlight brightens both sides.
+lens-aperture-correlated-visibility|post|A|paper|Depth blur where near and far edges hide each other at the same lens point; targeted extra samples only there. Not for general live use.
+lightmap-shared-preparation|gi|G|paper|Compute the four smooth-filter positions of a lightmap once for all its layers. Same picture; not timed.
+lightmapped-reflection-probe-saturation-audit|refl|G|minor|Overlapping reflection probes on lightmapped objects can add too strongly. Low priority.
+local-closest-volume-source-qa|phys|G|paper|Godot Physics: closest points on very small cylinders skip the edge limit below 3 mm. Read from code.
+local-light-zero-contribution|perf|G|merged|Skip lamp shadow reads on surfaces facing away: 46 to 52 % of pairs in the model. Built as skip_lamps_facing_away (off).
+local-readonly-mcp|tool|G|branch|First tool that lets an agent look at the running editor without changing anything.
+local-wave-envelope-specialist|nature|A|paper|Sum many water waves through groups that move together: about 2 times faster when waves are clustered, little otherwise. Looks only.
+logit-height-mip-certificate|tex|A|paper|When terrain layers blended by height may use averaged maps in the distance, from the spread inside the pixel.
+lookat-scale-invariant-independent-challenge|math|G|known|Second check of the look-at repair: found roll errors just above the promised limit.
+lookat-scale-invariant-numerical-qa|math|G|paper|Godot's look-at gives different results or fails for very small or large vectors; a guarded wrapper scales them first.
+ltc-coordinate-hardware-fixture|mat|G|paper|Prepared graphics card test for the roughness coordinate of the area light table.
+ltc-raw-spherical-edge|mat|G|paper|Textured area lights: an edge formula that stays exact for very small angles. A numeric hazard, no visible fault shown.
+ltc-texture-mip-endpoint|perf|G|paper|Textured area lights: read one mipmap instead of two at the ends of the range. Same picture; not timed.
+material-directional-lod-certificate|geo|A|paper|Simplify flat painted surfaces along the direction in which the paint changes least: 28 to 61 % less picture error at equal count.
+mcp-challenge-coin-corridor|tool|G|known|A small test game for agent tools; every step written as source, none through the tools.
+mcp-game-challenge|tool|G|known|Another small test game; authoring through the tools was blocked at that time.
+mcp-owned-coin-scene-acceptance|tool|G|known|Test that a scene built by the agent tools can be played.
+measured-material-tier-selector|tex|A|paper|Choose the texture format per material from measured quality and size.
+measured-residency-compact|tex|A|paper|Load the texture parts whose missing detail shows most: 13 to 38 % less error at equal memory in a synthetic scene.
+measured-stained-glass-spectral-intake|mat|A|idea|Published measurements of 11 colored window glasses; the data itself couldn't be fetched.
+measured-texture-residency|tex|A|paper|The same idea on public textures. Its raw files were lost, so its gain is unconfirmed.
+mesh-outline-index-assembly|geo|G|merged|Mesh.create_outline fails when a mesh mixes triangle and other surfaces. Repaired in Mathdot (always on).
+mineral-thickness-lamp-reference|mat|A|failed|A thin mineral window at game size: no new shader justified after the first comparison.
+mobile-direct-light-accumulation|mat|G|minor|Half precision sums of many lamps in the Mobile renderer lose accuracy; full precision is the simple cure. Not for Forward+.
+morph-prefix-balance|anim|A|failed|Order blend shapes so that partial sums stay small: loses to an ordinary robust sum.
+morph-tangent-independent-packed-sign|anim|G|paper|Baked blend shapes can keep the wrong tangent side on the graphics card. Second check of that fault.
+motion-blur|post|A|branch|Cloud Claude: motion blur from each pixel's own movement, scaled to the shutter time so that it looks alike at any frame rate, camera part adjustable.
+msaa-gi-cyclic-frequency|perf|G|paper|Fewer comparisons when bounced light picks an MSAA sample; also an oddity in the 8 times mode. Tiny.
+multi-edge-microvisibility-aa|aa|A|paper|Pixel edges with several surfaces by exact coverage and a few shading samples. Processor test; not for the general renderer.
+multi-threshold-cutout-mip|tex|A|paper|Cutout mipmaps that keep the right area for several cut levels at once, for dissolve effects.
+multichart-column-relief-repair|geo|A|paper|Engraved column at an eighth of the triangles after a repair along its chart. That line was stopped: ordinary simplification does as well.
+multipose-morph-importer|anim|A|paper|Script that checks a glTF file for triangles that flip in any mix of blend shapes.
+multipose-morph-orientation|anim|A|paper|The math for it: test all mixes at once through pairs of side vectors.
+native-agent-interface|tool|G|idea|First design for agent tools in the engine, with a list of existing ones and their licenses.
+native-agent-live-playtest|tool|G|branch|Agents play, edit, save and restart a test game through the engine itself.
+native-agent-playtest|tool|G|branch|Earlier version of the same proof.
+native-animation-codec-quality-qa|anim|G|paper|When Godot's animation compression is safe: measure the error of positions, keep raw data otherwise.
+native-animation-fixture|tool|G|branch|Agent tool test: change one animation key with undo.
+native-animation-inventory|tool|G|branch|Agent tool: list animations and say which may be edited.
+native-animation-key-witness|anim|G|paper|Godot's animation optimizer can drop a key and change the in-between angle (30 to 15 degrees in the example).
+native-animation-mcp-fixture|tool|G|branch|Agent tool: preview one test animation.
+native-animation-preview|tool|G|branch|Agent tool: look at one animation at a chosen time.
+native-animation-regression|tool|G|branch|Agent tool: notice when an animation has changed; small shifts are found, equal ones pass.
+native-animation-time-oracle|anim|G|known|Records exactly when animations loop, turn and finish, as a reference for tests.
+native-area-gi-smoke|gi|G|known|Short test scene with an area light, fog and bounced light on a real renderer.
+native-barycentric|math|G|branch|Exact triangle coordinates as a class. Written, not built.
+native-bezier-clock-qa|anim|G|paper|Godot's Bezier tracks: error of the time search, and the last key reached early.
+native-bezier-prekey-clamp-qa|anim|G|paper|Bezier tracks just before a key can overshoot far, because the next key is picked too early.
+native-binary-material-moments|mat|G|gpu|Two materials in one pixel, tested on the graphics card as a small separate program. Not in the full renderer.
+native-capability-consolidation|tool|G|branch|Agent tools say which edits they allow and check a proposal; writes nothing.
+native-compact-uncertain-lod|tex|G|paper|Prepared graphics card test for the uncertain detail level idea. Not run.
+native-cubic-arc-length|math|G|branch|Curve length with a proven error as a class. Written, not built.
+native-detail-ssaa-fixture|aa|G|branch|Tool for sharp pictures with 4 to 16 samples per pixel, by rendering larger.
+native-dfg-audit|mat|G|gpu|Godot's reflection table loses light on very smooth surfaces because of how it is read. Read back from a real card; a safe guard fixes it.
+native-dfg-compact|mat|G|gpu|A more exact bake of that table, also run on the card, which rounds half floats down.
+native-direct-binary-material-candidate|mat|G|branch|Optional: two materials per pixel for the sun only. Written, not run.
+native-direct-binary-material-preflight|mat|G|gpu|Test before it: shows the mismatch of ordinary materials (error .025) that it should remove.
+native-direct-binary-material-variants|mat|G|paper|Further test plan for the sun-only version of two materials per pixel. An earlier run on a card cut the error by 99.9 % when both materials are lit equally; this one wasn't run.
+native-droplet-coverage-fixture|mat|A|paper|Prepared graphics card test for the pixel coverage of water drops. Not run.
+native-editor-job-queue|tool|G|branch|Agent tools: imports and edits take turns in one editor.
+native-editor-position|tool|G|branch|Agent tool: move one object, with undo, in a test scene.
+native-editor-run-snapshot|tool|G|branch|Agent tool: see which games the editor has started, reading only.
+native-editor-snapshot|tool|G|branch|Agent tool: read the structure of the open scene, with hard limits.
+native-fractional-alpha-workload|tex|G|known|How often textures suit the two-material mipmaps: hardly ever by themselves, so it isn't fit as an automatic change.
+native-game-diagnostics|tool|G|branch|Agent tool: a fixed test run that reports time, errors and checksums.
+native-ggx-table-sampler|mat|G|paper|Prepared graphics card test for blending in the reflection table. Not run.
+native-gpu-paired-fixtures|tool|G|gpu|Runner for paired picture and time tests of fine-detail shaders on a Radeon card.
+native-gpu-smoke|tool|G|gpu|Short graphics card test that the area light and other shaders compile and draw.
+native-hardware-scalar-mip|tex|G|paper|Prepared test of ordinary texture reads for coverage masks. Not run.
+native-import-asset-proof|tool|G|branch|Agent tools: import a small model and report when it is ready.
+native-import-concurrency|tool|G|branch|Agent tools: a model import while a game runs and two agents read along.
+native-inlay-local-repair-fixture|geo|G|branch|The repaired engraved inlay survives saving and loading in Godot without compression; compression changes some values.
+native-joint-material-surface|mat|G|paper|Prepared picture test of a self-made two-material shader. Not run.
+native-layered-dof-fixture|post|G|paper|Depth blur from two separately drawn layers: 78 % less error in the processor test. Prepared for the card, not run.
+native-linear-mask-mip|tex|G|gpu|Mipmaps of a coverage mask read on a Radeon card match the prediction (largest error .003); read as a color texture by mistake, .28.
+native-local-diffusion-benchmark|math|A|failed|Speed of the local weight update in real code: 0.93 times, so slower, on spread-out edits.
+native-local-diffusion-fixture|math|G|branch|The local weight update as an optional class.
+native-lod-deform-seam-qa|geo|G|paper|Detail levels can join parts that touch at rest but move apart with bones or blend shapes, and stretch bridges between them.
+native-material-edit|tool|G|branch|Agent tool: change color, roughness, metal and lamp strength in a test scene.
+native-material-mcp-fixture|tool|G|branch|The same through a local tool server.
+native-material-mcp-import-barrier|tool|G|branch|The same while an import runs.
+native-material-mcp-two-client|tool|G|branch|The same with two agents at once.
+native-material-profile-studio|tool|G|branch|The same with two different test scenes.
+native-mcp-current-integration|tool|G|branch|All agent tool trials put together on a newer base. Not built at the time.
+native-mcp-export-class-absence|tool|G|branch|Proof that the agent tools aren't part of an exported game.
+native-microdetail-reference-fixture|tex|G|branch|Test project with a pattern whose exact pixel average is known.
+native-microdetail-suite|tool|G|branch|Runs eight fine-detail tests in one go.
+native-morph-tangent-bake-qa|anim|G|paper|Baking a blend shape on the processor gives another tangent than the graphics card, so normal maps can tilt.
+native-multichart-column-fixture|geo|G|known|Files of the engraved column test; no write-up. That line was stopped.
+native-owned-game-event-log|tool|G|branch|Agent tools: a test game reports its events.
+native-owned-game-ui-snapshot|tool|G|branch|Agent tools: read the buttons and labels of a test game with their places.
+native-owned-scene-3d-primitives|tool|G|merged|Agents can build small 3D levels: floors, ramps, walls, a player body, goals, camera and lamp, as one undo step.
+native-owned-scene-authoring|tool|G|merged|Agents build a new scene from checked parts, off unless the project turns it on.
+native-owned-scene-local-host|tool|G|branch|Local adapter for that scene builder.
+native-owned-scene-stdio-host|tool|G|branch|The scene builder as a local tool server.
+native-phase-capped-fixture|tex|G|branch|Preview project for the wave detail filter with a proven error.
+native-project-manifest|tool|G|branch|Agent tools: list the files of a project and notice changes.
+native-project-validation-fixture|tool|G|branch|Agent tools: check a project for missing files and broken scripts.
+native-projective-specular-aa-fixture|aa|G|paper|Calmer thin highlights on polished shapes; ready as a test project, not run on a card.
+native-release-mcp-dual-era|tool|G|branch|Tool server that speaks the old and the new protocol.
+native-release-mcp-fixture|tool|G|branch|Tool server that packs a test project.
+native-release-pack-fixture|tool|G|branch|Test that packs a small project and checks its content.
+native-retarget-missing-source-qa|anim|G|paper|RetargetModifier3D: a bone that is missing in the source skeleton gets a wrong pose instead of being skipped.
+native-rig-pose-reference|anim|G|paper|Tool to compare fitted skin weights with the original skeleton. Not run.
+native-root-motion-multi-loop|anim|G|merged|Root motion loses whole loops when one step spans several. Repaired in Mathdot (always on).
+native-segment-distance|phys|G|branch|Segment distance with proven limits as a class. Written, not built.
+native-standard-binary-material-witness|mat|G|gpu|Shows that Godot's ordinary materials mix metal and paint wrongly in the distance.
+native-static-bone-bounds|perf|G|merged|Optional: keep the unmoving part of the bounds of animated characters (rd_static_bone_bounds, off). Exact; no steady whole-frame gain in a later check.
+native-static-bone-bounds-performance|perf|G|gpu|Speed test for that with 96 characters of 64 bones.
+native-structural-scene-edit|tool|G|branch|Agent tools: add, move and remove objects in a test scene.
+native-terrain-edit-fixture|tool|G|branch|Agent tools: change height values of a small terrain without touching a shared copy.
+native-terrain-mcp-diagnostics|tool|G|branch|The same with clearer refusals.
+native-terrain-mcp-fixture|tool|G|branch|The same through a local tool server.
+native-two-bone-fold-qa|anim|G|paper|Two-bone inverse kinematics loses its bend direction when hand and shoulder are closer than about 3 mm, although a valid one exists.
+native-visual-particle-drag|nature|G|branch|Optional particles with air drag that grows with the square of speed, exact for any step.
+nav-rounded-sqrt-cutoff|perf|G|minor|Compare squared distances in navigation with exactly the same result. Tiny.
+near-parallel-cylinder-counterexample|phys|A|known|Shows that a repair for nearly parallel capsules is wrong for cylinders: nearest axes aren't nearest cylinders.
+nedo-incremental-potential|phys|A|paper|Test of a December 2026 paper on cloth that learns its own step sizes: far closer than plain descent in small examples, with a safeguard for sudden stiffness.
+nested-curve-lod-geomorph|geo|A|failed|Smooth change between detail levels of ornament: a plain later switch at equal triangles looks better.
+nested-dielectric-ghost-transfer|refl|A|paper|Multiple reflections between parallel glass plates in closed form. Good for layered glass, not for general shapes.
+nonaffine-residual-material-dictionary|tex|A|paper|Store only the fine differences to a coarse compressed texture as small patches from a dictionary. Strict quality limits, few tiles pass.
+novel-math-2026-12-31|geo|A|paper|Claude's own ideas of that night. Good: worn ground from all routes people might take; relief that follows a bent surface (wrong outline pixels on a pillar from about 90 % to 2 %); relief with sloped tiles (12 to 53 % fewer reads); a small sharp sun shadow box around the main character. Failed: relief by one sweep, two displaced triangles per pixel, pixels that remember ray directions.
+obj-normal-dummy-tangent-qa|tool|G|minor|OBJ import with extremely large or small normals gives invalid tangents.
+oblique-displacement-native-fixture|geo|G|paper|Test project for ornament with overhangs stored as height plus sideways shift.
+oblique-vector-vertex-reconstruction|geo|A|paper|One shared grid mesh, moved in the vertex shader by a small texture per ornament, saves memory for many pieces. Not run on a card.
+obstacle-wind-projection|nature|A|paper|Wind that flows around walls: solve once for a few basic winds, then mix them live; 48 % less data with one value per corner.
+occluder-primitive-topology|geo|G|merged|Automatic occluders read lines or strips as triangles. Repaired in Mathdot (always on).
+octahedral-frame-rounding|geo|A|paper|Try all neighbors when packing normals and tangents: 43 % smaller error, no larger data.
+octahedral-solid-angle-downsample|gi|A|paper|Sky mipmaps weighted by true area on the sphere: 20 % less error over many cases, but 15 of 168 get worse.
+octahedral-solid-angle-filtering|gi|A|paper|The theory of that; no general change advised.
+octahedral-solid-angle-mips|gi|A|paper|Exact version of the same; research only.
+octmap-native-weight-cache|perf|G|paper|Store the filter weights for sky mipmaps instead of computing them each time. Same bits; not timed.
+offline-gpu-math-workshop|tool|A|idea|Plan to use graphics cards for heavy offline math (fitting textures, tables), next to the game renderer.
+offline-gpu-math-workshop/ggx-lut|mat|A|paper|First example of that: a reflection table in AMD's compute language. Not timed.
+offline-gpu-math-workshop/ggx-transformed-quadrature|mat|A|paper|Reflection table with a change of variables: far fewer samples at equal accuracy.
+offline-gpu-math-workshop/periodic-edt-voronoi|tex|A|gpu|Exact distance fields and cell patterns that repeat, on the graphics card with whole numbers. Exact results on an AMD card, not timed.
+offline-gpu-math-workshop/uv-certificate|tex|A|paper|Checks offline whether rounding flips texture triangles.
+offline-gpu-math-workshop/vulkan-ggx-compact-quad|mat|A|gpu|The reflection table with a plan 97 % smaller, sent to the card.
+offline-gpu-math-workshop/vulkan-ggx-convergence|mat|A|gpu|Careful summing on the card cuts rounding error about 23 times at 2,048 samples; costs about a quarter more time.
+offline-gpu-math-workshop/vulkan-ggx-paired-64|mat|A|paper|A larger version of the same test. Not run.
+offline-gpu-math-workshop/vulkan-ggx-pilot|mat|A|gpu|First run on the card: about 7 times faster than the processor.
+offline-gpu-math-workshop/vulkan-ggx-transformed-quad|mat|A|gpu|The version with fewer samples: about 50 to 60 times faster than four processor threads once warm.
+omni-pcf-exact-chart-crossing|shadow|G|minor|Lamp shadow samples across the seam of the two half maps land slightly wrong. The exact place changes the picture hardly at all.
+omni-projector-relative-gradient|shadow|G|paper|Pictures thrown by a round lamp use inexact texture slopes near the seam; a more stable formula.
+opaque-attribution-fixture|perf|G|paper|Test project to find out what the main opaque pass spends its time on. For the graphics card.
+opaque-group-order-prepass-hold|perf|G|failed|Draw order by groups: with a depth prepass most of the gain is gone.
+opaque-npot-direct-base-box|tex|G|paper|Mipmaps of uneven texture sizes should be averaged from the original, not from the level before.
+openai-karcher-polynomial-gate|anim|A|paper|Average of close rotations by a polynomial with a proven error, without sines.
+openai-spectral-discrepancy-rounding|math|A|failed|Clever rounding of wave weights loses to ordinary rounding with a local search.
+openai-stable-block-sort-lift|perf|A|failed|Sort in four passes: would move more data than Godot's sorting.
+openai-stein-pin-chain|phys|A|paper|Solve a chain of joints directly instead of by repeated steps. Only if a game really has such chains.
+openwork-curve-native-fixture|geo|G|known|Files of the openwork ornament test; only a license note.
+openwork-layered-impostor|geo|A|failed|Flat layered pictures of an openwork ornament: an ordinary mesh with 91 % fewer triangles keeps more.
+ordered-contact-incidence-independent|phys|G|paper|Second check of a reordering in contact tests: same results on valid meshes, but it needs a safety flag.
+ordered-skin-transform-cache|perf|A|paper|Reuse the mixed bone transform for neighboring vertices with equal weights. Sometimes slower.
+ordinary-first-architecture-weathering|nature|A|paper|Dirt and wear on buildings where it would really gather, made offline into textures. No new rendering.
+ordinary-first-exterior-window-interiors|nature|A|paper|Rooms behind windows of buildings that can't be entered. Real simple room geometry, about 10 triangles each, was judged better than a shader.
+ordinary-first-fabric-sheen-proposal|mat|A|idea|Proposal for real cloth sheen after a 2022 paper, only if ordinary materials aren't enough.
+ordinary-first-mineral-translucence|mat|A|idea|Proposal for glowing alabaster lamps with published stone values; compare ordinary materials first.
+output-dither-coupling|post|G|paper|Godot's final dithering makes slight color noise; coupling the channels or another pattern reduces it. Default unchanged.
+outward-curve-arc-length|math|A|paper|Curve length with a proven error in 76 % fewer steps than plain splitting.
+owned-agent-chatroom|tool|A|branch|A small message room for agents that work on one project.
+owned-project-staged-publication|tool|A|branch|Save agent results step by step, so a crash leaves nothing half written.
+particle-capture-geometry-bounds|nature|G|paper|The visibility box generated for particles counts only their centers, so large or shifted meshes can vanish too early.
+particle-emission-optical-variance|nature|A|paper|Glowing particles smaller than a pixel keep the right brightness through a formula for their spread.
+perceptual-gamut-bernstein|post|A|paper|Bring too strong colors back into range along lines of equal hue, with a proven border.
+perceptual-motion-acceptance|aa|A|known|How to judge pictures in motion: a smaller average error can still flicker twice as much. Uses FLIP and time measures.
+periodic-lattice-spectral-guard|tex|A|failed|Best grid for repeating dots from a packing theorem: no reliable gain.
+periodic-linear-mip-gram-fit|tex|A|paper|Mipmaps fitted so that the blended result, not only each texel, is closest.
+periodic-prism-polarization|refl|A|paper|Exact light paths with polarization in one special prism.
+periodic-uv-chart-recenter|tex|A|paper|Move texture islands by whole numbers toward the middle before packing, so rounding error gets smaller. Only for repeating textures.
+periodic-uv-editor-authoring-helper|tex|G|branch|Editor helper for that. Not built.
+perspective-hair-lock-support|char|A|paper|Exact outline of thick hair locks in perspective. A simple estimate is off by only .04 pixel at ordinary distance.
+phase-conditioned-temporal-aa|aa|A|paper|Other order of the camera shake in TAA against patterns at certain speeds: mostly neutral, so no change.
+phase-stable-post-sharpen|post|A|failed|Sharpening that adapts to motion: not worth the extra work.
+photoreal-texture-control-variate|tex|A|paper|One fine texture sample, corrected by averaged maps, keeps the right mean with less noise. Promising for special uses.
+photorealism-frontier|tool|A|known|Dots' research program for more geometry, better edges, sharper textures and more real light.
+picture-quality|gi|G|known|Our instructions for seven picture improvements (briefs 135 to 141): textures, TAA, shadows, bounced light, reflections, sky. Most were later built by us or by Cloud Claude.
+picture-quality/checks|tool|A|paper|The test scripts for those seven, among them mipmaps fitted to how the card reads them, and TAA filters.
+planar-mirror-guarded-keyframe|refl|A|paper|Flat mirrors: draw only the visible part of the mirrored view, and reuse it between frames for parts that provably didn't change.
+planar-quantization-orientation-guard|geo|A|paper|Round flat mesh parts so that no triangle flips, and no more error than needed: about 51 % less than plain rounding where accepted.
+planar-uv-lod-certificate|geo|A|paper|Measure how far textures slide on flat parts in detail levels.
+point-segment-range-projection|math|G|minor|Nearest point on a segment fails for astronomically large coordinates only.
+polarized-skylight-dielectric|refl|A|paper|Polarized sky changes how bright reflections on water or glass are; a formula with a safety check.
+portrait-hair-dof-reference|post|A|paper|Reference pictures of a head with fine hair and depth blur, to judge real-time methods.
+position-quantization-risk-certificate|geo|A|paper|Exact test which triangles might flip when positions are rounded.
+positive-affine-chart-reconstruction|geo|A|paper|Smooth noisy height charts with positive weights. No general gain.
+positive-atmosphere-block-transport|gi|A|paper|Sky with many bounces between air layers and ground, solved with a proven leftover error.
+positive-marginal-diffuse-gi|gi|A|paper|Stored bounced light for unmoving rooms with all bounces, compressed so that energy stays right. Promising beside live light; not run on a card.
+prebaked-native-dfg|mat|G|branch|A more exact ready-made reflection table. The simpler repair (safe radial guard) is better in use.
+primitive-azimuth-grid-cache|perf|G|paper|Compute the sines of round primitives once: 2 to 2.5 times faster to build. Only when meshes are made.
+prism-lightmap-metric-atlas|geo|G|paper|Godot's prism gets uneven lightmap space when its tip is shifted; a layout with equal density.
+procedural-crossed-mask-boundary-aa|tex|A|paper|Pixel coverage of two crossed stripe patterns, exact along the borders.
+projected-boundary-chart-bake|geo|A|paper|Bake fine relief only where a test shows that the outline stays right in moving views.
+projective-aniso-footprint|tex|A|paper|How sharp a texture is needed on slanted surfaces: Godot's streaming estimate could be up to 3.5 levels too coarse at 16 times anisotropy in the worst case.
+projective-latent-cdf-aa|aa|A|paper|Material edges inside a pixel averaged with exact perspective.
+projective-limit-tessellation-certificate|geo|A|paper|Prove how fine a smooth surface must be split to look exact on screen. Strong ordinary detail levels stay the default.
+projective-motion-frame-reconstruction|perf|A|paper|In-between frames: follow points on their exact curved path in perspective instead of a straight line. A cheap correction when the path is known.
+projective-near-adjustment-range|math|G|minor|Change the near plane without computing the far distance again, for extreme ranges.
+projective-ratio-gpu-fixture|perf|A|paper|Prepared graphics card test for the in-between frame idea. Not run.
+projective-slope-specular-aa|aa|A|paper|Thin highlights on polished ornament kept sharp by integrating over the slopes inside the pixel. For known shapes and directional light.
+proof-aabb-plane-extrema|perf|A|failed|Choose box corners by sign: not faster in real code.
+proof-authored-braid-topology|char|A|paper|Check offline that a braid or rope keeps its crossings between versions.
+proof-balanced-periodic-representative|math|A|known|Nearest copy in a repeating lattice; the classic method.
+proof-bezier-grid-range|anim|A|paper|Prove that a Bezier curve stays in a range on all frames.
+proof-bilinear-terrain-fan|geo|A|paper|Terrain mesh with a proven height error, against an ordinary quadtree with the same seams.
+proof-bochner-riesz-volume-filter|tex|A|failed|A volume texture filter from a deep theorem: no use for textures.
+proof-bone-factor-palette|perf|A|paper|Volume-keeping skinning: do the costly bone math once per bone, not per vertex. More memory traffic; untimed.
+proof-bose-periodic-spectral-diffusion|math|A|paper|A blur with a positive long-tailed kernel for repeating textures.
+proof-bounded-planar-motion|math|A|paper|Limit of how far points can move on a path.
+proof-cached-slerp|anim|A|paper|Rotation between two stored keys by a short polynomial with a proven error.
+proof-capped-table-suffix-count|math|A|paper|Count exactly how many ways items fit into capped slots (loot, puzzles).
+proof-certified-bezier-length|math|A|paper|Curve length with a proven error, first version.
+proof-closed-mesh-link-guard|geo|A|paper|Test that removing an edge keeps a closed mesh closed.
+proof-compact-uncertain-trilinear-lod|tex|A|paper|When the exact texture level is uncertain, average over the likely levels with few reads.
+proof-confocal-reflection-pruning|refl|A|paper|Rays in an elliptic mirror room: skip targets that can't be reached.
+proof-conformal-bilinear-footprint|tex|A|paper|Pixel average of a texture under an angle-keeping mapping, by formula.
+proof-contact-effective-mass|phys|G|paper|Godot Physics friction: reuse part of the math between steps; roundoff needs a guard.
+proof-cut-psf-tail|post|A|paper|Wide soft glare tail as positive blurs with a limit on what is cut off.
+proof-defect-spectral-rounding|tex|A|failed|Rounding gray masks to black and white by a deep theorem: no better than ordinary ways.
+proof-delayed-carry-accumulation|math|A|paper|Add many small numbers in whole-number form without losing digits.
+proof-derived-light-budget|perf|A|paper|Prove that a group of lamps is too weak to matter and skip it.
+proof-directed-projection-area|geo|A|paper|Screen area of a closed convex mesh from its face normals, exactly.
+proof-directional-hessian|math|A|paper|Curvature of a field from few directions: 9 to 20 % better at equal cost.
+proof-dpp-fourier-sample-variance|math|A|paper|Sample points that repel each other lower noise for simple waves. Not for general shading.
+proof-dyadic-weighted-sampling|math|A|paper|Weighted random choice with the same results as Godot's, faster for big fixed tables.
+proof-dynamic-landmark-envelope|perf|A|paper|Path search estimates that stay right after the map changes.
+proof-endpoint-projector-purification|math|A|paper|Clean up masks that should be 0 or 1 by a smooth step polynomial.
+proof-filtered-spectral-product|tex|A|paper|Multiply two smooth repeating textures exactly in wave form.
+proof-finite-lattice-coverage|tex|A|paper|Count the samples inside a triangle without visiting each.
+proof-friction-effective-mass|phys|G|paper|The same friction math as above, written as a triple product.
+proof-guarded-chirp-shutter|post|A|paper|Motion blur of a pattern that speeds up, by formula.
+proof-guarded-spacetime-spectral|tex|A|paper|Average of moving wave patterns over pixel and shutter time.
+proof-hg-azimuth-curvature|gi|A|paper|Fog light from a wide lamp: correct the center direction by curvature.
+proof-hinge-angle-limit|phys|G|paper|Hinge limits decided exactly at the border instead of by a fast angle estimate.
+proof-laguerre-temporal-certificates|math|A|paper|Moving cell patterns: skip the search while the old winner is provably still nearest.
+proof-landmark-envelope-pruning|perf|A|paper|Path search: skip landmarks that can't win in a whole block.
+proof-linear-shutter-harmonics|post|A|paper|Average of repeating light over the shutter time by formula.
+proof-log-roughness-ggx|mat|A|paper|Highlight averaged over a range of roughness, by formula. Accepted in a third of the cases.
+proof-markov-coordinate-median-rigging|anim|A|failed|Median smoothing of skin weights: gains under 1 %.
+proof-metric-medoid-proxy-certificate|math|A|paper|Choose a few best examples exactly, with 19 % of the work for tight groups.
+proof-modal-sign-certificate|anim|A|paper|Prove that a swinging motion never changes direction in a time span.
+proof-near-parallel-segment-distance|phys|G|paper|Godot misses crossings of nearly parallel long segments by its fixed cutoff; a better solution for them.
+proof-normal-mip-mean-direction|tex|G|paper|Normal map mipmaps: keep the true mean direction through all levels, also in two-channel formats.
+proof-orbit-texture-storage|tex|A|paper|Store symmetric patterns once per symmetry group.
+proof-ordered-contact-incidence|phys|G|paper|Find the face for a contact by checking corner membership first. Same result; little proven gain.
+proof-parametric-linear-basis-cache|math|A|paper|Keep the best independent set while weights change along a line.
+proof-periodic-incompressible-shear|nature|A|paper|Move particles with sliding layers, so that they never bunch up.
+proof-periodic-phase-occupancy|tex|A|paper|How full each cell of a repeating 3D shape (balls, rods, slabs) is, by formula.
+proof-periodic-support-lattice|tex|A|paper|Average repeating patterns exactly with few well-placed samples.
+proof-rect-solid-angle-stability|mat|A|paper|Size of a rectangular lamp as seen from a point, stable for tiny and far lamps.
+proof-reversible-binding-flow|nature|A|paper|Stains or wetness that bind and let go, solved exactly for any time step.
+proof-rounded-sleep-threshold|perf|G|minor|Compare squared spin for sleep with exactly the same result. Tiny.
+proof-segment-box-predicate|phys|A|paper|Does a line segment touch a box, without division and exactly at borders.
+proof-selfsimilar-bin-mass|tex|A|paper|Fractal patterns: the exact average of any region without building it.
+proof-selfsimilar-moment-tent|tex|A|paper|The same for smooth reading between texels.
+proof-sh-rotation-shared-operator|perf|G|failed|Prepare the rotation of baked light once for three colors: slower for single captures.
+proof-spectral-shear-wind|nature|A|paper|Turbulent wind from sliding waves that keeps volume; particles don't bunch up.
+proof-support-direction-cells|phys|A|paper|Farthest point of a convex shape from a direction table; provable for 47 % of queries, the rest falls back.
+proof-temporal-projection-threshold|perf|A|paper|Reuse the decision whether an object is big enough on screen while it provably can't change.
+proof-tetrahedral-lut-two-line|post|A|paper|Color tables read by tetrahedra from two line reads: smoother grays with fewer table entries.
+proof-tree-tangent-projection|anim|A|paper|Smallest correction of joint speeds in a tree of bones, in linear time.
+proof-triangular-disk-sampling|gi|A|paper|Sample points on a disc in a triangular pattern, compared with the engine's ambient occlusion pattern. Model only.
+proof-versioned-landmark-potentials|perf|A|paper|Correct path search estimates after map edits by versions.
+proof-weighted-lattice-moment-prefilter|tex|A|paper|Exact coverage and center of a triangle mask in a texel without a huge picture.
+public-proof-intake-1022|src|A|known|Reading list from public math proofs: sampling lit surfaces with few weighted measurements, limits for the normal distribution.
+public-proof-intake-1052|src|A|known|Reading list from public math proofs: balanced random sampling with corrections.
+public-proof-intake-1083|src|A|known|Reading list from public math proofs: fitting conics and rotations.
+public-proof-intake-1110|src|A|known|Reading list from public math proofs: recovering waves from averages.
+public-proof-intake-1137|src|A|known|Reading list from public math proofs: low-rank compression over time.
+public-proof-intake-1165|src|A|known|Reading list from public math proofs: rounded filter weights.
+public-proof-intake-1195|src|A|known|Reading list from public math proofs: exact averages over triangles.
+public-proof-intake-1255|src|A|known|Reading list from public math proofs: 60 mixed works, 2016 to 2026.
+public-proof-intake-1315|src|A|known|Reading list from public math proofs: how many samples a signal needs at least.
+public-proof-intake-851|src|A|known|Reading list from public math proofs: mixed works and six from GLn.
+public-proof-intake-871|src|A|known|Reading list from public math proofs: conservation and positive values in fluids.
+public-proof-intake-900|src|A|known|Reading list from public math proofs: clamping and nearest rotations near degeneracy.
+public-proof-intake-930|src|A|known|Reading list from public math proofs: particle dynamics and fog attenuation.
+public-proof-intake-960|src|A|known|Reading list from public math proofs: projections and their error.
+public-proof-intake-991|src|A|known|Reading list from public math proofs: curves and sampling patterns.
+public-proof-intake-grumbus-1376|src|A|known|Reading list from public math proofs: light through layered media.
+public-proof-intake-grumbus-1436-perf|src|A|known|Reading list from public math proofs: speed and concentration bounds.
+public-proof-intake-grumbus-1486-optics|src|A|known|Reading list from public math proofs: optics and images.
+public-proof-intake-grumbus-1536-positive|src|A|known|Reading list from public math proofs: positive samples on the sphere.
+public-proof-intake-grumbus-1559-filtering|src|A|known|Reading list from public math proofs: filters that stay positive.
+public-proof-intake-grumbus-1588-compression|src|A|known|Reading list from public math proofs: compact tables and vector codes.
+public-proof-intake-grumbus-1617-tensor-memory|src|A|known|Reading list from public math proofs: tensor forms and memory.
+public-proof-intake-grumbus-1647-sparse-transport|src|A|known|Reading list from public math proofs: sparse structures and light transport.
+public-proof-intake-grumbus-1670-positive-guards|src|A|known|Reading list from public math proofs: positive approximations and safety tests.
+public-proof-intake-grumbus-1695-positive-weathering|src|A|known|Reading list from public math proofs: diffusion for weathering masks.
+public-proof-intake-grumbus-1719-optical-decoder|src|A|known|Reading list from public math proofs: optical sums and decoder error.
+public-proof-intake-grumbus-1746-cross-domain|src|A|known|Reading list from public math proofs: reducing systems and keeping totals.
+public-proof-intake-grumbus-1773-local-approximation|src|A|known|Reading list from public math proofs: local approximation.
+public-proof-intake-grumbus-1800-positive-mixtures|src|A|known|Reading list from public math proofs: mixtures of fog thickness and sample noise.
+public-proof-intake-grumbus-1827-angular-filtering|src|A|known|Reading list from public math proofs: filtering over directions.
+public-proof-intake-grumbus-1854-spectral-bounds|src|A|known|Reading list from public math proofs: wave and direction limits.
+public-proof-intake-grumbus-1880-positive-spectral|src|A|known|Reading list from public math proofs: colors by wavelength with positive sums.
+public-proof-intake-grumbus-1906-operator-accuracy|src|A|known|Reading list from public math proofs: optical filtering and numerical operator accuracy.
+public-proof-intake-grumbus-1933-structured-memory|src|A|known|Reading list from public math proofs: spectral tails and structured memory.
+public-proof-intake-grumbus-1959-polynomial-response|src|A|known|Reading list from public math proofs: polynomial response, sampling and error.
+public-proof-intake-grumbus-1988-structured-projection|src|A|known|Reading list from public math proofs: bounded projection, structured memory, numerical safeguards.
+public-proof-intake-grumbus-2018-numerical-safeguards|src|A|known|Reading list from public math proofs: numerical optimization safeguards.
+public-proof-intake-grumbus-2043-spectral-safeguards|src|A|known|Reading list from public math proofs: structured spectral and sampling safeguards.
+public-proof-intake-grumbus-2069-conditioned-conservation|src|A|known|Reading list from public math proofs: structured condition and conservation.
+public-proof-intake-grumbus-2095-sparse-dynamics|src|A|known|Reading list from public math proofs: sparse algebra and bounded dynamics.
+public-proof-intake-grumbus-2121-weighted-approximation|src|A|known|Reading list from public math proofs: weighted sparse approximation and numerical validation.
+public-proof-intake-grumbus-2147-residual-certificates|src|A|known|Reading list from public math proofs: residual certificates and numerical stability.
+public-proof-intake-grumbus-2173-curvature-compact|src|A|known|Reading list from public math proofs: physical curvature and compact approximation safeguards.
+public-proof-intake-grumbus-2199-finite-precision|src|A|known|Reading list from public math proofs: finite precision and structured solver guards.
+public-proof-intake-grumbus-2228-structured-updates|src|A|known|Reading list from public math proofs: fixed-margin, structured updates and conservative filtering.
+public-proof-intake-grumbus-2256-solver-basis|src|A|known|Reading list from public math proofs: conditional basis, solver, and split-step safeguards.
+public-proof-intake-grumbus-2285-oscillatory-basis|src|A|known|Reading list from public math proofs: oscillatory quadrature, basis tracking, and conditional transport.
+public-proof-intake-grumbus-2315-fading-structure|src|A|known|Reading list from public math proofs: structured boundary, causal filter, and fading history.
+public-proof-intake-grumbus-2345-residual-moments|src|A|known|Reading list from public math proofs: Gaussian moments, residual guards, and structured projection.
+public-proof-intake-grumbus-2375-discrete-energy|src|A|known|Reading list from public math proofs: conservative error, discrete energy and variance.
+public-proof-intake-grumbus-2403-conditional-radial|src|A|known|Reading list from public math proofs: conditional radial compression, stability and cyclic filtering.
+public-proof-intake-grumbus-2432-signed-optics|src|A|known|Reading list from public math proofs: signed optical constraints and structured matrix reduction.
+public-proof-intake-grumbus-2461-sparse-equivariant|src|A|known|Reading list from public math proofs: equivariant linear transforms, sparse stencils, and exact thresholds.
+public-proof-intake-grumbus-2489-angular-moments|src|A|known|Reading list from public math proofs: angular moments and structured memory.
+public-proof-intake-grumbus-2521-positive-products|src|A|known|Reading list from public math proofs: positive products and spectral memory.
+public-proof-intake-grumbus-2553-moment-mixtures|src|A|known|Reading list from public math proofs: moment mixtures and homogeneous computation.
+public-proof-intake-grumbus-2586-angular-duality|src|A|known|Reading list from public math proofs: angular integral duality and compact lookup.
+public-proof-intake-grumbus-2622-localized-fourier|src|A|known|Reading list from public math proofs: localized Fourier footprints and visual geometry.
+public-proof-intake-grumbus-2658-radial-overlap|src|A|known|Reading list from public math proofs: compact radial detail and contact overlap.
+public-proof-intake-grumbus-2697-structured-fields|src|A|known|Reading list from public math proofs: structured shading, polynomial fields and physical invariants.
+public-proof-intake-grumbus-2731-conservative-fields|src|A|known|Reading list from public math proofs: P2 structured response and conservative simulation screen.
+public-proof-intake-grumbus-2765-radial-transport|src|A|known|Reading list from public math proofs: exact radial and transport structure.
+public-proof-intake-grumbus-2800-positive-kernels|src|A|known|Reading list from public math proofs: positive angular kernels and stable representation.
+public-proof-intake-grumbus-2835-guarded-fitting|src|A|known|Reading list from public math proofs: compact texture atlas fitting and dictionary updates.
+public-proof-intake-grumbus-2870-sparse-coefficients|src|A|known|Reading list from public math proofs: sparse coefficient threshold and conventional methods.
+public-proof-intake-grumbus-2905-recursive-mask|src|A|known|Reading list from public math proofs: finite recursively patterned masks.
+public-proof-intake-grumbus-2940-complex-step|src|A|known|Reading list from public math proofs: complex step bump normals, ordinary method wins.
+public-proof-intake-grumbus-2975-idle-filter|src|A|known|Reading list from public math proofs: repeated poles and idle state update.
+public-proof-intake-grumbus-3010-packed-rank|src|A|known|Reading list from public math proofs: compact four-state rank directory.
+public-proof-intake-grumbus-3045-tile-authoring|src|A|known|Reading list from public math proofs: constrained ornamental tiling authoring.
+public-proof-intake-grumbus-3080-nystrom-guard|src|A|known|Reading list from public math proofs: Nyström compression diagnostic cannot replace held-out error.
+public-proof-intake-grumbus-3114-adaptive-radix|src|A|known|Reading list from public math proofs: adaptive radix comparator.
+public-proof-intake-grumbus-3132-four-point|src|A|known|Reading list from public math proofs: scalar interpolation ordinary-first gate.
+public-proof-intake-grumbus-3155-rrr-blocks|src|A|known|Reading list from public math proofs: ordinary RRR vs bitmap memory tradeoff.
+public-rig-medial-clearance-diagnostic|anim|A|failed|Move joints to the middle of a limb automatically: wrong on two public characters, so not automatic.
+quadratic-caustic-pushforward|nature|A|paper|Light patterns under water from curved instead of flat light patches, also where light folds over itself.
+quality-adaptive-actual-ray-aa|aa|A|paper|Extra real samples only where edges or detail need them, found from one pass and kept for one more frame. Promising; processor pictures only.
+quality-frame-budget-receipts|perf|G|gpu|Six real settings of traced reflections compared by picture error and time on a Radeon card. Advice: a few measured presets, no automatic optimizer.
+radial-impostor-highres-visual|geo|A|known|Bigger comparison pictures for star-shaped objects stored as one distance per direction.
+radial-pore-mass-hardware-fixture|mat|A|paper|Prepared graphics card test for the highlight of tiny round pores. Not run.
+rain-shutter-interval|nature|A|paper|Rain streaks from the exact path of each drop during the shutter time, with a pixel's share and simple drop optics.
+ramanujan-lps-so3q|math|A|paper|Well-spread rotations and well-connected networks from number theory, in exact fractions that agree on every machine.
+rank-one-history-gamut|aa|A|failed|TAA: limit old colors along their main direction. No steady gain in nine scenes.
+rank1-latent-shading-quadrature|tex|A|paper|Average shading over a texture footprint from two typical values of one hidden number.
+raw-dec07-quaternion-micro-angle|anim|A|paper|Very small rotation angles: subtract first, then measure. Tens of thousands times less error near zero.
+raw-dec07-sphere-entry-stability|math|A|paper|Ray enters a sphere: a form without canceling digits, for far or huge spheres.
+ray-sharing-control-variate|gi|A|paper|Share light rays between neighbors as a guess and correct with a few own rays, so that the mean stays right.
+ray-triangle-integer-reference|math|A|paper|Exact whole-number reference for rays that hit an edge or corner shared by triangles.
+rd-affine-tangent-frame-native|anim|G|merged|Optional repair of tangents on mirrored or unevenly scaled bones (rd_affine_tangent_frame, off).
+rd-affine-tangent-frame-posed|anim|G|paper|Picture test for that repair in the full engine.
+rd-affine-tangent-frame-posed-colocated|anim|G|gpu|Better version of the test with both figures in the same place, after a first run on a Radeon card.
+rd-affine-tangent-frame-readback|anim|G|gpu|The skinning program read back from the card, old and repaired.
+reactive-temporal-innovation|aa|A|failed|TAA that notices surprising changes: helps moving glass, hurts elsewhere. Not in general.
+real-game-gpu-benchmark|perf|G|known|Plan for fair speed tests in a full game. Not measured there.
+real-sun-stained-surface-fixture|mat|G|branch|Test scene: the real sun colored by glass panes on a surface, with a solid blocker. Not run on a card by Dots.
+rectangular-fog-angular-integration|gi|A|paper|Fog lit by a rectangular lamp with forward scattering, along the edges of the lamp.
+rectangular-prism-reflection-fold|refl|A|paper|Reflections inside a straight glass bar by unfolding it into mirrored copies.
+reflected-metal-caustic-apertures|refl|A|paper|A polished gold ring throws a ring of warm light on the wall. Attractive offline pictures; not for general live use.
+reflection-probe-box-exit|refl|G|paper|Reflection probes: a division by zero when the ray runs along an axis; a safe form.
+reflection-probe-face-radiance-cache|refl|A|paper|Reflection probes: redraw only sides that changed and spread the work. Counted, not timed.
+reflection-sky-probe-direction-consistency|refl|G|paper|Sky and local probes bend rough reflections by different rules, up to 27 degrees apart.
+registered-role-edit|tool|G|branch|Agent tools: edit objects by their role (target, lamp) instead of by name.
+relief|geo|A|branch|Cloud Claude: stone with real depth. Finds the view direction on the texture from neighboring pixels, so any mapping works, then darkens gaps and shadows them.
+relief-footprint-certificate|geo|A|paper|When a relief hit may be averaged over a pixel, with an error limit.
+relief-glossy-ltc-residual|mat|A|paper|Area lights on bumpy glossy surfaces with exact cutting at the bumps. Also the audit behind the area light repair: at a grazing test the old table gave .713 where .0007 is right.
+relief-horizon-envelope|geo|A|paper|Store which edges block light in small relief and compute soft lamp shadows from them exactly.
+reversible-local-reaction-etd|nature|A|paper|Two substances that turn into each other (wet and dry, warm and cold) for any time step.
+rgbe-exact-mip-guard|tex|A|paper|HDR textures with shared exponent: better mipmaps and a guard against canceling.
+riemann-transfer|math|A|known|Notes on the December 2026 proofs about the Riemann hypothesis and what could carry over to graphics.
+rig-sectional-feature-qa|anim|A|paper|Synthetic test for finding limb sections; no rig tool.
+robust-probe-box-lobe-projection|refl|G|paper|Safe exit point from a reflection box, and how a rough reflection spreads over the side it hits.
+rough-diffuse-coefficient-mips|mat|A|paper|Rough matte surfaces (clay, plaster) by a modern formula, with coefficients that can be averaged in mipmaps.
+rounded-edge-geometry|geo|A|known|Rounded edges on buildings and armor: really model small bevels and use ordinary detail levels. No renderer feature needed.
+ruled-sweep-prism-broadphase|phys|A|failed|First test for moving segments by covering prisms: loses to the simple hull of corners.
+same-normal-roughness-mixture|mat|A|paper|Shiny spots on a dull surface seen from afar: keep two roughness values and their share, so the sparkle stays.
+scalar-curve-exact-cache|anim|G|paper|Godot Curve: store the polynomial per section. A wash against direct evaluation; useful for a bake with a proven error.
+scene-hair-conic-tile-culling|char|A|paper|Hair locks: which screen tiles each touches, with tests along the diagonals too.
+sdfgi-authored-visibility-certificate|gi|G|paper|Bounced light: prove that a static wall lies between a probe and a surface, so no light leaks.
+sdfgi-bg-color-current-gate|gi|G|gpu|Second check of the background color repair on another build.
+sdfgi-linear-bg-color|gi|G|merged|SDFGI took a colored background without converting it; error fell from .045 to .0003. Part of Mathdot's bounced light repairs.
+sdfgi138-vulkan-calibration|gi|G|gpu|Direction and brightness of SDFGI measured on a Radeon card; the sky was used at the wrong strength.
+shadow-planar-coverage-certificate|shadow|A|paper|Fewer triangles for flat parts in shadow maps with exactly the same cover.
+shallow-water-conservative-caustics|nature|A|paper|Light patterns under shallow water that keep the total light, with a limit against folding.
+shared-variance-sss-profile|char|A|paper|Light spread in skin as a mix of round blurs measured along the real surface.
+sharp-subject-dof-real-edge-band|post|A|paper|Sharp person, blurred background: draw the hidden background only in the band the blur needs (about 42 % of it).
+shutter-visibility-polynomials|post|A|paper|Which surface is in front at each moment of the shutter time, exactly, with colors that change.
+shutter-visibility-run-integration|post|A|paper|Motion blur by depth layers with exact times for each covered stretch.
+signed-seam-compression-selector|geo|G|paper|Choose which mesh parts may be compressed without gaps opening at shared borders.
+site-specific-plaster-facade-visual-gate|nature|A|failed|Weathered plaster made for one facade: no visible improvement at real size.
+skin|char|A|branch|Cloud Claude: light spread in skin at real size (3.7 mm red, 1.4 green, 0.7 blue), skipped where it fits in one pixel, stopped at depth edges.
+skin-affine-tangent-frame|anim|G|paper|The math behind the tangent repair for mirrored bones.
+skin-destination-epochs-hardware-fixture|perf|G|paper|Prepared graphics card test for skinning only the vertices whose bones moved. Not run.
+skin-sss-surface-provenance|char|G|paper|Skin blur should not leak between different surfaces that touch on screen; filter test.
+skin-weight-envelope-quantization|anim|A|paper|Round skin weights for smallest error over all poses: about 12 % better than plain rounding.
+skin-weight-simplex-quantization|anim|G|merged|Round skin weights so that they still sum to one. The base of the optional import switch.
+skinned-bounds-factor-cache|perf|G|paper|The math behind the static bone bounds switch.
+sky-directional-ao-moment-hold|gi|A|failed|Directional ambient shadow corrected by its first moment: right in theory, not with real samples.
+smaa-corner-endpoint-reads|perf|G|minor|SMAA: skip two reads that have no effect. Tiny.
+smooth-normal-sector-invariance|geo|G|paper|Smooth normals should not depend on how a flat side is cut into triangles; Godot's do.
+smooth-wet-film-separable-transport|mat|A|paper|Thin smooth water over a matte surface: light in, bounces, light out, from two small tables.
+sparse-room-portal-quotient|perf|A|paper|Path search over rooms joined by few doors, exact on a small graph of doors.
+sparse-weight-fit-qa|anim|A|paper|Fit few skin weights per vertex and show when the poses can't tell the right bones.
+spatial-sh-hinge-challenge|gi|G|failed|Baked light between capture points: the proposed change isn't better than cheap alternatives.
+spectral-dispersion-edge-integration|refl|A|paper|Rainbow edges of glass with exact positions of the color borders.
+spectral-stained-glass-pairs|mat|A|paper|Overlapping colored panes need wavelengths: 15 to 31 bands, or a small table for each pair.
+sphere-small-chord-entry|math|G|merged|Godot's segment and sphere test returns a point inside for grazing hits.
+spherical-atmosphere-optical-columns|gi|A|paper|Air along any sun ray on a round planet with proven limits, and a small table.
+spherical-cap-droplet-coverage|nature|A|paper|Share of a pixel covered by drops as exact ellipses, when they don't overlap.
+spherical-hermite-radial-impostor|geo|A|paper|Star-shaped objects stored per direction: a finer map with smooth reading beats storing slopes.
+spherical-positive-transport-quadrature|gi|A|paper|Positive weights for irregular light directions with an error limit; ordinary fitting is stronger.
+spot-blocker-search-bound|shadow|G|gpu|Soft spot light shadows: smaller search for blockers. Real Vulkan tests show no steady win.
+spot-shadow-exact-partial-cache|shadow|A|paper|Update only the changed parts of a lamp's shadow map: with one moving object 7 % of the map and 13 % of the pixel work.
+spot-softness-vulkan|shadow|G|gpu|Softer spot light shadows measured on a Radeon card: better in part, one edge still about a quarter too narrow, and slower.
+spotlight-angular-precision|shadow|G|paper|Very narrow spot lights lose accuracy at the cone edge; a stable way to compute the angle.
+sprite-billboard-cull-envelope|perf|G|paper|Sprites that face the camera can vanish at the screen edge when scaled unevenly, because their box is too small.
+square-root-slope-mip-covariance|tex|A|paper|Store the spread of slopes as a square root: more exact in mipmaps, but slower to build.
+ss-depth-mip-ownership|gi|G|paper|The depth mipmaps for ambient occlusion can read the wrong neighbor group at picture edges. A real fault, but invisible when tried.
+ssao-depth-interval-visibility-projection|gi|G|paper|Ambient occlusion: treat rounded depth as a small range, so flat walls don't shade themselves.
+ssao-importance-monotone|perf|G|paper|Ambient occlusion Ultra: compute the importance map with fewer steps and the same result. Not timed.
+ssao-radial-moment-cubature|gi|A|paper|Better spread sample pairs for ambient occlusion at equal count. Model only.
+sscs-exact-lit-range|perf|G|merged|Contact shadows: skip groups of pixels that are provably lit. Same picture; needs contact shadows on. Built as skip_lit_contact_shadow_groups (off).
+ssil-depth-conditioned-history|gi|G|paper|Screen-space bounced light mixes near and far surfaces in its blurred history. Built by us as separate_ssil_distances (branch review/claude-ssil-depth, off): false glow behind near lamps is gone.
+ssil-exact-zero-tap-work|perf|G|merged|Screen-space bounced light: skip color reads that add nothing. One of the optional speed switches; same picture.
+ssr-cone-nested-mip|refl|G|merged|Screen reflections: finer steps for the stored blur level at no extra memory. Built as even_reflection_blur.
+ssr-cone-radius-algebra|perf|G|paper|Screen reflections: shorter formula for the blur radius.
+ssr-normalized-separable-filter|refl|G|paper|Screen reflections: weight the two blur directions once at the end, so the blur is the same in both.
+ssr-plane-guided-resolve|refl|G|failed|Half-size reflections: stop them from bleeding over edges. Tried by us: invisible and once worse, dropped.
+ssr-scaled-residual-encoding|refl|G|paper|Screen reflections: store very bright values so that half precision keeps them.
+sss-positive-kernel-aggregation|perf|A|paper|Skin blur: samples that fall into the same pixel need one read.
+stable-hg-sky-phase|gi|G|paper|Sky and fog glow around the sun stays exact for very sharp glow, also averaged over the sun's disc.
+stained-glass-shafts|gi|A|paper|Colored light shafts through stained glass in hazy air; ordinary sampling of a colored light already makes the big difference. Built by us as MathdotStainedGlass (branch).
+stained-glass-transmission|shadow|A|paper|Colored light patches with soft edges from stained glass, exact for panes made of simple shapes.
+standard-fog-max-exponential|perf|G|merged|Distance and height fog with one exponential instead of two. Same picture. Built as single_exponent_fog (off).
+static-frame-conditioning-and-quantization|geo|G|paper|Packing of normals and tangents loses accuracy for some directions; compares formats.
+static-position-seam-lattice|geo|G|paper|Compressed meshes can open tiny gaps where two parts meet; a shared grid closes them.
+stochastic-material-abstention|tex|A|failed|Automatic test whether a texture may be tiled at random: too unsure, let the artist choose.
+stochastic-material-covariance-tiling|tex|A|paper|Hide texture repeats by random patches, blended so that color, normal and roughness still fit together.
+stochastic-spectral-microdetail|tex|A|paper|Fine random surface detail from a few stored waves at any zoom, 32 bytes each.
+stochastic-tiling-correlation-source-gate|tex|A|failed|Linked random numbers for that tiling: an ordinary hash is just as good.
+streaming-resident-queue-challenge|tex|A|paper|Second check of smarter texture loading: judge with real reload traffic. Default unchanged.
+strict-capsule-rescue-independent|phys|G|paper|Second check: capsules that nearly run parallel can miss contacts in Godot Physics; the narrow repair holds in 11,615 cases.
+structured-layer-bounce-solve|mat|A|paper|Light between two material layers with any number of bounces, solved exactly. For special materials.
+surfacetool-max-normal-scale-qa|geo|G|paper|SurfaceTool makes wrong or empty normals for extremely small or large meshes.
+taa-exact-phase-tap-pruning|perf|G|paper|TAA: skip history reads with no weight. Gains only when the picture stands still.
+taa-selective-disocclusion|aa|G|paper|TAA: clear ghosts only where something was just uncovered: 66 % less error there. Weak spot: fine patterns under a shaking camera.
+temporal-coverage-history|aa|A|paper|Carry the share of each layer over time instead of blended color. Only with known layers.
+temporal-signed-reactive-mask|aa|G|paper|The mask that tells FSR 2 about transparent things is built wrongly for darkening ones; a mask that knows the blend mode.
+terrain-logit-height-gradient|tex|A|paper|Terrain layers blended by height: the normal must include the slope of the transition itself. Used in our height_blend shader piece.
+terrain-puddle-volume-coverage|nature|A|paper|Rain fills hollows of a terrain by true volume, with small tables from water level to amount.
+textmesh-fallback-uv-bounds|geo|G|paper|TextMesh: missing characters get texture coordinates outside their strip.
+texture-memory-math-triage|tex|A|failed|New general material compression after the math search: at best a few percent of texture memory, so stop.
+texture-residency-pop-tradeoff|tex|A|paper|Texture loading that also counts visible pops; a short fade cuts them by 28 % at 3 % more reads.
+texture-streaming-content-budget|tex|A|paper|Spend texture memory where detail shows: 24 to 81 % less weighted error in hero scenes; neutral scenes need more loading.
+textured-ltc-positive-tree|mat|A|paper|Area lights with a picture: true weights for each part of the picture and a limited color error.
+thin-cylinder-analytic-coverage-glint|aa|A|paper|Wires and rods thinner than a pixel: exact cover and highlights.
+thin-film-optical-path-filter|mat|A|paper|Soap and oil colors from a table over film thickness, averaged over the pixel. Base of our thin_film shader piece.
+thin-film-phase-footprint|mat|A|paper|The same average as a formula, with a safety test.
+thin-sheet-positive-transport|nature|A|paper|Light through leaves and paper that changes with angle, from a small positive table.
+thin-wire-coverage-native-fixture|aa|G|paper|Prepared graphics card test for thin wires with sample masks. Not run.
+tinted-clear-layer-angular-attenuation|mat|A|minor|Color under clear lacquer gets darker at flat angles. An ordinary tint comes close.
+tinted-clear-layer-native-physical|mat|A|failed|The same at game size: the ordinary material looks nearly equal.
+traced-reflections|refl|A|branch|Cloud Claude: traced reflections beside screen reflections, checked against a path tracer. Seen on the graphics card later as a visible gain at a cost.
+transfer-worker-staging-highwater-audit|perf|G|idea|Loading buffers stay at their largest size after loading. True in the code; matters only when memory is tight.
+triangle-shared-edge-missing-only|phys|G|paper|Rays that hit exactly the shared edge of two triangles pass through in Godot Physics; a second exact test finds them.
+triplanar-minimax|tex|A|paper|Triplanar normal maps with one constant instead of a division, for flat bumps.
+triplanar-surface-gradient|tex|A|paper|Triplanar normal maps blended by slopes: far smaller angle error than Godot's. Built as our triplanar_normal shader piece.
+trusted-glb-rig-export|anim|G|branch|Export a loaded character for skin weight tests.
+tube-trail-taper-normals|geo|G|merged|Trail tubes that get thinner had normals as if they were straight. Built with the primitive normals switch.
+two-interface-polarization|refl|A|paper|Light through two glass surfaces: ignoring polarization is off by at most 2.3 % of the light.
+typed-animation-binding-design|tool|G|idea|Agent tools: design for checking which bone an animation track moves.
+unbounded-ray-box-precision|phys|G|paper|Ray and box test misses for very long or short directions; an exact second test.
+unified-fixture-studio|tool|G|branch|Agent tools: one local server for materials, animation and imports.
+variance-certified-mip-footprint|tex|A|failed|Use the spread inside a texel to skip fine reads: no gain in general.
+vector-angle-range-gate-independent|math|G|minor|Angle between extremely long or short vectors. Only the range repair is worth it.
+vector-animation-envelope|anim|A|paper|Remove position keys while the whole path stays in a set distance.
+vector-one-fetch-normal-encoding|geo|A|paper|Position and normal of moved ornament in one texture read. Prepared for the card, not run.
+velvet-drape-source-reference|mat|A|failed|Folded velvet at game size: ordinary materials come close enough.
+virtual-clipped-anamorphic-pupil|post|A|paper|Oval and cat-eye blur spots as in cinema lenses, as an artistic choice.
+virtual-cloud-detail-mass-transport|nature|A|failed|Fine cloud detail that keeps the mass of each block: not better against the light than simple fill.
+virtual-fiber-lantern-transport|mat|A|paper|Paper lantern with fibers: a blur along the fibers is the main gain.
+virtual-ice-bubble-optics|refl|A|paper|Ice with bubbles seen through its surface; keeping the biggest bubbles needs 82 % fewer objects.
+virtual-microgeometry-directional-visibility|geo|A|paper|Fine relief from coarse patches refined where the view needs it, with an exact shape check. Marked by Dots as worth a real test.
+virtual-phase-grating-color|mat|A|paper|Rainbow colors of finely grooved surfaces (discs, beetles) under wide lamps.
+virtual-spectral-stained-shafts|gi|A|paper|Stained glass shafts by wavelength; 31 bands are the strongest way.
+virtual-tilt-swing-focus|post|A|paper|Tilted focus plane as an artistic camera setting.
+visible-quality-routing|tool|G|known|Dots' list of which visible improvements to test first, by effect.
+visual-particle-quadratic-drag|nature|A|paper|The math for exact particle air drag.
+volumetric-fog-tiled-filter|perf|G|merged|Fog blur that shares its reads within a tile. Same picture; one of the optional speed switches.
+voxel-cone-lod-recurrence|perf|G|paper|VoxelGI: update the detail level step by step instead of a logarithm. Not timed.
+vrs-authored-hardware-fixture|perf|G|paper|Prepared graphics card test for coarser shading on calm surfaces. Not run.
+vrs-authored-safe-map|perf|A|paper|Coarser shading only where the author's limits prove that it can't show. Fails with moving lamps unless they are listed.
+vrs-breakpoint-challenge|perf|A|paper|Second check of the budget method below.
+vrs-dual-budget-allocation|perf|A|paper|Coarse and fine shading tiles chosen for a fixed budget, with a proof how near to the best.
+vrs-rgb-history-guards|perf|A|paper|Coarser shading should look at color, not only brightness, and be careful with old frames.
+warped-native-dfg|mat|G|gpu|Reflection table with finer steps at flat angles. Tested in the engine behind a switch.
+water|nature|A|branch|Cloud Claude: ocean and lakes from wave tiles of 211, 47 and 11 m, with foam, reflections and light patterns below.
+weighted-coarse-diffusion-qa|math|A|paper|Spreading values in groups, with an error limit; an ordinary solver stays the baseline.
+weighted-hair-transmission|char|A|paper|Hair light with two paths of polarization instead of an average.
+wetness-enthalpy-relaxation|nature|A|paper|Wetness and dew on surfaces from temperature and air, cheap and keeping water and heat.
+window-interior-ordinary-visual-gate|nature|A|paper|Rooms behind windows: real simple geometry looks as good as a special shader, and better than a flat photo when you walk by.
+true-render-around-hero-2026-12-31|gi|A|failed|Path tracing only a circle around the main character, compared with Blender Cycles. From 10 to 14 m away the engine with shadows from every lamp already comes very close (2.6 % of pixels clearly different at night, 52.9 % without lamp shadows). Includes what the engine lacks for ray tracing, denoisers, licenses and estimated cost. Also: splitting triangles to one per pixel shows only on rough ground, and polished floors match with a corrected lamp formula and glints (branch review/claude-lamp-reflections).

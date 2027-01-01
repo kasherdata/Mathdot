@@ -1,5 +1,7 @@
 # Mathdot research ledger — living notes
 
+**[All research in one place](research/ALL_RESEARCH.md):** every study by Dots, Bosun, Cloud Claude and Claude from all branches, by topic, with the best leads on top. New findings still go in this ledger; that file explains how to add them there.
+
 Last updated: 2026-12-30 UTC. Audience: Mathdot contributors, including independent research and implementation agents. This is a shared record of what we have investigated, what is implementable, why, and which evidence supports each decision. Append new dated entries or update the current status and preserve the previous conclusion. Do not treat a numerical prototype as a native-engine or GPU validation.
 
 See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.md](HANDOVER.md) for build/test instructions. Stable code baseline of this entry: [89525fc](https://github.com/kasherdata/Mathdot/commit/89525fc39150aec3bd2a55d16a9c2389a6f561fb). A docs-only ledger commit does not alter the binary.
@@ -1288,3 +1290,49 @@ Same room, SDFGI alone, average picture on Vulkan and Direct3D 12, and how far a
 - `nonuniformEXT()` was enough for another shader with the same fault, but not here. Test both drivers after such a change, instead of trusting the qualifier.
 - A real game's hall with SDFGI: 10.4 ms per frame with and without. The floor got at most 4 of 255 brighter.
 - For other engines: never index an array of textures by a per-ray result without checking it on each driver.
+
+### 2026-12-31: Ping-pong animations, two repairs
+
+**REPAIRED, always on.** Reported by MrRenter in issue 17, reproduced on bf6c9467a2. The same lines are in official Godot 4.8.
+
+- **Direction after a long step.** A step that passed both ends turned the direction once instead of twice, so the animation went on the wrong way. Rule from MrRenter: with an overrun d past the first end and the length L, the direction changes if d mod 2L is above 0 and at most L. Used in AnimationPlayer and in AnimationTree.
+- **Root motion at the ends.** The mixer took "time minus step" for the previous time and started over at the other end, as for a repeating animation. A ping-pong animation has no such jump: its motion is the pose now minus the pose before, however often it turned. AnimationPlayer was wrong by up to two steps at every turn, AnimationTree by the length of the whole clip. Both now hand the real previous time to the mixer. This covers fades, blending, local root motion, custom timelines, position, turn and scale. MrRenter's patch covered one unblended AnimationPlayer.
+- Tests: `tests/scene/test_fork_animation_pingpong.cpp`, 8 cases; 6 of them fail without the repair. Repeating animations move as before.
+- For other engines: store the previous phase. It can't be worked out from the folded phase and the step.
+
+## 2026-12-31 — Our own ideas for new graphics math, good and failed
+
+**RESEARCH.** Nothing here is in the engine, and nothing was timed on a graphics card. Each idea was compared with an exact picture and the best usual method in small stand-alone programs. Everything, code included, is on the branch [review/claude-novel-math](https://github.com/kasherdata/Mathdot/tree/review/claude-novel-math/mathdot/research/novel-math-2026-12-31). The ideas don't depend on Mathdot; other engines can use them.
+
+The goal was math that nobody has published and that makes frames far cheaper or the picture clearly better. **No idea made frames dramatically cheaper.** These are the results, one by one.
+
+**Worked on paper**
+
+- **Worn ground from every route people might take.** Give each door, gate and road a weight. One sparse matrix describes how people wander over the open ground. Factor it once, and it gives the wear between all pairs of places together, so paths appear where they would really form, wide at gates and thin elsewhere. Baked per level, no cost per frame. A tool is in `mathdot/tools/worn-ground` on the branch. Close to known work on trails.
+- **Relief that knows how a surface bends.** Relief mapping treats the surface as flat, so carved pillars keep a smooth outline. The change of the smoothed normal from pixel to pixel gives the bend, and the search can follow it. Wrong outline pixels on a carved pillar fell from about 90 % to 2 %, with no extra texture reads. Only for close-ups and round shapes. A small step beyond curved relief of 2005.
+- **Relief with sloped tiles.** Store a tilted slab per tile instead of a lowest and highest value. 12 to 53 % fewer texture reads than flat tiles. Needs a time run before anyone builds it.
+- **A box of sun shadow for the hero and the target.** A camera that only follows never sees the ground of the first sun shadow map, so that map can cover a few meters around the hero instead, at 2 to 4 mm per step. Shadow boxes for characters are known; giving them the unused map is our addition. In pictures it removes nearly all shadow error at the hero. Settings alone, one map of 8192 that ends at 40 m, get most of the way. [Details](https://github.com/kasherdata/Mathdot/blob/review/claude-novel-math/mathdot/research/novel-math-2026-12-31/detail/README.md).
+
+**Learned about detail where the eye is**
+
+- With a character about 170 pixels tall, textures above 512 and models above ten thousand triangles hardly show. A sharper shadow does. Big textures and fine models pay off in close-ups: about one texture dot per pixel is the useful limit.
+- **A zone around the hero where the scene is drawn finer** (Asad's idea): denser grass, pebbles, leaves, ground with real height and a sharp sun shadow change about a third of all pixels by day; grass and debris show most. A zone of 8 m has a visible edge while walking; 12 m with a soft edge of 4 m hardly does. With a camera from above that is most of the picture, so do ground height and the shadow on all visible ground, and thin only grass and debris toward the far end, which saves about half of the extra pieces. Pictures only, no times. [Details](https://github.com/kasherdata/Mathdot/blob/review/claude-novel-math/mathdot/research/novel-math-2026-12-31/zone/README.md).
+- Separate from that zone, light and movement near the hero also show at that distance: a lamp the hero carries in the dark, spells that really light the scene and cast shadows, then cape, dust and footprints. Edge light by day and wide soft darkening in shade are not noticed. [Eight ideas with pictures](https://github.com/kasherdata/Mathdot/blob/review/claude-novel-math/mathdot/research/novel-math-2026-12-31/aura/README.md).
+- **Path tracing only a circle around the hero: possible, not worth building for a camera 10 to 14 m away.** Compared with Blender Cycles, the engine with shadows from every light differs clearly in 2.6 % of the circle's pixels at night, and in 52.9 % when no lamp casts a shadow. So lamp and spell shadows win nearly all of it. Polished floors gain a little, close-ups weren't compared. The edge of the circle shows as soon as the outside lacks lamp shadows. Direct3D 12 has no ray tracing in this engine, Vulkan has the basics. Estimated 5 to 8 ms on an RX 9060 XT, 1 to 2 ms on an RTX 5090, not measured. [Details](research/true-render-around-hero-2026-12-31/README.md).
+- **Lamps mirrored in polished floors: Godot draws a lamp with a size twice as wide and far too bright; repaired on `review/claude-lamp-reflections`, off by default.** Exact share of a round lamp under the GGX gloss as the area of a spherical cap, one square root. Total light within 4 % of brute force, where Godot's is 1 to 500 times too bright. With the new shader piece `glinting_floor` (eight normals per pixel, light added up afterwards) a polished floor looks nearly like Blender Cycles. Mirrored people and walls, larger reflection settings and a mirrored second drawing of the floor added nothing visible from 40 degrees above. Timed on an RX 9060 XT at 1080p: the lamp formula 0.10 ms, the first glints 1.4 ms with a floor that fills the picture; a version with much less arithmetic is on the branch, not timed yet. Not merged. Checks: `mathdot/checks/lamp-reflections` on that branch.
+- **Finer triangles, as Cycles can make, show only on rough ground from 14 m.** Splitting to one triangle per pixel changes 30 % of the ground's pixels, 8 to 9 % of people and 3 to 6 % of walls. `deep_relief` gets most of it without triangles. [Details](research/true-render-around-hero-2026-12-31/README.md).
+- Don't assume that players look at their own character. In shooters up to 80 % of the looking time in fights went to enemies and explosions.
+
+**Failed or dropped**
+
+- **Raised ground by one sweep along screen lines,** one height per pixel instead of many steps. It works, but ordinary relief with 8 steps is as good or better. Look again only for ground whose height is very costly to work out.
+- **Every pixel as two tiny displaced triangles.** Three times the error of ordinary relief, holes at outlines, and already published.
+- **Pixels that remember their random directions,** to need fewer rays. Even perfect knowledge would save only 12 to 29 % of the noise.
+- **Reusing finished colors of the last frame** in front of an upscaler. No better than simply rendering fewer pixels.
+- **Sloped tiles to skip sun shadow reads.** Dropped: sun shadow reads are too small a part of the frame.
+- **Models as a few pictures with depth** for a camera that never turns. Dropped by the sums: a simplified mesh already has a triangle for nearly every pixel.
+
+**Read for it**
+
+- All 248 texts here that hold readings of public proof libraries, in shortened form. [One line for each](https://github.com/kasherdata/Mathdot/blob/review/claude-novel-math/mathdot/research/novel-math-2026-12-31/math-batches-read.md). Only the ground sweep came out of them.
+- The README on the branch also ranks published methods that Mathdot lacks. First: frames made between two real ones, then far sun shadows drawn less often.

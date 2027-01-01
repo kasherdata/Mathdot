@@ -1,0 +1,1 @@
+cd /tmp/w; m=$1; b=$2; shift 2; xvfb-run -a -s "-screen 0 1920x1080x24" /home/user/mathdot/bin/godot.linuxbsd.editor.x86_64 --path g --rendering-driver vulkan --audio-driver Dummy --resolution 960x648 -s c.gd -- $m $b 8192 "$@" > gc_${m}_$b.log 2>&1
