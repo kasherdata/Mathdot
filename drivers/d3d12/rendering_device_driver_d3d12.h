@@ -951,6 +951,9 @@ public:
 	virtual const MultiviewCapabilities &get_multiview_capabilities() override final;
 	virtual const FragmentShadingRateCapabilities &get_fragment_shading_rate_capabilities() override final;
 	virtual const FragmentDensityMapCapabilities &get_fragment_density_map_capabilities() override final;
+	virtual void low_latency_initialize() override final;
+	virtual String low_latency_get_name() const override final;
+	virtual void low_latency_wait(bool p_enabled) override final;
 	virtual String get_api_name() const override final;
 	virtual String get_api_version() const override final;
 	virtual String get_pipeline_cache_uuid() const override final;
@@ -985,4 +988,8 @@ private:
 public:
 	RenderingDeviceDriverD3D12(RenderingContextDriverD3D12 *p_context_driver);
 	virtual ~RenderingDeviceDriverD3D12();
+
+private:
+	struct LowLatency;
+	LowLatency *low_latency = nullptr; // Null if the driver of the card has no Anti-Lag 2.
 };

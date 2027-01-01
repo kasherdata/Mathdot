@@ -5227,6 +5227,14 @@ bool Main::iteration() {
 	GodotProfileZoneGrouped(_profile_zone, "OS::add_frame_delay");
 	OS::get_singleton()->add_frame_delay(DisplayServer::get_singleton()->window_can_draw(), wake_for_events);
 
+#ifdef RD_ENABLED
+	// The last thing before input is read for the next frame. Only while every frame is shown: the wait is timed by them.
+	if (RD::get_singleton() && !Engine::get_singleton()->is_editor_hint() && DisplayServer::get_singleton()->window_can_draw() && !OS::get_singleton()->is_in_low_processor_usage_mode()) {
+		GodotProfileZoneGrouped(_profile_zone, "low_latency_wait");
+		RD::get_singleton()->low_latency_wait();
+	}
+#endif // RD_ENABLED
+
 #ifdef TOOLS_ENABLED
 	if (auto_build_solutions) {
 		auto_build_solutions = false;

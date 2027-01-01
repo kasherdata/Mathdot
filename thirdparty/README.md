@@ -17,6 +17,22 @@ Files extracted from upstream source:
 - `LICENSE-MIT`
 
 
+## amd-antilag2
+
+- Upstream: https://github.com/GPUOpen-LibrariesAndSDKs/AntiLag2-SDK
+- Version: 2.0, as shipped with the FidelityFX SDK 2.4.0 (2026)
+- License: MIT
+
+Files extracted from upstream source:
+
+- `ffx_antilag2_dx12.h`
+- `LICENSE.txt`, the terms at the top of that file
+
+Patches:
+
+- `0001-clang-cast.patch`: a cast that Clang for MinGW accepts too
+
+
 ## amd-fsr
 
 - Upstream: https://github.com/GPUOpen-Effects/FidelityFX-FSR

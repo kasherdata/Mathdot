@@ -955,6 +955,12 @@ public:
 	virtual const MultiviewCapabilities &get_multiview_capabilities() = 0;
 	virtual const FragmentShadingRateCapabilities &get_fragment_shading_rate_capabilities() = 0;
 	virtual const FragmentDensityMapCapabilities &get_fragment_density_map_capabilities() = 0;
+	// Looks for the card maker's way to shorten the time from input to picture. Only for the device that shows the windows.
+	virtual void low_latency_initialize() {}
+	// Name of the card maker's way, such as AMD Radeon Anti-Lag 2. Empty if there is none.
+	virtual String low_latency_get_name() const { return String(); }
+	// Called by the main thread right before input is read. Waits there until the card is nearly ready for the next frame.
+	virtual void low_latency_wait(bool p_enabled) {}
 	virtual String get_api_name() const = 0;
 	virtual String get_api_version() const = 0;
 	virtual String get_pipeline_cache_uuid() const = 0;

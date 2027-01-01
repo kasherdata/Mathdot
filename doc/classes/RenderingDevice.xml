@@ -808,6 +808,37 @@
 				Limits for various graphics hardware can be found in the [url=https://vulkan.gpuinfo.org/]Vulkan Hardware Database[/url].
 			</description>
 		</method>
+		<method name="low_latency_get_name" qualifiers="const">
+			<return type="String" />
+			<description>
+				Returns the name of the graphics card maker's way to shorten the time from input to picture, for example [code]"AMD Radeon Anti-Lag 2"[/code], or an empty string if there is none. So far it is only looked for on Direct3D 12.
+			</description>
+		</method>
+		<method name="low_latency_is_enabled" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] if [method low_latency_set_enabled] or [member ProjectSettings.rendering/rendering_device/low_latency/enabled] asks for a shorter time from input to picture, also when the graphics card has no way to do it.
+			</description>
+		</method>
+		<method name="low_latency_is_supported" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] if the graphics card and its driver have a way to shorten the time from input to picture. See [method low_latency_get_name].
+			</description>
+		</method>
+		<method name="low_latency_set_enabled">
+			<return type="void" />
+			<param index="0" name="enabled" type="bool" />
+			<description>
+				Shortens the time from input to picture if [param enabled] is [code]true[/code]. The engine then waits before it reads input, so that finished frames don't queue up for the graphics card. It helps most when the graphics card limits the frame rate, and little when the processor does. It has no effect without [method low_latency_is_supported], in the editor, and in [member OS.low_processor_usage_mode].
+				[codeblock]
+				var device := RenderingServer.get_rendering_device()
+				if device != null and device.low_latency_is_supported():
+				    option.text = device.low_latency_get_name()
+				    device.low_latency_set_enabled(option.button_pressed)
+				[/codeblock]
+			</description>
+		</method>
 		<method name="raytracing_list_begin" experimental="">
 			<return type="int" />
 			<description>
