@@ -30,6 +30,7 @@ func go():
 					m.material_override=sh(f(a.skinshader),{"albedo":tex("head_c.png"),"nrm":tex("head_n.png",false),"orm":tex("head_orm.png",false)})
 				else:
 					t.subsurf_scatter_enabled=skin!="none"; t.subsurf_scatter_skin_mode=true; t.subsurf_scatter_strength=float(a.get("strength","1")); t.subsurf_scatter_transmittance_enabled=skin!="none" and not has_opt("notrans"); t.subsurf_scatter_transmittance_depth=float(a.get("depth","0.1"))
+				if a.has("albtex") and "albedo_texture" in t: t.albedo_texture=tex(a.albtex)
 				if has_opt("nonormal") and "normal_enabled" in t: t.normal_enabled=false
 				if has_opt("white") and "albedo_texture" in t: t.albedo_texture=null; t.albedo_color=Color(.6,.45,.35)
 				if a.has("spec") and "metallic_specular" in t: t.metallic_specular=float(a.spec)

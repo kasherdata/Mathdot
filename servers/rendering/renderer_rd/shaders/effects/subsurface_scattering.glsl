@@ -220,6 +220,58 @@ vec4 light_at(vec2 uv) {
 	return color;
 }
 
+// The brightness of the color, without the steps that its texels leave on a sharp edge up close.
+// It is smoothed along the edge only, so the edge itself, pores and brows stay sharp.
+float shade_along_edge(vec2 uv, float shade, float here, float pixels_per_meter) {
+	float unit = 0.0003 * pixels_per_meter;
+	if (unit < 1.0) {
+		return shade; // No texel is this large on the screen.
+	}
+	ivec2 center = ivec2(uv * vec2(params.screen_size));
+	float shades[25];
+	for (int i = 0; i < 25; i++) {
+		ivec2 place = clamp(center + ivec2(round(vec2(i % 5 - 2, i / 5 - 2) * unit)), ivec2(0), params.screen_size - 1);
+		float packed = texelFetch(source_image, place, 0).a;
+		shades[i] = packed < 0.0 ? max(fract(-packed), DARKEST) : shade;
+	}
+	// Across an edge, all changes point the same way. Between the hairs of a brow they cancel each other out.
+	vec2 change = vec2(0.0);
+	float changes = 0.000001;
+	for (int y = 0; y < 4; y++) {
+		for (int x = 0; x < 4; x++) {
+			float a = shades[y * 5 + x];
+			float b = shades[y * 5 + x + 1];
+			float c = shades[y * 5 + x + 5];
+			float d = shades[y * 5 + x + 6];
+			vec2 g = 0.5 * vec2(b + d - a - c, c + d - a - b);
+			change += g;
+			changes += length(g);
+		}
+	}
+	float total = length(change);
+	float edge = smoothstep(0.02, 0.05, total / 16.0) * smoothstep(0.65, 0.85, total / changes);
+	if (edge <= 0.0) {
+		return shade;
+	}
+	vec2 along = vec2(-change.y, change.x) / total * unit;
+
+	float sum = shade;
+	float weights = 1.0;
+	for (int i = 1; i <= 5; i++) {
+		float weight = exp(-0.125 * float(i * i));
+		for (int side = -1; side <= 1; side += 2) {
+			ivec2 place = clamp(center + ivec2(round(along * float(i * side))), ivec2(0), params.screen_size - 1);
+			float packed = texelFetch(source_image, place, 0).a;
+			float away = distance_at((vec2(place) + 0.5) / vec2(params.screen_size)) - here;
+			if (packed < 0.0 && abs(away) < 0.005) {
+				sum += weight * max(fract(-packed), DARKEST);
+				weights += weight;
+			}
+		}
+	}
+	return mix(shade, sum / weights, edge);
+}
+
 vec3 scatter(vec4 base_color, vec2 uv, vec2 dir) {
 	float strength = abs(base_color.a);
 	bool skin = base_color.a < 0.0;
@@ -259,6 +311,10 @@ vec3 scatter(vec4 base_color, vec2 uv, vec2 dir) {
 			float reached = abs(other.a) < 0.001 ? 0.0 : exp(-gap / (0.0005 + 0.5 * way));
 			color += weight * mix(base_color.rgb, other.rgb, reached);
 		}
+	}
+	if (params.vertical && skin && bool(params.flags & FLAG_PACKED)) {
+		shade = shade_along_edge(uv, sqrt(shade), here, to_uv * float(params.screen_size.y));
+		shade *= shade;
 	}
 	return color * shade;
 }

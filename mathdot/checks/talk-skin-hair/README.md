@@ -55,8 +55,11 @@ They only touch materials that already use `specular_hair`, skin with `real_size
    - A black shadow is painted into the color texture there, 3 to 4 pixels per texel in the picture. The brightness of the color stays out of the blur, so its texels stayed sharp. Brightness below 0.0625 now counts as a painted shadow and light runs over it. At 0.16 the steps are gone altogether, but the folds turn pale (20.4 in the darkest quarter).
    - Around a convex edge, the blur took the bend for a gap.
 
-   Ear, sun, mean and darkest quarter: 10.1 and 14.1 (before 10.0 and 12.9, today's skin 10.7 and 14.5). Lamps: 17.0 and 29.5 (17.6 and 30.1). Face: 12.6 (12.8) in the sun, 14.5 (14.4) by lamps. Same edge with TAA, FSR 2 and nothing (`edge.sh`). Checked by eye: nostrils, lips, lids, fingers, hairline. Small steps of the texture can still be seen enlarged, as in Cycles. By lamps a thin highlight stays at the top of the edge; Cycles has none, Godot's skin has a wider one. Not checked in motion.
+   Ear, sun, mean and darkest quarter: 10.1 and 14.1 (before 10.0 and 12.9, today's skin 10.7 and 14.5). Lamps: 17.0 and 29.5 (17.6 and 30.1). Face: 12.6 (12.8) in the sun, 14.5 (14.4) by lamps. Same edge with TAA, FSR 2 and nothing (`edge.sh`). Checked by eye: nostrils, lips, lids, fingers, hairline. By lamps a thin highlight stays at the top of the edge; Cycles has none, Godot's skin has a wider one. Not checked in motion.
 
+   - **The steps themselves** are texels of the color texture (2048 for the head), 7 pixels wide at 1080p from this close. With one plain color they vanish, and with a texture smoothed by less than a texel too (`v.sh w_plain white=1`, `v.sh w_up albtex=x_up.png`). Cycles shows them as well. `shade_along_edge()` now smooths the brightness of the color along an edge, about 0.6 mm each way, never across it. It only works where all changes within 1.2 mm point the same way, so brows, pores and freckles keep their detail (the first try without that rule smeared the brow), and only where 0.3 mm covers a pixel or more, so not from the play camera. Costs 25 to 35 texture reads per skin pixel up close, not timed. Ear and face keep their numbers.
+
+![Cause](pictures/ear-edge-cause.jpg)
 ![Edge, sun](pictures/ear-edge-day.jpg)
 ![Edge, lamps](pictures/ear-edge-lamp.jpg)
 
