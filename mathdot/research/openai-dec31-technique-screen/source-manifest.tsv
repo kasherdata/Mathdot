@@ -1,0 +1,59 @@
+manuscript_id	source_path	blob_sha	lines	technique_disposition
+1	preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-I-Vorticity-preparation-by-potential-flows-December-28-2026/build/main.tex	48fb3c61b06cdfb4342ab7bc4444deaf9719fbe8	12307-12445	Solenoidal local truncation; discrete tree gate HOLD
+2	preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-II-Harmonic-fields-generated-by-vortex-layers-December-28-2026/build/main.tex	6b62c9a37c781be68a27cb844e3c2fe63a7d3fdc	1522-1600	Material-coordinate two-form transport/BS; standard curl
+3	preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-III-Pressure-feedback-in-a-viscous-shear-flow-December-28-2026/build/main.tex	8d080b6e0bed01d2a9f3b535447a1af7c9f32745	1042-1110	Scaled derivatives/finite precision convention; not numeric algorithm
+4	preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/build/main.tex	2eda928f3137b4216c67e4c5675c91b4bf921ef7	21299-21380	Jump budgets and heat contraction; not actual gameplay stability
+5	preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/build/main.tex	97dc62cf702076ff8d03ac580dc6b7995eecdcdf	762-845	Zero moments via Vandermonde dilations; signed weights/ringing guard
+6	preprints/Sharp-phase-volume-thresholds-for-Newtonian-explosion-and-superhyperbolic-escape-December-29-2026/build/main.tex	163efa118766b6036816f8e49cbc33ebc1fab80a	1799-1850	Kepler return errors decay with site separation; classical tidal expansion
+7	preprints/Symplectic-approximation-and-scattering-in-the-Newtonian-three-body-problem-December-29-2026/build/main.tex	8420a7bd94e999753dedaa742d041fd221c23169	8353-8398	Floating certificate roundoff and dynamic range; offline exact-source assumptions
+8	preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/build/main.tex	58b4dc808a9ddf0caf1e5c49486abdcd4d46792e	7099-7140	Extreme harmonic charge isolates linear tidal response; not general data
+9	preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/build/main.tex	1cba8764b09fae3aeeb2877e8120f145c8451809	2178-2230	Regular constraint charts with interval-certified inverse; standard implicit solve
+10	preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/build/main.tex	08b39ed6f8f7421537dae549330e77eae5554c38	2982-3030	Phase-space Gaussian window and integrable transport residual; special semiclassical assumptions
+11	preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex	6398229a3c864e545cb658a8714e08bbd02575c3	4854-4900	Small metric amplitude need not control ray derivatives; no renderer transfer
+12	preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/build/main.tex	af83a55da71e84ea550b5fc2b2eaa58f7c424f08	1811-1850	Dyadic symbol smoothing, zero moments; familiar filter caveat
+13	preprints/Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026/build/main.tex	ee09898aa81ce0adfc4f5be87783add1c1d68af5	258-305	Ray Jacobi displacement from conserved momentum; special analytic plane wave
+14	preprints/Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026/build/main.tex	3e2de443b27ded0e30f964cb4c9e34cf763a5d7b	18367-18450	Local Hamiltonian geodesic division; GR-only assumptions
+15	preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/build/main.tex	5373d2a7daffc395aaa9656cd7213d3ef217a729	11434-11528	Quadratic paraxial evolution; familiar Gaussian beam approximation
+16	preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/build/main.tex	e45568fd780cf42ad4ade68a2a5dd0ee864ad221	16616-16685	Conformal local regularity with asymptotic subtraction; GR-only assumptions
+17	preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex	1b4361951840c2bd1d159df1d93dffa85345a864	1595-1611	Projection, midpoint convexity of tensor price; no practical cost bound
+18	preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.tex	475eff01c98c482f7e3795aba1fc403ea56bba99	750-797	Exact quotient category and faithful realization; algebraic only
+19	preprints/The-arithmetic-tensor-curve-December-30-2026/III/paper.tex	00116dc365da77bdb8b3a66cfd0c850bcfe7c51c	612-637	Trace powers at good primes; arithmetic
+20	preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex	9f1979ac69181b0b074c399fba1884bea78de129	508-534	Hilbert eigenspace multiplicities by dual pairing; spectral arithmetic
+21	preprints/The-arithmetic-tensor-curve-December-30-2026/V/paper.tex	448144d83c9e23add1bd30d57925782153b9be6d	702-724	Finite coefficient field via Hensel; algebraic
+22	preprints/The-arithmetic-tensor-curve-December-30-2026/VI/paper.tex	94b4e0d8845b93598d76b9b774f567e139c6dec5	883-917	Frobenius sheet cycle trace; ordinary permutation-block reuse
+23	preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex	a7cbfc0112d0708d882d78c09e6e41502da955aa	730-783	Simultaneous tests before choosing coefficients; finite arithmetic hypotheses
+24	preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex	4dde236342422f5c112d537c18bc63baac5ed46a	749-841	Pressure on a gallery via local orders; arithmetic
+25	preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex	27c8e97a09d198a0f6e877bd590ff0ece7bbee5a	1008-1030	Finite translation recurrence and exponential-polynomial decomposition; familiar modes
+26	preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex	f403de0b671500cff4f2b6994497a3266dda8b63	746-847	Local Weil block injection; arithmetic
+27	preprints/The-arithmetic-tensor-curve-December-30-2026/IX/paper.tex	34d3b7fd07b76dc99c2912c2657f060d11c41294	624-653	Matrix coefficient spectrum and tensor category; no routine
+28	preprints/The-arithmetic-tensor-curve-December-30-2026/X.A/paper.tex	800368a5b70e2d068b19c5cd88bb6f88bc813589	485-514	Finite image criterion for unitary characters; no renderer
+29	preprints/The-arithmetic-tensor-curve-December-30-2026/X/paper.tex	bcbc3f9c1d352ce3648f755d431e5f3f68af2467	424-446	Common quotient citation proof; arithmetic
+30	preprints/The-arithmetic-tensor-curve-December-30-2026/XI/paper.tex	9fc0bf139d9809d56e0dcb9d1488342548883c25	724-749	Primitive monodromy strings bound roots; arithmetic
+31	preprints/The-arithmetic-tensor-curve-December-30-2026/XII/paper.tex	6200c7ab67a04d22ac24f9e4ed37f25496c71558	686-706	Averaged equivariant projection; ordinary group symmetrization
+32	preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.tex	d2cd8e680751f245148137c189276296a502e2fa	685-714	Semisimplicity purity and weight arithmetic; no routine
+33	preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.tex	c66c2618bfba02eae85ccf165ae5ef4fefb14ef9	702-729	Two-dimensional alternating form radical; ordinary determinant-one
+34	preprints/The-arithmetic-tensor-curve-December-30-2026/XV/paper.tex	90df6438120a5afdbd4081dfe6a32b36a79494e7	494-519	Tate module local factors; arithmetic
+35	preprints/The-arithmetic-tensor-curve-December-30-2026/XV.A/paper.tex	77971808d581b4363010e11838417be73be429d9	646-673	Regulator isomorphism comparison; arithmetic
+36	preprints/The-arithmetic-tensor-curve-December-30-2026/XV.B/paper.tex	53c55ed81306b9174bd94e2d9281eb4e8dfa57db	595-629	Intertwiner linear equations; classical
+37	preprints/The-arithmetic-tensor-curve-December-30-2026/XVI/paper.tex	37874ad0759803331505f7ddc7673e9446653d66	665-693	Cohomology support via stratification; algebraic
+38	preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.A/paper.tex	cb9cda4115cfce7964679d31911dffbcc7ee121f	567-596	Filtration strictness; algebraic
+39	preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.B/paper.tex	972c3cec467f9a3ae44893987a1a55f39b1b94b5	624-650	Polynomial ideal stabilizer from line; algebraic
+40	preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.C/paper.tex	897fefbf6fda08e00c9b7f0238fab1e9268eeeaf	485-530	Weights, dual and degree; motives
+41	preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.D/paper.tex	e789b348585e4b704fd0596875b3641922c9ee8b	608-626	Tensor derivation on graded links; algebraic
+42	preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.tex	6d8f56882ae74f4d1e74d156beb717202fb5c1f3	603-629	Semisimple monodromy group projections; algebraic
+43	preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex	8c626d50e016679eb5540eca6f50fe12193a6530	605-636	Simple label correspondence; arithmetic
+44	preprints/The-arithmetic-tensor-curve-December-30-2026/XIX/paper.tex	79e176ed5d4d911eb57e7c20e6d8ec3bebaa5592	636-654	Mellin-Bessel reciprocity; conventional transforms
+45	preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.tex	f550239b539cb34215221990f77a8863a050b33b	453-480	Signed count encoded by cardinality difference; combinatorial
+46	preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.tex	6c087853c9b6e5b4ea8f3a2b7d615e48eb521dce	756-788	Twisted semisimple orbit parametrization; algebraic
+47	preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex	60ba707021b2937e8145aa1649dfd83f602c4799	619-643	Recover graded characters from extreme exponents; arithmetic
+48	preprints/The-arithmetic-tensor-curve-December-30-2026/XXIII/paper.tex	146e738f98986e523cd67ee6364113e01301fcfd	657-694	Representation count by discrete index; arithmetic
+49	preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex	05d2fbd32527fe286f9349fa90a3dc42fd4141cf	517-543	Scheme orbit closure test; algebraic
+50	preprints/The-arithmetic-tensor-curve-December-30-2026/XXV/paper.tex	bd48cc97ef8c3f2f3fc1b8bbd4fef2b5eff15edc	975-1005	Nilpotent powers make series finite; p-adic specific
+51	preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI/paper.tex	a544e1d297458ecdd759c8e02bd750e41f5c199c	1005-1037	Cech relative face complexes; topology, no new mesh method
+52	preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.tex	ba2b24c9e2edd4806395abec521cb79b50dea08f	624-659	Noncommutative truncated polynomial product degree sweep; formal algebra
+53	preprints/The-arithmetic-tensor-curve-December-30-2026/XXVII/paper.tex	8dc5be5625202e7b160f241f8810b869a0999573	669-698	Derived Hecke correspondence cited; algebraic
+54	preprints/The-arithmetic-tensor-curve-December-30-2026/XXVIII/paper.tex	0cfb2d80dcb3dbe025e6e3b6594aca46ddd19160	1050-1075	Group algebra finite points pullback/sums; arithmetic
+55	preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex	95b6aaea7ba9958efe2ca483823c6eac683bb30f	1024-1047	Determinant transfer via Shapiro; arithmetic
+56	preprints/The-chromatic-number-of-the-Euclidean-plane-is-seven-December-9-2026/build/sections/tiling.tex	bebb9628e426465f8491a3fe63f4b0aa77c5ab92	1-121	Seven-colour lattice band; not general exclusion radius
+57a	preprints/Finite-tests-for-Euclidean-distance-colorings-December-9-2026/build/sections/kernels.tex	23a1c9acdc8d2bfcd4bb7e386a96a0c57f58eded	1-103	Positive radial kernel mixture; conventional Bochner/Schoenberg
+57b	preprints/Finite-tests-for-Euclidean-distance-colorings-December-9-2026/build/sections/stability.tex	1d6bfed97586a3456ae886398027894ca5db6399	1-69	Circle multiplier radius TV bound; finite tap counterexamples HOLD
