@@ -206,23 +206,35 @@ float shine_seen(vec2 uv) {
 	return 1.0 - hidden;
 }
 
-// The light on skin without the brightness of its color.
+// The tint of the skin's color, with a brightness of one.
+vec3 tint_at(ivec2 pixel) {
+	uint code = packHalf2x16(vec2(imageLoad(shine_image, pixel).a, 0.0)) & 0xFFFF;
+	code = code < 32768 ? code - 1024 : code - 32768 - 1024 + 30720;
+	vec2 tint = vec2(code / 247, code % 247) / 246.0;
+	vec3 color = vec3(1.0, max(tint * tint, vec2(0.01))); // Never zero, because the first pass divides by it.
+	return color / dot(color, vec3(0.2126, 0.7152, 0.0722));
+}
+
+// The light on skin without its color. The first pass takes the color out, the second puts it back.
 vec4 light_at(vec2 uv) {
 	if (!bool(params.flags & FLAG_PACKED)) {
 		return textureLod(source_image, uv, 0.0);
 	}
 	// What is packed can't be mixed between pixels.
-	vec4 color = texelFetch(source_image, clamp(ivec2(uv * vec2(params.screen_size)), ivec2(0), params.screen_size - 1), 0);
+	ivec2 place = clamp(ivec2(uv * vec2(params.screen_size)), ivec2(0), params.screen_size - 1);
+	vec4 color = texelFetch(source_image, place, 0);
 	if (color.a < 0.0) {
 		float shade = max(fract(-color.a), DARKEST);
-		color.rgb /= shade * shade;
+		if (!params.vertical) {
+			color.rgb /= shade * shade * tint_at(place);
+		}
 	}
 	return color;
 }
 
-// The brightness of the color, without the steps that its texels leave on a sharp edge up close.
+// The brightness and tint of the color, without the steps that its texels leave on a sharp edge up close.
 // It is smoothed along the edge only, so the edge itself, pores and brows stay sharp.
-float shade_along_edge(vec2 uv, float shade, float here, float pixels_per_meter) {
+float shade_along_edge(vec2 uv, float shade, float here, float pixels_per_meter, inout vec3 tint) {
 	float unit = 0.0003 * pixels_per_meter;
 	if (unit < 1.0) {
 		return shade; // No texel is this large on the screen.
@@ -257,6 +269,7 @@ float shade_along_edge(vec2 uv, float shade, float here, float pixels_per_meter)
 
 	float sum = shade;
 	float weights = 1.0;
+	vec3 color = shade * shade * tint; // Dark texels have little say in the tint.
 	for (int i = 1; i <= 5; i++) {
 		float weight = exp(-0.125 * float(i * i));
 		for (int side = -1; side <= 1; side += 2) {
@@ -264,11 +277,14 @@ float shade_along_edge(vec2 uv, float shade, float here, float pixels_per_meter)
 			float packed = texelFetch(source_image, place, 0).a;
 			float away = distance_at((vec2(place) + 0.5) / vec2(params.screen_size)) - here;
 			if (packed < 0.0 && abs(away) < 0.005) {
-				sum += weight * max(fract(-packed), DARKEST);
+				float there = max(fract(-packed), DARKEST);
+				sum += weight * there;
 				weights += weight;
+				color += weight * there * there * tint_at(place);
 			}
 		}
 	}
+	tint = mix(tint, color / dot(color, vec3(0.2126, 0.7152, 0.0722)), edge);
 	return mix(shade, sum / weights, edge);
 }
 
@@ -276,11 +292,18 @@ vec3 scatter(vec4 base_color, vec2 uv, vec2 dir) {
 	float strength = abs(base_color.a);
 	bool skin = base_color.a < 0.0;
 	float shade = 1.0;
-	if (bool(params.flags & FLAG_PACKED) && skin) {
+	vec3 tint = vec3(1.0);
+	bool packed_color = bool(params.flags & FLAG_PACKED) && skin;
+	if (packed_color) {
 		shade = max(fract(strength), DARKEST);
 		shade *= shade;
 		strength = (floor(strength) + 1.0) / 8.0;
-		base_color.rgb /= shade;
+		tint = tint_at(ivec2(uv * vec2(params.screen_size)));
+		if (!params.vertical) {
+			base_color.rgb /= shade * tint;
+			shade = 1.0;
+			tint = vec3(1.0);
+		}
 	}
 	float here = distance_at(uv);
 	float to_uv = params.projection_scale / (params.orthogonal ? 1.0 : here);
@@ -293,7 +316,7 @@ vec3 scatter(vec4 base_color, vec2 uv, vec2 dir) {
 	slope = clamp(slope, -3.0, 3.0);
 	float millimeter = 0.001 * strength * params.scale / sqrt(1.0 + slope * slope);
 	if (skin_kernel[kernel_size - 1].a * millimeter * to_uv < dot(pixel, dir)) {
-		return base_color.rgb * shade; // Smaller than a pixel.
+		return base_color.rgb * shade * tint; // Smaller than a pixel.
 	}
 
 	vec3 color = base_color.rgb * (skin ? skin_kernel[0].rgb : skin_kernel[0].ggg);
@@ -312,11 +335,11 @@ vec3 scatter(vec4 base_color, vec2 uv, vec2 dir) {
 			color += weight * mix(base_color.rgb, other.rgb, reached);
 		}
 	}
-	if (params.vertical && skin && bool(params.flags & FLAG_PACKED)) {
-		shade = shade_along_edge(uv, sqrt(shade), here, to_uv * float(params.screen_size.y));
+	if (params.vertical && packed_color) {
+		shade = shade_along_edge(uv, sqrt(shade), here, to_uv * float(params.screen_size.y), tint);
 		shade *= shade;
 	}
-	return color * shade;
+	return color * shade * tint;
 }
 #else
 void do_filter(inout vec3 color_accum, inout vec3 divisor, vec2 uv, vec2 step, bool p_skin) {
@@ -355,7 +378,12 @@ void main() {
 	vec2 uv = (vec2(ssC) + 0.5) / vec2(params.screen_size);
 
 	// Fetch color of current pixel:
+#ifdef USE_REAL_SIZE
+	// Exactly this pixel. With filtering, rounding lets a trace of the skin next to it in, and a lash would pass for skin.
+	vec4 base_color = texelFetch(source_image, ssC, 0);
+#else
 	vec4 base_color = texture(source_image, uv);
+#endif
 	float strength = abs(base_color.a);
 
 	if (strength > 0.0) {
@@ -363,7 +391,7 @@ void main() {
 
 #ifdef USE_REAL_SIZE
 		base_color.rgb = scatter(base_color, uv, dir);
-		if (!params.vertical) {
+		if (params.vertical) {
 			vec4 shine = imageLoad(shine_image, ssC);
 			if (any(greaterThan(shine.rgb, vec3(0.0)))) {
 				imageStore(shine_image, ssC, vec4(shine.rgb * shine_seen(uv), shine.a));

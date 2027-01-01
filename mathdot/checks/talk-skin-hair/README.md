@@ -42,7 +42,7 @@ They only touch materials that already use `specular_hair`, skin with `real_size
 
    Cycles' own random walk is wider in red than the measured skins as well, so the reference on the right uses 1.8, 1.37 and 0.85 mm, which gives the measured edge (`step.py`). Ear, sun, mean difference and in the darkest quarter: today 10.7 and 14.5, before 11.7 and 20.0, now 10.0 and 12.9. Ear, lamps: 17.4 and 31.5, 20.9 and 33.9, 17.6 and 30.1. The face keeps its look: 12.7 (before 12.9) in the sun, 14.4 (14.7) by lamps.
 
-   Still open: small red marks in the skin's texture turn gray, because only the brightness of the color is kept out of the blur.
+   Only the brightness of the color was kept out of the blur at first, so small red marks turned gray. See point 6.
 
 ![Ears](pictures/ears-before-after.jpg)
 
@@ -55,9 +55,13 @@ They only touch materials that already use `specular_hair`, skin with `real_size
    - A black shadow is painted into the color texture there, 3 to 4 pixels per texel in the picture. The brightness of the color stays out of the blur, so its texels stayed sharp. Brightness below 0.0625 now counts as a painted shadow and light runs over it. At 0.16 the steps are gone altogether, but the folds turn pale (20.4 in the darkest quarter).
    - Around a convex edge, the blur took the bend for a gap.
 
-   Ear, sun, mean and darkest quarter: 10.1 and 14.1 (before 10.0 and 12.9, today's skin 10.7 and 14.5). Lamps: 17.0 and 29.5 (17.6 and 30.1). Face: 12.6 (12.8) in the sun, 14.5 (14.4) by lamps. Same edge with TAA, FSR 2 and nothing (`edge.sh`). Checked by eye: nostrils, lips, lids, fingers, hairline. By lamps a thin highlight stays at the top of the edge; Cycles has none, Godot's skin has a wider one. Not checked in motion.
+   Ear, sun, mean and darkest quarter: 10.1 and 14.1 (before 10.0 and 12.9, today's skin 10.7 and 14.5). Lamps: 17.0 and 29.5 (17.6 and 30.1). Face: 12.6 (12.8) in the sun, 14.5 (14.4) by lamps. Same edge with TAA, FSR 2 and nothing (`edge.sh`). Checked by eye: nostrils, lips, lids, fingers, hairline. The thin highlight by lamps came from the test, see point 7. Not checked in motion.
 
    - **The steps themselves** are texels of the color texture (2048 for the head), 7 pixels wide at 1080p from this close. With one plain color they vanish, and with a texture smoothed by less than a texel too (`v.sh w_plain white=1`, `v.sh w_up albtex=x_up.png`). Cycles shows them as well. `shade_along_edge()` now smooths the brightness of the color along an edge, about 0.6 mm each way, never across it. It only works where all changes within 1.2 mm point the same way, so brows, pores and freckles keep their detail (the first try without that rule smeared the brow), and only where 0.3 mm covers a pixel or more, so not from the play camera. Costs 25 to 35 texture reads per skin pixel up close, not timed. Ear and face keep their numbers.
+
+6. **Creases and marks keep their own color.** The blur now gets the tint of the color as well as its brightness. It travels in the alpha of the specular buffer, as 247 by 247 steps in the bits of a half float, in place of how metallic the skin is, which nothing reads after that. The first pass divides light by the color, the second one multiplies it back. Along an edge the tint is smoothed like the brightness, or red blotches show. The pixel itself is now read without filtering: rounding let a trace of skin into lashes, and they turned pink. Ear, sun: 10.1 and 15.0 (before 10.1 and 14.2). Lamps: 16.8 and 30.3 (17.0 and 29.5). Face: 12.7 and 14.5 (12.6 and 14.5). So the numbers stay about the same, and the eye sees the difference. With `real_size` off, five pictures are identical to before. With MSAA there is no tint, as there was no brightness.
+
+7. **The bright streak by lamps was the test's fault.** The ear was drawn with the hair hidden, and this head is open at the back without it. The lamp behind the head shone in through the hole, and its `shadow_bias` of 0.01 is a whole centimeter for an omni lamp, more than the folds of the ear are thick. With hair that only casts a shadow (`hairshadow=1`) the streak is gone. Cycles blocks that light either way. Still different by lamps: the lobe is lit where Cycles has the shadow of the ear's rim, and that is not looked into.
 
 ![Cause](pictures/ear-edge-cause.jpg)
 ![Edge, sun](pictures/ear-edge-day.jpg)

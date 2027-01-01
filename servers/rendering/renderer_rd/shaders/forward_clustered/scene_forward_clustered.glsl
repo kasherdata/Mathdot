@@ -3471,6 +3471,17 @@ void fragment_shader(in SceneData scene_data) {
 #endif
 	diffuse_buffer = vec4(emission + diffuse_light + ambient_light, sss_strength);
 	specular_buffer = vec4(direct_specular_light + indirect_specular_light, metallic);
+#ifdef SSS_MODE_SKIN
+	if (bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_REAL_SKIN) && sss_strength < 0.0) {
+		// Nothing reads how metallic skin is after this. So the tint of its color goes here, for the blur:
+		// green and blue against red in 247 steps each, as the bits of a half float that is neither tiny nor infinite.
+		// Nearly black texels have no tint of their own, only rounding errors. A trace of skin color covers those.
+		vec3 tinted = albedo + vec3(0.004, 0.002, 0.0014);
+		uvec2 tint = uvec2(round(sqrt(clamp(tinted.gb / tinted.r, 0.0, 1.0)) * 246.0));
+		uint code = tint.x * 247 + tint.y;
+		specular_buffer.a = unpackHalf2x16(code < 30720 ? code + 1024 : code - 30720 + 1024 + 32768).x;
+	}
+#endif
 #endif
 
 #ifndef FOG_DISABLED
