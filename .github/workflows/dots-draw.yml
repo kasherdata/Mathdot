@@ -1,4 +1,4 @@
-name: Dots native outfit Stage 1
+name: Dots native outfit stages 1 and 2A
 on:
   push:
     branches:
@@ -38,6 +38,11 @@ jobs:
           set -euo pipefail
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic modules/mathdot_outfit_fitting/tests/test_core.cpp -o "$RUNNER_TEMP/outfit-core"
           "$RUNNER_TEMP/outfit-core" 2>&1 | tee artifacts/outfit-core.log
+      - name: Stage 2A independent geometry and proximity oracle
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic modules/mathdot_outfit_fitting/tests/test_stage2_core.cpp -o "$RUNNER_TEMP/outfit-stage2-core"
+          "$RUNNER_TEMP/outfit-stage2-core" 2>&1 | tee artifacts/outfit-stage2-core.log
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/dots-ccache
@@ -60,6 +65,11 @@ jobs:
           "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://export_reference.gd -- "$PWD/artifacts/outfit-reference.txt" 2>&1 | tee artifacts/outfit-reference-export.log
           g++ -std=c++17 -O2 -Wall -Wextra -Werror modules/mathdot_outfit_fitting/tests/replay_reference.cpp -o "$RUNNER_TEMP/outfit-replay"
           "$RUNNER_TEMP/outfit-replay" "$PWD/artifacts/outfit-reference.txt" 2>&1 | tee artifacts/outfit-replay.log
+      - name: Linked native rest geometry audit
+        run: |
+          set -euo pipefail
+          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_stage2_rest.gd 2>&1 | tee artifacts/outfit-stage2-rest-native.log
+          grep -q "OUTFIT_STAGE2_REST_NATIVE checks=20 failures=0" artifacts/outfit-stage2-rest-native.log
       - name: Actual native Forward+ pictures and skin translation check
         run: |
           set -euo pipefail
@@ -76,7 +86,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-outfit-stage1-evidence
+          name: dots-outfit-stages-1-2a-evidence
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn

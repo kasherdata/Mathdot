@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/6ad32e86360f/outfit-fixture-draft/bind_neutral_mannequin.py", line 59, in <module>
+    assert max(dropped)<=.02, f'automatic binding top{max_slots} lost mass {max(dropped):.8f} > .02; refuse'
+           ^^^^^^^^^^^^^^^^^
+AssertionError: automatic binding top4 lost mass 0.05686212 > .02; refuse
+
+Error: script failed, file: 'bind_neutral_mannequin.py', exiting.
+Blender 4.3.2
+
+Blender quit

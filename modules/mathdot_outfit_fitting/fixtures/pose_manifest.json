@@ -1,0 +1,209 @@
+[
+  {
+    "file": "A_base_dq8.json",
+    "sha256": "3047d03269aaf3692e0d0bfa4aebbfcd8d3f93074fc9c218ff656da8b7da9064",
+    "bytes": 3098609,
+    "source_sha256": "f69585c2a784a6431184789df2951319c2d212617a3904c6bd49926573d25a2a",
+    "weight_summary": {
+      "max_applied_sum_drift": 4.6566128730773926e-08,
+      "max_dropped_mass": 0.0,
+      "max_kept_influences": 5,
+      "max_raw_influences": 5,
+      "mean_dropped_mass": 0.0
+    },
+    "early_screen_failed_poses": [
+      "arms_overhead",
+      "elbow_flex",
+      "seated",
+      "crossbody_twist",
+      "deep_crouch"
+    ]
+  },
+  {
+    "file": "A_bind8.json",
+    "sha256": "3a3c00c884453f76662e8ed31102223e223bce071f7f84dd6c95a78118bff00a",
+    "bytes": 3098104,
+    "source_sha256": "f69585c2a784a6431184789df2951319c2d212617a3904c6bd49926573d25a2a",
+    "weight_summary": {
+      "max_applied_sum_drift": 4.6566128730773926e-08,
+      "max_dropped_mass": 0.0,
+      "max_kept_influences": 5,
+      "max_raw_influences": 5,
+      "mean_dropped_mass": 0.0
+    },
+    "early_screen_failed_poses": [
+      "arms_overhead",
+      "arms_forward",
+      "elbow_flex",
+      "seated",
+      "crossbody_twist",
+      "deep_crouch"
+    ]
+  },
+  {
+    "file": "B_tall_lean_bind8.json",
+    "sha256": "cbe757af5a5f2bb71eef5457091b19a2416a8259c5eab892ca54560bad8a0787",
+    "bytes": 3089594,
+    "source_sha256": "bcf67fc908b5ef2e9e51123522c527b1077ad229de4b600a7dfffe98076495c9",
+    "weight_summary": {
+      "max_applied_sum_drift": 4.470348358154297e-08,
+      "max_dropped_mass": 0.0,
+      "max_kept_influences": 5,
+      "max_raw_influences": 5,
+      "mean_dropped_mass": 0.0
+    },
+    "early_screen_failed_poses": [
+      "arms_overhead",
+      "arms_forward",
+      "elbow_flex",
+      "seated",
+      "crossbody_twist",
+      "deep_crouch"
+    ]
+  },
+  {
+    "file": "B_tall_lean_dq8.json",
+    "sha256": "799aa9907c4c0daaef32802dc89e19ed0aa14ef365606853be07d41c0da62119",
+    "bytes": 3089332,
+    "source_sha256": "bcf67fc908b5ef2e9e51123522c527b1077ad229de4b600a7dfffe98076495c9",
+    "weight_summary": {
+      "max_applied_sum_drift": 4.470348358154297e-08,
+      "max_dropped_mass": 0.0,
+      "max_kept_influences": 5,
+      "max_raw_influences": 5,
+      "mean_dropped_mass": 0.0
+    },
+    "early_screen_failed_poses": [
+      "arms_overhead",
+      "elbow_flex",
+      "seated",
+      "deep_crouch"
+    ]
+  },
+  {
+    "file": "C_short_broad_bind8.json",
+    "sha256": "97ad55f2b62706f2a9748757374aa0d3015da34b8a7ffee0187a16100b605a39",
+    "bytes": 3102746,
+    "source_sha256": "7911f1cf5e0f660ced9ef965ae8f23a0918d4f7349b7bd08038976ec2bef5412",
+    "weight_summary": {
+      "max_applied_sum_drift": 4.691537469625473e-08,
+      "max_dropped_mass": 0.0,
+      "max_kept_influences": 5,
+      "max_raw_influences": 5,
+      "mean_dropped_mass": 0.0
+    },
+    "early_screen_failed_poses": [
+      "arms_overhead",
+      "arms_forward",
+      "elbow_flex",
+      "seated",
+      "crossbody_twist",
+      "deep_crouch"
+    ]
+  },
+  {
+    "file": "C_short_broad_dq8.json",
+    "sha256": "000b9e21f0c25588894bc15e4efc0eeaceff9d52baa8a34198bd7a293219e51e",
+    "bytes": 3102843,
+    "source_sha256": "7911f1cf5e0f660ced9ef965ae8f23a0918d4f7349b7bd08038976ec2bef5412",
+    "weight_summary": {
+      "max_applied_sum_drift": 4.691537469625473e-08,
+      "max_dropped_mass": 0.0,
+      "max_kept_influences": 5,
+      "max_raw_influences": 5,
+      "mean_dropped_mass": 0.0
+    },
+    "early_screen_failed_poses": [
+      "arms_overhead",
+      "arms_forward",
+      "elbow_flex",
+      "seated",
+      "crossbody_twist",
+      "deep_crouch"
+    ]
+  },
+  {
+    "file": "D_upper_broad_bind8.json",
+    "sha256": "2286e405c57d49f4e689a5a77a310020e5b7ed08d353b8315ce245291150a75b",
+    "bytes": 3099303,
+    "source_sha256": "f7b2a46ae0a9f5472d6e338e0c421e3a5414906c49464f6c031452932ca8b7c2",
+    "weight_summary": {
+      "max_applied_sum_drift": 4.470348358154297e-08,
+      "max_dropped_mass": 0.0,
+      "max_kept_influences": 5,
+      "max_raw_influences": 5,
+      "mean_dropped_mass": 0.0
+    },
+    "early_screen_failed_poses": [
+      "arms_overhead",
+      "arms_forward",
+      "elbow_flex",
+      "seated",
+      "crossbody_twist",
+      "deep_crouch"
+    ]
+  },
+  {
+    "file": "D_upper_broad_dq8.json",
+    "sha256": "3e32a4555ac7aa78d2077d0b8a123238f50d884db80e277f9941d21109c403cc",
+    "bytes": 3099711,
+    "source_sha256": "f7b2a46ae0a9f5472d6e338e0c421e3a5414906c49464f6c031452932ca8b7c2",
+    "weight_summary": {
+      "max_applied_sum_drift": 4.470348358154297e-08,
+      "max_dropped_mass": 0.0,
+      "max_kept_influences": 5,
+      "max_raw_influences": 5,
+      "mean_dropped_mass": 0.0
+    },
+    "early_screen_failed_poses": [
+      "arms_overhead",
+      "arms_forward",
+      "elbow_flex",
+      "seated",
+      "crossbody_twist",
+      "deep_crouch"
+    ]
+  },
+  {
+    "file": "E_fuller_mid_bind8.json",
+    "sha256": "6f8a5deff89ca5eadf60a22b7fb29545114322eeabefa1aebfcf165cdf4cf304",
+    "bytes": 3094589,
+    "source_sha256": "cb3ca67f1ee3c8bd35993521b178eed976f6bc89564b04daf10c21267e0c853c",
+    "weight_summary": {
+      "max_applied_sum_drift": 4.470348358154297e-08,
+      "max_dropped_mass": 0.0,
+      "max_kept_influences": 5,
+      "max_raw_influences": 5,
+      "mean_dropped_mass": 0.0
+    },
+    "early_screen_failed_poses": [
+      "arms_overhead",
+      "arms_forward",
+      "elbow_flex",
+      "seated",
+      "crossbody_twist",
+      "deep_crouch"
+    ]
+  },
+  {
+    "file": "E_fuller_mid_dq8.json",
+    "sha256": "a3beb16d3b560021676584a75f59309a01318044889fc13b13f83d044ae48b30",
+    "bytes": 3095141,
+    "source_sha256": "cb3ca67f1ee3c8bd35993521b178eed976f6bc89564b04daf10c21267e0c853c",
+    "weight_summary": {
+      "max_applied_sum_drift": 4.470348358154297e-08,
+      "max_dropped_mass": 0.0,
+      "max_kept_influences": 5,
+      "max_raw_influences": 5,
+      "mean_dropped_mass": 0.0
+    },
+    "early_screen_failed_poses": [
+      "arms_overhead",
+      "arms_forward",
+      "elbow_flex",
+      "seated",
+      "crossbody_twist",
+      "deep_crouch"
+    ]
+  }
+]

@@ -7,7 +7,7 @@ def configure(env):
 
 
 def get_doc_classes():
-    return ["MathdotOutfitFitting"]
+    return ["MathdotOutfitFitting", "MathdotOutfitRestQA"]
 
 
 def get_doc_path():
