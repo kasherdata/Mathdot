@@ -722,18 +722,35 @@ Not touched: fog, smoke, lamp shadows, sorted layers, scene shaders
 ```text
 Task ID: LAYERED-SURFACES
 Owner: Cloud Claude
-Status: started 2027-01-01
+Status: first version done 2027-01-01. Off by default.
 Base: review/claude-cloud-see-through (ab0ee9fb)
-Branch: review/claude-cloud-layered-surfaces
-Goal: one material with a water film or varnish, dust, or gold leaf over
-  another surface, with the right reflection from each. Off by default.
-Files: scene_forward_clustered.glsl, scene_forward_lights_inc.glsl,
-  scene_shader_forward_clustered.*, material.*, shader_types.cpp, the depth
-  prepass's normal buffer and the passes that read it for reflections
-  (traced_reflections*.glsl, screen_space_reflection*.glsl, gi.glsl)
-Not touched: where layers lie. dots-build-rain (where it is wet) and
-  dots-build-surface-wear (where dust lies and edges are worn) give masks that
-  can drive these layers. wet_ground in MathdotShaders stays as it is.
+Branch: review/claude-cloud-layered-surfaces (e9c5bcd0)
+New: groups Film of Water or Varnish, Dust and Gold Leaf in every 3D material,
+  and FILM_*, DUST_*, LEAF_* in shaders. Each layer has its own reflection,
+  also from traced and screen-space reflections, SDFGI, VoxelGI and probes.
+Shared change: with the first film or leaf in a project, the normal and
+  roughness buffer gets 16 bits per number. Upper 8: the surface, as always.
+  Lower 8: what makes the sharp reflection. A pass that makes reflections reads
+  it through normal_roughness_layers_inc.glsl; others need no change.
+Checked: error against path tracing (mean of 255, clear coat to now): wet stone
+  25.3 to 3.3, varnish 26.0 to 4.0, dust 17.0 to 7.2, gold leaf 12.5 to 7.7,
+  gold under varnish 29.6 to 7.1, puddles 15.5 to 4.7. Without layers the
+  picture stays the same. No validation messages.
+Not known: time on a real card, Direct3D 12, a Windows build. A processor takes
+  a quarter longer for a puddled floor that fills the picture.
+Limits: Forward+ only; one sharp reflection per pixel; dust too dark at the rim
+  of round things; no caustics.
+Files: new surface_layers_inc.glsl and normal_roughness_layers_inc.glsl;
+  scene_forward_clustered.glsl, scene_forward_lights_inc.glsl, gi.glsl (four
+  lines), detail_gi.glsl (two lines), traced_reflections*.glsl,
+  screen_space_reflection*.glsl, resolve.*, render_forward_clustered.*,
+  scene_shader_forward_clustered.*, material.*, shader_types.cpp,
+  shader_text_editor.cpp; mobile and GLES3 only declare the new outputs
+Joining with SPELL-BOUNCE: both touch detail_gi and its shader
+Left alone: dots-build-rain and dots-build-surface-wear. They say where it is
+  wet, dusty or worn, and their masks can drive these layers.
+How to run, pictures and notes: mathdot/checks/layered-surfaces/ and
+  mathdot/research/layered-surfaces/
 ```
 
 ## Not claimed, free to take
