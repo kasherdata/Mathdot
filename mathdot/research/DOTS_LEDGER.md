@@ -204,3 +204,15 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - 4096 calculated points, moderate s1.3 best isotropic RMS .02838, ordinary dynamic anisotropy already exact in ideal proxy. HOLD brightly lit close-up cue; skin path reserved.
 ## 2027-01-01 — [Google P2 eight selected convergence studies](google-p2-eight-more-convergence/README.md)
 - Eight actual pinned source bodies no overlap against3154 recovered identities; missing23 historical, no count increment. Fixed-time naive 30–240Hz Euler has100–778 crossings, ordinary event clamp wins. HOLD; not verified proofs.
+
+## 2027-01-01 — [Hair visibility and orientation coupling](hair-visibility-coupling/README.md)
+- 1,280 calculated footprints, high-resolution conditional four-scalar RMS .01367 vs ordinary separate .05384, but at equal32-tap acquisition .02281 vs ordinary joint .01843. HOLD static authored specialist only; dynamic data unavailable.
+## 2027-01-01 — [GLn nested convex clearance certificate](gln-nested-convex-clearance-certificate/README.md)
+- Six selected modules, 519 returned lines, 800 synthetic local-halfspace cases, 4,000 certificate checks. Ordinary active set solved all800 with average1.395 planes and <10nm modeled error. HOLD conventional offline QA only, not global cloth or new solver. No canonical count increment or proof verification.
+## 2027-01-01 — [Joint directional horizon/slope prefilter](horizon-slope-joint-prefilter/README.md)
+- 49,920 fixed and101,376 held-out moving-azimuth calculated queries, zero observed bounds violations. Wood fixed RMS .01811→.00629, stone worsens; moving guard admits .024–6.167% and negligible/worse RMS. Ordinary directional LUT wins general use. HOLD; no actual GPU or visual claim.
+## 2027-01-01 — [Dec31 OpenAI decaying phase error gate](openai-dec31-decaying-phase-lod/README.md)
+- Eight selected manuscripts, 4,096 calculated scalar residual cases, naive1935 admitted with1743 failures; integrated gate192 no observed failure, exact scalar matches and periodic exact admits496. HOLD diagnostic only; no actual pose, hardware or proof verification.
+
+## 2027-01-01 — [Google P2 reconciliation and delay estimator](google-p2-reconciled-delay-estimator/README.md)
+- Recovered all historical source IDs: 3,185 unique; eight selected actual bodies add to proposed3,193/11,003, no proof verification. 14,400 modeled motion derivative cases: exact known modes improve noisy60Hz, wrong rates120Hz BDF2 .001667 beats two-mode .003197. HOLD specialist offline; no runtime or visual claim.

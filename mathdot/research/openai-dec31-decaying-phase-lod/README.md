@@ -1,0 +1,21 @@
+# Dec31 decaying-phase LOD gate (HOLD; ordinary exact scalar wins)
+## Primary source, selected technique
+[OpenAI vacuum collapse III](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026/build/main.tex#L1900-L1952), blob ee09898aa81ce0adfc4f5be87783add1c1d68af5. A contracting fast fiber retains accumulated base-flow displacement. The source constructs an asymptotic angular label via backward base-flow transport and bounds the exponential tail. This suggests a diagnostic for dropping a single **explicitly known** decaying phase-rate residual from distant procedural animation, not a source graphics claim.
+
+For r(t)=d exp(-λt), integrated angular error at horizon H is I=d*(-expm1(-λH))/λ, chord ≤R|I|; exact maximum chord is 2R sin(min(π,|I|)/2) because I is continuous monotone from zero. Frame-local R|d|/60 neglects future drift. For authored r=e^-λt(a+b sin(wt+p)), integral a(1-e^-λt)/λ+b[(λ sin p+w cos p)-e^-λt(λ sin(wt+p)+w cos(wt+p))]/(λ²+w²). Maximum absolute phase found from endpoints and roots a+b sin=0. Envelope R(|a|+|b|)(1-e^-λH)/λ is conservative.
+
+## Calculated evidence
+Run `node study.mjs` (seed 0x73cf8412). Root independently replayed the exact JS and matched all result values. 4,096 synthetic 2-second trials: 4–40px radius, λ .2–10/s, d ±1.8rad/s, 60 Hz, .25px tolerance. Naive frame gate admits1,935, with1,743 violations (worst21.229px); integrated bound admits192, none violate, ordinary exact scalar chord also192. For authored periodic residual envelope admits192 with zero observed violations; ordinary exact endpoint/derivative-root evaluation admits496; 256-sample dense crosscheck maximum exact-root phase excess9.092e-5rad.
+
+Strong ordinary method retains the scalar state or uses exact analytic recurrence; no novel solver. Ideal single screen-plane feature only, not bone-chain, camera, foot-contact, actual movement, renderer/GPU or performance evidence. Do not infer decay from an arbitrary pose or couple this gate to gameplay movement. HOLD for diagnostic only, no implementation or canonical ingestion increment.
+
+## Additional selected source receipts
+All paths relative to `preprints/`, pin a2bbc6fd79ca59f967fa6599169d1e688ca75185 and end in `/build/main.tex`. Selected source windows, not full papers or verified proofs.
+- Robust-blowup-in-unforced-3D-Navier-Stokes-II-Harmonic-fields-generated-by-vortex-layers-December-28-2026, L2200–2320, 4250–4370, blob 6b62c9a37c781be68a27cb844e3c2fe63a7d3fdc: separated carrier labels, causal dispersion inverse; no transfer.
+- Robust-blowup-in-unforced-3D-Navier-Stokes-III-Pressure-feedback-in-a-viscous-shear-flow-December-28-2026, L10300–10430, blob 8d080b6e0bed01d2a9f3b535447a1af7c9f32745: resolution switch design, no IVP claim.
+- Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026, L2250–2370, blob 97dc62cf702076ff8d03ac580dc6b7995eecdcdf: basin/launch projection, no game integration.
+- Symplectic-approximation-and-scattering-in-the-Newtonian-three-body-problem-December-29-2026, L700–800, 3200–3330, 4100–4230, 8000–8130, 12000–12130, 14000–14130, blob 8420a7bd94e999753dedaa742d041fd221c23169: isolated regularization, cancellation/rationalization, parity of contact maps, conserved constraints, mixed-data contraction, stiff/common-mode scaling; familiar numerical analysis.
+- Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026, L1900–2020, blob ee09898aa81ce0adfc4f5be87783add1c1d68af5: projection tail/phase analogue.
+- Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026, L5500–5640, blob 3e2de443b27ded0e30f964cb4c9e34cf763a5d7b: perturbative ray-flow growth, not game formula.
+- Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026, L3600–3720, blob 5373d2a7daffc395aaa9656cd7213d3ef217a729: arrival-time inverse Lipschitz, first arrival; no rendering result.
+- Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026, L18000–18120, blob e45568fd780cf42ad4ade68a2a5dd0ee864ad221: norm propagation/source spectral argument; no directly justified method.

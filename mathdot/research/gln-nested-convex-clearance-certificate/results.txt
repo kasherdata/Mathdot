@@ -1,0 +1,27 @@
+800 original cases × methods, each exact full active-set oracle; mm units except min slack.
+(0.05, 'coarse1') n 200 admit0.1mm 200 admit1mm 200 mean bound / err (mm) [1.21237402e-08 9.54097912e-17 0.00000000e+00] max equivalence err (m) 3.2927225399135965e-10 min slack 0.0
+(0.05, 'coarse2') n 200 admit0.1mm 200 admit1mm 200 mean bound / err (mm) [1.21237402e-08 9.54097912e-17 0.00000000e+00] max equivalence err (m) 3.2927225399135965e-10 min slack 0.0
+(0.05, 'coarse4') n 200 admit0.1mm 200 admit1mm 200 mean bound / err (mm) [1.21237402e-08 9.54097912e-17 0.00000000e+00] max equivalence err (m) 3.2927225399135965e-10 min slack 0.0
+(0.05, 'dual1sweep') n 200 admit0.1mm 200 admit1mm 200 mean bound / err (mm) [8.18972969e-08 2.79606582e-16 4.51301562e-16] max equivalence err (m) 0.0 min slack 0.0
+(0.05, 'dual2sweep') n 200 admit0.1mm 200 admit1mm 200 mean bound / err (mm) [5.29371052e-08 5.17606996e-16 6.08910172e-16] max equivalence err (m) 0.0 min slack 0.0
+(0.2, 'coarse1') n 200 admit0.1mm 185 admit1mm 186 mean bound / err (mm) [0.14049256 0.05700131 0.05692558] max equivalence err (m) 3.2927225399135965e-10 min slack -1.734723475976807e-18
+(0.2, 'coarse2') n 200 admit0.1mm 200 admit1mm 200 mean bound / err (mm) [2.18543582e-08 3.81681107e-16 2.54263811e-16] max equivalence err (m) 3.2927225399135965e-10 min slack 0.0
+(0.2, 'coarse4') n 200 admit0.1mm 200 admit1mm 200 mean bound / err (mm) [2.18543582e-08 3.81681107e-16 2.54263811e-16] max equivalence err (m) 3.2927225399135965e-10 min slack 0.0
+(0.2, 'dual1sweep') n 200 admit0.1mm 185 admit1mm 186 mean bound / err (mm) [0.13839351 0.05574119 0.05574119] max equivalence err (m) 0.0 min slack 0.0
+(0.2, 'dual2sweep') n 200 admit0.1mm 185 admit1mm 186 mean bound / err (mm) [0.13455698 0.05346273 0.05346273] max equivalence err (m) 0.0 min slack 0.0
+(0.5, 'coarse1') n 200 admit0.1mm 138 admit1mm 141 mean bound / err (mm) [1.46071317 0.55836069 0.55072669] max equivalence err (m) 2.8515813671787943e-10 min slack -3.469446951953614e-18
+(0.5, 'coarse2') n 200 admit0.1mm 185 admit1mm 186 mean bound / err (mm) [0.35735783 0.11568959 0.11209209] max equivalence err (m) 3.2927225399135965e-10 min slack -1.734723475976807e-18
+(0.5, 'coarse4') n 200 admit0.1mm 200 admit1mm 200 mean bound / err (mm) [3.47364633e-08 5.47259059e-16 3.28192370e-16] max equivalence err (m) 3.2927225399135965e-10 min slack -1.734723475976807e-18
+(0.5, 'dual1sweep') n 200 admit0.1mm 138 admit1mm 143 mean bound / err (mm) [1.28090826 0.4536385  0.4536385 ] max equivalence err (m) 0.0 min slack 0.0
+(0.5, 'dual2sweep') n 200 admit0.1mm 138 admit1mm 143 mean bound / err (mm) [1.00522318 0.31115901 0.31109401] max equivalence err (m) 0.0 min slack -1.734723475976807e-18
+(1.1, 'coarse1') n 200 admit0.1mm 39 admit1mm 41 mean bound / err (mm) [12.0838301   5.74202772  4.8496727 ] max equivalence err (m) 2.3283064365386963e-10 min slack -3.469446951953614e-18
+(1.1, 'coarse2') n 200 admit0.1mm 95 admit1mm 96 mean bound / err (mm) [7.15680932 3.09332838 2.39087727] max equivalence err (m) 4.656612873077393e-10 min slack -3.469446951953614e-18
+(1.1, 'coarse4') n 200 admit0.1mm 175 admit1mm 175 mean bound / err (mm) [1.55111426 0.61299761 0.4571404 ] max equivalence err (m) 4.656612873077393e-10 min slack -1.734723475976807e-18
+(1.1, 'dual1sweep') n 200 admit0.1mm 39 admit1mm 43 mean bound / err (mm) [5.68697353 1.82656375 1.79261645] max equivalence err (m) 0.0 min slack -1.734723475976807e-18
+(1.1, 'dual2sweep') n 200 admit0.1mm 43 admit1mm 61 mean bound / err (mm) [3.20071001 0.86394281 0.83502051] max equivalence err (m) 0.0 min slack -3.469446951953614e-18
+aggregate coarse1 n 800 admit0.1mm 562 admit1mm 568 RMS bound/correction(mm) [7.82239515 3.9253225  3.2832308 ] max [39.68617006 23.53935211 17.08979825]
+aggregate coarse2 n 800 admit0.1mm 680 admit1mm 682 RMS bound/correction(mm) [5.69942447 2.66240948 2.03906479] max [35.50073467 18.18840516 14.83605027]
+aggregate coarse4 n 800 admit0.1mm 775 admit1mm 775 RMS bound/correction(mm) [2.47327794 1.08718466 0.77374702] max [29.74179176 16.57356686 10.63951257]
+aggregate dual1sweep n 800 admit0.1mm 562 admit1mm 572 RMS bound/correction(mm) [3.7982894  1.35941348 1.33270967] max [24.31815843  8.64427146  8.10366079]
+aggregate dual2sweep n 800 admit0.1mm 566 admit1mm 590 RMS bound/correction(mm) [2.5081288  0.79672401 0.7658281 ] max [18.38100573  6.14002838  5.27418582]
+ordinary incremental exact solve (array([1., 2., 3., 4., 5.]), array([562, 172,  55,  10,   1]))
