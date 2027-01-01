@@ -287,7 +287,7 @@ def verify_glb(p):
             digest.update(block)
     return {"bytes":p.stat().st_size,"sha256":digest.hexdigest()}
 
-def approved_exports(u, manifest, native, output, approvals):
+def approved_exports(u, manifest, native, output, approvals, bake_materials=False):
     registry=u.AssetRegistryHelpers.get_asset_registry()
     opts=u.AssetRegistryDependencyOptions(include_hard_package_references=True,include_soft_package_references=True,
                                           include_game_package_references=True,include_editor_only_package_references=True)
@@ -311,7 +311,10 @@ def approved_exports(u, manifest, native, output, approvals):
                 options=u.GLTFExportOptions()
                 options.set_editor_property("default_level_of_detail",lod)
                 options.set_editor_property("export_uniform_scale",0.01)
-                options.set_editor_property("bake_material_inputs",u.GLTFMaterialBakeMode.DISABLED)
+                options.set_editor_property("bake_material_inputs",u.GLTFMaterialBakeMode.USE_MESH_DATA if bake_materials else u.GLTFMaterialBakeMode.DISABLED)
+                if bake_materials:
+                    options.set_editor_property("use_importer_material_mapping",False)
+                    options.set_editor_property("adjust_normalmaps",True)
                 try:
                     msgs=u.GLTFExporter.export_to_gltf(native[a["id"]],str(dest),options,set())
                     if msgs is None or msgs is False:
@@ -321,8 +324,20 @@ def approved_exports(u, manifest, native, output, approvals):
                     if errors:
                         raise ValueError("; ".join(errors))
                     receipt=verify_glb(dest)
-                    a["lods"].append({"requested_lod":lod,"path":str(relocation.as_posix()),
-                                       **receipt,"warnings":warnings,"verified_lod_geometry":False})
+                    row={"requested_lod":lod,"path":str(relocation.as_posix()),
+                         **receipt,"warnings":warnings,"verified_lod_geometry":False,
+                         "material_bake_requested":bool(bake_materials)}
+                    a["lods"].append(row)
+                    if bake_materials:
+                        try:
+                            from pbr_receipt import extract_pbr
+                            row["pbr_receipt"]=extract_pbr(dest,output/"textures")
+                            for loss in row["pbr_receipt"]["losses"]:
+                                manifest["omissions"].append({"object":a["object_path"],"field":"PBR:"+str(lod),"reason":loss})
+                            if not row["pbr_receipt"]["materials"] and a["kind"] in ("static_mesh","skeletal_mesh"):
+                                manifest["omissions"].append({"object":a["object_path"],"field":"PBR:"+str(lod),"reason":"no material records in GLB"})
+                        except Exception as ex:
+                            manifest["omissions"].append({"object":a["object_path"],"field":"PBR:"+str(lod),"reason":str(ex)})
                 except Exception as e:
                     if dest.is_file():
                         dest.unlink()  # partial file in newly-created local output only
@@ -332,21 +347,26 @@ def approved_exports(u, manifest, native, output, approvals):
             a["binary_status"]="refused"
             manifest["omissions"].append({"object":a["object_path"],"field":"binary","reason":str(e)})
 
-def export_level(output_directory, approvals=None, export_binaries=False, api=None):
+def export_level(output_directory, approvals=None, export_binaries=False, api=None, bake_materials=False):
     """No network, no upload, no mutation. Explicit new local directory required."""
     if api is None:
         import unreal as api
     approvals=approvals or {}
+    if bake_materials and not export_binaries:
+        raise ValueError("material baking requires explicitly requested binary export")
     out=Path(output_directory).expanduser().resolve()
     out.mkdir(parents=True,exist_ok=False)
     (out/"assets").mkdir()
     manifest,native=make_manifest(api,approvals)
     if export_binaries:
-        approved_exports(api,manifest,native,out,approvals)
+        approved_exports(api,manifest,native,out,approvals,bake_materials)
     # Every missing payload is explicitly named, including material/texture stage 2.
     for a in manifest["assets"]:
         if not a["lods"]:
             manifest["omissions"].append({"object":a["object_path"],"field":"payload","reason":a["binary_status"]})
+    if bake_materials:
+        manifest["material_bake_requested"]=True
+        manifest["omissions"].append({"object":"material graph","field":"scope","reason":"mesh asset GLB bake only; component overrides, dynamic/time/world-specific graph inputs, height and graph equivalence unverified"})
     manifest["counts"]={"actors":len(manifest["actors"]),"components":sum(len(a["components"]) for a in manifest["actors"]),
                         "instances":sum(len(c.get("instances",[])) for a in manifest["actors"] for c in a["components"]),
                         "assets":len(manifest["assets"]),"omissions":len(manifest["omissions"])}
