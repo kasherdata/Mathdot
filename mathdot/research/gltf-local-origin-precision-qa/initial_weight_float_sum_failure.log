@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "/workspace/scratch/6ad32e86360f/gltf-rig-precision-research/analyze.py", line 53, in <module>
-    assert maxnorm(dd-pose_points(rebaseJ,rebaseIBM,rp,w))<1e-6
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

@@ -1,8 +1,0 @@
-config_version=5
-[application]
-config/name="BC5 locked material validation"
-[rendering]
-renderer/rendering_method="forward_plus"
-renderer/rendering_method.mobile="mobile"
-textures/default_filters/use_nearest_mipmap_filter=false
-environment/defaults/default_clear_color=Color(0,0,0,1)

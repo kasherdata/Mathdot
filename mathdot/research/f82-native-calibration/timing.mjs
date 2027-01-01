@@ -1,4 +1,0 @@
-import {readFileSync} from 'node:fs';
-const list=process.argv.slice(2).map(p=>JSON.parse(readFileSync(p,'utf8')));
-const med=a=>{let s=a.slice().sort((a,b)=>a-b);return (s[Math.floor((s.length-1)/2)]+s[Math.floor(s.length/2)])/2;};
-const res={};for(let kind of ['direct','env']){let rows=list.filter(x=>x.mode.startsWith('timing-'+kind));if(rows.length!==4||rows.map(x=>x.mode.split('-').at(-1)).join(',')!=='off,on,on,off')throw Error('expected ABBA four logs for '+kind);if(rows.some(x=>x.gpu_ms.length!==240||x.gpu_ms.some(v=>!Number.isFinite(v)||v<=0))||new Set(rows.map(x=>x.adapter)).size!==1)throw Error('invalid timing samples');let ms=rows.map(x=>med(x.gpu_ms)),off=(ms[0]+ms[3])/2,on=(ms[1]+ms[2])/2,delta=on-off;res[kind]={ms,off,on,delta,percent:100*delta/off,hold:delta>Math.max(.05,.05*off)};}console.log(JSON.stringify(res,null,2));

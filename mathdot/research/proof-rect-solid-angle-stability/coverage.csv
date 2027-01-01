@@ -1,7 +1,0 @@
-source,blob_sha,item,coverage
-library/Canon/Hyperbolic/Rigidity/Statements.lean,850d221135d27eae1ace62dcddda5f3520241a01,Mostow-Prasad forms,actual statements/assumptions inspected; no local geometry implication
-library/Canon/Manifold3/GromovNorm/Statements.lean,b80e3b4ca62b86b80e8d7f114697dd78c8ae23fe,Gromov-Thurston proportionality,actual statement read; no Euclidean mesh volume implication
-library/Canon/RepresentationTheory/QuantumGroup/SixJ/Unitary/Statements.lean,adb22cc234115d80e0193bdb2bbd5301e16974b3,Ponzano-Regge and Taylor-Woodward,actual statements read; no S2 light solid angle implication
-library/Canon/Hyperbolic/VolumeConvergence/Statements.lean,004bff02dd552edf748a5a4dd2323c72523dacfe,volume_dehnFilling_near_of_slopeLength,source overview and hypotheses read; no Euclidean remeshing implication
-servers/rendering/renderer_rd/shaders/area_lights_inc.glsl,208ebf2a28ab99db108344ea113e20bbc57b5300,quad_solid_angle,actual shader and current formula inspected; FP32 emulation only
-servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl,2449897c99e8b445f24aef0a15e0639c1e0cc0d0,area-light points and optional call,actual source inspected; no native renderer test

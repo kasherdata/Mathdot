@@ -1,8 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-SCRIPT ERROR: Parse Error: Cannot find member "SUPPORTS_HALF_FLOAT" in base "RenderingDevice".
-   at: GDScript::reload (res://run.gd:17)
-SCRIPT ERROR: Parse Error: Cannot infer the type of "valid_status" variable because the value doesn't have a set type.
-   at: GDScript::reload (res://run.gd:50)
-ERROR: Failed to load script "res://run.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript_resource_format.cpp:50)

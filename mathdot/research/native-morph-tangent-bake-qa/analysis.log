@@ -1,8 +1,0 @@
-normalized {'rows': 417, 'vertices': 1251, 'rms_deg': 33.2736827419651, 'max_deg': 164.42823228844364, 'native_packed_reference_max_deg': 0.01037407095315531, 'normal_peak_deg': 0.003072565318451964, 'sign_mismatch': 40, 'old_cpu_source_angle_prediction_max_deg': 0.009587961250584767, 'angular_gt_0.1deg': 774}
-relative {'rows': 417, 'vertices': 1251, 'rms_deg': 0.003331014651752397, 'max_deg': 0.009587961250584767, 'native_packed_reference_max_deg': 0.009587961250584767, 'normal_peak_deg': 0.002868049187346988, 'sign_mismatch': 69, 'old_cpu_source_angle_prediction_max_deg': 0.009587961250584767, 'angular_gt_0.1deg': 0}
-('normalized', True) {'vertices': 801, 'angular_gt_0.1deg': 387, 'sign_flip': 10, 'clear_sign_flip': 0, 'tie_sign_flip': 10, 'cpu_sign_tie': 30}
-('normalized', False) {'vertices': 450, 'angular_gt_0.1deg': 387, 'sign_flip': 30, 'clear_sign_flip': 30, 'tie_sign_flip': 0, 'cpu_sign_tie': 0}
-('relative', True) {'vertices': 801, 'angular_gt_0.1deg': 0, 'sign_flip': 9, 'clear_sign_flip': 0, 'tie_sign_flip': 9, 'cpu_sign_tie': 27}
-('relative', False) {'vertices': 450, 'angular_gt_0.1deg': 0, 'sign_flip': 60, 'clear_sign_flip': 60, 'tie_sign_flip': 0, 'cpu_sign_tie': 0}
-native safe 834 near-degenerate refused 6 inactive rows 180 position max 1.1712313167933086e-09 normal max angle 0.003072565318451964 clear old CPU predicted sign mismatch 0
-PASS expected CPU bake discrepancy and strong actual packed source-math controls; no engine fix/GPU result

@@ -1,8 +1,0 @@
-; Engine-independent headless QA fixture.
-config_version=5
-
-[application]
-config/name="Mathdot guarded triangle distance QA"
-
-[rendering]
-renderer/rendering_method="gl_compatibility"

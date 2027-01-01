@@ -583,6 +583,28 @@ For PC Claude, once the owner agrees: steps in
 Free for others again: every path above.
 ```
 
+### RELIEF-LIGHT
+
+```text
+Task ID: RELIEF-LIGHT
+Owner: Cloud Claude
+Status: done here, waits for a graphics card and the owner.
+Branch: review/claude-cloud-relief-light (2f88df0b), one commit on
+  mathdot-4.8 a3d52a8b
+Files: modules/mathdot/mathdot_shaders.cpp, only mathdot_relief_light() in
+  deep_relief (8 lines). glinting_floor is untouched.
+  New: mathdot/checks/relief-light/
+Result: the false shadow bands from afar are gone. 14 m, sun at 25 degrees:
+  lit 43.7 % before, 84.2 % after, 85.9 % true. Close up 0.01 % of the pixels
+  change. The cause was as noted in true-render-around-hero-2026-12-31. The
+  light now starts on the sharpest mipmap. Using the view's mipmap for both
+  loses small shadows. Same call as before, but saved copies of the piece have
+  to be saved again.
+heightmap_relief: has no such fault, so nothing was changed.
+Not known: time on a card (four more texel reads per light, and false shadows
+  no longer end the search early), Direct3D 12, Windows.
+```
+
 ## Not claimed, free to take
 
 Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, F82 metal, or lightmap probes. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
