@@ -419,3 +419,15 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [GLn ordered matrix convolution and correlated rotations](gln-ordered-rotation-filter/README.md)
 - +12 explicit1158 lines canonical unchanged; rotation order5.43°, correlated mean error16.10°, ordinary ordered composition HOLD.
+
+## 2027-01-01 — [GRH Lib: constraint projection energy guard](grh-lib-constraint-energy/README.md)
+- +8 proposed230/495, 2000 selected lines; calculated idempotent same-range projection can amplify kinetic energy 100×. Ordinary mass-metric projection HOLD, QA only.
+
+## 2027-01-01 — [GLn: correlated Gaussian texture footprint](gln-correlated-gaussian-footprint/README.md)
+- +12 explicit1054 lines, canonical unchanged; calculated axis-only amplitude RMS .471202, ordinary oriented 64-tap max .000476. HOLD known EWA/covariance filtering.
+
+## 2027-01-01 — [Google P2: phasor filtering and coverage](google-p2-phasor-coverage-32/README.md)
+- +32 proposed3897/11003,29003 lines. Calculated E[G]=0 while nonlinear coverage is .5; ordinary prefiltered actual mask HOLD.
+
+## 2027-01-01 — [Gaussian phase grain: strong ordinary baseline](gaussian-phase-ordinary-baseline/README.md)
+- 1152 calculated scalar samples; matched ordinary EWA max.155 code, ordinary box max2.821 vs analytic Gaussian max22.682 with rectangular target. HOLD conditional procedural Gaussian authoring, no native/visibility.
