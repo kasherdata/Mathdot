@@ -1,0 +1,61 @@
+name: Dots native acceptance
+on:
+  push:
+    branches:
+      - 'review/dots-build-*'
+permissions:
+  contents: read
+concurrency:
+  group: dots-draw-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  all-modules:
+    if: github.ref == 'refs/heads/review/dots-build-all'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      CCACHE_MAXSIZE: 3G
+      GALLIVM_PERF: no_aos_sampling
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install build and software Vulkan tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld ccache pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools libx11-dev libxcursor-dev libxinerama-dev libxi-dev libxrandr-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
+          python3 -m venv "$RUNNER_TEMP/dots-venv"
+          "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard
+          echo "$RUNNER_TEMP/dots-venv/bin" >> "$GITHUB_PATH"
+          echo "/usr/lib/ccache" >> "$GITHUB_PATH"
+          export CCACHE_DIR="$RUNNER_TEMP/dots-ccache"
+          echo "CCACHE_DIR=$CCACHE_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CCACHE_DIR" artifacts
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/dots-ccache
+          key: dots-ccache-ubuntu24-scu-${{ github.sha }}
+          restore-keys: dots-ccache-ubuntu24-scu-
+      - name: Build Mathdot editor with engine tests
+        run: |
+          set -euo pipefail
+          scons platform=linuxbsd target=editor tests=yes scu_build=all debug_symbols=no linker=lld -j2 2>&1 | tee artifacts/build.log
+          ENGINE="$(find bin -maxdepth 1 -type f -executable -name 'godot.linuxbsd.editor*' | head -1)"
+          test -n "$ENGINE"
+          echo "DOTS_ENGINE=$PWD/$ENGINE" >> "$GITHUB_ENV"
+          ccache -s
+      - name: Combined linked engine and all 21 module tests
+        run: |
+          set -euo pipefail
+          "$DOTS_ENGINE" --headless --version | tee artifacts/version.txt
+          python3 mathdot/checks/dots-all/test_runner.py | tee artifacts/runner-regression.log
+          python3 mathdot/checks/dots-all/run.py --engine "$DOTS_ENGINE" --output "$PWD/artifacts/combined" --timeout 600 --total-timeout 5400 2>&1 | tee artifacts/combined.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dots-all-native-evidence
+          path: artifacts/
+          retention-days: 10
+          if-no-files-found: warn
