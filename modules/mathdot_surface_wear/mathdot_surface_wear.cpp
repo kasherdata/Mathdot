@@ -37,11 +37,12 @@ Ref<MathdotSurfaceWearData> MathdotSurfaceWear::bake() const {
 	std::vector<SourceSurface> surfaces;
 	std::vector<mathdot_wear::Face> faces;
 	int surface_count = source_mesh->get_surface_count();
+	int dropped_lods = 0;
 	int atlas_side = 4096 / (chart_resolution + 2);
 	const int max_faces = atlas_side * atlas_side;
 	for (int s = 0; s < surface_count; ++s) {
 		ERR_FAIL_COND_V_MSG(source_mesh->surface_get_primitive_type(s) != Mesh::PRIMITIVE_TRIANGLES, Ref<MathdotSurfaceWearData>(), "Wear requires triangle surfaces.");
-		ERR_FAIL_COND_V_MSG(!source_mesh->surface_get_lods(s).is_empty(), Ref<MathdotSurfaceWearData>(), "Wear does not silently discard existing mesh LODs.");
+		dropped_lods += source_mesh->surface_get_lods(s).size();
 		SourceSurface surface;
 		surface.arrays = source_mesh->surface_get_arrays(s);
 		ERR_FAIL_COND_V_MSG(surface.arrays.size() != Mesh::ARRAY_MAX || surface.arrays[Mesh::ARRAY_VERTEX].get_type() != Variant::PACKED_VECTOR3_ARRAY, Ref<MathdotSurfaceWearData>(), "Wear requires 3D vertex arrays.");
@@ -75,6 +76,9 @@ Ref<MathdotSurfaceWearData> MathdotSurfaceWear::bake() const {
 			faces.push_back(f);
 		}
 		surfaces.push_back(surface);
+	}
+	if (dropped_lods > 0) {
+		WARN_PRINT("The worn copy keeps only the most detailed version of the mesh; its simpler versions for far views are left out.");
 	}
 	mathdot_wear::Features features;
 	ERR_FAIL_COND_V_MSG(!mathdot_wear::classify(faces, crease_degrees, boundary_exposed, features), Ref<MathdotSurfaceWearData>(), "Invalid mesh geometry.");
@@ -142,6 +146,7 @@ Ref<MathdotSurfaceWearData> MathdotSurfaceWear::bake() const {
 	stats["sheltered_edges"] = (int)features.sheltered.size();
 	stats["skipped_nonmanifold_edges"] = features.skipped_nonmanifold;
 	stats["skipped_ambiguous_edges"] = features.skipped_winding;
+	stats["dropped_lods"] = dropped_lods;
 	stats["degenerate_faces"] = features.degenerate_faces;
 	stats["atlas_width"] = atlas.width;
 	stats["atlas_height"] = atlas.height;

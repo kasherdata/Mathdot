@@ -97,7 +97,7 @@ func _run() -> void:
 	check(a.statistics.skipped_ambiguous_edges == 0,"consistent cube winding")
 	check(a.atlas_image.get_data() == b.atlas_image.get_data(),"split vertices invariant")
 	check(a.atlas_image.get_data() == c.atlas_image.get_data(),"material-surface split invariant")
-	check(c.mesh.surface_get_count() == 2,"two surfaces preserved")
+	check(c.mesh.get_surface_count() == 2,"two surfaces preserved")
 	check(c.mesh.surface_get_material(0) == material and c.mesh.surface_get_material(1) == material,"shared material remains shared and unchanged")
 	check(a.mesh != original,"output separate mesh")
 	check(before == original.surface_get_arrays(0),"source arrays unchanged")
@@ -136,6 +136,23 @@ func _run() -> void:
 	check(concave != null and concave.statistics.sheltered_edges == 1 and concave.statistics.exposed_edges == 0,"concave hinge classification")
 	var open_result = bake(wedge,true)
 	check(open_result != null and open_result.statistics.exposed_edges == 4,"open boundary option")
+	# Meshes imported by Godot have LODs; they must bake too.
+	var importer := ImporterMesh.new()
+	importer.add_surface(Mesh.PRIMITIVE_TRIANGLES, original.surface_get_arrays(0), [], {0.1: PackedInt32Array([0, 1, 2])})
+	var with_lods = bake(importer.get_mesh())
+	check(with_lods != null and with_lods.statistics.dropped_lods == 1, "mesh with LODs bakes (expected warning)")
+	# A corner inside a thin wall must not stain the wall's other side: a slab at z = 0.1 whose back meets a floor.
+	var slab := ArrayMesh.new()
+	arrays[Mesh.ARRAY_VERTEX] = PackedVector3Array([
+		Vector3(0,0,0), Vector3(1,0,0), Vector3(0,1,0), # Back of the wall, looks along -Z.
+		Vector3(0,0,0), Vector3(0,0,-1), Vector3(1,0,0), # Floor behind it.
+		Vector3(0,0,0.1), Vector3(0,1,0.1), Vector3(1,0,0.1)]) # Front of the wall, looks along +Z.
+	slab.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var wall = bake(slab, false)
+	var wall_uv: PackedFloat32Array = wall.mesh.surface_get_arrays(0)[Mesh.ARRAY_CUSTOM0]
+	check(wall.statistics.sheltered_edges == 1, "wall and floor meet in one sheltered edge")
+	check(pixel_at(wall.atlas_image, Vector2(wall_uv[0], wall_uv[1])).g < 0.01, "dirt inside the corner")
+	check(pixel_at(wall.atlas_image, Vector2(wall_uv[12], wall_uv[13])).g > 0.99, "no dirt through the wall")
 	var shader_include: ShaderInclude = ClassDB.class_call_static("MathdotSurfaceWear","get_shader_include")
 	var include_code: String = shader_include.code
 	check(include_code.strip_edges() == FileAccess.get_file_as_string("res://surface_wear.gdshaderinc").strip_edges(),"embedded shader and project include identical")

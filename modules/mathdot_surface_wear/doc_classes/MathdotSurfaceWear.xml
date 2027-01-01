@@ -34,7 +34,7 @@
 	</methods>
 	<members>
 		<member name="source_mesh" type="Mesh" setter="set_source_mesh" getter="get_source_mesh">
-			Static triangle mesh to bake, with no existing custom vertex channels or LODs.
+			Static triangle mesh to bake, with no existing custom vertex channels. Its LODs are left out of the worn copy.
 		</member>
 		<member name="chart_resolution" type="int" setter="set_chart_resolution" getter="get_chart_resolution" default="32">
 			Number of samples per side of a triangle chart, from 8 to 64. A one-texel border is added on every side.

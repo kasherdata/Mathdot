@@ -29,6 +29,7 @@ struct EdgeUse { int face, corner, start, end; };
 struct Features {
 	std::vector<Segment> exposed, sheltered;
 	std::vector<double> upward;
+	std::vector<V3> normals;
 	int skipped_nonmanifold=0, skipped_winding=0, degenerate_faces=0;
 };
 inline bool classify(const std::vector<Face> &faces, double degrees, bool boundary_exposed, Features &out) {
@@ -77,6 +78,7 @@ inline bool classify(const std::vector<Face> &faces, double degrees, bool bounda
 		else if(sa > ea && sb > eb) out.sheltered.push_back(seg);
 		else ++out.skipped_winding; // zero-area or ambiguous folded seam.
 	}
+	out.normals=std::move(n);
 	return true;
 }
 inline double segment_distance2(V3 p,const Segment &s) {
@@ -103,6 +105,7 @@ class SegmentTree {
 	const std::vector<Segment> &segments;
 	std::vector<int> order;
 	std::vector<Node> nodes;
+	mutable double reach=0;
 	int build(int first,int last) {
 		Node node;
 		node.first=first;node.last=last;
@@ -121,22 +124,36 @@ class SegmentTree {
 		}
 		return id;
 	}
-	void nearest_impl(int id,V3 p,double &best) const {
+	// With a normal, segments behind the surface don't count: a corner inside a crate must not stain its outside.
+	void nearest_impl(int id,V3 p,double &best,const V3 *normal) const {
 		const Node &n=nodes[id];
 		if(n.b.distance2(p)>best)return;
-		if(n.left<0){for(int i=n.first;i<n.last;++i)best=std::min(best,segment_distance2(p,segments[order[i]]));return;}
+		if(n.left<0){
+			for(int i=n.first;i<n.last;++i){
+				const Segment &s=segments[order[i]];
+				const double d=segment_distance2(p,s);
+				if(d>=best)continue;
+				if(normal){
+					const double ha=normal->dot(s.a-p),hb=normal->dot(s.b-p),e=reach*1e-3;
+					if(std::max(ha,hb)<=e&&std::min(ha,hb)< -e)continue;
+				}
+				best=d;
+			}
+			return;
+		}
 		int a=n.left,b=n.right;
 		if(nodes[a].b.distance2(p)>nodes[b].b.distance2(p))std::swap(a,b);
-		nearest_impl(a,p,best);nearest_impl(b,p,best);
+		nearest_impl(a,p,best,normal);nearest_impl(b,p,best,normal);
 	}
 public:
 	explicit SegmentTree(const std::vector<Segment> &s):segments(s) {
 		order.resize(s.size());std::iota(order.begin(),order.end(),0);
 		if(!order.empty())build(0,(int)order.size());
 	}
-	double nearest(V3 p,double radius) const {
+	double nearest(V3 p,double radius,const V3 *normal=nullptr) const {
+		reach=radius;
 		double best=radius*radius;
-		if(!nodes.empty())nearest_impl(0,p,best);
+		if(!nodes.empty())nearest_impl(0,p,best,normal);
 		return std::sqrt(best);
 	}
 };
@@ -161,7 +178,7 @@ inline bool atlas_geometry(int face_count,int resolution,double distance,Atlas &
 	return true;
 }
 inline bool bake(const std::vector<Face> &faces,int resolution,double distance,const Features &features,Atlas &out){
-	if(features.upward.size()!=faces.size()||!atlas_geometry((int)faces.size(),resolution,distance,out))return false;
+	if(features.upward.size()!=faces.size()||features.normals.size()!=faces.size()||!atlas_geometry((int)faces.size(),resolution,distance,out))return false;
 	out.rgba.resize((size_t)out.width*out.height*4,255);
 	SegmentTree wear(features.exposed),dirt(features.sheltered);
 	const int stride=resolution+2;
@@ -176,7 +193,7 @@ inline bool bake(const std::vector<Face> &faces,int resolution,double distance,c
 			V3 q=p[0]+(p[1]-p[0])*u+(p[2]-p[0])*v;
 			size_t i=((size_t)(ty+y)*out.width+tx+x)*4;
 			out.rgba[i]=(uint8_t)std::lround(255*std::clamp(wear.nearest(q,distance)/distance,0.0,1.0));
-			out.rgba[i+1]=(uint8_t)std::lround(255*std::clamp(dirt.nearest(q,distance)/distance,0.0,1.0));
+			out.rgba[i+1]=(uint8_t)std::lround(255*std::clamp(dirt.nearest(q,distance,&features.normals[f])/distance,0.0,1.0));
 			out.rgba[i+2]=(uint8_t)std::lround(255*features.upward[f]);
 			out.rgba[i+3]=255;
 		}
