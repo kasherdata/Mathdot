@@ -1,0 +1,30 @@
+{
+  "badhex": {
+    "dispatches": 0,
+    "errors": [
+      "invalid hex digits for inactive h=0.015625 alpha=0.1 dt=0.0008333333333333334 nodes"
+    ],
+    "exit": 1
+  },
+  "duplicate": {
+    "dispatches": 0,
+    "errors": [
+      "duplicate label/generation or pre-dispatched fixture: inactive h=0.015625 alpha=0.1 dt=0.00125"
+    ],
+    "exit": 1
+  },
+  "missing_expected": {
+    "dispatches": 0,
+    "errors": [
+      "no independent expected output: inactive h=0.015625 alpha=0.1 dt=0.0008333333333333334"
+    ],
+    "exit": 1
+  },
+  "tolerance": {
+    "dispatches": 0,
+    "errors": [
+      "unexpected manifest tolerance: position_m"
+    ],
+    "exit": 1
+  }
+}
