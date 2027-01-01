@@ -156,6 +156,69 @@ float MathdotEyeMaterial::get_wet_roughness() const {
 	return wet_roughness;
 }
 
+void MathdotEyeMaterial::set_lid_shadow(float p_shadow) {
+	lid_shadow = p_shadow;
+	RS::get_singleton()->material_set_param(_get_material(), "lid_shadow", lid_shadow);
+}
+
+float MathdotEyeMaterial::get_lid_shadow() const {
+	return lid_shadow;
+}
+
+void MathdotEyeMaterial::set_lid_corner_left(const Vector2 &p_corner_left) {
+	lid_corner_left = p_corner_left;
+	RS::get_singleton()->material_set_param(_get_material(), "lid_corner_left", lid_corner_left);
+}
+
+Vector2 MathdotEyeMaterial::get_lid_corner_left() const {
+	return lid_corner_left;
+}
+
+void MathdotEyeMaterial::set_lid_corner_right(const Vector2 &p_corner_right) {
+	lid_corner_right = p_corner_right;
+	RS::get_singleton()->material_set_param(_get_material(), "lid_corner_right", lid_corner_right);
+}
+
+Vector2 MathdotEyeMaterial::get_lid_corner_right() const {
+	return lid_corner_right;
+}
+
+void MathdotEyeMaterial::set_lid_upper(float p_upper) {
+	lid_upper = p_upper;
+	RS::get_singleton()->material_set_param(_get_material(), "lid_upper", lid_upper);
+}
+
+float MathdotEyeMaterial::get_lid_upper() const {
+	return lid_upper;
+}
+
+void MathdotEyeMaterial::set_lid_lower(float p_lower) {
+	lid_lower = p_lower;
+	RS::get_singleton()->material_set_param(_get_material(), "lid_lower", lid_lower);
+}
+
+float MathdotEyeMaterial::get_lid_lower() const {
+	return lid_lower;
+}
+
+void MathdotEyeMaterial::set_lid_thickness(float p_thickness) {
+	lid_thickness = p_thickness;
+	RS::get_singleton()->material_set_param(_get_material(), "lid_thickness", lid_thickness);
+}
+
+float MathdotEyeMaterial::get_lid_thickness() const {
+	return lid_thickness;
+}
+
+void MathdotEyeMaterial::set_lid_turn(const Quaternion &p_turn) {
+	lid_turn = p_turn.normalized();
+	RS::get_singleton()->material_set_param(_get_material(), "lid_turn", Vector4(lid_turn.x, lid_turn.y, lid_turn.z, lid_turn.w));
+}
+
+Quaternion MathdotEyeMaterial::get_lid_turn() const {
+	return lid_turn;
+}
+
 Shader::Mode MathdotEyeMaterial::get_shader_mode() const {
 	return Shader::MODE_SPATIAL;
 }
@@ -192,7 +255,7 @@ shader_type spatial;
 
 // How it works: mathdot/research/eyes/README.md. All lengths but eye_radius are in eyeball radii.
 uniform float eye_radius = 0.012;
-uniform vec3 sclera_color : source_color = vec3(0.82, 0.78, 0.74);
+uniform vec3 sclera_color : source_color = vec3(0.74, 0.70, 0.67);
 uniform sampler2D sclera_texture : source_color, hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float sclera_softness : hint_range(0, 1) = 0.5;
 uniform vec3 iris_color : source_color = vec3(0.32, 0.19, 0.09);
@@ -205,9 +268,18 @@ uniform float rim_darkness : hint_range(0, 1) = 0.6;
 uniform float rim_width : hint_range(0.01, 0.5) = 0.12;
 uniform float cornea_bulge : hint_range(0.5, 1) = 0.65;
 uniform float wet_roughness : hint_range(0.02, 0.5) = 0.05;
+uniform float lid_shadow : hint_range(0, 1) = 0.0;
+uniform float lid_upper : hint_range(-1, 1) = 0.3;
+uniform float lid_lower : hint_range(-1, 1) = -0.3;
+uniform vec2 lid_corner_left = vec2(-0.85, 0.0);
+uniform vec2 lid_corner_right = vec2(0.85, 0.0);
+uniform float lid_thickness : hint_range(0, 0.5) = 0.12;
+uniform vec4 lid_turn = vec4(0.0, 0.0, 0.0, 1.0); // How the eye is turned in the face.
 
 const float WATER = 1.336; // How much the cornea and the water behind it bend light.
 const float SKY_GAIN = 1.2;
+const vec2 SKY_LIDS = vec2(1.0, 0.7); // The lower lid lies flatter.
+const vec3 LID_COLOR = vec3(0.45, 0.32, 0.26); // What skin gives back of the light.
 
 varying vec3 place; // On the eye.
 varying vec3 iris_place; // Where the eye's ray meets the iris.
@@ -238,6 +310,36 @@ float noise(float x, float around) {
 	float f = x - i;
 	vec2 a = fract(sin(vec2(mod(i, around), mod(i + 1.0, around)) * 91.345 + around) * 47453.55);
 	return mix(a.x, a.y, f * f * (3.0 - 2.0 * f));
+}
+
+// The lids stay where they are when the eye turns.
+vec3 in_face(vec3 v) {
+	return v + 2.0 * cross(lid_turn.xyz, cross(lid_turn.xyz, v) + lid_turn.w * v);
+}
+
+// How far away the edges of the upper and the lower lid are.
+vec2 to_lids(vec3 p) {
+	float x = (p.x - lid_corner_left.x) / (lid_corner_right.x - lid_corner_left.x);
+	float open = 4.0 * x * (1.0 - x);
+	float y = p.y - mix(lid_corner_left.y, lid_corner_right.y, x);
+	return vec2(lid_upper * open - y, y - lid_lower * open) / sqrt(max(1.0 - p.y * p.y, 0.2));
+}
+
+// Does a light get past the lids to a place on the eye? They end a little above it.
+float past_lids(vec3 p, vec3 to_light, float low, float high_enough) {
+	float b = dot(p, to_light);
+	float high = 1.0 + lid_thickness;
+	p += to_light * max(-b + sqrt(max(b * b - dot(p, p) + high * high, 0.0)), 0.0);
+	vec2 way = to_lids(in_face(normalize(p)));
+	return mix(1.0, smoothstep(low, high_enough, min(way.x, way.y)), lid_shadow);
+}
+
+// The share of the sky that is seen between two long walls.
+float between_lids(vec3 p) {
+	vec2 way = max(to_lids(p), 0.0);
+	vec2 high = lid_thickness * SKY_LIDS;
+	vec2 seen = way / sqrt(way * way + high * high + 1e-6);
+	return 0.5 * (seen.x + seen.y);
 }
 
 void vertex() {
@@ -304,6 +406,13 @@ void fragment() {
 
 	// The sky lights it more evenly than one lamp does.
 	ALBEDO = mix(sclera, iris * SKY_GAIN, iris_share);
+	if (lid_shadow > 0.0) {
+		float seen = mix(1.0, between_lids(in_face(mix(place, iris_place, iris_share))), lid_shadow);
+		// Light that the lids take away comes back in part, and redder.
+		vec3 bounced = 1.0 / (1.0 - LID_COLOR * (1.0 - seen));
+		ALBEDO *= bounced / bounced.g;
+		AO = seen * bounced.g;
+	}
 	NORMAL = normalize((to_view * vec4(normal, 0.0)).xyz);
 	ROUGHNESS = wet_roughness;
 	SPECULAR = 0.36; // Water.
@@ -318,6 +427,7 @@ void light() {
 	vec3 power = LIGHT_COLOR * ATTENUATION / PI;
 
 	float lit = 0.0;
+	vec3 entry = place;
 	if (iris_share > 0.0) {
 		// Where on the cornea did the light come in that reaches this place on the iris?
 		float c = cornea_center();
@@ -333,6 +443,7 @@ void light() {
 			way = i < 3 ? refract(-to_light, n, 1.0 / WATER) : way;
 		}
 		float cos_in = dot(n, to_light);
+		entry = n * k + vec3(0.0, 0.0, c);
 		if (cos_in > 0.0) {
 			// The cornea is a lens: it gathers the light, and more so from the side.
 			float cos_out = sqrt(1.0 - (1.0 - cos_in * cos_in) / (WATER * WATER));
@@ -346,10 +457,15 @@ void light() {
 		}
 	}
 	float cosine = dot(NORMAL, LIGHT);
+	vec3 white_power = power;
+	if (lid_shadow > 0.0) {
+		white_power *= past_lids(place, to_light, -0.16, 0.08); // The white scatters light, so its shadows are soft.
+		power *= past_lids(entry, to_light, -0.03, 0.05);
+	}
 	// Light goes a little way through the white.
 	vec3 soft = vec3(0.2, 0.1, 0.06) * sclera_softness;
 	vec3 white = max(vec3(cosine) + soft, 0.0) / ((1.0 + soft) * (1.0 + soft));
-	DIFFUSE_LIGHT += mix(white, vec3(lit), iris_share) * power;
+	DIFFUSE_LIGHT += mix(white * white_power, vec3(lit) * power, iris_share);
 
 	if (cosine > 0.0) {
 		vec3 half_way = normalize(LIGHT + VIEW);
@@ -393,6 +509,20 @@ void MathdotEyeMaterial::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_cornea_bulge"), &MathdotEyeMaterial::get_cornea_bulge);
 	ClassDB::bind_method(D_METHOD("set_wet_roughness", "roughness"), &MathdotEyeMaterial::set_wet_roughness);
 	ClassDB::bind_method(D_METHOD("get_wet_roughness"), &MathdotEyeMaterial::get_wet_roughness);
+	ClassDB::bind_method(D_METHOD("set_lid_shadow", "shadow"), &MathdotEyeMaterial::set_lid_shadow);
+	ClassDB::bind_method(D_METHOD("get_lid_shadow"), &MathdotEyeMaterial::get_lid_shadow);
+	ClassDB::bind_method(D_METHOD("set_lid_corner_left", "corner_left"), &MathdotEyeMaterial::set_lid_corner_left);
+	ClassDB::bind_method(D_METHOD("get_lid_corner_left"), &MathdotEyeMaterial::get_lid_corner_left);
+	ClassDB::bind_method(D_METHOD("set_lid_corner_right", "corner_right"), &MathdotEyeMaterial::set_lid_corner_right);
+	ClassDB::bind_method(D_METHOD("get_lid_corner_right"), &MathdotEyeMaterial::get_lid_corner_right);
+	ClassDB::bind_method(D_METHOD("set_lid_upper", "upper"), &MathdotEyeMaterial::set_lid_upper);
+	ClassDB::bind_method(D_METHOD("get_lid_upper"), &MathdotEyeMaterial::get_lid_upper);
+	ClassDB::bind_method(D_METHOD("set_lid_lower", "lower"), &MathdotEyeMaterial::set_lid_lower);
+	ClassDB::bind_method(D_METHOD("get_lid_lower"), &MathdotEyeMaterial::get_lid_lower);
+	ClassDB::bind_method(D_METHOD("set_lid_thickness", "thickness"), &MathdotEyeMaterial::set_lid_thickness);
+	ClassDB::bind_method(D_METHOD("get_lid_thickness"), &MathdotEyeMaterial::get_lid_thickness);
+	ClassDB::bind_method(D_METHOD("set_lid_turn", "turn"), &MathdotEyeMaterial::set_lid_turn);
+	ClassDB::bind_method(D_METHOD("get_lid_turn"), &MathdotEyeMaterial::get_lid_turn);
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "eye_radius", PROPERTY_HINT_RANGE, "0.001,1,0.0001,or_greater,suffix:m"), "set_eye_radius", "get_eye_radius");
 
 	ADD_GROUP("Sclera", "sclera_");
@@ -414,6 +544,15 @@ void MathdotEyeMaterial::_bind_methods() {
 	ADD_GROUP("Cornea", "");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "cornea_bulge", PROPERTY_HINT_RANGE, "0.5,1,0.01"), "set_cornea_bulge", "get_cornea_bulge");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "wet_roughness", PROPERTY_HINT_RANGE, "0.02,0.5,0.01"), "set_wet_roughness", "get_wet_roughness");
+
+	ADD_GROUP("Lids", "lid_");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "lid_shadow", PROPERTY_HINT_RANGE, "0,1,0.01"), "set_lid_shadow", "get_lid_shadow");
+	ADD_PROPERTY(PropertyInfo(Variant::VECTOR2, "lid_corner_left", PROPERTY_HINT_RANGE, "-1,1,0.001"), "set_lid_corner_left", "get_lid_corner_left");
+	ADD_PROPERTY(PropertyInfo(Variant::VECTOR2, "lid_corner_right", PROPERTY_HINT_RANGE, "-1,1,0.001"), "set_lid_corner_right", "get_lid_corner_right");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "lid_upper", PROPERTY_HINT_RANGE, "-1,1,0.001"), "set_lid_upper", "get_lid_upper");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "lid_lower", PROPERTY_HINT_RANGE, "-1,1,0.001"), "set_lid_lower", "get_lid_lower");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "lid_thickness", PROPERTY_HINT_RANGE, "0,0.5,0.001"), "set_lid_thickness", "get_lid_thickness");
+	ADD_PROPERTY(PropertyInfo(Variant::QUATERNION, "lid_turn"), "set_lid_turn", "get_lid_turn");
 }
 
 MathdotEyeMaterial::MathdotEyeMaterial() {
@@ -429,4 +568,11 @@ MathdotEyeMaterial::MathdotEyeMaterial() {
 	set_rim_width(rim_width);
 	set_cornea_bulge(cornea_bulge);
 	set_wet_roughness(wet_roughness);
+	set_lid_shadow(lid_shadow);
+	set_lid_corner_left(lid_corner_left);
+	set_lid_corner_right(lid_corner_right);
+	set_lid_upper(lid_upper);
+	set_lid_lower(lid_lower);
+	set_lid_thickness(lid_thickness);
+	set_lid_turn(lid_turn);
 }

@@ -2883,6 +2883,7 @@ void fragment_shader(in SceneData scene_data) {
 
 #ifdef SPECULAR_HAIR
 		// Meshes without tangents have no way for the strands, so let them hang down.
+		hair_depth = max(backlight_depth, 0.0001);
 		hair_way = dot(binormal, binormal) > 0.0001 ? normalize(binormal) : vec4(0.0, 1.0, 0.0, 0.0) * scene_data.view_matrix;
 #endif
 

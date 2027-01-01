@@ -93,19 +93,19 @@ const int kernel_size = 13;
 // How much red, green and blue light lands on each side, and how far away in
 // millimeters. Made by mathdot/checks/skin/kernel.py.
 const vec4 skin_kernel[kernel_size] = vec4[](
-		vec4(0.059703, 0.127658, 0.211927, 0.0000),
-		vec4(0.070930, 0.127501, 0.173869, 0.2361),
-		vec4(0.087770, 0.123316, 0.125602, 0.9444),
-		vec4(0.081861, 0.085323, 0.061338, 2.1250),
-		vec4(0.067585, 0.050980, 0.023898, 3.7778),
-		vec4(0.051952, 0.027396, 0.007282, 5.9028),
-		vec4(0.038052, 0.013144, 0.001699, 8.5000),
-		vec4(0.026825, 0.005552, 0.000303, 11.5694),
-		vec4(0.018201, 0.002052, 0.000041, 15.1111),
-		vec4(0.011847, 0.000662, 0.000004, 19.1250),
-		vec4(0.007366, 0.000187, 0.000000, 23.6111),
-		vec4(0.004365, 0.000046, 0.000000, 28.5694),
-		vec4(0.003394, 0.000011, 0.000000, 34.0000));
+		vec4(0.065097, 0.112072, 0.151656, 0.0000),
+		vec4(0.076167, 0.116207, 0.143111, 0.0972),
+		vec4(0.092333, 0.118758, 0.127302, 0.3889),
+		vec4(0.083956, 0.087739, 0.079758, 0.8750),
+		vec4(0.067417, 0.056323, 0.042578, 1.5556),
+		vec4(0.050338, 0.032975, 0.019836, 2.4306),
+		vec4(0.035769, 0.017641, 0.007920, 3.5000),
+		vec4(0.024363, 0.008522, 0.002676, 4.7639),
+		vec4(0.015881, 0.003686, 0.000763, 6.2222),
+		vec4(0.009862, 0.001423, 0.000183, 7.8750),
+		vec4(0.005810, 0.000490, 0.000037, 9.7222),
+		vec4(0.003239, 0.000151, 0.000006, 11.7639),
+		vec4(0.002316, 0.000049, 0.000001, 14.0000));
 #endif //USE_REAL_SIZE
 
 layout(push_constant, std430) uniform Params {
@@ -188,7 +188,7 @@ vec3 scatter(vec4 base_color, vec2 uv, vec2 dir) {
 			vec4 other = light_at(place);
 			// Light doesn't jump over gaps, from a finger to the face behind it.
 			float gap = abs(distance_at(place) - here - slope * side * way);
-			float reached = abs(other.a) < 0.001 ? 0.0 : exp(-gap / (0.001 + way));
+			float reached = abs(other.a) < 0.001 ? 0.0 : exp(-gap / (0.0005 + 0.5 * way));
 			color += weight * mix(base_color.rgb, other.rgb, reached);
 		}
 	}

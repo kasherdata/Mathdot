@@ -28,6 +28,27 @@
 		<member name="iris_texture" type="Texture2D" setter="set_iris_texture" getter="get_iris_texture">
 			A square picture of the iris from the front, with a pupil that is a third as wide. Without it, the iris gets threads made by the shader.
 		</member>
+		<member name="lid_corner_left" type="Vector2" setter="set_lid_corner_left" getter="get_lid_corner_left" default="Vector2(-0.85, 0)">
+			Where the lids meet at the side of -X, in eyeball radii. The two eyes of a face mirror each other, so each needs a material of its own.
+		</member>
+		<member name="lid_corner_right" type="Vector2" setter="set_lid_corner_right" getter="get_lid_corner_right" default="Vector2(0.85, 0)">
+			Where the lids meet at the side of +X, in eyeball radii.
+		</member>
+		<member name="lid_lower" type="float" setter="set_lid_lower" getter="get_lid_lower" default="-0.3">
+			How far the edge of the lower lid lies above the line between the corners, in the middle and in eyeball radii. Usually negative.
+		</member>
+		<member name="lid_shadow" type="float" setter="set_lid_shadow" getter="get_lid_shadow" default="0.0">
+			How strongly the lids shade the eye. At [code]1.0[/code], they darken the white near their edges and cast a shadow on it, also where the shadow maps are too coarse for that. The other lid properties have to fit the face: [code]mathdot/tools/fit_lids.gd[/code] measures them.
+		</member>
+		<member name="lid_thickness" type="float" setter="set_lid_thickness" getter="get_lid_thickness" default="0.12">
+			How far the edges of the lids stand out from the ball, in eyeball radii.
+		</member>
+		<member name="lid_turn" type="Quaternion" setter="set_lid_turn" getter="get_lid_turn" default="Quaternion(0, 0, 0, 1)">
+			How the eye is turned in the face. Set this to the rotation of the ball when it looks to the side, so that the shadows of the lids stay in place.
+		</member>
+		<member name="lid_upper" type="float" setter="set_lid_upper" getter="get_lid_upper" default="0.3">
+			How far the edge of the upper lid lies above the line between the corners, in the middle and in eyeball radii.
+		</member>
 		<member name="pupil_size" type="float" setter="set_pupil_size" getter="get_pupil_size" default="0.35">
 			Radius of the pupil as a part of the iris. It can change while the game runs, and the threads of the iris stretch with it.
 		</member>
@@ -37,7 +58,7 @@
 		<member name="rim_width" type="float" setter="set_rim_width" getter="get_rim_width" default="0.12">
 			How wide that ring is, as a part of the iris.
 		</member>
-		<member name="sclera_color" type="Color" setter="set_sclera_color" getter="get_sclera_color" default="Color(0.82, 0.78, 0.74, 1)">
+		<member name="sclera_color" type="Color" setter="set_sclera_color" getter="get_sclera_color" default="Color(0.74, 0.7, 0.67, 1)">
 			Color of the white of the eye.
 		</member>
 		<member name="sclera_softness" type="float" setter="set_sclera_softness" getter="get_sclera_softness" default="0.5">

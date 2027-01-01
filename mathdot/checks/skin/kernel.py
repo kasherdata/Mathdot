@@ -8,10 +8,12 @@ sample then stands for everything between its neighbors.
 """
 import math
 
-MM = (3.67, 1.37, 0.68)  # How far red, green and blue light goes in skin (Jensen and others, 2001).
-SIZE = 0.85  # d for each of these millimeters; fitted to a path tracer.
+# d for red, green and blue, in millimeters. Fitted to the edge of a shadow on flat skin, as it
+# follows from the two skins that Jensen and others measured in 2001: mathdot/checks/talk-skin-hair/dip.py.
+# Their 3.67, 1.37 and 0.68 mm are where the far end of the curve has fallen to 1/e, which is about 3d, not d.
+MM = (1.15, 0.57, 0.38)
 SIDE = 12  # Samples on each side.
-REACH = 34.0  # Millimeters.
+REACH = 14.0  # Millimeters.
 
 
 def share(x0, x1, d):
@@ -28,7 +30,7 @@ def share(x0, x1, d):
 
 at = [REACH * (i / SIDE) ** 2 for i in range(SIDE + 1)]
 edges = [0.0] + [(at[i] + at[i + 1]) / 2.0 for i in range(SIDE)] + [REACH * 1.2]
-rows = [[share(edges[i], edges[i + 1], mm * SIZE) * (2.0 if i == 0 else 1.0) for mm in MM] for i in range(SIDE + 1)]
+rows = [[share(edges[i], edges[i + 1], mm) * (2.0 if i == 0 else 1.0) for mm in MM] for i in range(SIDE + 1)]
 sums = [rows[0][c] + 2.0 * sum(r[c] for r in rows[1:]) for c in range(3)]
 for i, row in enumerate(rows):
     print("\t\tvec4(%s, %.4f)%s" % (", ".join("%.6f" % (v / s) for v, s in zip(row, sums)), at[i], ");" if i == SIDE else ","))

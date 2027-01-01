@@ -33,7 +33,7 @@ half D_GGX(half NoH, half roughness, hvec3 n, hvec3 h) {
 hvec3 SSS_skin(half NdotL, half transmittance_depth, half transmittance_z, half transmittance_boost, hvec4 transmittance_color, hvec3 light_color) {
 	if (bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_REAL_SKIN)) {
 		// How far red, green and blue light goes in skin, in meters.
-		hvec3 through = hvec3(exp(-abs(float(transmittance_z)) / vec3(0.0075, 0.0018, 0.0008)));
+		hvec3 through = hvec3(exp(-abs(float(transmittance_z)) / vec3(0.0042, 0.0015, 0.0009)));
 		return through * transmittance_color.a * light_color * clamp(half(0.3) + transmittance_boost - NdotL, half(0.0), half(1.0)) * half(0.8 / M_PI);
 	}
 	half scale = half(8.25) / transmittance_depth;
@@ -118,6 +118,7 @@ half leaf_light_filtered = half(0.0); // The part that has come through other le
 
 #ifdef SPECULAR_HAIR
 vec3 hair_way = vec3(0.0, 1.0, 0.0); // Along the strand, from root to tip.
+float hair_depth = 0.003; // How far light gets into hair before it meets a strand.
 
 // The light that one strand sends to the eye: off its surface, through it, and
 // back out after one bounce inside. The numbers come from
@@ -260,6 +261,9 @@ void light_compute(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, bool is
 		vec3 taken = mix(vec3(log(dot(forward, vec3(1.0 / 3.0)))), log(forward), 0.5);
 		arriving = exp(taken * (HAIR_LOCK * float(clamp(-NdotL, half(0.0), half(1.0))) - 4.0 * log(max(float(leaf_light_filtered), 0.0001))));
 		deep = pow(max(float(leaf_light_filtered), 0.0001), HAIR_DEEP) * vec3(HAIR_DEEP_LIGHT);
+	}
+	if (!is_directional && leaf_light_direct >= half(0.0)) {
+		light_color *= attenuation; // Lamps get weaker with distance.
 	}
 	specular_light += hvec3(vec3(light_color) * strand * arriving) * specular_amount * half(2.0);
 	// Light that went from strand to strand, and is seen from everywhere.
@@ -571,6 +575,35 @@ half sample_directional_soft_shadow(texture2D shadow, vec3 pssm_coord, vec2 tex_
 
 #endif // SHADOWS_DISABLED
 
+#ifdef LIGHT_TRANSMITTANCE_USED
+bool lamp_through_skin() {
+#ifdef SSS_MODE_SKIN
+	return bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_REAL_SKIN);
+#else
+	return false;
+#endif
+}
+
+// The bias is meant in hundredths of a meter. Only the sun has always read it that way,
+// lamps take it for meters and so look for the skin's far side several centimeters off.
+float lamp_transmittance_bias(float bias) {
+	return lamp_through_skin() ? bias * 0.01 : bias;
+}
+
+// As for the sun: the way through is taken to be longer by what a coarse shadow map may be
+// wrong, or the edge of the light would glow in patches.
+half lamp_way_through(half way, float texel) {
+	return lamp_through_skin() ? half(abs(float(way)) + 2.0 * max(texel - 0.0005, 0.0)) : way;
+}
+
+// Texels at the outline that the lamp sees mix the skin with what is far behind it, and
+// somewhere in between the way through comes out as nothing. Look two texels further inside,
+// and never less than two millimeters, so that fine and coarse maps give the same edge of light.
+vec3 lamp_skin_inside(vec3 normal, float texel) {
+	return lamp_through_skin() ? normal * (2.0 * max(texel, 0.001)) : vec3(0.0);
+}
+#endif
+
 half get_omni_attenuation(float distance, float inv_range, float decay) {
 	float nd = distance * inv_range;
 	nd *= nd;
@@ -579,6 +612,66 @@ half get_omni_attenuation(float distance, float inv_range, float decay) {
 	nd *= nd; // nd^2
 	return half(nd * pow(max(distance, 0.0001), -decay));
 }
+
+#if defined(SPECULAR_HAIR) && !defined(SHADOWS_DISABLED)
+// The way a lamp's light takes through hair, from the lamp's shadow map. It works
+// like leaf_light_from_shadow_map() for the sun, and takes the place of the shadow.
+void hair_light_add(float way, inout float filtered) {
+	filtered += exp(-0.25 * max(way, 0.0) / hair_depth) / 6.0;
+}
+
+mat2 hair_light_turn(float taa_frame_count, int i, out float reach) {
+	float angle = quick_hash(gl_FragCoord.xy + vec2(taa_frame_count * 5.588238)) * 2.0 * M_PI + float(i) * 2.399963;
+	reach = sqrt((float(i) + 0.5) / 6.0) * 2.5;
+	return mat2(vec2(cos(angle), sin(angle)), vec2(0.0));
+}
+
+void hair_light_from_omni(uint idx, vec3 vertex, float taa_frame_count) {
+	vec4 base_uv_rect = omni_lights.data[idx].atlas_rect;
+	base_uv_rect.xy += scene_data_block.data.shadow_atlas_pixel_size;
+	base_uv_rect.zw -= scene_data_block.data.shadow_atlas_pixel_size * 2.0;
+	vec3 local_vert = (omni_lights.data[idx].shadow_matrix * vec4(vertex, 1.0)).xyz;
+	float len = length(local_vert);
+	vec3 dir = local_vert / len;
+	vec3 side = normalize(cross(abs(dir.z) < 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0), dir));
+	vec3 up = cross(dir, side);
+	float texel = 2.0 * (1.0 + abs(dir.z)) * scene_data_block.data.shadow_atlas_pixel_size.x / base_uv_rect.z; // The size of a texel, one meter away.
+	float filtered = 0.0;
+	for (int i = 0; i < 6; i++) {
+		float reach;
+		vec2 offset = hair_light_turn(taa_frame_count, i, reach)[0] * reach * texel;
+		vec3 pos = normalize(dir + side * offset.x + up * offset.y);
+		vec4 uv_rect = base_uv_rect;
+		if (pos.z >= 0.0) {
+			uv_rect.xy += omni_lights.data[idx].direction.xy; // The other half of the ball.
+		}
+		vec2 uv = uv_rect.xy + (pos.xy / (1.0 + abs(pos.z)) * 0.5 + 0.5) * uv_rect.zw;
+		float first = (1.0 - textureLod(sampler2D(shadow_atlas, SAMPLER_LINEAR_CLAMP), uv, 0.0).r) / omni_lights.data[idx].inv_radius;
+		hair_light_add(len - first, filtered);
+	}
+	leaf_light_direct = half(0.0);
+	leaf_light_filtered = half(mix(1.0, filtered, omni_lights.data[idx].shadow_opacity));
+}
+
+void hair_light_from_spot(uint idx, vec3 vertex, float z_near, float taa_frame_count) {
+	vec4 splane = spot_lights.data[idx].shadow_matrix * vec4(vertex, 1.0);
+	splane /= splane.w;
+	vec4 rect = spot_lights.data[idx].atlas_rect;
+	float z_far = 1.0 / spot_lights.data[idx].inv_radius;
+	float here = z_near * z_far / (splane.z * (z_far - z_near) + z_near);
+	float slant = length(vertex - spot_lights.data[idx].position) / max(here, 0.0001);
+	float filtered = 0.0;
+	for (int i = 0; i < 6; i++) {
+		float reach;
+		vec2 offset = hair_light_turn(taa_frame_count, i, reach)[0] * reach;
+		vec2 uv = clamp(splane.xy * rect.zw + rect.xy + offset * scene_data_block.data.shadow_atlas_pixel_size, rect.xy, rect.xy + rect.zw);
+		float first = textureLod(sampler2D(shadow_atlas, SAMPLER_LINEAR_CLAMP), uv, 0.0).r;
+		hair_light_add((here - z_near * z_far / (first * (z_far - z_near) + z_near)) * slant, filtered);
+	}
+	leaf_light_direct = half(0.0);
+	leaf_light_filtered = half(mix(1.0, filtered, spot_lights.data[idx].shadow_opacity));
+}
+#endif
 
 void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3 vertex_ddx, vec3 vertex_ddy, hvec3 f0, half roughness, half metallic, float taa_frame_count, hvec3 albedo MATHDOT_F82_PARAM, inout half alpha, vec2 screen_uv, hvec3 energy_compensation,
 #ifdef LIGHT_BACKLIGHT_USED
@@ -621,7 +714,11 @@ void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 #endif
 
 	half shadow = half(1.0);
-#ifndef SHADOWS_DISABLED
+#if defined(SPECULAR_HAIR) && !defined(SHADOWS_DISABLED)
+	if (omni_attenuation > HALF_FLT_MIN && omni_lights.data[idx].shadow_opacity > 0.001) {
+		hair_light_from_omni(idx, vertex, taa_frame_count);
+	}
+#elif !defined(SHADOWS_DISABLED)
 	// Omni light shadow.
 	if (omni_attenuation > HALF_FLT_MIN && omni_lights.data[idx].shadow_opacity > 0.001) {
 		// there is a shadowmap
@@ -773,10 +870,11 @@ void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 		// Omni lights use direction.xy to store to store the offset between the two paraboloid regions
 		vec2 flip_offset = omni_lights.data[idx].direction.xy;
 
-		vec3 local_vert = (omni_lights.data[idx].shadow_matrix * vec4(vertex - normal * omni_lights.data[idx].transmittance_bias, 1.0)).xyz;
+		vec3 local_vert = (omni_lights.data[idx].shadow_matrix * vec4(vertex - normal * lamp_transmittance_bias(omni_lights.data[idx].transmittance_bias), 1.0)).xyz;
 
 		float shadow_len = length(local_vert); //need to remember shadow len from here
-		vec3 shadow_sample = normalize(local_vert);
+		float texel = 2.0 * (shadow_len + abs(local_vert.z)) * texel_size.x / uv_rect.z;
+		vec3 shadow_sample = normalize(local_vert - lamp_skin_inside(mat3(omni_lights.data[idx].shadow_matrix) * vec3(normal), texel));
 
 		if (shadow_sample.z >= 0.0) {
 			uv_rect.xy += flip_offset;
@@ -792,6 +890,7 @@ void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 		pos = uv_rect.xy + pos * uv_rect.zw;
 		float shadow_z = textureLod(sampler2D(shadow_atlas, SAMPLER_LINEAR_CLAMP), pos, 0.0).r;
 		transmittance_z = half((depth - shadow_z) / omni_lights.data[idx].inv_radius);
+		transmittance_z = lamp_way_through(transmittance_z, texel);
 	}
 #endif // !SHADOWS_DISABLED
 #endif // LIGHT_TRANSMITTANCE_USED
@@ -943,7 +1042,11 @@ void light_process_spot(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 #endif
 
 	half shadow = half(1.0);
-#ifndef SHADOWS_DISABLED
+#if defined(SPECULAR_HAIR) && !defined(SHADOWS_DISABLED)
+	if (spot_attenuation > HALF_FLT_MIN && spot_lights.data[idx].shadow_opacity > 0.001) {
+		hair_light_from_spot(idx, vertex, min(0.025, 1.0 / spot_lights.data[idx].inv_radius), taa_frame_count);
+	}
+#elif !defined(SHADOWS_DISABLED)
 	// Spot light shadow.
 	if (spot_attenuation > HALF_FLT_MIN && spot_lights.data[idx].shadow_opacity > 0.001) {
 		vec3 normal_bias = vec3(normal) * light_length * spot_lights.data[idx].shadow_normal_bias * (1.0 - abs(dot(normal, light_rel_vec_norm)));
@@ -1030,7 +1133,9 @@ void light_process_spot(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 	transmittance_color.a *= spot_attenuation;
 #ifndef SHADOWS_DISABLED
 	if (spot_lights.data[idx].shadow_opacity > 0.001) {
-		vec4 splane = (spot_lights.data[idx].shadow_matrix * vec4(vertex - vec3(normal) * spot_lights.data[idx].transmittance_bias, 1.0));
+		float cone_cos = max(spot_lights.data[idx].cone_angle, 0.02);
+		float texel = 2.0 * sqrt(max(1.0 - cone_cos * cone_cos, 0.0)) / cone_cos * dot(spot_dir, -light_rel_vec) * scene_data_block.data.shadow_atlas_pixel_size.x / spot_lights.data[idx].atlas_rect.z;
+		vec4 splane = (spot_lights.data[idx].shadow_matrix * vec4(vertex - vec3(normal) * lamp_transmittance_bias(spot_lights.data[idx].transmittance_bias) - lamp_skin_inside(vec3(normal), texel), 1.0));
 		splane /= splane.w;
 
 		vec3 shadow_uv = vec3(splane.xy * spot_lights.data[idx].atlas_rect.zw + spot_lights.data[idx].atlas_rect.xy, splane.z);
@@ -1043,7 +1148,13 @@ void light_process_spot(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 
 		//distance to light plane
 		float z = dot(spot_dir, -light_rel_vec);
+		if (lamp_through_skin()) {
+			// The shadow map holds 1 near the lamp and 0 far away. Read it that way, with the near plane it is drawn with.
+			z_near = min(0.025, z_far);
+			shadow_z = z_near * z_far / (textureLod(sampler2D(shadow_atlas, SAMPLER_LINEAR_CLAMP), shadow_uv.xy, 0.0).r * (z_far - z_near) + z_near);
+		}
 		transmittance_z = half(z - shadow_z);
+		transmittance_z = lamp_way_through(transmittance_z, texel);
 	}
 #endif // !SHADOWS_DISABLED
 #endif // LIGHT_TRANSMITTANCE_USED
@@ -1374,10 +1485,11 @@ void light_process_area(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 			vec4 uv_rect = area_lights.data[idx].atlas_rect;
 			uv_rect.xy += texel_size;
 			uv_rect.zw -= texel_size * 2.0;
-			vec3 local_vert = (area_lights.data[idx].shadow_matrix * vec4(vertex - vec3(normal) * area_lights.data[idx].transmittance_bias, 1.0)).xyz;
+			vec3 local_vert = (area_lights.data[idx].shadow_matrix * vec4(vertex - vec3(normal) * lamp_transmittance_bias(area_lights.data[idx].transmittance_bias), 1.0)).xyz;
 
 			float shadow_len = length(local_vert); //need to remember shadow len from here
-			vec3 shadow_sample = normalize(local_vert);
+			float texel = 2.0 * (shadow_len + abs(local_vert.z)) * texel_size.x / uv_rect.z;
+			vec3 shadow_sample = normalize(local_vert - lamp_skin_inside(mat3(area_lights.data[idx].shadow_matrix) * vec3(normal), texel));
 
 			shadow_sample.z = 1.0 + abs(shadow_sample.z);
 			vec2 pos = shadow_sample.xy / shadow_sample.z;
@@ -1389,6 +1501,7 @@ void light_process_area(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 			pos = uv_rect.xy + pos * uv_rect.zw;
 			float shadow_z = textureLod(sampler2D(shadow_atlas, SAMPLER_LINEAR_CLAMP), pos, 0.0).r;
 			transmittance_z = half((depth - shadow_z) / inv_center_range);
+			transmittance_z = lamp_way_through(transmittance_z, texel);
 		}
 #endif
 		// transmission can't use ltc_diffuse_tex_color, because for backface pixels texture would have to be sampled for opposite normal direction.

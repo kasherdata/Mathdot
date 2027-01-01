@@ -39,7 +39,7 @@ class MathdotEyeMaterial : public Material {
 
 private:
 	float eye_radius = 0.012f;
-	Color sclera_color = Color(0.82, 0.78, 0.74);
+	Color sclera_color = Color(0.74, 0.70, 0.67);
 	Ref<Texture2D> sclera_texture;
 	float sclera_softness = 0.5f;
 	Color iris_color = Color(0.32, 0.19, 0.09);
@@ -51,6 +51,13 @@ private:
 	float rim_width = 0.12f;
 	float cornea_bulge = 0.65f;
 	float wet_roughness = 0.05f;
+	float lid_shadow = 0.0f;
+	Vector2 lid_corner_left = Vector2(-0.85, 0.0);
+	Vector2 lid_corner_right = Vector2(0.85, 0.0);
+	float lid_upper = 0.3f;
+	float lid_lower = -0.3f;
+	float lid_thickness = 0.12f;
+	Quaternion lid_turn;
 
 	static Mutex shader_mutex;
 	static RID shader;
@@ -87,6 +94,20 @@ public:
 	float get_cornea_bulge() const;
 	void set_wet_roughness(float p_roughness);
 	float get_wet_roughness() const;
+	void set_lid_shadow(float p_shadow);
+	float get_lid_shadow() const;
+	void set_lid_corner_left(const Vector2 &p_corner_left);
+	Vector2 get_lid_corner_left() const;
+	void set_lid_corner_right(const Vector2 &p_corner_right);
+	Vector2 get_lid_corner_right() const;
+	void set_lid_upper(float p_upper);
+	float get_lid_upper() const;
+	void set_lid_lower(float p_lower);
+	float get_lid_lower() const;
+	void set_lid_thickness(float p_thickness);
+	float get_lid_thickness() const;
+	void set_lid_turn(const Quaternion &p_turn);
+	Quaternion get_lid_turn() const;
 
 	virtual Shader::Mode get_shader_mode() const override;
 	virtual RID get_shader_rid() const override;

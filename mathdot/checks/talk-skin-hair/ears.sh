@@ -1,0 +1,1 @@
+cd /tmp/w; for l in omni spot sun; do RES=640x360 bash earrun/checks/skin/shot.sh /home/user/mathdot/bin/godot.linuxbsd.editor.x86_64 new out/ear_$1_$l.png light=back lamp=$l frames=6 cam=face & done; wait; convert out/ear_$1_sun.png out/ear_$1_omni.png out/ear_$1_spot.png +append ear_$1.png
