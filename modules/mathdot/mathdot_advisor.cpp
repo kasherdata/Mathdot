@@ -30,6 +30,8 @@
 
 #include "mathdot_advisor.h"
 
+#include "mathdot_stained_glass.h"
+
 #include "core/config/project_settings.h"
 #include "core/object/class_db.h"
 #include "scene/3d/camera_3d.h"
@@ -81,6 +83,9 @@ enum FeatureId {
 	SHADER_RELIEF,
 	SHADER_EYE,
 	TREE_SWAY,
+	STAINED_GLASS,
+	FOG_PROJECTORS,
+	AREA_PICTURES,
 	ANISOTROPY_FLOW,
 	CLEARCOAT_PROBES,
 	LAMP_SIZE_REFLECTIONS,
@@ -241,6 +246,18 @@ const Feature FEATURES[] = {
 			"Trees sway in the wind by their own natural vibrations: the trunk slowly, twigs fast, and a gust rings out.",
 			"Trees near the camera whose branches are known, for example from a tree generator or a skeleton. Far away, a simple wind shader looks the same.",
 			"A few microseconds of processor time per tree and frame, and four texel reads per vertex with the shader piece \"swaying_tree\"." },
+	{ STAINED_GLASS, "MathdotStainedGlass", false, true, 0,
+			"Sunlight takes on the colors of a window and throws its picture on the floor, in the right place and size.",
+			"The sun shines through stained glass, a painted screen or a patterned grille into a room.",
+			"One spot light with a shadow for a whole row of equal windows, however many. Its shadow map is drawn again while the sun moves. The soft light of the sky (follow_daylight) adds one area light." },
+	{ FOG_PROJECTORS, "rendering/mathdot/projectors_in_volumetric_fog", true, true, 1,
+			"Spot lights color the haze with the picture they project. Godot leaves the haze white.",
+			"Volumetric fog is on, and stained glass or a spot light with a projector shines through it.",
+			"One texture read for each cell of the fog that such a light reaches." },
+	{ AREA_PICTURES, "rendering/mathdot/correct_area_light_pictures", true, true, 1,
+			"Area lights with a picture give as much light, and in the right average color, as the picture has. Godot makes pictures with dark parts two to three times too dim.",
+			"An AreaLight3D has a texture, or a MathdotStainedGlass follows the daylight. Lights that were made brighter by hand have to be turned down.",
+			"Nothing while the game runs, only when a picture is added." },
 	{ MULTIMESH_PAGES, "MathdotTerrain.spatial_pages()", false, false, 0,
 			"Splits one large MultiMesh into nearby groups, so groups out of view aren't drawn.",
 			"A MultiMesh with thousands of copies covers more ground than the camera sees.",
@@ -285,6 +302,10 @@ struct Counts {
 	int projectors = 0;
 	int sized_lamps = 0;
 	int particle_systems = 0;
+	int spot_projectors = 0;
+	int stained_glass = 0;
+	int area_pictures = 0;
+	int volumetric_fog = 0;
 };
 
 void count_environment(const Ref<Environment> &p_environment, HashSet<ObjectID> &r_seen, Counts &r_counts) {
@@ -292,6 +313,7 @@ void count_environment(const Ref<Environment> &p_environment, HashSet<ObjectID> 
 		return;
 	}
 	r_seen.insert(p_environment->get_instance_id());
+	r_counts.volumetric_fog += p_environment->is_volumetric_fog_enabled();
 	r_counts.ssil += p_environment->is_ssil_enabled();
 	const Environment::ReflectionSource reflections = p_environment->get_reflection_source();
 	const bool sky = reflections == Environment::REFLECTION_SOURCE_SKY || (reflections == Environment::REFLECTION_SOURCE_BG && p_environment->get_background() == Environment::BG_SKY);
@@ -352,14 +374,20 @@ void count_nodes(Node *p_root, Counts &r_counts) {
 					(soft ? r_counts.soft_blended_suns : r_counts.hard_blended_suns)++;
 				}
 			}
+		} else if (AreaLight3D *area = Object::cast_to<AreaLight3D>(node)) {
+			r_counts.area_pictures += area->get_area_texture().is_valid();
 		} else if (Object::cast_to<OmniLight3D>(node) || Object::cast_to<SpotLight3D>(node)) {
 			r_counts.lamps++;
+			r_counts.spot_projectors += Object::cast_to<SpotLight3D>(node) && Object::cast_to<Light3D>(node)->has_shadow() && Object::cast_to<Light3D>(node)->get_projector().is_valid();
 			r_counts.projectors += Object::cast_to<Light3D>(node)->get_projector().is_valid();
 			r_counts.shadowed_lamps += Object::cast_to<Light3D>(node)->has_shadow();
 			r_counts.sized_lamps += Object::cast_to<Light3D>(node)->get_param(Light3D::PARAM_SIZE) > 0.0 && Object::cast_to<Light3D>(node)->get_param(Light3D::PARAM_SPECULAR) > 0.0;
 		} else if (Decal *decal = Object::cast_to<Decal>(node)) {
 			r_counts.decals++;
 			r_counts.decals_with_maps += decal->get_texture(Decal::TEXTURE_NORMAL).is_valid() || decal->get_texture(Decal::TEXTURE_ORM).is_valid();
+		} else if (Object::cast_to<MathdotStainedGlass>(node)) {
+			r_counts.stained_glass++;
+			r_counts.area_pictures += Object::cast_to<MathdotStainedGlass>(node)->is_following_daylight();
 		} else if (Object::cast_to<ReflectionProbe>(node)) {
 			r_counts.probes++;
 		} else if (MeshInstance3D *mesh_instance = Object::cast_to<MeshInstance3D>(node)) {
@@ -506,6 +534,14 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 			case DECAL_MIPMAPS: {
 				fits = counts.decals > 0 || counts.projectors > 0;
 				found = vformat("%d decals, %d lamps with a picture", counts.decals, counts.projectors);
+			} break;
+			case AREA_PICTURES: {
+				fits = counts.area_pictures > 0;
+				found = vformat("%d area lights with a picture", counts.area_pictures);
+			} break;
+			case FOG_PROJECTORS: {
+				fits = counts.volumetric_fog > 0 && counts.stained_glass + counts.spot_projectors > 0;
+				found = vformat("%d environments with volumetric fog, %d MathdotStainedGlass, %d spot lights with a picture and a shadow", counts.volumetric_fog, counts.stained_glass, counts.spot_projectors);
 			} break;
 			case SHADER_TRIPLANAR: {
 				fits = counts.triplanar_bumps > 0;

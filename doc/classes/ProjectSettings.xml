@@ -3366,6 +3366,10 @@
 		<member name="rendering/mathdot/correct_anisotropy_flow" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Lets a material's [member BaseMaterial3D.anisotropy_flowmap] turn the highlight when [member BaseMaterial3D.anisotropy] is negative, too. Godot ignores the flow map then. Where the flow map holds no direction, the mesh's own tangent is used. Only for the Forward+ renderer.
 		</member>
+		<member name="rendering/mathdot/correct_area_light_pictures" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], an [AreaLight3D] with an [member AreaLight3D.area_texture] sends as much light, and in the right average color, as its picture has. Godot averages the picture in sRGB, which makes pictures with dark parts far too dim: a stained glass window with black lead gives a third to a half of its light, and loses most of its blue. Uniform pictures stay the same. Lights that were made brighter by hand to make up for it have to be turned down. It costs nothing while the game runs, only while a picture is added or changed.
+			[b]Note:[/b] Set it before the first such light is drawn. Only affects the Forward+ and Mobile renderers.
+		</member>
 		<member name="rendering/mathdot/correct_clearcoat_probes" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Lets the clearcoat of a material show the surroundings from a [ReflectionProbe] where the [Environment] has no sky reflections, for example indoors. Godot leaves the direction of that reflection empty then, so the whole coat shows one wrong color. Only for the Forward+ renderer.
 		</member>
@@ -3466,6 +3470,9 @@
 		</member>
 		<member name="rendering/mathdot/motion_blur/shutter" type="float" setter="" getter="" default="0.5">
 			How long the shutter is open, as a part of a sixtieth of a second. [code]0.5[/code] looks like film. The blur stays as long at any frame rate.
+		</member>
+		<member name="rendering/mathdot/projectors_in_volumetric_fog" type="bool" setter="" getter="" default="false">
+			[b]Mathdot:[/b] [SpotLight3D]s color volumetric fog with their [member Light3D.light_projector]. Godot leaves the fog white. Use it for stained glass ([MathdotStainedGlass]), blinds, and lamps with patterned shades. The light needs [member Light3D.shadow_enabled], as for the projector itself. Costs one texture read for each cell of the fog that such a light reaches. Forward+ only.
 		</member>
 		<member name="rendering/mathdot/rd_affine_tangent_frame" type="bool" setter="" getter="" default="false">
 			An opt-in Mathdot correction for ordinary, well-conditioned local affine 3D skinning in the RenderingDevice skeleton shader. When a vertex has a valid normal and tangent, a skeleton and no keep-volume blend, the shader checks its affine determinant and flips tangent handedness for certified reflections. It also applies the CPU-compatible tangent octahedral encoding bias to keep the sign representable at the encoding seam. Singular, ill-conditioned, extreme-scale or inconsistent input frames retain the existing path. Position and normal transforms, tangent XYZ transform, skin weights, the 2D path and the Compatibility renderer are unchanged. The encoding bias may change decoded tangent direction by a small quantization step at the sign seam. This is deliberately not a correction to the complete deformation gradient or a guarantee about skinning, normal-map appearance, or animation quality. The setting selects the 3D RenderingDevice shader variant at startup; restart required. Forward Mobile uses the shared RenderingDevice source but has not been validated by the initial Forward+ readback test.

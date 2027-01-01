@@ -31,6 +31,7 @@
 #pragma once
 
 #include "../mathdot_advisor.h"
+#include "../mathdot_stained_glass.h"
 
 #include "core/config/project_settings.h"
 #include "scene/3d/gpu_particles_3d.h"
@@ -111,6 +112,17 @@ TEST_CASE("[SceneTree][Mathdot][Advisor] Finds the conditions of a scene") {
 	for (int i = 0; i < 4; i++) {
 		root->add_child(memnew(GPUParticles3D));
 	}
+
+	const String fog = "rendering/mathdot/projectors_in_volumetric_fog";
+	environment->set_volumetric_fog_enabled(true);
+	CHECK_FALSE(fits(MathdotAdvisor::scan(root), fog));
+	const String pictures = "rendering/mathdot/correct_area_light_pictures";
+	MathdotStainedGlass *glass = memnew(MathdotStainedGlass);
+	root->add_child(glass);
+	CHECK(fits(MathdotAdvisor::scan(root), fog));
+	CHECK_FALSE(fits(MathdotAdvisor::scan(root), pictures));
+	glass->set_follow_daylight(true);
+	CHECK(fits(MathdotAdvisor::scan(root), pictures));
 
 	lamp->set_shadow(true);
 	sun->set_param(Light3D::PARAM_SIZE, 0.5);

@@ -41,6 +41,40 @@ Do not enable experimental rendering options by default. F82 metal Fresnel remai
 
 **Faster search for traced reflections (planes in the depth pyramid): negative result, not built.** It needs 26 to 39 % fewer reads per ray in a processor test, but on a Radeon RX 9060 XT all 64 steps together take only 0.05 to 0.27 ms. The rest of the 1.3 ms for reflections lies elsewhere. **Load-following resolution:** looked at with a small test, not built. Both: [research/graphics-ideas-2026-12-31](research/graphics-ideas-2026-12-31/README.md).
 
+## 2026-12-31 — Better BC5 blocks: a fast search, and no visible gain
+
+**HOLD/REJECT, not in the engine.** [Numbers, picture and patch](checks/cleaner-normals/README.md).
+
+- **Two end values per block don't need a full search.** Nine starts and steps of 4, 2 and 1 come within 1 % of the best error, over 100 times faster than trying all pairs.
+- **Compare compressed textures as graphics cards blend them, without rounding.** Judged by a decoder that rounds to whole numbers, the better encoder looks worse.
+- Smaller errors in normal maps than Godot's aren't visible on ordinary surfaces, not even shiny ones.
+
+## 2026-12-31 — Stained glass without the sun: soft light from the sky
+
+**REVIEW, not timed yet.** `MathdotStainedGlass.follow_daylight` and the setting `rendering/mathdot/correct_area_light_pictures`, both off. Pictures and numbers: [checks/stained-glass-daylight](checks/stained-glass-daylight/README.md).
+
+- **Average pictures of lights in linear light.** Godot averages the picture of an area light in sRGB. Glass with black lead then gives a quarter to a third of its light, and its color shifts.
+- **A clear window gives the floor the sky, not half sky and half ground:** light that goes down through it came from above the horizon. Only glass that scatters mixes both. This removed an error of 20 to 30 %.
+- **A thick wall keeps back light** by the form factor of two equal facing rectangles. For 3 by 5 m in a wall of 0.45 m it is a fifth.
+- **One textured area light for a whole row of windows** is as exact as one for each, black gaps included.
+- **White light from above doesn't cancel colors, it washes them out.** Right strengths give the right wash by themselves; no extra correction is needed.
+- **Coloring the real sun in each surface's shader** (study `real-sun-stained-surface-fixture`) and projecting the picture with a far lamp agree: 3.0 and 3.2 % from exact.
+- **Compare filtered pictures at a fine scale.** With points 10 cm apart the projected picture seemed 29 % wrong, only because it was averaged over each point and the exact numbers weren't.
+
+## 2026-12-31 — Stained glass from the sun, with one light for a row of windows
+
+**REVIEW, not timed yet.** Class `MathdotStainedGlass`, setting `rendering/mathdot/projectors_in_volumetric_fog` (off). From the studies `grumbus-stained-glass-transmission` and `-shafts`. Pictures and numbers: [checks/stained-glass](checks/stained-glass/README.md).
+
+- **The map from the glass to a plane across the sunlight is linear.** All rays are parallel, so the sheared shape of the window on the floor needs no search and no work per pixel of the screen. Make the picture once for the direction of the sun, and an ordinary spot light can project it.
+- **A lamp far away replaces parallel rays.** At 200 m, a window at 6 m from the floor grows by 3 %, and the picture takes that back exactly at the floor. An ordinary projector lamp at 15 m makes it 40 % too large.
+- **A far lamp needs its shadow map to begin near the scene.** With a beginning at 2.5 cm, as in Godot, 16 bits of depth can't tell a wall from a floor 200 m away. In haze it is worse, because shadows there fade with depth. Beginning at 150 m gives steps of a few millimeters.
+- **One lamp serves a whole wall of windows,** because all of them share the direction of the sun. The cost then depends on the lit pixels and one shadow map, not on the number of windows.
+- **The softness of the sun belongs in the picture,** not in a soft shadow: with distance f to the floor and radius a of the sun, blur by f tan(a). Three boxes in each direction come close to a disk, if the boxes end in parts of a texel. Rounding them to whole texels blurred by 40 % too much here.
+- **Haze needs the average color over each cell of the fog,** not the color at its middle, or it flickers as the camera moves. A mipmap of the projected picture gives it.
+- **Bounced light can come from the glass itself:** a glowing window lights the room in its average colors, without teaching the bounced light about projectors.
+
+**Limits.** The softness is exact at the floor only, and the outline of the window stays sharper than it should with a very large sun (2 degrees).
+
 ## 2026-12-30 — Relief that writes depth: where its cost comes from
 
 **STABLE, merged on 2026-12-30.** Better lines in the shader piece `deep_relief`, and `render_mode depth_only_behind`. Numbers: [checks/applied-research-5](checks/applied-research-5/README.md).

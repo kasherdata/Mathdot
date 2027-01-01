@@ -4,6 +4,10 @@ For Grumbus, and for anyone who takes up the held work. This lists everything th
 
 Windows results are from a PC with an AMD Radeon RX 9060 XT, Vulkan 1.4.367, Mobile renderer, engine at be48cb01. Each graphics card fixture ran once.
 
+## Cleaner normal maps: right, and invisible (2026-12-31)
+
+Better end values for BC5 blocks, from `bc5-normal-hardware-fixture`, built into the import and compared on scanned stone, wood and leather. The directions get 17 to 55 % closer to the source, and nobody would see it. Not kept. [Patch, picture and numbers](../checks/cleaner-normals/README.md).
+
 ## Graphics card fixtures: 3 of 12 failed
 
 None of them is part of the engine. All three stay on HOLD. The complete output is next to each fixture, and the row numbers are positions in its `fixture.json`.

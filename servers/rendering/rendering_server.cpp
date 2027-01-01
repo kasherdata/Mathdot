@@ -3756,6 +3756,8 @@ void RenderingServer::init() {
 	GLOBAL_DEF_RST("rendering/mathdot/exact_color_lut", false);
 	GLOBAL_DEF_RST("rendering/mathdot/taa_reset_offscreen", false);
 	GLOBAL_DEF_RST("rendering/mathdot/even_reflection_blur", false);
+	GLOBAL_DEF("rendering/mathdot/projectors_in_volumetric_fog", false);
+	GLOBAL_DEF("rendering/mathdot/correct_area_light_pictures", false);
 	GLOBAL_DEF_RST(PropertyInfo(Variant::FLOAT, "rendering/mathdot/soft_sun_shadow_blend", PROPERTY_HINT_RANGE, "0.05,1.0,0.01"), 1.0);
 
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/half_size_effects/mode", PROPERTY_HINT_ENUM, "Off,In Heavy Scenes,Always"), 0);
