@@ -1,0 +1,268 @@
+[
+  {
+    "source": "frozen-frame-094-pass-01.npz",
+    "objective_difference": 0.0,
+    "gradient_difference": 0.0,
+    "contacts": [
+      [
+        [
+          [
+            45,
+            0.26336754820352337
+          ],
+          [
+            46,
+            0.7366324517964766
+          ]
+        ],
+        -9.046773301712062e-10
+      ]
+    ],
+    "active_bounds": [
+      [
+        46,
+        -1.0
+      ],
+      [
+        91,
+        -1.0
+      ],
+      [
+        136,
+        -1.0
+      ]
+    ],
+    "working_matches": true,
+    "singular_values": [
+      1.048334494490461,
+      1.0,
+      0.9999999999999999,
+      0.7069049357229182
+    ],
+    "rank": 4,
+    "span_residual_inf": 0.007929091080631034,
+    "span_residual_l2": 0.007929099854218712,
+    "worst_dof": 1,
+    "worst_gradient": -0.007929091080631034,
+    "worst_lower_slack": 0.9999999982222813,
+    "worst_upper_slack": 1.7777186667178313e-09,
+    "other_residuals": [
+      [
+        1,
+        -0.007929091080631034
+      ],
+      [
+        59,
+        2.9158398926153038e-06
+      ],
+      [
+        80,
+        2.4657359402801607e-06
+      ],
+      [
+        34,
+        2.2883871692283206e-06
+      ],
+      [
+        126,
+        2.2520641960059107e-06
+      ],
+      [
+        18,
+        1.832516389128654e-06
+      ],
+      [
+        223,
+        1.8155548747441358e-06
+      ],
+      [
+        41,
+        -1.7665066397702875e-06
+      ]
+    ],
+    "capped": {
+      "stationarity": 0.007929091080631036,
+      "comp": 5.178400028163694e-10
+    },
+    "positive": {
+      "stationarity": 0.007929091080631036,
+      "comp": 5.178400028163694e-10
+    },
+    "signed": {
+      "stationarity": 0.007929091080631036,
+      "comp": 5.178400028163694e-10
+    },
+    "working": {
+      "stationarity": 0.007929091080631036,
+      "comp": 5.178400028163694e-10
+    },
+    "all_rows": {
+      "stationarity": 0.007929091080631036,
+      "comp": 1.0000000000000002e-08
+    },
+    "all_rows_positive": {
+      "stationarity": 0.007929091080631057,
+      "comp": 9.302309758111614e-05
+    },
+    "fd_max": {
+      "0.0001": 1.5377706245732711e-06,
+      "1e-05": 1.5377371444964263e-08,
+      "1e-06": 1.541321091821945e-10,
+      "1e-07": 9.168206404702945e-11
+    },
+    "interior_descent_objective_change": -5.977163208825687e-14,
+    "interior_descent_gate": {
+      "accept": false,
+      "reason": "kkt_unresolved",
+      "stationarity_inf": 0.007928978362219572,
+      "min_multiplier": 0.01366231030110448,
+      "complementarity": 5.178401666345249e-10,
+      "lp_t": 0.007928978362219572,
+      "near_contacts": 1,
+      "active_bounds": 3,
+      "min_physical_sample_gap_R": 9.909532266982879e-08,
+      "min_buffered_sample_gap_R": -9.046773301712062e-10,
+      "numerical_witness_gap_R": 0.0,
+      "sample_count": 101,
+      "violating_tets": 0,
+      "uncertain_tets": 0,
+      "witness_candidates": 16,
+      "possible_self_contacts": 0,
+      "volume_ratio": 0.9989053625108747,
+      "min_J": 0.9562134605007727
+    }
+  },
+  {
+    "source": "frozen-frame-094-pass-02.npz",
+    "objective_difference": 0.0,
+    "gradient_difference": 0.0,
+    "contacts": [
+      [
+        [
+          [
+            45,
+            0.26336754820352337
+          ],
+          [
+            46,
+            0.7366324517964766
+          ]
+        ],
+        -9.046773301712062e-10
+      ]
+    ],
+    "active_bounds": [
+      [
+        46,
+        -1.0
+      ],
+      [
+        91,
+        -1.0
+      ],
+      [
+        136,
+        -1.0
+      ]
+    ],
+    "working_matches": true,
+    "singular_values": [
+      1.048334494490461,
+      1.0,
+      0.9999999999999999,
+      0.7069049357229182
+    ],
+    "rank": 4,
+    "span_residual_inf": 0.007929091080631034,
+    "span_residual_l2": 0.007929099854218712,
+    "worst_dof": 1,
+    "worst_gradient": -0.007929091080631034,
+    "worst_lower_slack": 0.9999999982222813,
+    "worst_upper_slack": 1.7777186667178313e-09,
+    "other_residuals": [
+      [
+        1,
+        -0.007929091080631034
+      ],
+      [
+        59,
+        2.9158398926153038e-06
+      ],
+      [
+        80,
+        2.4657359402801607e-06
+      ],
+      [
+        34,
+        2.2883871692283206e-06
+      ],
+      [
+        126,
+        2.2520641960059107e-06
+      ],
+      [
+        18,
+        1.832516389128654e-06
+      ],
+      [
+        223,
+        1.8155548747441358e-06
+      ],
+      [
+        41,
+        -1.7665066397702875e-06
+      ]
+    ],
+    "capped": {
+      "stationarity": 0.007929091080631036,
+      "comp": 5.178400028163694e-10
+    },
+    "positive": {
+      "stationarity": 0.007929091080631036,
+      "comp": 5.178400028163694e-10
+    },
+    "signed": {
+      "stationarity": 0.007929091080631036,
+      "comp": 5.178400028163694e-10
+    },
+    "working": {
+      "stationarity": 0.007929091080631036,
+      "comp": 5.178400028163694e-10
+    },
+    "all_rows": {
+      "stationarity": 0.007929091080631036,
+      "comp": 1.0000000000000002e-08
+    },
+    "all_rows_positive": {
+      "stationarity": 0.007929091080631057,
+      "comp": 9.302309758111614e-05
+    },
+    "fd_max": {
+      "0.0001": 1.5377706245732711e-06,
+      "1e-05": 1.5377371444964263e-08,
+      "1e-06": 1.541321091821945e-10,
+      "1e-07": 9.168206404702945e-11
+    },
+    "interior_descent_objective_change": -5.977163208825687e-14,
+    "interior_descent_gate": {
+      "accept": false,
+      "reason": "kkt_unresolved",
+      "stationarity_inf": 0.007928978362219572,
+      "min_multiplier": 0.01366231030110448,
+      "complementarity": 5.178401666345249e-10,
+      "lp_t": 0.007928978362219572,
+      "near_contacts": 1,
+      "active_bounds": 3,
+      "min_physical_sample_gap_R": 9.909532266982879e-08,
+      "min_buffered_sample_gap_R": -9.046773301712062e-10,
+      "numerical_witness_gap_R": 0.0,
+      "sample_count": 101,
+      "violating_tets": 0,
+      "uncertain_tets": 0,
+      "witness_candidates": 16,
+      "possible_self_contacts": 0,
+      "volume_ratio": 0.9989053625108747,
+      "min_J": 0.9562134605007727
+    }
+  }
+]
