@@ -1,0 +1,815 @@
+{
+  "charCorrelation0": 126,
+  "nonzeroCorrelationRange": [
+    -1,
+    -1
+  ],
+  "results": [
+    {
+      "N": 16,
+      "name": "alternating",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.04556486032089838,
+      "worst": 0.25,
+      "lowRms": 0.007825235277745056,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 16,
+      "name": "alternating",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.04556486032089881,
+      "worst": 0.25,
+      "lowRms": 0.007825235277745026,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 16,
+      "name": "unpairedLegendre",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.07347772207752011,
+      "worst": 0.22323764364358223,
+      "lowRms": 0.07287459254366266,
+      "staticRms": 0.11738623240846909,
+      "staticMax": 0.1875
+    },
+    {
+      "N": 16,
+      "name": "unpairedLegendre",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.07347772207752036,
+      "worst": 0.22323764364358223,
+      "lowRms": 0.07287459254366259,
+      "staticRms": 0.11738623240846909,
+      "staticMax": 0.1875
+    },
+    {
+      "N": 16,
+      "name": "pairedLegendre",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.047039882219782704,
+      "worst": 0.19844219308003735,
+      "lowRms": 0.02051752593006467,
+      "staticRms": 0.03137279025690793,
+      "staticMax": 0.0625
+    },
+    {
+      "N": 16,
+      "name": "pairedLegendre",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.04435827182231704,
+      "worst": 0.1875,
+      "lowRms": 0.0074407538754673085,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 16,
+      "name": "pairedHash0",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.04681603049817892,
+      "worst": 0.2110543047496262,
+      "lowRms": 0.02037905517706611,
+      "staticRms": 0.030376573547265678,
+      "staticMax": 0.0625
+    },
+    {
+      "N": 16,
+      "name": "pairedHash0",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.04429407253154449,
+      "worst": 0.1875,
+      "lowRms": 0.007879559566206694,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 16,
+      "name": "pairedHash1",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.04709648240481762,
+      "worst": 0.25,
+      "lowRms": 0.02032519936843641,
+      "staticRms": 0.03137279025690793,
+      "staticMax": 0.0625
+    },
+    {
+      "N": 16,
+      "name": "pairedHash1",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.044418289191715185,
+      "worst": 0.25,
+      "lowRms": 0.007409053304394609,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 16,
+      "name": "pairedHash2",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.04698546900990884,
+      "worst": 0.2110543047496262,
+      "lowRms": 0.020393134082345405,
+      "staticRms": 0.030878699689076756,
+      "staticMax": 0.0625
+    },
+    {
+      "N": 16,
+      "name": "pairedHash2",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.04438692659892674,
+      "worst": 0.1875,
+      "lowRms": 0.007724463311552072,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 16,
+      "name": "pairedHash3",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.0471003390315173,
+      "worst": 0.25,
+      "lowRms": 0.020401017465109535,
+      "staticRms": 0.03137279025690793,
+      "staticMax": 0.0625
+    },
+    {
+      "N": 16,
+      "name": "pairedHash3",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.04442237833227071,
+      "worst": 0.25,
+      "lowRms": 0.00781726454408469,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 16,
+      "name": "pairedHash4",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.047015098212184823,
+      "worst": 0.25,
+      "lowRms": 0.020139291541509032,
+      "staticRms": 0.030878699689076756,
+      "staticMax": 0.0625
+    },
+    {
+      "N": 16,
+      "name": "pairedHash4",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.04441828919171526,
+      "worst": 0.25,
+      "lowRms": 0.007300646588372436,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 16,
+      "name": "pairedHash5",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.046552751059333264,
+      "worst": 0.2110543047496262,
+      "lowRms": 0.01992234511608761,
+      "staticRms": 0.028279050981414647,
+      "staticMax": 0.0625
+    },
+    {
+      "N": 16,
+      "name": "pairedHash5",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.04436236649502741,
+      "worst": 0.1875,
+      "lowRms": 0.00843208046482645,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 16,
+      "name": "pairedHash6",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.04688839915340414,
+      "worst": 0.25,
+      "lowRms": 0.02017457467953415,
+      "staticRms": 0.030376573547265678,
+      "staticMax": 0.0625
+    },
+    {
+      "N": 16,
+      "name": "pairedHash6",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.0443705547068352,
+      "worst": 0.25,
+      "lowRms": 0.007538550792697041,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 16,
+      "name": "pairedHash7",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.046984180359871064,
+      "worst": 0.25,
+      "lowRms": 0.019901386345150204,
+      "staticRms": 0.030878699689076756,
+      "staticMax": 0.0625
+    },
+    {
+      "N": 16,
+      "name": "pairedHash7",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.04438556250523733,
+      "worst": 0.25,
+      "lowRms": 0.006818661147048522,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 32,
+      "name": "alternating",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.03316012659901981,
+      "worst": 0.25,
+      "lowRms": 0.003916448411787215,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 32,
+      "name": "alternating",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.033160126599019235,
+      "worst": 0.25,
+      "lowRms": 0.003916448411787212,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 32,
+      "name": "unpairedLegendre",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.049536947874222276,
+      "worst": 0.16605465906022243,
+      "lowRms": 0.04909478599789182,
+      "staticRms": 0.07684732793678399,
+      "staticMax": 0.15625
+    },
+    {
+      "N": 32,
+      "name": "unpairedLegendre",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.049536947874221936,
+      "worst": 0.16605465906022243,
+      "lowRms": 0.04909478599789175,
+      "staticRms": 0.07684732793678399,
+      "staticMax": 0.15625
+    },
+    {
+      "N": 32,
+      "name": "pairedLegendre",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.03232054027409893,
+      "worst": 0.1570082012000857,
+      "lowRms": 0.010918045885308201,
+      "staticRms": 0.015686395128453965,
+      "staticMax": 0.03125
+    },
+    {
+      "N": 32,
+      "name": "pairedLegendre",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.03135831251139841,
+      "worst": 0.14335447502308188,
+      "lowRms": 0.005272827793489672,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 32,
+      "name": "pairedHash0",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.03224399440288794,
+      "worst": 0.1592843240256017,
+      "lowRms": 0.011263028691805753,
+      "staticRms": 0.015439349844538378,
+      "staticMax": 0.03125
+    },
+    {
+      "N": 32,
+      "name": "pairedHash0",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.03131000501050468,
+      "worst": 0.15304839884711108,
+      "lowRms": 0.006118382641300974,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 32,
+      "name": "pairedHash1",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.032395386759493536,
+      "worst": 0.1599371250001947,
+      "lowRms": 0.01070553642935503,
+      "staticRms": 0.015686395128453965,
+      "staticMax": 0.03125
+    },
+    {
+      "N": 32,
+      "name": "pairedHash1",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.03143545010414273,
+      "worst": 0.15625,
+      "lowRms": 0.005042616501382781,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 32,
+      "name": "pairedHash2",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.03239924134383473,
+      "worst": 0.15625,
+      "lowRms": 0.011198970035401743,
+      "staticRms": 0.015929609556731804,
+      "staticMax": 0.03125
+    },
+    {
+      "N": 32,
+      "name": "pairedHash2",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.03140895542448778,
+      "worst": 0.15625,
+      "lowRms": 0.005680599532558465,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 32,
+      "name": "pairedHash3",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.03237049612727879,
+      "worst": 0.16101269451239356,
+      "lowRms": 0.010868533989853449,
+      "staticRms": 0.015439349844538378,
+      "staticMax": 0.03125
+    },
+    {
+      "N": 32,
+      "name": "pairedHash3",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.03144026491985261,
+      "worst": 0.15625,
+      "lowRms": 0.0056022786493697945,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 32,
+      "name": "pairedHash4",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.032356932612390844,
+      "worst": 0.1875,
+      "lowRms": 0.010666956551727296,
+      "staticRms": 0.015439349844538378,
+      "staticMax": 0.03125
+    },
+    {
+      "N": 32,
+      "name": "pairedHash4",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.03142629992199446,
+      "worst": 0.1875,
+      "lowRms": 0.005026928159624034,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 32,
+      "name": "pairedHash5",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.03229266248663701,
+      "worst": 0.17067118559237798,
+      "lowRms": 0.011228611850305905,
+      "staticRms": 0.015188286773632839,
+      "staticMax": 0.03125
+    },
+    {
+      "N": 32,
+      "name": "pairedHash5",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.03139063694689355,
+      "worst": 0.1583051638444926,
+      "lowRms": 0.0060339764186106,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 32,
+      "name": "pairedHash6",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.03238627410007598,
+      "worst": 0.1875,
+      "lowRms": 0.01115617108281304,
+      "staticRms": 0.016169165999947503,
+      "staticMax": 0.03125
+    },
+    {
+      "N": 32,
+      "name": "pairedHash6",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.03136506962426813,
+      "worst": 0.1875,
+      "lowRms": 0.005309949491885412,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 32,
+      "name": "pairedHash7",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.032349914769781,
+      "worst": 0.15625,
+      "lowRms": 0.010524305420963848,
+      "staticRms": 0.015439349844538378,
+      "staticMax": 0.03125
+    },
+    {
+      "N": 32,
+      "name": "pairedHash7",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.031419074211638615,
+      "worst": 0.15625,
+      "lowRms": 0.0048503944370197885,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 64,
+      "name": "alternating",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.024724739555007695,
+      "worst": 0.25,
+      "lowRms": 0.0019603926077118297,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 64,
+      "name": "alternating",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.02472473955500804,
+      "worst": 0.25,
+      "lowRms": 0.001960392607711833,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 64,
+      "name": "unpairedLegendre",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.03132692110931864,
+      "worst": 0.09830019991104838,
+      "lowRms": 0.031019068811545297,
+      "staticRms": 0.044367825470805686,
+      "staticMax": 0.078125
+    },
+    {
+      "N": 64,
+      "name": "unpairedLegendre",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.03132692110931861,
+      "worst": 0.09830019991104838,
+      "lowRms": 0.031019068811545307,
+      "staticRms": 0.044367825470805686,
+      "staticMax": 0.078125
+    },
+    {
+      "N": 64,
+      "name": "pairedLegendre",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.02250568585545204,
+      "worst": 0.10816561376513696,
+      "lowRms": 0.006064794872755977,
+      "staticRms": 0.007843197564226983,
+      "staticMax": 0.015625
+    },
+    {
+      "N": 64,
+      "name": "pairedLegendre",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.022162750411727147,
+      "worst": 0.10278568131250196,
+      "lowRms": 0.003732490267252223,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 64,
+      "name": "pairedHash0",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.022486551385741245,
+      "worst": 0.10484887413419117,
+      "lowRms": 0.006628178056553642,
+      "staticRms": 0.007964804778365902,
+      "staticMax": 0.015625
+    },
+    {
+      "N": 64,
+      "name": "pairedHash0",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.02213250784533767,
+      "worst": 0.10381656785067318,
+      "lowRms": 0.004549671395643354,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 64,
+      "name": "pairedHash1",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.022575022358740704,
+      "worst": 0.109375,
+      "lowRms": 0.005661852306114054,
+      "staticRms": 0.007336639525529318,
+      "staticMax": 0.015625
+    },
+    {
+      "N": 64,
+      "name": "pairedHash1",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.022276176584803232,
+      "worst": 0.109375,
+      "lowRms": 0.003430013642984138,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 64,
+      "name": "pairedHash2",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.02253366437534058,
+      "worst": 0.11082060035612754,
+      "lowRms": 0.006241318464264526,
+      "staticRms": 0.007594143386816419,
+      "staticMax": 0.015625
+    },
+    {
+      "N": 64,
+      "name": "pairedHash2",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.02221272247034238,
+      "worst": 0.109375,
+      "lowRms": 0.004133284838532032,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 64,
+      "name": "pairedHash3",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.0226218674575577,
+      "worst": 0.140625,
+      "lowRms": 0.006111169909055191,
+      "staticRms": 0.007719674922269189,
+      "staticMax": 0.015625
+    },
+    {
+      "N": 64,
+      "name": "pairedHash3",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.022291460179705385,
+      "worst": 0.140625,
+      "lowRms": 0.003963912855974828,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 64,
+      "name": "pairedHash4",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.022581642661481948,
+      "worst": 0.109375,
+      "lowRms": 0.005892475273136073,
+      "staticRms": 0.008084582999973751,
+      "staticMax": 0.015625
+    },
+    {
+      "N": 64,
+      "name": "pairedHash4",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.02221834368046688,
+      "worst": 0.109375,
+      "lowRms": 0.003336916256603137,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 64,
+      "name": "pairedHash5",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.0225888892486658,
+      "worst": 0.12833513709030786,
+      "lowRms": 0.0063929428479433835,
+      "staticRms": 0.00820261235274768,
+      "staticMax": 0.015625
+    },
+    {
+      "N": 64,
+      "name": "pairedHash5",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.022214937056249072,
+      "worst": 0.12833513709030786,
+      "lowRms": 0.004017746267183271,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 64,
+      "name": "pairedHash6",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.02257166956623748,
+      "worst": 0.11862365752841758,
+      "lowRms": 0.0062038697278395715,
+      "staticRms": 0.008318967275776067,
+      "staticMax": 0.015625
+    },
+    {
+      "N": 64,
+      "name": "pairedHash6",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.022186641887499744,
+      "worst": 0.1118272034175391,
+      "lowRms": 0.0036636234638386263,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 64,
+      "name": "pairedHash7",
+      "domain": "all",
+      "count": 32258,
+      "rms": 0.02262065464464047,
+      "worst": 0.125,
+      "lowRms": 0.006065160193133689,
+      "staticRms": 0.008546926394172445,
+      "staticMax": 0.015625
+    },
+    {
+      "N": 64,
+      "name": "pairedHash7",
+      "domain": "aligned",
+      "count": 16129,
+      "rms": 0.022214937056249016,
+      "worst": 0.125,
+      "lowRms": 0.0034073825389076646,
+      "staticRms": 0,
+      "staticMax": 0
+    }
+  ],
+  "hashStats": [
+    {
+      "N": 16,
+      "domain": "all",
+      "rms": 0.04693014605750521,
+      "worst": 0.25,
+      "worstRange": [
+        0.2110543047496262,
+        0.25
+      ],
+      "lowRms": 0.020205415707385987,
+      "staticRms": 0.03056583751884359,
+      "staticMax": 0.0625
+    },
+    {
+      "N": 16,
+      "domain": "aligned",
+      "rms": 0.04438232261469514,
+      "worst": 0.25,
+      "worstRange": [
+        0.1875,
+        0.25
+      ],
+      "lowRms": 0.0076279240106207945,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 32,
+      "domain": "all",
+      "rms": 0.03234940299253771,
+      "worst": 0.1875,
+      "worstRange": [
+        0.15625,
+        0.1875
+      ],
+      "lowRms": 0.010954982487885958,
+      "staticRms": 0.015594211792745663,
+      "staticMax": 0.03125
+    },
+    {
+      "N": 32,
+      "domain": "aligned",
+      "rms": 0.031399496229371104,
+      "worst": 0.1875,
+      "worstRange": [
+        0.15304839884711108,
+        0.1875
+      ],
+      "lowRms": 0.005476290856767193,
+      "staticRms": 0,
+      "staticMax": 0
+    },
+    {
+      "N": 64,
+      "domain": "all",
+      "rms": 0.022572534005700053,
+      "worst": 0.140625,
+      "worstRange": [
+        0.10484887413419117,
+        0.140625
+      ],
+      "lowRms": 0.006155839916141699,
+      "staticRms": 0.007979875377988577,
+      "staticMax": 0.015625
+    },
+    {
+      "N": 64,
+      "domain": "aligned",
+      "rms": 0.022218513997966954,
+      "worst": 0.140625,
+      "worstRange": [
+        0.10381656785067318,
+        0.140625
+      ],
+      "lowRms": 0.003833582526630331,
+      "staticRms": 0,
+      "staticMax": 0
+    }
+  ]
+}

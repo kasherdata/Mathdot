@@ -1,0 +1,15 @@
+# GRH supporting analytic Lib sources — periodic character temporal coverage (REJECT)
+Pinned lsernau/grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207, six original Lib paths distinct from dedicated52 and previous direct notes, 982 selected returned lines. Proposed dedicated register58/495 (495 path metadata only, not all historical unique or proof verification).
+Common path grh/src/Lib/Analytic/:
+- DirichletTheta.lean blob767737e51edfd5f38197dc3a522dc79e292a31ae L1–180, L94–132 positive Gaussian monomial j∈{0,1} exponential envelope/geometric theta tail; ordinary Gaussian-specific bounds.
+- EntireLFunction.lean blob1f4354050330c61245ab1c075c32f3ead9baa9ce L1–180, L91–119 exponential integrability/Laplace polynomial moment k!/s^(k+1), Re s>0.
+- Landau.lean blob82f02212e0b4574396bc8198c3e84b6f36df9d9b L1–180, L47–80 all nonpositive X, sigma≤z, summable Taylor and positive integrals; not arbitrary signed truncation.
+- PolyaVinogradov.lean blob5fdad58b2c747b468f063c2a4131de273f804992 L1–180, L29–39 DFT Gauss magnitude√q for primitive, L43–83 finite geometric sum/root chord, L85–118 incomplete primitive character bound √q(1+log q), not generic sampler discrepancy.
+- PrimeNumberTheorem/LFunctionGrowth.lean blob627944b53f747358a438fe6a403c4e05d2923ea0 L1–180, L93–148 nonprincipal zero mean, full period and residual count.
+- ZeroSymmetry.lean blob30cedd0a5db4a7b68b3bab22981457f7bea944d2 L1–82, L24–38 complex Euler factor nonzero for Re s≠0; not arbitrary finite floating reciprocal.
+
+## Calculated ideal temporal coverage analogue
+Target 50% coverage, foreground v_n=.5+.5cos(ωn+φ), black background, binary b_n∈{0,1}, d=b−.5. Linear equal-weight history target .5 mean(v); actual error Eφ=.5mean(d)+(.5/N)Re[e^{iφ}∑d_n e^{iωn}]. Exact phase RMS sqrt(base²+amp²/2), worst |base|+amp. This is ordinary DFT analysis, not a TAA or visibility theorem.
+Prime127 Legendre χ0=0, measured cyclic autocorrelation126 at0, −1 all nonzero. Binary orientation substitutes+1 at0 so autocorrelation applies to χ, not modified binary pattern. Pair each orientation with complement: exact aligned even coverage, odd windows unmatched endpoints may give1/N. Compare unpaired, paired character, ordinary alternating and eight fixed-seed xorshift paired-hash periods length254. At each N16/32/64, all254 cyclic starts ×127 harmonics (32,258 cases per seq, aligned subset16,129).
+N64 all-shifts paired Legendre RMS.022506 vs pooled ordinary paired hash .022573 (0.30% improvement), worst .10817 vs hash seed range .10485–.14063 (one hash better); static max .015625 vs alternating0; low freq RMS .006065 vs alternating .001960. Unpaired static RMS .04437. N16 paired .04704 vs hash .04693. Coordinator independently replayed exact JS (node temporal-character.mjs), matched aggregate summaries.
+REJECT general method. Ordinary stratified/paired hash/continuous blending or established spatiotemporal blue noise first. Known deterministic periodic response is niche; actual TAA weights, reprojection, reactive masks/disocclusion, spatial correlates and color are not represented, no guarantee, renderer, GPU, or measured visual claim.

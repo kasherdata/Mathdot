@@ -249,3 +249,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - Six selected Lib sources distinct from dedicated46; proposed52 dedicated register,1,184 returned lines;4800 authored affine fog shapes, naive alpha RMS .06440, log truncations .00992→.00012, ordinary exact determinant cheaper and exact. REJECT approximation, HOLD optional mass-conserving authored parcel. No proof verification or actual GPU render.
 ## 2027-01-01 — [Emissive coverage, temporal stability and glow](emissive-coverage-temporal-glow/README.md)
 - 110,592 modeled projected queries/method; inferred TAA coverage fails, wide trail flux3.49×; tent exact input flux but loses ordinary16 coverage5/6. HOLD standard coverage and existing thresholdless glow; actual imagery and renderer costs untested.
+
+## 2027-01-01 — [Google P2 sixteen geometry/numerical source screens](google-p2-sixteen-geometry-analysis/README.md)
+- 16 disjoint source IDs, proposed3241/11003, 13,744 returned lines. Helicoid curvature ordinary analytic, high-dimensional integration restrictive, shape coreset bound too loose. HOLD source-only; no artificial test or proof verification.
+## 2027-01-01 — [ERH cited bounded sampling and dependence](erh-bounded-sampling-dependence/README.md)
+- Hoeffding original exact reference, 1% bounded independent estimate at95% needs18445 worst-case sufficient samples, 128 genuinely7-dependent radius .3395 not independent .1200. Ordinary finite filtering and valid adaptive confidence sequences already strong. HOLD statistical QA only, no new numerical witness or theorem validation.
+## 2027-01-01 — [GRH Lib character-based temporal coverage](grh-lib-temporal-character/README.md)
+- Six new dedicated Lib paths, proposed58/495 metadata,982 selected returned lines. Ideal64-frame paired character RMS .022506 vs ordinary paired hash .022573; one ordinary seed better worst and alternating zero static. 16-frame candidate loses. REJECT general dither; no native/GPU or proof verification.
