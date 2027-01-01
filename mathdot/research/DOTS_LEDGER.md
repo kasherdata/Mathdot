@@ -371,3 +371,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - +8 proposed174/495,1885 lines; calculated 1mm offset over20mm cubic seam induces4.289° tilt, ordinary height alignment HOLD.
 ## 2027-01-01 — [GLn clipped path-length distribution](gln-clipped-path-length-transmission/README.md)
 - +12 explicit1142 lines, no canonical increment; calculated T=.68394 vs mean path .60653 at .1m cap, standard CDF/deep opacity HOLD.
+
+## 2027-01-01 — [Google P2 representative actual lighting samples](google-p2-representative-lighting-32/README.md)
+- +32 proposed3705/11003,29373 lines. Calculated strong-RRQR bound multipliers21.19/42.34 for p64,k8,f1/2; ordinary SVD/QR HOLD.
+## 2027-01-01 — [GRH Lib thin-film thickness phase](grh-lib-thin-film-phase/README.md)
+- +8 proposed182/495,1728 lines. Calculated equal-variance thickness distributions yield .2303/.0582/-.1423 harmonic factors; established thin-film BRDF HOLD.
+## 2027-01-01 — [GLn round versus anisotropic Laplacian filtering](gln-round-laplacian-filter/README.md)
+- +12 explicit1182 lines no canonical increment. Calculated zero-Laplacian polynomial yields ellipse average 1.5b² at a=2b; ordinary EWA/aniso HOLD.
