@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotSmallLife3D" inherits="Node3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>Opt-in ambient fauna habitat simulation.</brief_description>
+ <description>Simulates seeded non-gameplay animals within authored local habitats. Batches body and optional paired attachment meshes through MultiMesh. Supply walkable bounds, real surface edge segments for perches and local obstacle boxes. Stimuli are world-space. No automatic navigation or gameplay collision.</description>
+ <tutorials></tutorials>
+ <methods>
+  <method name="add_habitat"><return type="int"/><param index="0" name="species" type="int"/><param index="1" name="count" type="int"/><param index="2" name="bounds" type="AABB"/><param index="3" name="body" type="Mesh"/><param index="4" name="wing_left" type="Mesh" default="null"/><param index="5" name="wing_right" type="Mesh" default="null"/><description>Add a seeded habitat at loading time. Body required, attachments optional but paired. Returns habitat index or -1.</description></method>
+  <method name="set_attachment_pivots"><return type="bool"/><param index="0" name="habitat" type="int"/><param index="1" name="left" type="Vector3"/><param index="2" name="right" type="Vector3"/><description>Mesh-local attachment pivots to preserve hinge joints.</description></method>
+  <method name="set_perch_edges"><return type="bool"/><param index="0" name="habitat" type="int"/><param index="1" name="pairs" type="PackedVector3Array"/><description>Local endpoints of real ledge segments. For bat roosts provide underside segments.</description></method>
+  <method name="set_obstacles"><return type="bool"/><param index="0" name="habitat" type="int"/><param index="1" name="boxes" type="Array"/><description>Local obstacle boxes. Refuses invalid boxes or ones already overlapping an animal.</description></method>
+  <method name="stimulate"><return type="int"/><param index="0" name="world_position" type="Vector3"/><param index="1" name="radius" type="float"/><param index="2" name="strength" type="float"/><param index="3" name="kind" type="int"/><description>Person 0, noise 1, light 2, spell 3. Returns newly fleeing count or -1 if invalid.</description></method>
+  <method name="advance"><return type="bool"/><param index="0" name="delta" type="float"/><description>Manual simulation when automatic is false. Fixed 30 Hz, at most three catch-up ticks.</description></method>
+  <method name="clear_habitats"><return type="void"/><description>Remove and hide batch children.</description></method>
+  <method name="inspect_agents" qualifiers="const"><return type="Array"/><param index="0" name="habitat" type="int"/><description>Diagnostic positions, states, counters; avoid per-frame queries.</description></method>
+  <method name="set_focus"><return type="void"/><param index="0" name="world_position" type="Vector3"/><description>World camera position for faded distant attachment motion.</description></method>
+  <method name="get_agent_count" qualifiers="const"><return type="int"/><description>Current total.</description></method>
+  <method name="get_dropped_time" qualifiers="const"><return type="float"/><description>Discarded elapsed time in seconds.</description></method>
+  <method name="get_last_error" qualifiers="const"><return type="String"/><description>Last refusal.</description></method>
+ </methods>
+ <members>
+  <member name="seed" type="int" setter="set_seed" getter="get_seed" default="1">Seed for future habitats.</member>
+  <member name="enabled" type="bool" setter="set_enabled" getter="is_enabled" default="true">Disable simulation, hide batches.</member>
+  <member name="automatic" type="bool" setter="set_automatic" getter="is_automatic" default="true">Automatic frame callback.</member>
+  <member name="cheap_distance" type="float" setter="set_cheap_distance" getter="get_cheap_distance" default="18.0">Fade attachment movement over the next eight metres.</member>
+  <member name="forward_positive" type="bool" setter="set_forward_positive" getter="is_forward_positive" default="false">Use +Z authored mesh forward convention.</member>
+ </members>
+</class>
