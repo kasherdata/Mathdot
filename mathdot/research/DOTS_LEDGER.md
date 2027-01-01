@@ -656,3 +656,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [anthropic-formal-math-det-skin-normalization](anthropic-formal-math-det-skin-normalization/README.md)
 - +12 Anthropic642 lines,total80/6480; calculated determinant-normalized skin causes extreme axial stretch, quaternion beats; REJECT.
+
+## 2027-01-01 — [grh-lib-procedural-dual-normal](grh-lib-procedural-dual-normal/README.md)
+- +8 proposed422/495,2000 lines; calculated AD accurate but ordinary analytic gradient slightly better; HOLD authoring.
+
+## 2027-01-01 — [google-p2-planar-polar-control-32](google-p2-planar-polar-control-32/README.md)
+- +32 proposed4665/11003,20170 lines; calculated cheap column normalization9.44px RMS vs ordinary exact polar near zero; HOLD ordinary.
+
+## 2027-01-01 — [anthropic-formal-math-fog-radiance-stop](anthropic-formal-math-fog-radiance-stop/README.md)
+- +12 Anthropic1032 lines,total92/6480; calculated bright fog opacity cutoff loses up to81.7 codes, ordinary bound ≤1 with50.6% fewer steps than full; HOLD conditional.
