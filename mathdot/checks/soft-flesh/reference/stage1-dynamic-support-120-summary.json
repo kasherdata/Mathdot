@@ -1,0 +1,67 @@
+{
+  "scope": "single neutral mechanical specimen with fixed holder and moving rigid support; sampled-time numerical clearance (no continuous CCD, no paired/native case)",
+  "shape": "cylinder",
+  "status": "UNRESOLVED_STEP",
+  "n": 2,
+  "rate": 120,
+  "valid_frames": 80,
+  "requested_frames": 600,
+  "end_boundary_check": {
+    "aabb_candidates_excluding_shared_vertices": 84,
+    "possible_contacts": 0,
+    "first_pairs": [],
+    "tolerance_dimensionless": 1e-09,
+    "scope": "nonadjacent numerical SAT only; not exact injectivity certification"
+  },
+  "max_volume_error": 7.802465187467522e-05,
+  "min_J": 0.9980012253142964,
+  "worst_gap_m": -2.742753352213967e-10,
+  "uncertain_count": 0,
+  "max_residual_inf": 1.6999924704053093e-08,
+  "max_complementarity": 1.2211261981930668e-10,
+  "kkt_equilibrium_steps": 0,
+  "last_two_rows": [
+    {
+      "t": 0.6666666666666666,
+      "support_load": 0.11949401059924161,
+      "volume_ratio": 0.9999219753481253,
+      "min_J": 0.9980012253142964,
+      "volume_centroid_delta_m": [
+        -2.7669773644711858e-06,
+        7.180694666359922e-06,
+        1.273568849268214e-06
+      ],
+      "max_local_speed_m_s": 0.013138575285749068,
+      "max_world_speed_m_s": 0.019707862928623244,
+      "numerical_gap_m": -2.742753352213967e-10,
+      "uncertain_shrunk_boundary": 0,
+      "violating_tets": 0,
+      "constraint_count": 6,
+      "optimizer_iterations": 370,
+      "projected_residual_inf": 1.6999924704053093e-08,
+      "contact_adjusted": true,
+      "complementarity": 1.2211261981930668e-10,
+      "solver_success": true,
+      "approved_numerical_kkt": false,
+      "success": true
+    },
+    {
+      "t": 0.675,
+      "failure": "UNRESOLVED_STEP",
+      "optimizer_message": "Positive directional derivative for linesearch",
+      "optimizer_success": false,
+      "min_J": 0.9939977305492711,
+      "violating_tets": 0,
+      "minimum_sample_gap_m": -1.4315005877896247e-09,
+      "iterations": 127,
+      "constraints": 6,
+      "retry": true,
+      "kkt_candidate": {
+        "stationarity_inf": 1.2381123057347843e-08,
+        "min_constraint": -2.2023085965994227e-08,
+        "min_multiplier": 0.0,
+        "complementarity": 1.695570514407081e-09
+      }
+    }
+  ]
+}
