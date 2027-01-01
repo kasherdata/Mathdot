@@ -717,6 +717,25 @@ Files: new environment/spell_bounce.* and shaders/environment/spell_bounce.glsl,
 Not touched: fog, smoke, lamp shadows, sorted layers, scene shaders
 ```
 
+### LAYERED-SURFACES
+
+```text
+Task ID: LAYERED-SURFACES
+Owner: Cloud Claude
+Status: started 2027-01-01
+Base: review/claude-cloud-see-through (ab0ee9fb)
+Branch: review/claude-cloud-layered-surfaces
+Goal: one material with a water film or varnish, dust, or gold leaf over
+  another surface, with the right reflection from each. Off by default.
+Files: scene_forward_clustered.glsl, scene_forward_lights_inc.glsl,
+  scene_shader_forward_clustered.*, material.*, shader_types.cpp, the depth
+  prepass's normal buffer and the passes that read it for reflections
+  (traced_reflections*.glsl, screen_space_reflection*.glsl, gi.glsl)
+Not touched: where layers lie. dots-build-rain (where it is wet) and
+  dots-build-surface-wear (where dust lies and edges are worn) give masks that
+  can drive these layers. wet_ground in MathdotShaders stays as it is.
+```
+
 ## Not claimed, free to take
 
 Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, F82 metal, or lightmap probes. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
