@@ -1,0 +1,56 @@
+{
+  "gradient": {
+    "capsule": {
+      "n": 20000,
+      "accepted": 20000,
+      "sdf_gradient_max": 9.42168898454554e-10,
+      "penalty_gradient_max": 3.9487910163948925e-10,
+      "sdf_gradient_p99": 1.6759193588455833e-10
+    },
+    "cylinder": {
+      "n": 20000,
+      "accepted": 20000,
+      "sdf_gradient_max": 1.1878748540361528e-09,
+      "penalty_gradient_max": 3.9487910163948925e-10,
+      "sdf_gradient_p99": 1.7656016204625675e-10
+    }
+  },
+  "sampled_subset_violations": 0,
+  "rest_sample_count": 463184,
+  "geometry": {
+    "-1.55": {
+      "capsule_penetrating": 0,
+      "cylinder_penetrating": 0,
+      "cylinder_only": 0,
+      "capsule_only": 0,
+      "max_capsule_penetration_R": 0.0,
+      "max_cylinder_penetration_R": 0.0
+    },
+    "-0.55": {
+      "capsule_penetrating": 139802,
+      "cylinder_penetrating": 147336,
+      "cylinder_only": 7534,
+      "capsule_only": 0,
+      "max_capsule_penetration_R": 0.41687459171300695,
+      "max_cylinder_penetration_R": 0.41687459171300695
+    }
+  },
+  "affine_shear": {
+    "detJ": 1.0,
+    "capsule_min_gap_R": 0.024792067992398414,
+    "cylinder_min_gap_R": 0.024791898070138596,
+    "max_axis_stretch": 50.01999200639361
+  },
+  "edge_false_nodal_clearance_R": [
+    0.08000000000000002,
+    0.08000000000000002,
+    -0.42
+  ],
+  "pair": {
+    "cylinder_half_width_R": 1.0833410809826893,
+    "capsule_half_width_R": 0.9650217200558269,
+    "visual_overlap_R": 0.006682161965378519,
+    "capsule_gap_R": 0.2299565598883464,
+    "loaded_cylinder_y_max_R": 0.1866910440557502
+  }
+}

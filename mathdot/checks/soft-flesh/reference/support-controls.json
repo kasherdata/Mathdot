@@ -1,0 +1,27 @@
+{
+  "ordinary": {
+    "input_cases": 800,
+    "accepted": 800,
+    "guard_refused": 0,
+    "qp_fail": 0,
+    "candidate_over_qp_gt1e-6": 0,
+    "candidate_under_qp_gt1e-6": 0,
+    "max_abs_difference": 2.8741998448942036e-07,
+    "max_reconstruction_error": 2.467718867650221e-14
+  },
+  "thin_stress": {
+    "input_cases": 400,
+    "accepted": 268,
+    "guard_refused": 132,
+    "qp_fail": 0,
+    "candidate_over_qp_gt1e-6": 0,
+    "candidate_under_qp_gt1e-6": 60,
+    "max_abs_difference": 0.00018295246946572528,
+    "max_reconstruction_error": 8.062180986776965e-10
+  },
+  "contact_jacobian": {
+    "directions": 50,
+    "max_abs_error": 1.9583261401390217e-10
+  },
+  "scope": "numerical QP oracle; thin stress can be ill-conditioned, refusal not exact proof"
+}

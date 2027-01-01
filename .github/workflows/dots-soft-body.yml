@@ -3,6 +3,12 @@ on:
   push:
     branches:
       - 'review/dots-build-soft-body'
+    paths:
+      - 'modules/mathdot/mathdot_flesh*'
+      - 'mathdot/checks/soft-flesh/project/**'
+      - 'mathdot/checks/soft-flesh/diagnostics/**'
+      - 'mathdot/checks/soft-flesh/run_stage1_baseline.sh'
+      - 'mathdot/checks/soft-flesh/legacy_moves.py'
 permissions:
   contents: read
 concurrency:
