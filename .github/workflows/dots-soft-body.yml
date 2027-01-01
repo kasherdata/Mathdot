@@ -1,0 +1,86 @@
+name: Dots soft body baseline
+on:
+  push:
+    branches:
+      - 'review/dots-build-soft-body'
+permissions:
+  contents: read
+concurrency:
+  group: dots-soft-body-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  stage1-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      CCACHE_MAXSIZE: 3G
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIVM_PERF: no_aos_sampling
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native build and software Vulkan tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld ccache time pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools ffmpeg libx11-dev libxcursor-dev libxinerama-dev libxi-dev libxrandr-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
+          python3 -m venv "$RUNNER_TEMP/dots-venv"
+          "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard numpy scipy Pillow
+          echo "$RUNNER_TEMP/dots-venv/bin" >> "$GITHUB_PATH"
+          echo "/usr/lib/ccache" >> "$GITHUB_PATH"
+          echo "CCACHE_DIR=$RUNNER_TEMP/dots-soft-ccache" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/dots-soft-ccache" artifacts
+          vulkaninfo --summary > artifacts/vulkan-summary.txt 2>&1
+      - name: Verify exact baseline and apply disposable one-shot instrumentation
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 4dc6a013de9b3cd10bbab3d90fcfe05f3499273c
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = 6bb8c25a274173c3e47432c00d01a3133a250a85
+          test "$(git hash-object modules/mathdot/mathdot_flesh.glsl)" = e059103144e400cb7882819c5ae1884e31109eae
+          git apply --check mathdot/checks/soft-flesh/diagnostics/readback.patch
+          git apply mathdot/checks/soft-flesh/diagnostics/readback.patch
+          git diff --stat > artifacts/disposable-diagnostic-diff.txt
+          git diff --exit-code -- modules/mathdot/mathdot_flesh.glsl servers/rendering
+          python mathdot/checks/soft-flesh/diagnostics/analyze_snapshot.py --self-test | tee artifacts/force-math-selftest.log
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/dots-soft-ccache
+          key: dots-soft-body-ubuntu24-${{ github.sha }}
+          restore-keys: dots-soft-body-ubuntu24-
+      - name: Build actual linked engine
+        run: |
+          set -euo pipefail
+          scons platform=linuxbsd target=editor tests=yes scu_build=all debug_symbols=no linker=lld -j2 2>&1 | tee artifacts/build.log
+          ENGINE="$(find bin -maxdepth 1 -type f -executable -name 'godot.linuxbsd.editor*' -print -quit)"
+          test -x "$ENGINE"
+          echo "SOFT_ENGINE=$PWD/$ENGINE" >> "$GITHUB_ENV"
+          sha256sum "$ENGINE" > artifacts/binary.sha256
+          "$ENGINE" --headless --version | tee artifacts/version.txt
+      - name: Native tests and fixed geometry validation
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/soft-body-data" XDG_CACHE_HOME="$RUNNER_TEMP/soft-body-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/soft-body-config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+          "$SOFT_ENGINE" --headless --test --test-case="*MathdotFlesh*" 2>&1 | tee artifacts/flesh-engine-tests.log
+          "$SOFT_ENGINE" --headless --editor --path mathdot/checks/soft-flesh/project --import 2>&1 | tee artifacts/legacy-import.log
+          for pads in 1 2; do for radius in .065 .10; do
+            for scene in standing front_press side_press cylinders; do
+              "$SOFT_ENGINE" --headless --path mathdot/checks/soft-flesh/project res://soft_body_stage1_native.tscn -- validate=1 scenario="$scene" pads="$pads" radius="$radius"
+            done
+          done; done 2>&1 | tee artifacts/native-geometry.log
+          test "$(grep -c 'SOFT_BODY_STAGE1_VALIDATE.*failures=0' artifacts/native-geometry.log)" -eq 16
+          ! grep -q 'SCRIPT ERROR' artifacts/native-geometry.log
+      - name: Actual neutral fixture pictures, motion, and native force evidence
+        run: |
+          set -euo pipefail
+          bash mathdot/checks/soft-flesh/run_stage1_baseline.sh "$SOFT_ENGINE" "$PWD/artifacts/stage1" 2>&1 | tee artifacts/stage1.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dots-soft-body-stage1-baseline
+          path: artifacts/
+          retention-days: 10
+          if-no-files-found: warn

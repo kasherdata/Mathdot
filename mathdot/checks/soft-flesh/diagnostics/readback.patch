@@ -1,0 +1,159 @@
+--- a/modules/mathdot/mathdot_flesh_3d.h
++++ b/modules/mathdot/mathdot_flesh_3d.h
+@@ -142,6 +142,7 @@
+ 	Mutex saved_mutex;
+ 	Vector<float> saved;
+ 	uint32_t saved_awake[2] = {};
++	Dictionary diagnostic_snapshot; // Explicit snapshot only; never used in the solver.
+ 	bool joined = false; // Counted in users.
+ 
+ 	bool _create_cage(int p_cage);
+@@ -154,11 +155,13 @@
+ 	void set_stiffness(const Vector<uint8_t> &p_stiffness, int p_cage);
+ 	// p_push holds one Push for each cage.
+ 	// p_muscles holds four numbers for each: how much thicker, how firm, and two that are free.
+-	void step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps, bool p_save);
++	void step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps, bool p_save, bool p_diagnostic = false);
+ 	void show(const PackedInt64Array &p_instances);
+ 	void free_all();
+ 	Vector<float> get_saved();
+ 	Vector2i get_awake();
++	void clear_diagnostic_snapshot();
++	Dictionary get_diagnostic_snapshot();
+ 
+ 	Setup setups[CAGE_MAX];
+ };
+@@ -221,6 +224,7 @@
+ 	bool restart = true;
+ 	bool shown = false;
+ 	bool saving = false;
++	bool diagnostic_requested = false;
+ 	int build_usec = 0;
+ 	int last_steps[MathdotFleshSolver::CAGE_MAX] = {};
+ 	uint64_t frame_usec = 0;
+@@ -321,6 +325,8 @@
+ 	bool is_saving() const { return saving; }
+ 	PackedVector3Array get_saved_moves() const;
+ 	PackedVector3Array get_cage_points() const;
++	void request_diagnostic_snapshot();
++	Dictionary get_diagnostic_snapshot() const;
+ 
+ 	PackedStringArray get_configuration_warnings() const override;
+ 
+--- a/modules/mathdot/mathdot_flesh_3d.cpp
++++ b/modules/mathdot/mathdot_flesh_3d.cpp
+@@ -211,7 +211,7 @@
+ 	return cages[cages[CAGE_TOUCH].ready ? CAGE_TOUCH : CAGE_BODY].buffers[BUFFER_SHOWN];
+ }
+ 
+-void MathdotFleshSolver::step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps, bool p_save) {
++void MathdotFleshSolver::step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps, bool p_save, bool p_diagnostic) {
+ 	const Cage &whole = cages[CAGE_BODY];
+ 	const Cage &patch = cages[CAGE_TOUCH];
+ 	if (!whole.ready) {
+@@ -265,6 +265,36 @@
+ 		rd->compute_list_end();
+ 	}
+ 	rd->draw_command_end_label();
++	// Diagnostic-only, synchronous readback of one completed dispatch. Off unless the test
++	// explicitly requests it. Do not include its time in simulation timing.
++	if (p_diagnostic) {
++		Dictionary snapshot;
++		snapshot["push"] = p_push;
++		snapshot["bones"] = p_bones;
++		snapshot["shapes"] = p_shapes;
++		snapshot["muscles"] = p_muscles;
++		snapshot["steps_body"] = p_steps.x;
++		snapshot["steps_touch"] = p_steps.y;
++		for (int c = 0; c < CAGE_MAX; c++) {
++			const Cage &cage = cages[c];
++			if (!cage.ready) {
++				continue;
++			}
++			Dictionary one;
++			const char *names[] = { "points", "cell_points", "point_cells", "stiffness", "motions", "pulls", "walls", "forces", "pressures", "lasts" };
++			const int buffers[] = { BUFFER_POINTS, BUFFER_CELL_POINTS, BUFFER_POINT_CELLS, BUFFER_STIFFNESS, BUFFER_MOTIONS, BUFFER_PULLS, BUFFER_WALLS, BUFFER_FORCES, BUFFER_PRESSURES, BUFFER_LASTS };
++			for (unsigned int i = 0; i < sizeof(buffers) / sizeof(buffers[0]); i++) {
++				one[names[i]] = rd->buffer_get_data(cage.buffers[buffers[i]]);
++			}
++			if (c == CAGE_TOUCH) {
++				one["blocks"] = rd->buffer_get_data(cage.buffers[BUFFER_BLOCKS]);
++				one["counts"] = rd->buffer_get_data(cage.buffers[BUFFER_COUNTS]);
++			}
++			snapshot[c == CAGE_BODY ? "body" : "touch"] = one;
++		}
++		MutexLock lock(saved_mutex);
++		diagnostic_snapshot = snapshot;
++	}
+ 	if (p_save) {
+ 		rd->buffer_get_data_async(_get_shown(), callable_mp(this, &MathdotFleshSolver::_saved));
+ 		if (patch.ready) {
+@@ -273,6 +303,16 @@
+ 	}
+ }
+ 
++void MathdotFleshSolver::clear_diagnostic_snapshot() {
++	MutexLock lock(saved_mutex);
++	diagnostic_snapshot.clear();
++}
++
++Dictionary MathdotFleshSolver::get_diagnostic_snapshot() {
++	MutexLock lock(saved_mutex);
++	return diagnostic_snapshot.duplicate();
++}
++
+ void MathdotFleshSolver::_saved_counts(const Vector<uint8_t> &p_data) {
+ 	MutexLock lock(saved_mutex);
+ 	const uint32_t *counts = reinterpret_cast<const uint32_t *>(p_data.ptr());
+@@ -1265,7 +1305,8 @@
+ 		pushes[1].cell_size = touch_body.cell_size * built_scale;
+ 		last_steps[1] = _get_steps(1, frame, pushes[1]);
+ 	}
+-	RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::step).bind(as_bytes(pushes, 2), as_bytes(matrices.ptr(), matrices.size()), as_bytes(shapes.ptr(), shapes.size()), as_bytes(muscle_numbers.ptr(), muscle_numbers.size()), Vector2i(last_steps[0], last_steps[1]), saving));
++	RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::step).bind(as_bytes(pushes, 2), as_bytes(matrices.ptr(), matrices.size()), as_bytes(shapes.ptr(), shapes.size()), as_bytes(muscle_numbers.ptr(), muscle_numbers.size()), Vector2i(last_steps[0], last_steps[1]), saving, diagnostic_requested));
++	diagnostic_requested = false;
+ 	PackedInt64Array instances;
+ 	for (const ObjectID id : meshes) {
+ 		const MeshInstance3D *mesh = ObjectDB::get_instance<MeshInstance3D>(id);
+@@ -1517,6 +1558,32 @@
+ 	return moves;
+ }
+ 
++void MathdotFlesh3D::request_diagnostic_snapshot() {
++	if (solver.is_valid()) {
++		solver->clear_diagnostic_snapshot();
++	}
++	diagnostic_requested = true;
++}
++
++Dictionary MathdotFlesh3D::get_diagnostic_snapshot() const {
++	if (!solver.is_valid()) {
++		return Dictionary();
++	}
++	Dictionary snapshot = solver->get_diagnostic_snapshot();
++	if (!snapshot.is_empty()) {
++		Array basis_rows;
++		for (int row = 0; row < 3; row++) {
++			Array values;
++			for (int col = 0; col < 3; col++) {
++				values.push_back(front.rows[row][col]);
++			}
++			basis_rows.push_back(values);
++		}
++		snapshot["front_rows"] = basis_rows;
++	}
++	return snapshot;
++}
++
+ PackedVector3Array MathdotFlesh3D::get_cage_points() const {
+ 	PackedVector3Array points;
+ 	for (const MathdotFleshBody::Point &point : _get_finest().points) {
+@@ -1610,6 +1677,8 @@
+ 	ClassDB::bind_method(D_METHOD("is_saving"), &MathdotFlesh3D::is_saving);
+ 	ClassDB::bind_method(D_METHOD("get_saved_moves"), &MathdotFlesh3D::get_saved_moves);
+ 	ClassDB::bind_method(D_METHOD("get_cage_points"), &MathdotFlesh3D::get_cage_points);
++	ClassDB::bind_method(D_METHOD("request_diagnostic_snapshot"), &MathdotFlesh3D::request_diagnostic_snapshot);
++	ClassDB::bind_method(D_METHOD("get_diagnostic_snapshot"), &MathdotFlesh3D::get_diagnostic_snapshot);
+ }
+ 
+ MathdotFlesh3D::MathdotFlesh3D() {
