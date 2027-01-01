@@ -53,6 +53,8 @@ jobs:
           "$DOTS_ENGINE" --headless --test 2>&1 | tee artifacts/engine-tests.log
           "$DOTS_ENGINE" --headless --path modules/mathdot_masonry/demo --editor --import --quit 2>&1 | tee artifacts/import.log
           "$DOTS_ENGINE" --headless --path modules/mathdot_masonry/demo -s res://test_masonry.gd 2>&1 | tee artifacts/masonry-tests.log
+          "$DOTS_ENGINE" --headless --path modules/mathdot_masonry/demo -s res://test_architecture.gd 2>&1 | tee artifacts/architecture-tests.log
+          "$DOTS_ENGINE" --headless --path modules/mathdot_masonry/demo -s res://ci_architecture_capture.gd -- --validate --relief 2>&1 | tee artifacts/architecture-fixture.log
       - name: Real Forward+ pictures on software Vulkan
         run: |
           set -euo pipefail
@@ -62,8 +64,8 @@ jobs:
           mkdir -p "$XDG_RUNTIME_DIR"
           chmod 700 "$XDG_RUNTIME_DIR"
           xvfb-run -a -s "-screen 0 960x540x24" vulkaninfo --summary 2>&1 | tee artifacts/vulkan.txt
-          for opt in "" "--flat" "--night" "--flat --night"; do
-            xvfb-run -a -s "-screen 0 960x540x24" timeout 180 "$DOTS_ENGINE" --path modules/mathdot_masonry/demo --rendering-method forward_plus --rendering-driver vulkan --resolution 960x540 --position 0,0 -s res://ci_capture.gd -- $opt 2>&1 | tee -a artifacts/render.log
+          for opt in "" "--relief" "--night" "--relief --night"; do
+            xvfb-run -a -s "-screen 0 960x540x24" timeout 180 "$DOTS_ENGINE" --path modules/mathdot_masonry/demo --rendering-method forward_plus --rendering-driver vulkan --resolution 960x540 --position 0,0 -s res://ci_architecture_capture.gd -- $opt 2>&1 | tee -a artifacts/render.log
           done
           test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 20
       - uses: actions/upload-artifact@v4
