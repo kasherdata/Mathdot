@@ -30,9 +30,14 @@ func _run():
 		check(neg[3]==pos[3] and neg[11]==pos[11],"axis convention leaves positions")
 	node.automatic=true
 	var tick:int=node.get_ticks()
-	for i in 120:
+	var deadline:=Time.get_ticks_msec()+5000
+	# --fixed-fps headless can simulate 120 frames in a fraction of a real
+	# second. Keep the actual worker asynchronous and yield wall time only
+	# in this test; do not relax the published-result condition.
+	while Time.get_ticks_msec()<deadline and node.get_ticks()<=tick+10:
 		await physics_frame
-		if node.get_ticks()>tick+10:break
+		OS.delay_msec(2)
+	print("NATIVE_CROWD_ASYNC start=",tick," end=",node.get_ticks()," pending=",node.is_pending()," dropped=",node.get_dropped_ticks())
 	check(node.get_ticks()>tick+10,"actual native worker published results")
 	node.queue_free()
 	await process_frame
