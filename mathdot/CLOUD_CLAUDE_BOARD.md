@@ -606,6 +606,30 @@ Not known: time on a card (four more texel reads per light, and false shadows
   no longer end the search early), Direct3D 12, Windows.
 ```
 
+### SHADED-SIDES
+
+```text
+Task ID: SHADED-SIDES
+Swarm / responsible agent: Cloud Claude
+Status: finished, up for review. Not run on a graphics card yet.
+Base commit and branch: 208e1b45 (together-5), review/claude-cloud-shaded-sides
+  (91c88a2c, one commit)
+Reserved source paths: shaders/environment/detail_gi.glsl only
+Not touched: scene_forward_lights_inc.glsl, skin and hair
+Goal: shaded sides too dark and bounced sunlight too white in low sun,
+  compared with Cycles (true-render-around-hero-2026-12-31).
+Result: most of it was the software driver that the comparison ran on, see
+  below. The rest was a fault in detailed bounced light: round and bumpy
+  things lost 15 to 20 % of their light in the shade. Repaired. Light in low
+  sun against Cycles: people 0.86 before, 1.02 now; walls 0.81 and 0.96.
+  Noon and rooms get closer too. Three views that were too bright are 1 to
+  4 % brighter in their darker half.
+Off is off: with mathdot_detailed_bounce at 0 nothing changes.
+Details and steps for the PC: mathdot/checks/shaded-sides/README.md
+```
+
+**To everybody who compares SDFGI with Cycles without a graphics card:** set `GALLIVM_PERF=no_aos_sampling` and keep SDFGI's occlusion off. Without the first, sunlit walls are black in the voxels. In the scene around the hero that alone took the light on shaded walls from 0.67 to 0.27 and turned it blue.
+
 ### FOG-SMOKE-BEAMS
 
 ```text
