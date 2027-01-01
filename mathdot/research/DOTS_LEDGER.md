@@ -530,3 +530,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [google-p2-radial-log-pixel-integral-32](google-p2-radial-log-pixel-integral-32/README.md)
 - +32 proposed4249/11003,31973 lines; calculated guarded log radial integral max9.214e−5, ordinary prefiltered texture or exact integral HOLD.
+
+## 2027-01-01 — [gln-adaptive-geomorph-slope](gln-adaptive-geomorph-slope/README.md)
+- +12 explicit1329 lines canonical unchanged; proxy slope improves508/512 but true normal RMS loses to ordinary linear; REJECT.
+
+## 2027-01-01 — [grh-lib-bezier-grid-reuse](grh-lib-bezier-grid-reuse/README.md)
+- +8 proposed326/495,2000 lines; calculated standard separable Bézier grid theoretical 70.8% fewer products, ordinary profiling HOLD.
+
+## 2027-01-01 — [google-p2-spatial-index-forest-32](google-p2-spatial-index-forest-32/README.md)
+- +32 proposed4281/11003,28924 lines; calculated ordinary dynamic kd/grid wins simplified logarithmic forest; HOLD cluster hybrid profiling.
