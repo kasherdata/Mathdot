@@ -3550,6 +3550,15 @@
 		<member name="rendering/mathdot/speed/skip_unused_sun_shadow_reads" type="bool" setter="" getter="" default="true">
 			[b]Mathdot:[/b] Skips [DirectionalLight3D] shadow reads that have no weight: the second shadow map outside its blend band, and everything beyond [member DirectionalLight3D.directional_shadow_max_distance]. The picture stays the same. The first part only matters with [member DirectionalLight3D.directional_shadow_blend_splits] on and [member Light3D.light_angular_distance] at 0. For soft sun shadows, see [member rendering/mathdot/soft_sun_shadow_blend]. On by default: on a Radeon RX 9060 XT it takes nearly 2 percent off a test scene, and lost nowhere. Only used by the Forward+ renderer. Read at startup; restart required.
 		</member>
+		<member name="rendering/mathdot/spell_bounce/enabled" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], lights with the bake mode [constant Light3D.BAKE_INSTANT] color the walls and ceilings around them in the same frame, without trails. Needs SDFGI (see [member Environment.sdfgi_enabled]). Looks best together with [member rendering/global_illumination/gi/mathdot_detailed_bounce]. Costs nothing while there is no such light. Only works in the Forward+ rendering method.
+		</member>
+		<member name="rendering/mathdot/spell_bounce/max_lights" type="int" setter="" getter="" default="4">
+			How many lights with the bake mode [constant Light3D.BAKE_INSTANT] are handled this way at the same time. The strongest and closest ones come first, the others work like [constant Light3D.BAKE_DYNAMIC].
+		</member>
+		<member name="rendering/mathdot/spell_bounce/rays" type="int" setter="" getter="" default="384">
+			How many rays all these lights send together in each frame. One light alone uses at most 256. More rays make the light calmer while a spell moves slowly, and take more time.
+		</member>
 		<member name="rendering/mathdot/taa_reset_offscreen" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Makes TAA show the new picture alone where the old one has nothing, because the pixel was outside the screen. Godot intends this, but its filter against flicker still mixes in the wrong color, which leaves ghosts at the edge of the screen when the camera turns past bright and dark things. Only used by the Forward+ renderer. Read at startup; restart required.
 		</member>

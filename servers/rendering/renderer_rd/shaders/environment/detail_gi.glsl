@@ -17,9 +17,13 @@
 // lit voxels or in the sky. Few rays are noisy, so the result is averaged over time and
 // over neighboring pixels.
 //
-// Besides the light E, each ray adds G = L * d / dot(d, n), the change of the light with
-// the normal. dot(G, m) is the light for another normal m close to n. The average can
-// then mix pixels with different normals, and normal maps stay visible.
+// Besides the light E, each ray adds G, the change of the light with the normal: L * d / dot(d, n),
+// without its part along n. E + dot(G, m) is the light for another normal m close to n. The average
+// can then mix pixels with different normals, and normal maps stay visible.
+//
+// The part along n has to go. Turning away from n loses light on one side and gains new light on the
+// other, which no ray of n has seen. With that part, only the loss counted, and everything round or
+// bumpy came out too dark. Without it, even light from all around stays even.
 //
 // Sources: see "Detailed bounced light" in mathdot/SOURCES.md.
 
@@ -57,9 +61,11 @@ layout(set = 0, binding = 3, std140) uniform SceneData {
 	float max_radiance;
 
 	bool has_last_frame;
-	uint pad0;
+	uint spell_count;
 	bool has_motion;
 	uint pad2;
+
+	vec4 spells[32]; // Two for each light of spell_bounce.glsl: position and strength, range and decay.
 }
 scene;
 
@@ -301,7 +307,7 @@ bool trace_voxels(vec3 origin, vec3 dir, float start, float leave, out float hit
 #ifdef MODE_TRACE
 
 layout(rgba16f, set = 1, binding = 0) uniform restrict writeonly image2D out_light; // Light, and the distance of the hits.
-layout(rgba16f, set = 1, binding = 1) uniform restrict writeonly image2D out_change; // G, and dot(G, n).
+layout(rgba16f, set = 1, binding = 1) uniform restrict writeonly image2D out_change; // G.
 layout(rgba16f, set = 1, binding = 2) uniform restrict writeonly image2D out_guide; // Depth, unused, normal.
 
 layout(set = 1, binding = 3) uniform texture2D last_frame;
@@ -356,6 +362,22 @@ bool trace_screen(vec3 origin, vec3 dir, float max_distance, float jitter, out f
 	return false;
 }
 
+// How bright a spell can make a place, now or in the last frame. Its bounced light is worked out in spell_bounce.glsl without
+// any delay. Here it would stay for many frames, so places that it lights up must not be taken from the last frame.
+float spell_light(vec3 world_pos) {
+	float sum = 0.0;
+	for (uint i = 0u; i < scene.spell_count; i++) {
+		vec4 a = scene.spells[i * 2u];
+		vec4 b = scene.spells[i * 2u + 1u];
+		float far = max(distance(a.xyz, world_pos), 0.05);
+		float falloff = far / b.x;
+		falloff *= falloff;
+		falloff = max(1.0 - falloff * falloff, 0.0);
+		sum += a.w * falloff * falloff * pow(far, -b.y);
+	}
+	return sum;
+}
+
 // The light that a visible place sends toward the origin of the ray. The last frame knows its color best. But it also shows
 // what shines there, and only the camera gets that. So the light in the voxels, which has no shine, sets a limit for dull
 // surfaces and replaces the last frame for glossy ones. `plain` is that light if `known`, otherwise it's looked up here.
@@ -391,9 +413,13 @@ bool visible_light(vec3 seen, vec4 surface, bool known, vec3 plain, out vec3 lig
 		return false;
 	}
 	light = textureLod(sampler2D(last_frame, linear_sampler), uv, 0.0).rgb;
+	float spell = scene.spell_count > 0u ? spell_light(mat3(scene.cam_transform) * seen) : 0.0;
 	if (known) {
-		// The voxels are coarse, so leave some room above them.
-		light = mix(plain, min(light, plain * 1.6), dull);
+		// The voxels are coarse, so leave some room above them. They don't know about spells, so leave none where one shines.
+		float room = spell > 0.0 ? mix(1.6, 1.0, clamp(spell * 4.0 / max(luminance(plain), 1e-6), 0.0, 1.0)) : 1.6;
+		light = mix(plain, min(light, plain * room), dull);
+	} else if (spell * 0.5 > luminance(light) * 0.2) {
+		return false; // Something that moves, in the light of a spell.
 	}
 	return true;
 }
@@ -430,7 +456,6 @@ void main() {
 
 	vec3 light_sum = vec3(0.0);
 	vec3 change_sum = vec3(0.0);
-	float change_along_sum = 0.0;
 	float distance_sum = 0.0;
 
 	vec3 origin = vertex + normal * (-vertex.z * 0.0015 + 0.002);
@@ -488,16 +513,15 @@ void main() {
 		y = min(y, scene.max_radiance);
 
 		float along = dot(dir, normal);
-		vec3 change = dir * (y / max(along, 0.15));
+		vec3 change = (dir - normal * along) * (y / max(along, 0.15));
 		light_sum += light;
 		change_sum += change;
-		change_along_sum += dot(change, normal);
 		distance_sum += min(hit_distance, 100.0);
 	}
 
 	float w = 1.0 / float(scene.ray_count);
 	imageStore(out_light, pos, vec4(light_sum * w, distance_sum * w));
-	imageStore(out_change, pos, vec4(change_sum, change_along_sum) * w);
+	imageStore(out_change, pos, vec4(change_sum * w, 0.0));
 	imageStore(out_guide, pos, vec4(-vertex.z, 0.0, octahedron_encode(normal)));
 }
 
@@ -870,7 +894,7 @@ void main() {
 	change /= sum;
 
 	float y = max(luminance(light.rgb), 1e-6);
-	float turned = y + dot(change.xyz, normal) - change.w;
+	float turned = y + dot(change.xyz, normal);
 	vec3 flat_light = light.rgb;
 	light.rgb *= clamp(turned / y, 0.25, 2.5);
 
@@ -884,7 +908,7 @@ void main() {
 	bool perspective = scene.projection[3][3] == 0.0;
 	vec3 view = perspective ? normalize(view_position((vec2(pos) + 0.5) / vec2(scene.screen_size), depth)) : vec3(0.0, 0.0, -1.0);
 	vec3 mirrored = reflect(view, normalize(mirror.xyz * 2.0 - 1.0));
-	float toward = clamp((y + dot(change.xyz, mirrored) - change.w) / y, 0.25, 2.5);
+	float toward = clamp((y + dot(change.xyz, mirrored)) / y, 0.25, 2.5);
 	reflection.rgb = mix(reflection.rgb, flat_light * toward, smoothstep(0.35, 0.65, roughness));
 
 	imageStore(ambient_buffer, pos, vec4(light.rgb, ambient.a));

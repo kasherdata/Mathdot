@@ -1154,6 +1154,9 @@ GI::SDFGI::~SDFGI() {
 		RD::get_singleton()->free_rid(c.lightprobe_history_tex);
 		RD::get_singleton()->free_rid(c.lightprobe_average_tex);
 		RD::get_singleton()->free_rid(c.lights_buffer);
+		if (c.spell_colors.is_valid()) {
+			RD::get_singleton()->free_rid(c.spell_colors);
+		}
 	}
 
 	if (detail_gi_blocks.is_valid()) {
@@ -1856,6 +1859,69 @@ void GI::SDFGI::debug_probes(RID p_framebuffer, const uint32_t p_view_count, con
 	RD::get_singleton()->draw_list_end();
 }
 
+// Picks the lights whose bounced light is worked out from scratch in each frame: those with the bake mode Instant.
+void GI::SDFGI::find_spell_lights(const Transform3D &p_transform, RenderDataRD *p_render_data, LocalVector<RID> &r_instances) {
+	last_spell_lights = spell_lights;
+	spell_lights.clear();
+	if (!gi->spell_bounce.is_enabled()) {
+		return;
+	}
+	RendererRD::LightStorage *light_storage = RendererRD::LightStorage::get_singleton();
+
+	struct Found {
+		SpellBounce::Light light;
+		RID instance;
+		float weight = 0.0;
+		bool operator<(const Found &p_other) const { return weight > p_other.weight; }
+	};
+	LocalVector<Found> found;
+
+	for (uint32_t i = 0; i < p_render_data->sdfgi_update_data->positional_light_count; i++) {
+		RID instance = p_render_data->sdfgi_update_data->positional_light_instances[i];
+		if (!light_storage->owns_light_instance(instance)) {
+			continue;
+		}
+		RID base = light_storage->light_instance_get_base_light(instance);
+		const RSE::LightType type = light_storage->light_get_type(base);
+		if (light_storage->light_get_bake_mode(base) != RSE::LIGHT_BAKE_INSTANT || (type != RSE::LIGHT_OMNI && type != RSE::LIGHT_SPOT)) {
+			continue;
+		}
+
+		Found f;
+		f.instance = instance;
+		const Transform3D transform = light_storage->light_instance_get_base_transform(instance);
+		f.light.position = transform.origin;
+		f.light.direction = -transform.basis.get_column(Vector3::AXIS_Z).normalized();
+		float light_energy = light_storage->light_get_param(base, RSE::LIGHT_PARAM_ENERGY) * light_storage->light_get_param(base, RSE::LIGHT_PARAM_INDIRECT_ENERGY) * energy;
+		if (RendererSceneRenderRD::get_singleton()->is_using_physical_light_units()) {
+			light_energy *= light_storage->light_get_param(base, RSE::LIGHT_PARAM_INTENSITY) / (type == RSE::LIGHT_OMNI ? Math::PI * 4.0 : Math::PI);
+		}
+		if (p_render_data->camera_attributes.is_valid()) {
+			light_energy *= RSG::camera_attributes->camera_attributes_get_exposure_normalization_factor(p_render_data->camera_attributes);
+		}
+		const Color color = light_storage->light_get_color(base).srgb_to_linear();
+		f.light.color = Vector3(color.r, color.g, color.b) * light_energy;
+		f.light.range = light_storage->light_get_param(base, RSE::LIGHT_PARAM_RANGE);
+		f.light.decay = light_storage->light_get_param(base, RSE::LIGHT_PARAM_ATTENUATION);
+		if (type == RSE::LIGHT_SPOT) {
+			f.light.cos_cone = Math::cos(Math::deg_to_rad(light_storage->light_get_param(base, RSE::LIGHT_PARAM_SPOT_ANGLE)));
+			f.light.cone_decay = 1.0f / light_storage->light_get_param(base, RSE::LIGHT_PARAM_SPOT_ATTENUATION);
+		}
+		f.weight = light_energy * f.light.range / (1.0 + transform.origin.distance_squared_to(p_transform.origin));
+		if (light_energy <= 0.0 || f.light.range <= 0.0) {
+			continue;
+		}
+		found.push_back(f);
+	}
+
+	// If there are more than the setting allows, the strongest and closest come first. The others go through the voxels, like any light.
+	found.sort();
+	for (uint32_t i = 0; i < MIN(found.size(), gi->spell_bounce.get_max_lights()); i++) {
+		spell_lights.push_back(found[i].light);
+		r_instances.push_back(found[i].instance);
+	}
+}
+
 void GI::SDFGI::pre_process_gi(const Transform3D &p_transform, RenderDataRD *p_render_data) {
 	if (p_render_data->sdfgi_update_data == nullptr) {
 		return;
@@ -1939,6 +2005,9 @@ void GI::SDFGI::pre_process_gi(const Transform3D &p_transform, RenderDataRD *p_r
 
 	RD::get_singleton()->buffer_update(gi->sdfgi_ubo, 0, sizeof(SDFGIData), &sdfgi_data);
 
+	LocalVector<RID> spell_instances;
+	find_spell_lights(p_transform, p_render_data, spell_instances);
+
 	/* Update dynamic lights in SDFGI cascades */
 
 	for (uint32_t i = 0; i < cascades.size(); i++) {
@@ -1998,6 +2067,9 @@ void GI::SDFGI::pre_process_gi(const Transform3D &p_transform, RenderDataRD *p_r
 
 			RID light_instance = p_render_data->sdfgi_update_data->positional_light_instances[j];
 			ERR_CONTINUE(!light_storage->owns_light_instance(light_instance));
+			if (spell_instances.has(light_instance)) {
+				continue; // Its bounced light doesn't go through the voxels.
+			}
 
 			RID light = light_storage->light_instance_get_base_light(light_instance);
 			AABB light_aabb = light_storage->light_instance_get_base_aabb(light_instance);
@@ -2143,6 +2215,7 @@ void GI::SDFGI::render_region(Ref<RenderSceneBuffersRD> p_render_buffers, int p_
 		}
 
 		cascades[cascade].all_dynamic_lights_dirty = true;
+		cascades[cascade].spell_colors_dirty = true;
 		cascades[cascade].baked_exposure_normalization = p_exposure_normalization;
 
 		push_constant.grid_size = cascade_size;
@@ -3862,10 +3935,12 @@ void GI::init(SkyRD *p_sky) {
 	default_voxel_gi_buffer = RD::get_singleton()->uniform_buffer_create(sizeof(VoxelGIData) * MAX_VOXEL_GI_INSTANCES);
 	half_resolution = GLOBAL_GET("rendering/global_illumination/gi/use_half_resolution");
 	detail_gi.init(p_sky->sky_use_octmap_array);
+	spell_bounce.init();
 }
 
 void GI::free() {
 	detail_gi.free();
+	spell_bounce.free();
 	if (default_voxel_gi_buffer.is_valid()) {
 		RD::get_singleton()->free_rid(default_voxel_gi_buffer);
 	}
@@ -4371,7 +4446,40 @@ void GI::process_gi(Ref<RenderSceneBuffersRD> p_render_buffers, const RID *p_nor
 				}
 			}
 		}
+		volumes.spell_lights = &sdfgi->spell_lights;
+		volumes.last_spell_lights = &sdfgi->last_spell_lights;
 		detail_gi.render(p_render_buffers, volumes, sdfgi->detail_gi_sky, p_normal_roughness_slices, ambient, reflection, p_last_frame_slices, has_motion ? motion : nullptr, p_view_count, p_projections, p_cam_transform);
+	}
+
+	if (use_sdfgi && spell_bounce.is_enabled() && !sdfgi->spell_lights.is_empty()) {
+		RENDER_TIMESTAMP("Mathdot Spell Bounce");
+		for (SDFGI::Cascade &cascade : sdfgi->cascades) {
+			if (cascade.spell_colors.is_null()) {
+				cascade.spell_colors = SpellBounce::create_colors(sdfgi->cascade_size);
+				cascade.spell_colors_dirty = true;
+			}
+			if (cascade.spell_colors_dirty) {
+				spell_bounce.update_colors(cascade.spell_colors, cascade.solid_cell_buffer, cascade.solid_cell_dispatch_buffer_storage, cascade.solid_cell_dispatch_buffer_call);
+				cascade.spell_colors_dirty = false;
+			}
+		}
+		SpellBounce::Volumes volumes;
+		RID empty = texture_storage->texture_rd_get_default(RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_3D_WHITE);
+		for (uint32_t i = 0; i < SDFGI::MAX_CASCADES; i++) {
+			const bool used = i < sdfgi->cascades.size();
+			volumes.sdf.push_back(used ? sdfgi->cascades[i].sdf_tex : empty);
+			volumes.colors.push_back(sdfgi->cascades[used ? i : 0].spell_colors);
+		}
+		volumes.sdfgi_ubo = sdfgi_ubo;
+		volumes.cell_size = sdfgi->cascades[0].cell_size;
+
+		RID ambient[RendererSceneRender::MAX_RENDER_VIEWS];
+		RID reflection[RendererSceneRender::MAX_RENDER_VIEWS];
+		for (uint32_t v = 0; v < p_view_count; v++) {
+			ambient[v] = p_render_buffers->get_texture_slice(RB_SCOPE_GI, RB_TEX_AMBIENT, v, 0);
+			reflection[v] = p_render_buffers->get_texture_slice(RB_SCOPE_GI, RB_TEX_REFLECTION, v, 0);
+		}
+		spell_bounce.render(p_render_buffers, sdfgi->spell_lights, volumes, p_normal_roughness_slices, ambient, reflection, p_view_count, p_projections, p_cam_transform);
 	}
 
 	RD::get_singleton()->draw_command_end_label();

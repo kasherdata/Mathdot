@@ -31,6 +31,7 @@
 #pragma once
 
 #include "servers/rendering/renderer_rd/environment/sky.h"
+#include "servers/rendering/renderer_rd/environment/spell_bounce.h"
 #include "servers/rendering/renderer_rd/pipeline_deferred_rd.h"
 #include "servers/rendering/renderer_rd/shaders/environment/detail_gi.glsl.gen.h"
 #include "servers/rendering/renderer_rd/storage_rd/render_buffer_custom_data_rd.h"
@@ -79,6 +80,10 @@ public:
 		Vector<RID> voxels;
 		Vector<RID> voxel_counts;
 		RID blocks; // See `create_blocks()`.
+
+		// Lights that bounce on their own, now and in the last frame. Their light must not get into the average over time.
+		const LocalVector<SpellBounce::Light> *spell_lights = nullptr;
+		const LocalVector<SpellBounce::Light> *last_spell_lights = nullptr;
 	};
 
 	class RenderBuffers : public RenderBufferCustomDataRD {
@@ -130,9 +135,11 @@ private:
 		float max_radiance;
 
 		uint32_t has_last_frame;
-		uint32_t pad0;
+		uint32_t spell_count;
 		uint32_t has_motion;
 		uint32_t pad2;
+
+		float spells[SpellBounce::MAX_LIGHTS * 2][8]; // Position and strength, range and decay.
 	};
 
 	struct FilterPushConstant {
