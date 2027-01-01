@@ -274,25 +274,26 @@ For FINAL-PICTURE: at sunset this sky is as dark as a real one, so it needs
 
 ### TOGETHER-TEST
 
-**In work, 2026-12-31, evening, at Asad's word:** one combined build on `review/claude-cloud-together-5`. It is `review/claude-cloud-arches` (d4d4605f) plus `mathdot-4.8` (a3d52a8b) and six branches of the PC's Claude: talk-skin-hair (cba823b6, newer than the 0dd95a05 that was named), lamp-reflections (61a6e6fb), half-size-effects (59688b4c), stained-glass-2 (0df23e6a), area-light-reflections (e5b33a63) and living-plant-clothing (9dc4e835). Nothing is changed on those branches. Not in it: soft flesh, Anti-Lag, ray tracing, frame generation, and the Dots modules that are still in review.
-
 ```text
 Task ID: TOGETHER-TEST
 Swarm / responsible agent: Cloud Claude, reflections lane
-Status: fourth build published on review/claude-cloud-together-4 (6b3ec4b5).
-  It replaces together-3, reflections-3 and visible-gi-3. Not timed yet.
-  Steps: mathdot/checks/together/README.md there. Results go to
-  review/to-cloud-claude-pc-claude. Rounds one to three: done.
-Holds: mathdot-4.8 at bf6c9467, and all cloud lanes: reflections-3,
-  visible-gi-3 at d375c426 (ceilings and walls at an angle repaired),
-  cheaper at b671054b (cloth and lamp shadows), sky, film look, water,
-  relief 2, leaves, skin, hair, fire, eyes, motion blur, and the
-  Direct3D 12 occlusion fix. All off by default. Edge smoothing isn't in it.
-Goal: one build and one script, so that the PC times everything once.
+Status: fifth build published on review/claude-cloud-together-5 (208e1b45).
+  It replaces together-4. Not timed yet, that waits for Asad's word.
+  Steps: mathdot/checks/together/README.md there, 11 rows and one moving
+  sheet for each driver. Results: review/to-cloud-claude-pc-claude.
+Holds: mathdot-4.8 at a3d52a8b, claude-cloud-arches d4d4605f (all cloud
+  lanes, clean edges), claude-talk-skin-hair d9c06460, lamp-reflections
+  61a6e6fb, half-size-effects 59688b4c, stained-glass-2 0df23e6a,
+  area-light-reflections e5b33a63, living-plant-clothing 9dc4e835,
+  claude-cloud-relief-light 2f88df0b. All off by default, apart from repairs.
+Not in it: soft flesh, Anti-Lag, ray tracing, frame generation, Dots modules.
+Goal: one engine for everything published, and one script to time it.
 Non-goals: merging into mathdot-4.8.
 ```
 
-**The timing of round 4** waits for Asad's word. It is one command, 22 rows and one moving sheet for each driver: only what got cheaper or was repaired (cloth, lamp shadows, reflections, bounced light, all on at 1080p and 1440p, leaves on Vulkan, specks in the water, the hall straight and turned by 45°). In `mathdot-4.8`, `occluder_instance_3d.h` lacks `scene/resources/mesh.h` and `texture_storage.cpp` lacks `core/config/project_settings.h`: with some modules left out, it doesn't build. Both are repaired on this branch.
+**If you merge these branches yourself:** `mathdot_advisor.cpp` counts area lights in two of them. Put both counts under one `else if`, or the second never runs. In `volumetric_fog_process.glsl`, keep `shadow_opacity` as a variable and add the projected glass after it.
+
+In `mathdot-4.8`, `occluder_instance_3d.h` lacks `scene/resources/mesh.h` and `texture_storage.cpp` lacks `core/config/project_settings.h`: with some modules left out, it doesn't build. Both are repaired on this branch.
 
 **To the lanes, found while merging and repaired only on together-2 and -3.** Please take them over if you go on:
 
