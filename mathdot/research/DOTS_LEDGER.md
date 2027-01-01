@@ -193,3 +193,14 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 - **Idea, test, numbers and result:** 1,920 calculated animated guides RMS12.46°→.963° smooth, noisy12.54°→2.46°, jitter worse; HOLD for actual guide repair.
 - **Scope:** Primary-source screen and calculated synthetic evidence, no native/GPU/proof verification.
+
+## 2027-01-01 — [Geometric roughness sampling](gln-geometric-roughness-grid/README.md)
+- 772 selected GLn source lines; calculated 16 knot GGX log grid RMS .00723 vs ordinary perceptual .005586. REJECT general; no proof verification.
+## 2027-01-01 — [Persistent wrinkle dwell](persistent-wrinkle-dwell-screen/README.md)
+- Published full solver .279s/step at2K, reject live. Calculated 30s dwell reaches63%, 2.5cm crease loses most amplitude at normal gameplay size. HOLD existing wrinkle-map authoring specialist in close-ups.
+## 2027-01-01 — [Analytic thin silhouette shading](subpixel-analytic-shading-quadrature/README.md)
+- 3200 calculated cases, broad highlight RMS .0061145→.0011278 with positive3point quadrature, narrow temporal error worsens. HOLD isolated authored nonlinear thin geometry; established analytic strict baseline, no GPU.
+## 2027-01-01 — [Pose-dependent skin anisotropy](pose-dependent-skin-anisotropy/README.md)
+- 4096 calculated points, moderate s1.3 best isotropic RMS .02838, ordinary dynamic anisotropy already exact in ideal proxy. HOLD brightly lit close-up cue; skin path reserved.
+## 2027-01-01 — [Google P2 eight selected convergence studies](google-p2-eight-more-convergence/README.md)
+- Eight actual pinned source bodies no overlap against3154 recovered identities; missing23 historical, no count increment. Fixed-time naive 30–240Hz Euler has100–778 crossings, ordinary event clamp wins. HOLD; not verified proofs.

@@ -1,0 +1,11 @@
+# Google P2 eight selected source bodies — identity reconciliation incomplete
+Reconstructed 95 source statement TSVs across 74 prior branches + current21; 3132 exact unique IDs, plus 22 recent =3154 compared IDs. Missing batch38 and remaining23 historic IDs; these eight overlap none of 3154 but no new cumulative count adopted. Actual body excerpts, no Lean proof verification. Pins [2026 f9d1bd914](https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413) [2024 386f845d](https://github.com/google-deepmind/formal-papers-2024/tree/386f845dce130a8604f86e8df99303918c544a9f); paths arxiv/{id}/Papers/arxiv_{id underscores}/module.
+- 2601.00729 TraceOptimization.lean 0533ea809952e33863deba0e26a776c3cd072142 L284–337 tensor Ky Fan trace bound, ordinary per-band PCA/eigen.
+- 2609.13875 NonnegLeastSquares.lean 60bfcce2f3ec6d6e59fb44aa64793ff90aae44eb L1045–1099 canonical cone t=Cx−d, full-rank uniqueness, ordinary Lawson-Hanson/QR NNLS.
+- 2607.02053 Quadratic.lean c1627f2dbe6234278930a77d9e505e5265422ca8 L87–126 product(1−a)≥1−Σa, rate1/[4(1+2Ση)], ordinary damping.
+- 2606.21528 BilinearGame.lean c2aaef6752174ab85af464264358e5dbff3a5f70 L1182–1232 anchored optimistic η=1 divergence.
+- 2407.07915 ThresholdDiffusion.lean 8ac2c52e96946e7066dc8b0e66009408279b450e L1377–1440 speed(1+θ²)(1−θ)²/√2 piecewise inverse log profile, population not arbitrary weather.
+- 2409.11713 NormalizedFlows.lean ab8d87a0cd1c054028336f6a1bda62281e209eb6 L465–544 fixed-time assumptions and quadratic scaling failure. Worker calculation x'=-sign(x)(sqrt|x|+|x|³), starting1, exact numerical integration1.776627s; naïve Euler 5s crossings at30/60/120/240Hz 100/197/391/778, persistent amplitudes .00027778/.00006944/.00001736/.00000434. Ordinary event clamp settles1.7/1.733/1.75/1.7625s, no reason to replace mature damper.
+- 2605.00002 ErrataCounterexamples.lean 93e6381c37618ed607fe39543920342685eacda9 L985–1019 Lipschitz not unique, conventional constrained projection.
+- 2603.29338 FilledFunction.lean 042b0f5db96dfb471154cc5bb954c851aa9dd935 L679–730 piecewise gradient, standard multistart fit.
+HOLD all practical applications, no native/visual/GPU claims.
