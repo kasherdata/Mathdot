@@ -1,0 +1,39 @@
+{
+  "active_cap_position_velocity": [
+    12,
+    12
+  ],
+  "active_cases": [
+    [
+      "active side wall",
+      1,
+      1
+    ],
+    [
+      "active holder edge",
+      1,
+      1
+    ],
+    [
+      "active upper top",
+      1,
+      1
+    ],
+    [
+      "two active side planes",
+      2,
+      2
+    ],
+    [
+      "already active wall",
+      1,
+      1
+    ]
+  ],
+  "algorithm": "ordinary CPU double principal-submatrix box-QP enumeration",
+  "exact_lattice_subtractions": 60000,
+  "max_position_delta_m": 4.336808689942018e-19,
+  "max_velocity_delta_m_s": 5.238864897449957e-16,
+  "not_shader_execution": true,
+  "numeric_cases": 34
+}
