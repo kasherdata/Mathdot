@@ -667,6 +667,23 @@ How to run, pictures and notes: mathdot/checks/fog-smoke-beams/ and
   mathdot/research/fog-smoke-beams/
 ```
 
+### SORTED-LAYERS
+
+```text
+Task ID: SORTED-LAYERS
+Owner: Cloud Claude
+Status: started 2027-01-01
+Base: review/claude-cloud-fog-smoke-beams (571af2e2)
+Branch: review/claude-cloud-see-through
+Goal: glass, smoke, hair cards and spells in the right order for each pixel,
+  also where they cross; smoke and spells seen through glass that bends the
+  view; motion vectors of their own, for edge smoothing and FSR. Off by default.
+Files: render_forward_clustered.*, scene_shader_forward_clustered.*,
+  scene_forward_clustered*.glsl, a new effect sorted_layers.*, two shaders and
+  one line of modules/mathdot_fire/, settings and docs
+Not touched: fog, smoke lighting, lamp shadows, bounced light
+```
+
 ## Not claimed, free to take
 
 Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, F82 metal, or lightmap probes. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
