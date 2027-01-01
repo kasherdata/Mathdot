@@ -13,7 +13,7 @@ Run:
 godot --headless --path demo -s res://test_masonry.gd
 godot --headless --path demo -- --export
 # Actual Godot demo (graphical platform required); optional args: --flat, --night, --distance-fallback
-godot --path demo -- --night
+godot --path demo --rendering-method forward_plus -- --night
 # Offline visual comparison, no GUI; generated assets are diagnostic only
 blender -b -t 4 -P demo/render_comparison.py
 python demo/make_comparison.py
