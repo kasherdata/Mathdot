@@ -684,6 +684,22 @@ Files: render_forward_clustered.*, scene_shader_forward_clustered.*,
 Not touched: fog, smoke lighting, lamp shadows, bounced light
 ```
 
+### SPELL-BOUNCE
+
+```text
+Task ID: SPELL-BOUNCE
+Owner: Cloud Claude
+Status: started 2027-01-01
+Base: review/claude-cloud-shaded-sides (91c88a2c)
+Branch: review/claude-cloud-spell-bounce
+Goal: the light of a spell colors the walls and the ceiling around it in the
+  same frame, without trails or flicker when it moves fast. Off by default.
+Files: new environment/spell_bounce.* and shaders/environment/spell_bounce.glsl,
+  hooks in environment/gi.* and detail_gi.*, one more bake mode for lights
+  (light_3d, rendering_server, renderer_scene_cull), settings and docs
+Not touched: fog, smoke, lamp shadows, sorted layers, scene shaders
+```
+
 ## Not claimed, free to take
 
 Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, F82 metal, or lightmap probes. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
