@@ -9,6 +9,7 @@
 #include "scene/resources/material.h"
 #include "scene/resources/multimesh.h"
 
+class BoxShape3D;
 class MultiMeshInstance3D;
 class PhysicsDirectSpaceState3D;
 
@@ -66,8 +67,10 @@ class MathdotRain : public Node3D {
     uint32_t cover_mask = 1;
     uint32_t moving_mask = 2;
     int seed = 1337;
+    bool wet_outside_map = true;
     Color rain_color = Color(0.65, 0.78, 0.90, 0.4);
 
+    Ref<BoxShape3D> probe;
     Vector<Cell> cells;
     Vector<Edge> edges;
     Vector2i first_cell;
@@ -105,6 +108,7 @@ class MathdotRain : public Node3D {
     void _move_map(Vector2i p_first);
     void _scan(PhysicsDirectSpaceState3D *p_space);
     void _update_edges(PhysicsDirectSpaceState3D *p_space);
+    bool _anything_moving(PhysicsDirectSpaceState3D *p_space, Vector2i p_cell, int p_side, double p_bottom);
     void _scan_moving(PhysicsDirectSpaceState3D *p_space);
     void _upload_depth();
     void _create_visuals();
@@ -154,6 +158,8 @@ public:
     uint32_t get_moving_mask() const;
     void set_seed(int p_value);
     int get_seed() const;
+    void set_wet_outside_map(bool p_value);
+    bool get_wet_outside_map() const;
     void set_rain_color(const Color &p_value);
     Color get_rain_color() const;
 
@@ -174,5 +180,8 @@ public:
 
     void update_ground_material(const Ref<ShaderMaterial> &p_material) const;
     static String get_ground_shader_code();
+
+    MathdotRain();
+    ~MathdotRain();
 };
 

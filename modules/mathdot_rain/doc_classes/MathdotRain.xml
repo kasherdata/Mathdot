@@ -96,6 +96,7 @@
         <member name="streak_width" type="float" setter="set_streak_width" getter="get_streak_width" default="0.009">Streak width in meters.</member>
         <member name="seed" type="int" setter="set_seed" getter="get_seed" default="1337">Stable deterministic distribution and phase seed.</member>
         <member name="rain_color" type="Color" setter="set_rain_color" getter="get_rain_color" default="Color(0.65, 0.78, 0.9, 0.4)">Unshaded rain and splash color, with alpha.</member>
+        <member name="wet_outside_map" type="bool" setter="set_wet_outside_map" getter="get_wet_outside_map" default="true">If [code]true[/code], the ground shader treats places outside the depth picture, and cells not scanned yet, as open to the rain. Turn it off for scenes that are mostly indoors. [method is_exposed] is not affected.</member>
         <member name="wet_time" type="float" setter="set_wet_time" getter="get_wet_time" default="18.0">Time constant in seconds while weather wetness increases.</member>
         <member name="dry_time" type="float" setter="set_dry_time" getter="get_dry_time" default="50.0">Time constant in seconds while weather wetness decreases.</member>
     </members>

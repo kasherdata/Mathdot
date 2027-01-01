@@ -12,15 +12,42 @@ uniform float mathdot_rain_level = 0.0;
 uniform float mathdot_rain_amount = 0.0;
 uniform float mathdot_rain_time = 0.0;
 
+// How wet places outside the map are, and cells that are not scanned yet.
+uniform float mathdot_rain_outside = 1.0;
+
 // Depth texel: R = topmost collider world Y, G = collider hit.
-// B = scanned. Unscanned, outside, or uncertain surfaces are dry.
-float mathdot_rain_exposure(vec3 world_position) {
-    vec2 uv = (world_position.xz - mathdot_rain_origin) / max(mathdot_rain_span, 0.001);
-    if (any(lessThan(uv, vec2(0.0))) || any(greaterThanEqual(uv, vec2(1.0)))) {
-        return 0.0;
+// B = scanned.
+float mathdot_rain_cell_exposure(ivec2 cell, ivec2 size, float world_y, float tolerance) {
+    if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, size))) {
+        return mathdot_rain_outside;
     }
-    vec4 depth = texture(mathdot_rain_depth, uv);
-    return depth.g * depth.b * step(depth.r - mathdot_rain_y_tolerance, world_position.y);
+    vec4 depth = texelFetch(mathdot_rain_depth, cell, 0);
+    return mix(mathdot_rain_outside, depth.g * step(depth.r - tolerance, world_y), depth.b);
+}
+
+// Fragment only. Blends the answers of the four nearest cells, so that the edge of a
+// dry place is soft instead of stepped.
+float mathdot_rain_exposure(vec3 world_position) {
+    ivec2 size = textureSize(mathdot_rain_depth, 0);
+    float cell_size = mathdot_rain_span / float(size.x);
+    // Within a cell, a slope rises above or sinks below the height that was sampled there.
+    // Steep walls keep the plain tolerance, or they would get wet under a roof.
+    vec3 face = cross(dFdx(world_position), dFdy(world_position));
+    float up = abs(face.y) / max(length(face), 1e-20);
+    float rise = up > 0.6 ? sqrt(max(1.0 - up * up, 0.0)) / up : 0.0;
+    float tolerance = mathdot_rain_y_tolerance + rise * cell_size * 1.5;
+
+    vec2 at = (world_position.xz - mathdot_rain_origin) / max(cell_size, 0.0001) - 0.5;
+    ivec2 cell = ivec2(floor(at));
+    vec2 part = fract(at);
+    vec2 low = vec2(
+            mathdot_rain_cell_exposure(cell, size, world_position.y, tolerance),
+            mathdot_rain_cell_exposure(cell + ivec2(0, 1), size, world_position.y, tolerance));
+    vec2 high = vec2(
+            mathdot_rain_cell_exposure(cell + ivec2(1, 0), size, world_position.y, tolerance),
+            mathdot_rain_cell_exposure(cell + ivec2(1, 1), size, world_position.y, tolerance));
+    vec2 row = mix(low, high, part.x);
+    return mix(row.x, row.y, part.y);
 }
 
 float mathdot_rain_wetness(vec3 world_position) {

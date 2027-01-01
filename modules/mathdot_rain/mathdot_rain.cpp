@@ -8,9 +8,13 @@
 #include "scene/3d/camera_3d.h"
 #include "scene/3d/multimesh_instance_3d.h"
 #include "scene/main/viewport.h"
+#include "scene/resources/3d/box_shape_3d.h"
 #include "scene/resources/3d/primitive_meshes.h"
 #include "scene/resources/3d/world_3d.h"
 #include "servers/physics_3d/direct_states/physics_direct_space_state_3d.h"
+
+MathdotRain::MathdotRain() {}
+MathdotRain::~MathdotRain() {}
 
 double MathdotRain::_cell_size() const {
     return span / double(grid_size);
@@ -272,21 +276,61 @@ void MathdotRain::_update_edges(PhysicsDirectSpaceState3D *p_space) {
     edges_dirty = false;
 }
 
+bool MathdotRain::_anything_moving(PhysicsDirectSpaceState3D *p_space, Vector2i p_cell, int p_side, double p_bottom) {
+    const double side = p_side * _cell_size();
+    if (probe.is_null()) {
+        probe.instantiate();
+    }
+    const Vector3 size(side, ceiling_y - p_bottom, side);
+    if (probe->get_size() != size) {
+        probe->set_size(size);
+    }
+    PS3DT::ShapeParameters params;
+    params.shape_rid = probe->get_rid();
+    params.transform.origin = Vector3(p_cell.x * _cell_size() + side * 0.5, (ceiling_y + p_bottom) * 0.5, p_cell.y * _cell_size() + side * 0.5);
+    params.collision_mask = moving_mask;
+    params.collide_with_areas = false;
+    PS3DT::ShapeResult hit;
+    return p_space->intersect_shape(params, &hit, 1) > 0;
+}
+
 void MathdotRain::_scan_moving(PhysicsDirectSpaceState3D *p_space) {
     if (!has_origin || moving_mask == 0 || rain_amount <= 0.0 || !p_space) {
         return;
     }
     Cell *moving_cells = cells.ptrw();
+    // A ray for every column is dear. Look first for blocks of cells with anything moving in them.
+    static constexpr int COARSE = 16;
+    static constexpr int FINE = 4;
     for (int i = 0; i < cells.size(); ++i) {
-        Vector2i coord = first_cell + Vector2i(i % grid_size, i / grid_size);
-        if (!moving_cells[i].scanned || _unit(_hash(coord, uint32_t(seed) ^ 0x3e2b670dU)) >= rain_amount) {
-            moving_cells[i].moving = Contact();
-            continue;
+        moving_cells[i].moving = Contact();
+    }
+    for (int big_z = 0; big_z < grid_size; big_z += COARSE) {
+        for (int big_x = 0; big_x < grid_size; big_x += COARSE) {
+            if (!_anything_moving(p_space, first_cell + Vector2i(big_x, big_z), COARSE, floor_y)) {
+                continue;
+            }
+            for (int block = 0; block < (COARSE / FINE) * (COARSE / FINE); ++block) {
+                const int from_x = big_x + block % (COARSE / FINE) * FINE;
+                const int from_z = big_z + block / (COARSE / FINE) * FINE;
+                if (from_x >= grid_size || from_z >= grid_size || !_anything_moving(p_space, first_cell + Vector2i(from_x, from_z), FINE, floor_y)) {
+                    continue;
+                }
+                for (int z = from_z; z < MIN(from_z + FINE, grid_size); ++z) {
+                    for (int x = from_x; x < MIN(from_x + FINE, grid_size); ++x) {
+                        Cell &cell = moving_cells[z * grid_size + x];
+                        const Vector2i coord = first_cell + Vector2i(x, z);
+                        if (!cell.scanned || _unit(_hash(coord, uint32_t(seed) ^ 0x3e2b670dU)) >= rain_amount) {
+                            continue;
+                        }
+                        // Do not allow cover geometry below the first static
+                        // hit (e.g. a character underneath a roof).
+                        const double bound = cell.cover.valid ? double(cell.cover.position.y) : floor_y;
+                        cell.moving = _ray(p_space, _sample_xz(coord), ceiling_y, bound, moving_mask);
+                    }
+                }
+            }
         }
-        // Query only selected rainfall columns. Do not allow cover geometry
-        // below the first static hit (e.g. a character underneath a roof).
-        double bound = moving_cells[i].cover.valid ? double(moving_cells[i].cover.position.y) : floor_y;
-        moving_cells[i].moving = _ray(p_space, _sample_xz(coord), ceiling_y, bound, moving_mask);
     }
 
     Edge *drips = edges.ptrw();
@@ -716,6 +760,8 @@ void MathdotRain::set_seed(int p_value) {
     }
 }
 int MathdotRain::get_seed() const { return seed; }
+void MathdotRain::set_wet_outside_map(bool p_value) { wet_outside_map = p_value; }
+bool MathdotRain::get_wet_outside_map() const { return wet_outside_map; }
 void MathdotRain::set_rain_color(const Color &p_value) { rain_color = p_value; }
 Color MathdotRain::get_rain_color() const { return rain_color; }
 
@@ -805,6 +851,7 @@ void MathdotRain::update_ground_material(const Ref<ShaderMaterial> &p_material) 
     p_material->set_shader_parameter(SNAME("mathdot_rain_level"), enabled && has_origin ? wetness : 0.0);
     p_material->set_shader_parameter(SNAME("mathdot_rain_amount"), enabled && has_origin ? rain_amount : 0.0);
     p_material->set_shader_parameter(SNAME("mathdot_rain_time"), elapsed);
+    p_material->set_shader_parameter(SNAME("mathdot_rain_outside"), wet_outside_map ? 1.0 : 0.0);
 }
 String MathdotRain::get_ground_shader_code() { return String::utf8(MATHDOT_RAIN_GROUND_SHADER); }
 
@@ -835,6 +882,7 @@ void MathdotRain::_bind_methods() {
     RAIN_BIND_PROPERTY(seed, INT, PROPERTY_HINT_NONE, "");
     RAIN_BIND_PROPERTY(rain_color, COLOR, PROPERTY_HINT_NONE, "");
     ADD_GROUP("Wetness", "");
+    RAIN_BIND_PROPERTY(wet_outside_map, BOOL, PROPERTY_HINT_NONE, "");
     RAIN_BIND_PROPERTY(wet_time, FLOAT, PROPERTY_HINT_RANGE, "0.1,3600,0.1,suffix:s");
     RAIN_BIND_PROPERTY(dry_time, FLOAT, PROPERTY_HINT_RANGE, "0.1,3600,0.1,suffix:s");
 
