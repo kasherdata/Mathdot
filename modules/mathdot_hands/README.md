@@ -1,0 +1,92 @@
+# Mathdot Hands — authored anatomical grip fitting and visual wrist lock
+
+**No native Forward+ screenshots or linked Mathdot run.** The approved cloud display is unavailable (earlier Xvfb local socket denial); no attempt to bypass it or access the user's PC. Native C++ translation units compiled against the exact pinned Mathdot source. Actual stock Godot 4.8 headless reference ran through SkeletonModifier3D; the pictures below are a CPU diagnostic film of its **actual evaluated poses and original one-hot-skinned geometry**, not native Godot renderer output. Native worker/runtime, production character quality, both GPU backends and user PC timings remain open.
+
+![Same actual upstream attack pose, without and with grip lock](visual/images/comparison.jpg)
+
+![Closer pose samples](visual/images/close.jpg)
+![Gameplay distance pose samples](visual/images/game.jpg)
+[Close motion film](visual/images/close.gif) · [14 m motion film](visual/images/game.gif)
+
+## What this supplies
+
+- `MathdotHandGeometry.fit_finger` fits a three-hinge digit to actual closed LOD0 triangle geometry, including explicit local curl plane, digit lengths, radius and flexion constraints. An author chooses the palm/wrist frame and the grip region. An opposed thumb can use its own three segments (metacarpal + proximal + distal) and curl plane. It does **not** infer hands, axes, grip semantics or palm placement from an arbitrary rig.
+- `MathdotGripProfile` editor resource and a dock that bakes 1–5 digits against a selected ordinary MeshInstance3D in a rigid metre-scale wrist marker. Uses all triangle surfaces and actual source transform; leaves shared meshes/materials/LODs untouched; refuses invalid, open or nonmanifold geometry. Heavy fitting is editor work only, not done on a gameplay frame.
+- `MathdotHands3D` optional SkeletonModifier3D; configure both direct upper-arm/elbow/wrist chains and up to five finger chains per hand. Explicitly follows an independently moving target marker, e.g. two targets on a rigid prop, another character's palm or a shoulder BoneAttachment3D. This provides authored handshake, shoulder/support and grip attachment building blocks, **not** automatic reciprocal person-to-person choreography or a dynamics/contact-force solver. Arm and digit rotations are visual only; no game/physics transforms written. No effect outside an opted-in skeleton. Put the node after locomotion/body reactions when this interaction should override their arm motion. Do not attach the target to a bone downstream of the same wrist: this is a dependency cycle. Use the game’s contact decision to activate or release.
+- `seat_point` finds a sufficiently horizontal triangle surface around a caller-provided world-space probe. It is a placement suggestion for a seated animation and existing pelvis/foot-plant tools, not a full-body sitting controller. The prior ground solver is explicitly outside this module; arbitrary chair height, feet-on-floor and leg/seat collision are **not implemented/accepted** here. A game or its existing grounded-body system must supply those constraints and reject infeasible heights rather than moving the gameplay actor. No old modules or renderer changes.
+
+## Author in the editor
+
+1. Enable the Mathdot module and copy `demo/addons/mathdot_hands` into the project. Enable its plugin. Construct a `grip_profile.gd` Resource with 1–5 equal-length arrays: bases, forward/curl unit perpendicular directions (per digit), lengths in metres, capsule radius, joint limits in radians. The frame is the authored wrist marker, not necessarily an engine forward convention. Use a rigid marker, and ensure its inverse maps the selected mesh into metre units. A visible ordinary mesh may have multiple surfaces, LODs, shared resources and scales; choose a closed grip-region proxy for very large or decorative meshes. Reflections are accounted for by winding reversal during snapshot. Do not bake animated/deformed surfaces as though they were rigid.
+2. Select the grip-region `MeshInstance3D`. Enter the author resource path, wrist-frame path (relative to edited scene root), and a **new** destination `.tres`. Click Bake. An unsupported or failed digit produces a diagnostic, not a false contact. Only fully admitted results are saved by the dock; programmatic API also returns partial results with `admitted`, error and clearance. Native editor click remains unrun. Stock snapshot and resource save/reload have run.
+3. Programmatic editor use:
+
+```gdscript
+var baker = preload("res://addons/mathdot_hands/baker.gd")
+var fitted = baker.bake(grip_mesh, wrist_frame, authored_profile)
+if not fitted.ok:
+    push_error(fitted.error)
+    return
+ResourceSaver.save(fitted.resource, "res://new_grip_profile.tres")
+```
+
+No existing resources overwritten automatically. Save per distinct rig/grip combination: the stored angles are valid for the exact authored palm/frame, link lengths, axes, radius and target shape. The fixture JSON is generated by the standalone original C++ geometry test and used only in the stock verification; native geometry/bake is not replaced by prerecorded answers in production.
+
+## Runtime usage
+
+Add `MathdotHands3D` under the visual skeleton. Assign optional `left_target` and `right_target` NodePaths relative to the modifier or set explicit world transforms each game update. Supply actual skeleton bone names and per-digit local curl axes from rig authoring, not assumed names. For the thumb, the first bone is the metacarpal anchored under wrist. A helper-bone-rich import may require an authored direct-chain adaptor; no implicit bone deletion or rig mutation. `pole` is the elbow bend direction in the shoulder-parent frame.
+
+```gdscript
+var grip = MathdotHands3D.new()
+skeleton.add_child(grip)
+if not grip.configure_arm(0, PackedStringArray(["upper_l","lower_l","hand_l"]), Vector3(0,-1,1)):
+    push_error(grip.get_last_error())
+# For each admitted digit, using rig's exact rest-frame axes:
+if not grip.configure_digit(0, 0, PackedStringArray(["index1_l","index2_l","index3_l"]),
+                            PackedVector3Array([Vector3.BACK,Vector3.BACK,Vector3.BACK]),
+                            profile.angles[0]):
+    push_error(grip.get_last_error())
+grip.set_grip_target(0, prop_left_marker.global_transform)
+# Configure side 1 separately, same common object or another player's attachment.
+# A failed wrist reach leaves the upstream arm unchanged and sets the side bit.
+if grip.get_unreachable_mask() != 0:
+    print(grip.get_last_error())
+grip.clear_grip(0) # clears explicit target; clear left_target NodePath too if used.
+```
+
+Blend in via `pose_blend` / ordinary modifier influence. Contact metrics apply at full blend and on unchanged rigid baked rig geometry. If an authored attack moves an arm too far from a target, it cannot satisfy an impossible reach; runtime leaves that arm's upstream pose rather than stretching it. A single held object's two target markers belong to its own common rigid transform. No actor input delay or authority. Release when switching interaction or if the contact is dynamically invalid. Runtime target updates are O(1), at most two 2-link evaluations and thirty finger rotation assignments; no geometry search, scene scans, allocations proportional to mesh, game ray queries or worker on frame. Disable modifier for distant actors; no automatic camera selection or invisible transition claim. Nonuniform external actor transforms can be mapped through the full affine inverse for positions, but contact metric is in exact baked wrist-frame metres; nonuniform external scale changes a physical capsule to an ellipsoid. Test target/character together, rebake mismatched scales. Per-bone forearm/upper arm nonuniform scaling, reflections, singularities, folded beyond 160°, unreachable and pole ambiguity refuse; wrist orientation under shear is an orthonormalized approximation.
+
+## Maths and sources
+
+For each finger, forward and curl axes define its plane. For cumulative hinge angles θ_i, the endpoint chain is p_{i+1}=p_i+L_i(f cos θ_i+c sin θ_i). Search bounded grid in 3 angles (15×19×15), then four local refinements; prefer small pad gap and a modest curl relationship. DIP flexion ≤ .85×PIP + .35 rad and individual maxima 85°/105°/75°. This is an authored animation heuristic, not a universal measured medical limit. Thumb geometry needs its own opposition plane and lengths. Exact point-to-triangle nearest-distance calculation and duplicate-coalesced parity ray give signed distance for a valid, closed, non-self-intersecting mesh. A welded-edge count/orientation guard uses 0.1 µm quantization; it does not prove absence of self-intersections or validate arbitrary CAD/nonmanifold topology. Maximum 10,000 triangles, local coordinates ≤100 m. Capsule-centerline samples no more than 2 mm apart, signed clearance ≥−2 mm; 1-Lipschitz distance gives a −3 mm ideal between-sample capsule penetration lower bound. Finite tolerances, approximate scene/mesh input and shape changes still need normal QA. Pad accepted with ≤2.85 mm gap margin. The solver is discrete local optimization, not globally optimal or complete: refuses when no admitted pose. It does **not** certify palm contact, friction, skin deformation, intra-finger collision, thumb CMC roll, object support, or every pose during a partial blend. A fingertip capsule pad is not arbitrary skinned fingertip skin. No per-frame geometry fit; one authoring bake may take tens of milliseconds per grip or longer for dense meshes.
+
+Arm two-link geometry: distance d from shoulder to desired wrist, clip to anatomical reachable interval derived from lengths and maximum 160° flexion; elbow axial distance a=(L₁²−L₂²+d²)/(2d), perpendicular distance sqrt(max(0,L₁²−a²)) along projected pole. Runtime refuses a clamped or ambiguous solution instead of silently placing a hand at the wrong location. Apply local quaternions preserving lengths and final wrist orientation. No new leg solver.
+
+Primary real-human photographic reference inspected: [Feix et al., The GRASP Taxonomy of Human Grasp Types, IEEE THMS 2016, Fig. 4 p.70](https://www.eng.yale.edu/grablab/pubs/Feix_THMS2016.pdf). Medium wrap and small-diameter grasps have fingers bending around the object with the thumb opposed; precision and lateral grasp types differ materially and cannot be collapsed into this single curl-plane model. Our close diagnostic originally looked like a detached thumb arc on a rectangular palm; revised original mesh uses rounded palm and thumb web. The repaired film still reads as a simple rigid segmented mannequin, **not** realistic human skin, natural thumb abduction, palm pressure or all 33 grasp types. At 14 m the fingers are only several pixels; contact/object movement matters more than finger shape. Full close-up game character quality remains unvalidated. Also [Cutkosky, On grasp choice, grasp models, and the design of hands for manufacturing tasks, 1989](https://bdml.stanford.edu/twiki/pub/Seabed/LiteratureReview/Cutkosky_-_1989_-_On_Grasp_Choice_Grasp_Models_and_the_Design_of_Hands_for_Manufacturing_Tasks.pdf) motivates shape- and task-dependent grasp variants. No third-party photographs, assets, code, Unreal or game source copied or redistributed. All code/data/models/fixtures original MIT code; images from own fixture. No shared NOTICE change required.
+
+## Tests and real evidence
+
+- Core executable: 10 distinct original closed grip families (round, elliptic, square, hex, tapered, diamond, barrel, ribbed rope proxy, octagonal, waisted); 50/50 fitted digits with opposed thumb; max capsule pad gap 1.771 mm and worst densely independently sampled capsule clearance −2.183 mm. 45,414 assertions including 129 points per segment, randomized two-link reach and open-mesh/out-of-reach refusal. Offline 50 fits 620 ms on this cloud, not game time. A simpler grid earlier missed the 3 mm criterion on one thumb in actual independent Godot mesh checks (3.023 mm); it was tightened rather than disguising the miss. Exact final test logs in `tests/`.
+- Stock Godot actual SkeletonModifier callback path: 40,851 checks; 10 shapes × 90 frames × two arms × five digits. Independently measured actual posed position/triangle pad gap 1.807 mm in grip-local coordinates; max wrist and finger FK error 2.603/2.611 µm. Test includes scaled actor transforms and ±Z facing, shared skinned two-surface and LOD mesh/skin crowd (50 actors), two moving anchors belonging to a common rigid pose, abrupt ordinary arm poses, impossible-target refusal and actor transform unchanged. It checks capsule pad centers against actual source triangles, not arbitrary production skinned fingertip skin. 50×10 deferred frame walltime ~160 ms (includes engine scheduling; not isolated modifier CPU). Exact standalone core math for 1/10/50 actors 0.00089/0.00565/0.03216 ms/frame (arm and finger endpoint math only, not native modifier/physics/render time); no game PC performance claim.
+- Stock editor plugin initialized, ordinary source snapshot and resource save/reload four independent checks passed. Actual native geometry bake and seat-point tests included but not executed until linked Mathdot exists. Full native archive warning-free. Actual demo 120 frames and 120 callbacks, no final reach miss. CPU film uses actual object vertices and exact evaluated bone transforms, 12 ordered samples; the renderer does not reproduce Godot lighting, actual LODs or shadows. Native runtime, screenshots, actual skin deformation, full body chair and handshake choreography, grip under real combat assets remain outstanding.
+
+## Run
+
+```bash
+# From module folder
+c++ -O2 -std=c++17 -Wall -Wextra tests/core_test.cpp -o /tmp/hands_core
+/tmp/hands_core demo/fixtures.json
+c++ -O2 -std=c++17 tests/perf.cpp -o /tmp/hands_perf && /tmp/hands_perf
+# Built Mathdot (native; unrun)
+GODOT --headless --path demo --script res://test_hands.gd
+GODOT --headless --path demo --script res://test_baker.gd
+GODOT --path demo --rendering-method forward_plus --rendering-driver vulkan -- --close
+GODOT --path demo --rendering-method forward_plus --rendering-driver d3d12 -- --close
+# Stock explicit reference, never automatic fallback
+ godot --headless --path demo --script res://test_hands.gd -- --reference
+ godot --headless --path demo --script res://test_baker.gd
+ godot --headless --path demo --fixed-fps 60 --max-fps 60 -- --reference --once --record=/tmp/hand-poses
+ python visual/film.py /tmp/hand-poses visual/images
+```
+
+Pass `--shape=0..9` to inspect the independently fitted synthetic shapes. Default camera 14 m and `--close` diagnostic. Test both native drivers with actual game-like human rigs before any merge; verify realistic materials, thumb/palm opposition, interaction choreography and actual crowd CPU time. This branch only adds the isolated module; no game, old module, NOTICE, shared engine or main branch edit.

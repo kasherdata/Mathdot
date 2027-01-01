@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotHandGeometry" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>Offline articulated digit fitting against a closed triangle grip region.</brief_description>
+ <description>Fits bounded planar hinge angles using actual supplied triangles in a rigid wrist frame. Expensive work is for the editor only. Refuses incompatible geometry. Seat point is a horizontal surface suggestion, not a full-body IK solver.</description>
+ <tutorials></tutorials>
+ <methods>
+  <method name="fit_finger" qualifiers="const"><return type="Dictionary"/><param index="0" name="triangles" type="PackedVector3Array"/><param index="1" name="base" type="Vector3"/><param index="2" name="forward" type="Vector3"/><param index="3" name="curl" type="Vector3"/><param index="4" name="lengths" type="Vector3"/><param index="5" name="radius" type="float" default="0.0045"/><param index="6" name="limits" type="Vector3" default="Vector3(1.48, 1.83, 1.31)"/><description>Returns angles, actual points, pad contact error and sampled clearance or explicit refusal.</description></method>
+  <method name="seat_point" qualifiers="const"><return type="Dictionary"/><param index="0" name="triangles" type="PackedVector3Array"/><param index="1" name="world_probe" type="Vector3"/><param index="2" name="search_radius" type="float" default="0.25"/><description>Returns closest sufficiently horizontal triangle-surface point within radius. Caller authors sitting/ground/foot behavior.</description></method>
+ </methods>
+</class>
