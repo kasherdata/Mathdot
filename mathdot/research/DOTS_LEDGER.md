@@ -281,3 +281,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - T*T partition of squared weights gives exact transparent reconstruction; ordinary weighted overlap-add. PSD not pointwise positive. HOLD source-only diagnostic.
 ## 2027-01-01 — [GLn orthogonal-band peak bounds](gln-orthogonal-tail-peak/README.md)
 - Eight exact disjoint source modules1006 selected lines; no canonical increment with missing50. Ordinary Fourier energy does not bound narrow peak adequately; HOLD new renderer.
+
+## 2027-01-01 — [Google P2 32 approximation and solver screens](google-p2-32-approximation-solver/README.md)
+- +32 proposed3321/11003,32007 selected lines+999 supporting. Conditional arc/HODLR/discrepancy bounds; ordinary geometry/matrix methods strongest; HOLD source-only.
+## 2027-01-01 — [GRH Lib clustered lighting bound](grh-lib-cluster-light-bound/README.md)
+- +8 proposed84/495 dedicated,2040 selected lines. Calculated point light cluster .12008% error vs .1301% bound when unshadowed same-color far diffuse. Conventional Lightcuts broader; HOLD specialist no GPU.
+## 2027-01-01 — [OpenAI Dec31 cubature and angular alias screens](openai-dec31-cubature-angular/README.md)
+- 11 windows/10 manuscripts ~1591 returned lines. Positive quadrature under invariant features and grid alias counterexample; ordinary SH/positive cubature stronger. HOLD source-only.
+## 2027-01-01 — [GLn 12 nonlinear transport screens](gln-nonlinear-transport-12/README.md)
+- 12 exact distinct files982 selected lines, no canonical increment. Ordinary coupling and Taylor bounds; GGX α=.02 loses75% peak within1.146°. HOLD existing adaptive joint method.

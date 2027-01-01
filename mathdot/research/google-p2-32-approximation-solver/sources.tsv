@@ -1,0 +1,34 @@
+id	module	blob	selected_lines	assessment
+2503.05883	EnergyRate.lean	639264a171bc898df4f368180dff86b51f80b2f0	1097-1113	continuous PDE energy not discrete
+2502.09898	ReLUBounds.lean	945976cbbb3835df1c345eb9dd054bb94663c196	637-652	doubled signed ReLU channels
+2511.02329	CleanEdgeStability.lean	896a858e45c9315f7fa4e2185da06a03335663de	459-480	camera cycle bound nondegenerate
+2412.03164	VanDerCorputDiscrepancy.lean	58b5ef6549bc349621530372274b2b95a3c16cee	682-699	1D prefix discrepancy
+2411.10043	RayCasting.lean	acb2f9d9b5ddc4d57585328e24ca78ee69da9536	1075-1084	ordinary simple polygon parity
+2411.00688	PDHGSkip.lean	faa84a6fc1597c9a33bbfd0e38186827f7218a1d	395-422;900-928	convex PDHG conditional convergence
+2410.23816	GlobalMassScaling.lean	c733acd13fde16ed440cc01a46a6ce8da1a002be	1352-1374	mass deflation changes high-frequency physics
+2410.21207	Algorithms.lean	e59afc3b5e100652040e196747bee953574a63cb	1127-1159	greedy seam96 vs DP≤2
+2410.09423	SplineModels2D.lean	62ddadf4ad11210c27235e1e8d8fc7c7ea0b39ae	771-796	bicubic boundary counterexample
+2404.06849	RemainderEstimates.lean	692efcf299d72da4066ce4bb3dd4e216e2b107bb	359-386	conditional Taylor remainder
+2404.03218	NoisyConvergence.lean	021ef61438340ab979861b404b152b8fb30cf89c	1113-1141	regularized heavy-ball inverse
+2403.12206	CompactRepresentations.lean	bffb76dda8a55b1ccf7066d8c94de9fdf49ed224	1226-1244	quasi Newton counterexample
+2403.00121	ErrorBounds.lean	05e8fe61b6694a06db8699f4e06556e4923ee7cb	914-941	ordinary SVD optimal rank
+2402.13381	MatVec.lean	f2aa4416acaf3f1856a5cff71da705a05a7ac036	593-608;663-674	structured tree matrix multiplication
+2402.07325	ErrorBounds.lean	c6d049591f1f9062337393573612e86158a64043	681-705;729-758	CUR/DEIM conditional error
+2401.09129	QuadraticG0.lean	dc4e39e2f916180d847ec7c6441b8c6006f2aeae	907-990;994-1015	constrained outward polynomial arc
+2410.00278	ControlVariatesGK.lean	4ae56973bc289321d401ba7ff72a17a62fa65013	495-509	stationary diffusion variance reduction
+2408.13043	CayleyTransform.lean	93f2ca6e67045ec1ce2873241616af849ffecc82	1089-1108	Cayley excludes half-turn
+2408.07186	ErrorAccumulation.lean	9cc1a0022c21ca8af531b10f3e1c7bbede3b8999	679-706	mixed RK bounded derivatives
+2407.12540	SchemeProperties.lean	94da45f6a651e593cdf2490259d978c4790fc3e0	1207-1227	modified Patankar root condition
+2407.10651	LagrangeErrorBounds.lean	f7f146f3ae2475f876a0fd93f6625e4d64cb7f04	1035-1052	kernel interpolation native-space bound
+2309.05425	UniformErrorBounds.lean	66dd98a24cade3b4db985048c4923f954a9bac61	551-575	regularized derivative spectrum
+2308.11503	PoissonExamples.lean	94720a20ea2f9c12eb0e40703c2570a5a4f9a8b9	806-834	ordinary smooth square Poisson
+2308.10357	ResidualViscosity.lean	f90ff83e08afa009adb1afd3ed774eb1686e8368	782-812	scaled artificial viscosity
+2307.16303	ComplexityAndErrata.lean	19db4fd5f09a218094dbe9c6a76a5134347ba6df	180-205	conditional HODLR counts
+2307.15489	DiscreteOperators.lean	c3f83ed3cf2acb896a7c578f20a7d233e01a7c63	1105-1146	thresholded plateau recovery
+2307.14494	Rootfinding.lean	56973b903c4692358986bca46ef6dec4a140a02f	614-642	colleague matrix specific polynomial
+2307.09809	TwoUnknowns.lean	3a77ddff9dfa8bfbe6267c47b3abdccda82ffd55	270-305	ordinary exact 2x2 solve
+2307.01345	Convergence.lean	02e50331c21250d69d883252dba38148141ffe2c	867-888	Richardson starting expansion counterexample
+2307.00853	PlanarGeometry.lean	a669cb17a3024af919d6dce93dfd96b84e7c326c	1196-1216	ordinary planar untangling
+2306.15618	ManifoldInterp.lean	0917029a5b2d4141ce5edf9be21530a140fc3b86	1377-1392	Lie exponential rotation
+2306.15175	CollocationError.lean	39ab2249fc7b8dc0ee6cf0f8adf6554b28937013	775-796	conditional sinc collocation noise
+2307.16303	RankScalingAndErrata.lean	db7bbd2fabd284388c5fe32a29dabe5bed1ccf9d	601-647;769-795	supporting same work not counted again
