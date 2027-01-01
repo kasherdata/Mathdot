@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotLivingClothing3D" inherits="Node3D" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Lets plants and bark live on clothes.
+	</brief_description>
+	<description>
+		Makes the clothes of a character alive. Add this node under the [MeshInstance3D] that is worn. Shoots then climb over it, with leaves and flowers that grow, wither and grow back. Leaves turn to the sun, lag behind the movement and lie in the wind. Clothes whose leaves are modeled already can live too, see [member leaf_surfaces]. With [member bark], plates of bark grow where a strike is about to land.
+		[codeblock]
+		var living = MathdotLivingClothing3D.new()
+		living.surface = 2 # Only the robe.
+		body.add_child(living)
+		living.grow(30.0) # Start in bloom.
+		living.vine_surfaces = PackedInt32Array([2]) # Woven vines instead of cloth.
+		living.gloom = 0.7 # From the character's state of mind.
+
+		# When an enemy starts a swing that lands in 0.4 seconds:
+		living.brace(hit_position, 0.4)
+		# And when it lands:
+		damage *= 1.0 - 0.6 * living.hit(hit_position)
+		[/codeblock]
+		Everything here is for the eye. The game decides when plants wither and what bark is worth.
+		[b]Note:[/b] It runs only in the game, not in the editor. It costs processor time for each leaf, so use it for a few characters near the camera, and raise [member spacing] for others. Plants also grow on parts of the garment that are hidden under the skin, and their leaves come out through it: cut those parts away, or paint them black and set [member use_vertex_colors].
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="advance">
+			<return type="void" />
+			<param index="0" name="delta" type="float" />
+			<description>
+				Moves everything ahead by [param delta] seconds. The node does this by itself in every frame. Call it only to live through time without drawing it.
+			</description>
+		</method>
+		<method name="brace">
+			<return type="void" />
+			<param index="0" name="from" type="Vector3" />
+			<param index="1" name="seconds" type="float" />
+			<param index="2" name="radius" type="float" default="0.35" />
+			<description>
+				Grows bark around [param from], a point in the world, so that it is ready in [param seconds]. Call it when an enemy starts a swing, with the time that is left until the hit. The bark goes back [member bark_hold] seconds after that. Needs [member bark].
+			</description>
+		</method>
+		<method name="cut">
+			<return type="int" />
+			<param index="0" name="point" type="Vector3" />
+			<param index="1" name="radius" type="float" default="0.075" />
+			<description>
+				Cuts off all leaves and flowers within [param radius] meters of [param point], a point in the world, and returns how many. They fall to the ground, and the plants close the gap again.
+			</description>
+		</method>
+		<method name="get_bark_at">
+			<return type="float" />
+			<param index="0" name="point" type="Vector3" />
+			<description>
+				Returns how much bark covers the garment at [param point], a point in the world, from [code]0.0[/code] to [code]1.0[/code].
+			</description>
+		</method>
+		<method name="get_coverage" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns how much of the area where plants may grow is covered, from [code]0.0[/code] to [code]1.0[/code].
+			</description>
+		</method>
+		<method name="get_flower_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of flowers that have grown.
+			</description>
+		</method>
+		<method name="get_frame_time" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns the processor time of this node in the last frame, in milliseconds.
+			</description>
+		</method>
+		<method name="get_leaf_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of leaves that have grown.
+			</description>
+		</method>
+		<method name="get_piece_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of modeled leaves, petals and thorns that were found in [member leaf_surfaces], [member petal_surfaces] and [member thorn_surfaces].
+			</description>
+		</method>
+		<method name="get_piece_stalks" qualifiers="const">
+			<return type="PackedVector3Array" />
+			<description>
+				Returns where each modeled piece is attached, in the space of the mesh. Use it to check a model.
+			</description>
+		</method>
+		<method name="get_sun_alignment" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns how well the leaves face the sun, on average: [code]1.0[/code] is straight at it.
+			</description>
+		</method>
+		<method name="grow">
+			<return type="void" />
+			<param index="0" name="seconds" type="float" />
+			<description>
+				Lets the plants grow for [param seconds] seconds at once, for example to start a scene in full bloom.
+			</description>
+		</method>
+		<method name="hit">
+			<return type="float" />
+			<param index="0" name="point" type="Vector3" />
+			<param index="1" name="strength" type="float" default="1.0" />
+			<description>
+				Strikes the garment at [param point], a point in the world. Bark there breaks off. Returns how much of the hit the bark took, from [code]0.0[/code] to [code]1.0[/code], to reduce the damage by.
+			</description>
+		</method>
+		<method name="restart">
+			<return type="void" />
+			<description>
+				Takes all plants off, modeled ones too, and lets them grow again.
+			</description>
+		</method>
+		<method name="shake">
+			<return type="void" />
+			<param index="0" name="strength" type="float" default="1.0" />
+			<description>
+				Shakes all leaves and flowers. Wilted ones fall off.
+			</description>
+		</method>
+		<method name="touch">
+			<return type="void" />
+			<param index="0" name="point" type="Vector3" />
+			<description>
+				Lets the leaves fold where the garment is touched at [param point], a point in the world. The fold spreads like a ring in water and opens again.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="bark" type="bool" setter="set_bark" getter="has_bark" default="false">
+			If [code]true[/code], the garment can grow bark. See [method brace] and [member bark_everywhere].
+		</member>
+		<member name="bark_color" type="Color" setter="set_bark_color" getter="get_bark_color" default="Color(0.36, 0.26, 0.19, 1)">
+			The color of the bark.
+		</member>
+		<member name="bark_everywhere" type="float" setter="set_bark_everywhere" getter="get_bark_everywhere" default="0.0">
+			Bark on the whole garment, from [code]0.0[/code] to [code]1.0[/code], for a stance or a spell.
+		</member>
+		<member name="bark_hold" type="float" setter="set_bark_hold" getter="get_bark_hold" default="1.5">
+			How many seconds the bark of [method brace] stays after the expected hit.
+		</member>
+		<member name="bark_material" type="Material" setter="set_bark_material" getter="get_bark_material">
+			Replaces the material of the bark plates.
+		</member>
+		<member name="bark_mesh" type="Mesh" setter="set_bark_mesh" getter="get_bark_mesh">
+			Replaces the mesh of a bark plate.
+		</member>
+		<member name="bark_size" type="float" setter="set_bark_size" getter="get_bark_size" default="0.062">
+			The width of a bark plate, in meters.
+		</member>
+		<member name="bark_thickness" type="float" setter="set_bark_thickness" getter="get_bark_thickness" default="0.014">
+			How far the bark stands off the garment, in meters.
+		</member>
+		<member name="cloth" type="NodePath" setter="set_cloth" getter="get_cloth" default="NodePath(&quot;&quot;)">
+			A node that moves the garment as cloth, and that has the methods [code]get_points()[/code] and [code]get_animated_points()[/code]. The plants then follow the folds. Modeled pieces follow the bones alone.
+		</member>
+		<member name="detail_bias" type="float" setter="set_detail_bias" getter="get_detail_bias" default="1.0">
+			How finely the plants are drawn from afar. Far away, fewer and larger leaves cover the garment, and flowers have fewer petals. Higher values keep more detail and cost more.
+		</member>
+		<member name="flower_amount" type="float" setter="set_flower_amount" getter="get_flower_amount" default="1.0">
+			How many flowers grow. [code]0.0[/code] is none.
+		</member>
+		<member name="flower_life" type="float" setter="set_flower_life" getter="get_flower_life" default="60.0">
+			How many seconds a flower stays open before it drops its petals and a berry ripens.
+		</member>
+		<member name="flower_size" type="float" setter="set_flower_size" getter="get_flower_size" default="0.04">
+			The width of a flower, in meters.
+		</member>
+		<member name="garment" type="NodePath" setter="set_garment" getter="get_garment" default="NodePath(&quot;&quot;)">
+			The [MeshInstance3D] that is worn. If empty, the parent of this node. The plants grow on the side to which its triangles face.
+		</member>
+		<member name="gloom" type="float" setter="set_gloom" getter="get_gloom" default="0.0">
+			The wearer's gloom, from [code]0.0[/code] to [code]1.0[/code]. The game sets it, and the plants show it: over [member wither_time], in patches from the [member heart] outward, leaves curl, droop and darken. Lower it, and they recover as slowly.
+		</member>
+		<member name="grow_speed" type="float" setter="set_grow_speed" getter="get_grow_speed" default="1.0">
+			How fast everything grows. [code]1.0[/code] covers a robe in about 20 seconds.
+		</member>
+		<member name="guard" type="float" setter="set_guard" getter="get_guard" default="0.0">
+			Danger or anger, from [code]0.0[/code] to [code]1.0[/code]: flowers close, leaves fold and thorns grow. It spreads from the [member heart].
+		</member>
+		<member name="heart" type="Vector3" setter="set_heart" getter="get_heart" default="Vector3(0, 0, 0)">
+			Where moods and growth start, in the space of the mesh. At zero, a place in the upper middle of the garment is taken.
+		</member>
+		<member name="joy" type="float" setter="set_joy" getter="get_joy" default="0.0">
+			Pleasure, from [code]0.0[/code] to [code]1.0[/code]: flowers open wide. It spreads from the [member heart].
+		</member>
+		<member name="leaf_color" type="Color" setter="set_leaf_color" getter="get_leaf_color" default="Color(0.2, 0.36, 0.19, 1)">
+			The color of a grown leaf.
+		</member>
+		<member name="leaf_material" type="Material" setter="set_leaf_material" getter="get_leaf_material">
+			Replaces the material of the leaves.
+		</member>
+		<member name="leaf_mesh" type="Mesh" setter="set_leaf_mesh" getter="get_leaf_mesh">
+			Replaces the mesh of a leaf. It lies along +Y with its stalk at the origin, is 1 unit long and faces +Z.
+		</member>
+		<member name="leaf_size" type="float" setter="set_leaf_size" getter="get_leaf_size" default="0.05">
+			The length of a leaf, in meters.
+		</member>
+		<member name="leaf_surfaces" type="PackedInt32Array" setter="set_leaf_surfaces" getter="get_leaf_surfaces" default="PackedInt32Array()">
+			Surfaces of the garment's mesh that are made of modeled leaves. Each leaf that isn't joined to another gets a bone of its own, so it can sway, turn, wither and grow back. With all of that at rest, the garment looks exactly as modeled. The stalk is found from the texture coordinates, which should run along the leaf, and the garment underneath.
+		</member>
+		<member name="least_leaves" type="float" setter="set_least_leaves" getter="get_least_leaves" default="0.85">
+			The share of leaves that never fall by withering, so that the garment doesn't go bare. They curl, droop and darken instead.
+		</member>
+		<member name="most_leaves" type="int" setter="set_most_leaves" getter="get_most_leaves" default="4600">
+			The highest number of leaves. It limits the cost.
+		</member>
+		<member name="petal_color" type="Color" setter="set_petal_color" getter="get_petal_color" default="Color(0.72, 0.12, 0.17, 1)">
+			The color of the petals.
+		</member>
+		<member name="petal_material" type="Material" setter="set_petal_material" getter="get_petal_material">
+			Replaces the material of the petals.
+		</member>
+		<member name="petal_mesh" type="Mesh" setter="set_petal_mesh" getter="get_petal_mesh">
+			Replaces the mesh of a petal. It lies as [member leaf_mesh] does.
+		</member>
+		<member name="petal_surfaces" type="PackedInt32Array" setter="set_petal_surfaces" getter="get_petal_surfaces" default="PackedInt32Array()">
+			Surfaces that are made of modeled petals. See [member leaf_surfaces].
+		</member>
+		<member name="petals" type="int" setter="set_petals" getter="get_petals" default="0">
+			The number of petals of a flower. [code]0[/code] lets each flower choose, as roses do.
+		</member>
+		<member name="plants" type="bool" setter="set_plants" getter="has_plants" default="true">
+			If [code]true[/code], new plants grow on the garment. Switch it off for clothes with modeled leaves, or for bark alone.
+		</member>
+		<member name="roots" type="int" setter="set_roots" getter="get_roots" default="14">
+			The number of places from which shoots start.
+		</member>
+		<member name="sap" type="float" setter="set_sap" getter="get_sap" default="1.0">
+			How much water the plants have, from [code]0.0[/code] to [code]1.0[/code]. Without it, they wither from the tips inward, over [member wither_time]. With it, they come back.
+		</member>
+		<member name="sap_rate" type="float" setter="set_sap_rate" getter="get_sap_rate" default="0.04">
+			How much [member sap] changes in a second. Below zero, the plants wither.
+		</member>
+		<member name="seed" type="int" setter="set_seed" getter="get_seed" default="7">
+			The same seed gives the same plants.
+		</member>
+		<member name="spacing" type="float" setter="set_spacing" getter="get_spacing" default="0.0235">
+			The distance between two leaves, in meters. Smaller is denser and costs more.
+		</member>
+		<member name="stem_color" type="Color" setter="set_stem_color" getter="get_stem_color" default="Color(0.36, 0.34, 0.2, 1)">
+			The color of the stems and thorns.
+		</member>
+		<member name="sun" type="NodePath" setter="set_sun" getter="get_sun" default="NodePath(&quot;&quot;)">
+			The [DirectionalLight3D] to which the leaves turn. If empty, the first one that is visible in the scene.
+		</member>
+		<member name="sun_follow" type="float" setter="set_sun_follow" getter="get_sun_follow" default="1.0">
+			How far leaves turn to the sun. [code]0.0[/code] switches it off.
+		</member>
+		<member name="sun_time" type="float" setter="set_sun_time" getter="get_sun_time" default="4.0">
+			How many seconds a leaf takes for most of its turn. Real leaves take hours.
+		</member>
+		<member name="sunlight" type="float" setter="set_sunlight" getter="get_sunlight" default="1.0">
+			How much sun reaches the garment, from [code]0.0[/code] to [code]1.0[/code]. Lower it indoors and in the shade: leaves in the dark don't turn.
+		</member>
+		<member name="surface" type="int" setter="set_surface" getter="get_surface" default="-1">
+			The surface on which plants and bark grow. [code]-1[/code] is all of them.
+		</member>
+		<member name="sway" type="float" setter="set_sway" getter="get_sway" default="1.0">
+			How strongly leaves react to wind and movement. [code]0.0[/code] switches it off.
+		</member>
+		<member name="thorn_surfaces" type="PackedInt32Array" setter="set_thorn_surfaces" getter="get_thorn_surfaces" default="PackedInt32Array()">
+			Surfaces that are made of modeled thorns. They grow longer with [member guard].
+		</member>
+		<member name="use_vertex_colors" type="bool" setter="set_use_vertex_colors" getter="is_using_vertex_colors" default="false">
+			If [code]true[/code], the colors of the mesh's vertices say how much grows: red for plants, green for flowers, blue for bark.
+		</member>
+		<member name="wither_time" type="float" setter="set_wither_time" getter="get_wither_time" default="30.0">
+			About how many seconds it takes until most plants have withered, by [member gloom] or without [member sap].
+		</member>
+		<member name="vine_color" type="Color" setter="set_vine_color" getter="get_vine_color" default="Color(0.3, 0.24, 0.14, 1)">
+			The color of the woven vines.
+		</member>
+		<member name="vine_surfaces" type="PackedInt32Array" setter="set_vine_surfaces" getter="get_vine_surfaces" default="PackedInt32Array()">
+			Surfaces of the garment that are drawn as woven vines instead of cloth, so that no cloth shows between the leaves. It replaces their material and needs no texture coordinates. The vines dry with the plants.
+		</member>
+		<member name="vine_width" type="float" setter="set_vine_width" getter="get_vine_width" default="0.011">
+			The width of a vine, in meters.
+		</member>
+		<member name="wind" type="Vector3" setter="set_wind" getter="get_wind" default="Vector3(0, 0, 0)">
+			The wind in the world, in meters per second. Set it from the game's own wind.
+		</member>
+		<member name="wind_gusts" type="float" setter="set_wind_gusts" getter="get_wind_gusts" default="0.5">
+			How unsteady the wind is.
+		</member>
+		<member name="young_leaf_color" type="Color" setter="set_young_leaf_color" getter="get_young_leaf_color" default="Color(0.5, 0.27, 0.2, 1)">
+			The color of a leaf that has just opened.
+		</member>
+	</members>
+</class>

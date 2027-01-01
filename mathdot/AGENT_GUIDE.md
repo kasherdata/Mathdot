@@ -55,6 +55,10 @@ The glass, the soft light, the picture on the floor and the haze then come from 
 
 [checks/stained-glass](checks/stained-glass/README.md) and [checks/stained-glass-daylight](checks/stained-glass-daylight/README.md) have pictures, numbers and scenes to copy from.
 
+## Clothes with living plants
+
+Add `MathdotLivingClothing3D` under the worn `MeshInstance3D`. Leaves and flowers grow, wither, turn to the sun and sway, on plain clothes or with the leaves that are already modeled into them. With `bark` on, call `brace()` when an enemy starts a swing and `hit()` when it lands. The game drives it: set `wind` from its own wind, lower `sunlight` indoors, and set `gloom` from the character's state of mind to let the plants wither slowly. `vine_surfaces` turns the cloth underneath into woven vines. Use it for a few characters near the camera. What it costs and what isn't tested: [checks/living-clothing](checks/living-clothing/README.md).
+
 ## A finished look for each level
 
 `Environment.mathdot_look` replaces the tone curve, glow and auto exposure of a level: Film for realistic games, Painted for toon shaded ones. It is off by default. [looks/README.md](looks/README.md) has starting points for halls, caves, nights and dusk. Set the environment's own contrast and saturation back to 1 first, or colors get too strong. To let players choose, leave `mathdot_look` at 1 (Off) or set it to 2 (Film) from the game's graphics menu. In a real game it cost 3 to 6 % of the frame at 1080p and 3 to 4 % at 4K.

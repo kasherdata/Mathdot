@@ -1398,3 +1398,15 @@ The goal was math that nobody has published and that makes frames far cheaper or
 ### 2026-12-31: area light reflections read at the right angle
 
 **BUILT as a switch, off.** `rendering/mathdot/correct_area_light_angles`. The LTC table's rows follow `sqrt(1 - cos(angle))`, but the shader indexes them by the angle, up to about 4 degrees off. Against exact GGX, the reflections on a floor go from 36 % off to 21 %; the rest is the table's own fit, too dark far from the lamp. They get longer and brighter; easy to see. Same on Direct3D 12 and Vulkan, and no cost that could be measured on a graphics card. Results: [checks/area-light-angles](checks/area-light-angles/README.md).
+
+### 2026-12-31: Living plant clothing
+
+**FOR REVIEW, off unless a scene has the node.** `MathdotLivingClothing3D`. Results and limits: [checks/living-clothing](checks/living-clothing/README.md). Found while building it:
+
+1. **Leaves that are modeled into clothes don't need a table that says where each is attached.** Vertices that hang together are one leaf, and texture coordinates run along it. Whether they start at the stalk or the tip is settled by a vote: the end closer to the cloth, over all leaves with that texture. One leaf alone is often wrong, and all together weren't once in 2,552. Taking the longest way through each leaf instead was off by 10 to 20 mm, because square cards are longest across their corners.
+2. **One more bone per leaf keeps every material.** The leaf's vertices follow that bone alone, so shadows and motion vectors need nothing extra.
+3. **A leaf's spring can be solved exactly for a frame.** Two exponentials per frame serve all leaves that share a stiffness, and no frame rate can make it unstable.
+4. **A MultiMesh of small things needs `lod_bias` set to their size.** The engine picks the simpler mesh by the size of the mesh and the node, not of the instances. Leaves 5 cm long that are drawn from a mesh 1 m long stay at full detail 20 times too far.
+5. **Work that is spread over cores should wake them once per frame, for all objects together.** One robe on four cores was no faster than on one, because waking them cost what it saved. Nine robes in one go took a third of the time.
+6. **A garment can be woven without textures.** Strands in three directions are laid out in the resting pose, on the three planes of space, and the highest strand at a pixel wins. It needs no texture coordinates, and it stays still on moving cloth. A long over-and-under period reads as vines; a short one reads as pebbles.
+7. **Withering looks ominous if it is slow, patchy and never complete.** Each plant gets its own delay from a patch, chance and its distance from the heart. Most leaves are marked to stay for good, so they curl and darken instead of falling.
