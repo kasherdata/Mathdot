@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotWeaponTrail3D" inherits="Node3D" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A fixed-time, curved ribbon between two moving blade markers.
+	</brief_description>
+	<description>
+		Assign two Node3D marker paths for process-frame tracking, or disable processing and supply explicit world-space samples with monotonically increasing timestamps. Finalized intervals use bounded cubic Hermite interpolation and the latest interval uses one-sided slopes. A reversed edge pair is omitted rather than creating a twisted quad. This cannot reconstruct completely unobserved motion. The material is non-additive and mesh capacity is reused. Disabling clears the trail.
+	</description>
+	<tutorials />
+	<methods>
+		<method name="clear">
+			<return type="void" />
+			<description>Clears both the geometry and timestamp history.</description>
+		</method>
+		<method name="get_ribbon_vertices" qualifiers="const">
+			<return type="PackedVector3Array" />
+			<description>Returns generated triangle vertices in world coordinates for diagnostics.</description>
+		</method>
+		<method name="get_sampled_edges" qualifiers="const">
+			<return type="PackedVector3Array" />
+			<description>Returns alternating base and tip positions of the reconstructed world-space ribbon edges.</description>
+		</method>
+		<method name="sample_blade">
+			<return type="void" />
+			<param index="0" name="base" type="Vector3" />
+			<param index="1" name="tip" type="Vector3" />
+			<param index="2" name="time_seconds" type="float" />
+			<description>Records an explicit blade observation. For manual sampling, disable processing and use increasing timestamps.</description>
+		</method>
+	</methods>
+	<members>
+		<member name="blade_base" type="NodePath" setter="set_blade_base" getter="get_blade_base" default="NodePath(&quot;&quot;)">Path relative to this node to the base marker.</member>
+		<member name="blade_tip" type="NodePath" setter="set_blade_tip" getter="get_blade_tip" default="NodePath(&quot;&quot;)">Path relative to this node to the tip marker.</member>
+		<member name="color" type="Color" setter="set_color" getter="get_color" default="Color(0.65, 0.9, 1, 0.8)">Ribbon color and opacity.</member>
+		<member name="enabled" type="bool" setter="set_enabled" getter="is_enabled" default="true">Whether sampling and drawing are enabled.</member>
+		<member name="lifetime" type="float" setter="set_lifetime" getter="get_lifetime" default="0.35">Time in seconds for ribbon samples to fade, from 0.02 to 2.</member>
+		<member name="sample_rate" type="float" setter="set_sample_rate" getter="get_sample_rate" default="240.0">Fixed reconstruction samples per second, from 30 to 480. Changing it clears the history.</member>
+		<member name="width" type="float" setter="set_width" getter="get_width" default="1.0">Scale of the base-to-tip separation from the blade center.</member>
+	</members>
+</class>
