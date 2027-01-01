@@ -364,3 +364,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - +8 proposed166/495,1876 lines. Calculated overflow j4 FP32/j5 FP64 for raw doubling, standard max normalization fixes; no novel native benefit.
 ## 2027-01-01 — [GLn triple mask moment gap](gln-triple-mask-moments/README.md)
 - +12 explicit1081 lines no canonical increment. Calculated equal pairwise moments, triple product0 vs.25. Ordinary joint product mip/HOLD.
+
+## 2027-01-01 — [Google P2 wide filtering quadrature](google-p2-wide-filter-quadrature-32/README.md)
+- +32 proposed3673/11003,26167 lines; source wide Gaussian cosine residual ~1/(2k) despite bandwidth growth, ordinary symmetric quadrature HOLD.
+## 2027-01-01 — [GRH Lib height seam gradient](grh-lib-height-seam-gradient/README.md)
+- +8 proposed174/495,1885 lines; calculated 1mm offset over20mm cubic seam induces4.289° tilt, ordinary height alignment HOLD.
+## 2027-01-01 — [GLn clipped path-length distribution](gln-clipped-path-length-transmission/README.md)
+- +12 explicit1142 lines, no canonical increment; calculated T=.68394 vs mean path .60653 at .1m cap, standard CDF/deep opacity HOLD.
