@@ -162,7 +162,7 @@ public:
 	bool sss_is_real_size() const { return sss_real_size && sss_quality != RSE::SUB_SURFACE_SCATTERING_QUALITY_DISABLED; }
 	void sss_set_scale(float p_scale, float p_depth_scale);
 
-	void sub_surface_scattering(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_diffuse, RID p_depth, const Projection &p_camera, const Size2i &p_screen_size, bool p_packed_skin = false);
+	void sub_surface_scattering(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_diffuse, RID p_depth, const Projection &p_camera, const Size2i &p_screen_size, bool p_packed_skin = false, RID p_shine = RID(), RID p_normal_roughness = RID());
 
 	/* Screen Space Shadows */
 	struct SSCSRenderBuffers {
@@ -569,8 +569,9 @@ private:
 		float depth_a;
 		float depth_b;
 		float projection_scale;
-		uint32_t packed;
-		uint32_t pad[3];
+		uint32_t flags;
+		float eye_scale[2];
+		float eye_shift;
 	};
 
 	struct SubSurfaceScattering {

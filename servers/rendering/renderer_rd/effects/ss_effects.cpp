@@ -1906,7 +1906,7 @@ void SSEffects::sss_set_scale(float p_scale, float p_depth_scale) {
 	sss_depth_scale = p_depth_scale;
 }
 
-void SSEffects::sub_surface_scattering(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_diffuse, RID p_depth, const Projection &p_camera, const Size2i &p_screen_size, bool p_packed_skin) {
+void SSEffects::sub_surface_scattering(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_diffuse, RID p_depth, const Projection &p_camera, const Size2i &p_screen_size, bool p_packed_skin, RID p_shine, RID p_normal_roughness) {
 	UniformSetCacheRD *uniform_set_cache = UniformSetCacheRD::get_singleton();
 	ERR_FAIL_NULL(uniform_set_cache);
 	MaterialStorage *material_storage = MaterialStorage::get_singleton();
@@ -1949,7 +1949,10 @@ void SSEffects::sub_surface_scattering(Ref<RenderSceneBuffersRD> p_render_buffer
 			sss.push_constant.depth_b = projection.columns[3][2];
 			sss.push_constant.projection_scale = 0.5f * Math::abs(projection.columns[0][0]);
 			sss.push_constant.scale = sss_real_scale;
-			sss.push_constant.packed = p_packed_skin;
+			sss.push_constant.flags = (p_packed_skin ? 1 : 0) | (p_normal_roughness.is_valid() ? 2 : 0);
+			sss.push_constant.eye_scale[0] = 1.0f / projection.columns[0][0];
+			sss.push_constant.eye_scale[1] = 1.0f / projection.columns[1][1];
+			sss.push_constant.eye_shift = p_camera.is_orthogonal() ? 0.0f : projection.columns[2][0] / projection.columns[0][0];
 		}
 
 		RID shader = sss.shader.version_get_shader(sss.shader_version, mode);
@@ -1966,6 +1969,12 @@ void SSEffects::sub_surface_scattering(Ref<RenderSceneBuffersRD> p_render_buffer
 		RD::get_singleton()->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 0, u_diffuse_with_sampler), 0);
 		RD::get_singleton()->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 1, u_intermediate), 1);
 		RD::get_singleton()->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 2, u_depth_with_sampler), 2);
+		if (sss_real_size) {
+			RID nearest_sampler = material_storage->sampler_rd_get_default(RSE::CANVAS_ITEM_TEXTURE_FILTER_NEAREST, RSE::CANVAS_ITEM_TEXTURE_REPEAT_DISABLED);
+			RD::Uniform u_shine(RD::UNIFORM_TYPE_IMAGE, 0, Vector<RID>({ p_shine }));
+			RD::Uniform u_normal(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 1, Vector<RID>({ nearest_sampler, p_normal_roughness.is_valid() ? p_normal_roughness : p_depth }));
+			RD::get_singleton()->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 3, u_shine, u_normal), 3);
+		}
 
 		RD::get_singleton()->compute_list_set_push_constant(compute_list, &sss.push_constant, sizeof(SubSurfaceScatteringPushConstant));
 

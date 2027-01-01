@@ -30,6 +30,10 @@ func go():
 					m.material_override=sh(f(a.skinshader),{"albedo":tex("head_c.png"),"nrm":tex("head_n.png",false),"orm":tex("head_orm.png",false)})
 				else:
 					t.subsurf_scatter_enabled=skin!="none"; t.subsurf_scatter_skin_mode=true; t.subsurf_scatter_strength=float(a.get("strength","1")); t.subsurf_scatter_transmittance_enabled=skin!="none" and not has_opt("notrans"); t.subsurf_scatter_transmittance_depth=float(a.get("depth","0.1"))
+				if a.has("albtex") and "albedo_texture" in t: t.albedo_texture=tex(a.albtex)
+				if has_opt("nonormal") and "normal_enabled" in t: t.normal_enabled=false
+				if has_opt("white") and "albedo_texture" in t: t.albedo_texture=null; t.albedo_color=Color(.6,.45,.35)
+				if a.has("spec") and "metallic_specular" in t: t.metallic_specular=float(a.spec)
 			"hair","cards":
 				if hair=="none" or hair=="strands": m.visible=false
 				t.cull_mode=BaseMaterial3D.CULL_DISABLED
@@ -66,6 +70,8 @@ func go():
 		o.light_size=0.0 if has_opt("hard") else q.r; o.shadow_enabled=true; o.shadow_normal_bias=.3; o.shadow_bias=.01
 	if a.has("cam"): var q=JSON.parse_string(a.cam); for z in q: P.cam[z]=q[z]
 	var K=P.cam; var y=deg_to_rad(K.yaw); var p=deg_to_rad(K.pitch); var c=Camera3D.new(); root.add_child(c); c.fov=K.fov; c.near=.05; c.far=50; var T=v(K.t); c.look_at_from_position(T+v([sin(y)*cos(p),-cos(y)*cos(p),sin(p)])*K.dist,T); c.current=true
+	if has_opt("fsr"): vp.use_taa=false; vp.scaling_3d_mode=Viewport.SCALING_3D_MODE_FSR2
+	if has_opt("noaa"): vp.use_taa=false
 	vp.scaling_3d_scale=float(a.get("scale","1"))
 	for i in int(a.get("frames","20")): await process_frame
 	await RenderingServer.frame_post_draw
