@@ -1,0 +1,54 @@
+{
+  "active": [
+    75,
+    76,
+    77
+  ],
+  "active_bounds": 15,
+  "fixed": 25,
+  "free": 185,
+  "snapped_lower": [
+    45,
+    90,
+    126,
+    135
+  ],
+  "snapped_upper": [
+    46,
+    82,
+    91,
+    127,
+    136,
+    145,
+    154,
+    163,
+    172,
+    208,
+    217
+  ],
+  "hessian_asym": 2.5066614028901313e-07,
+  "eig_min": 0.8641949685328191,
+  "eig_max": 195.20305811429955,
+  "kkt_cond": 29649.343531195336,
+  "linear_residual": 3.4558944247975454e-19,
+  "attempts": [
+    {
+      "alpha": 1.0,
+      "reason": "outside_actual_bounds"
+    },
+    {
+      "alpha": 0.5,
+      "reason": "outside_actual_bounds"
+    },
+    {
+      "alpha": 0.25,
+      "reason": "outside_actual_bounds"
+    },
+    {
+      "alpha": 0.125,
+      "reason": "outside_actual_bounds"
+    }
+  ],
+  "accept": false,
+  "reason": "strict_refusal"
+}

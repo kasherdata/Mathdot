@@ -1,0 +1,23 @@
+{
+  "cuboid_positive": 64,
+  "cuboid_negative": 2688,
+  "q1_checks": 40460,
+  "mass": 0.244140625,
+  "support_area": 0.00390625,
+  "min_mass": 0.003814697265625,
+  "max_rest": 0.0,
+  "max_affine": 6.938893903907228e-18,
+  "max_quant": 3.695713544533963e-07,
+  "face_normal": 0.0,
+  "ghost_axis_samples": 65,
+  "ghost_face_samples": 4225,
+  "ghost_rest": 0.0,
+  "ghost_derivative": 0.0,
+  "ghost_partition": 0.0,
+  "ghost_min_weight": 0.0,
+  "truncated_rest_bias": 0.004464285714285726,
+  "packed_face_rest_drift": 4.88787920405187e-06,
+  "packed_face_gradient_error": 0.003913894324853229,
+  "packed_gradient_sum": 0.0,
+  "conservative_face_moment_bound": 1.7167185497161692e-05
+}
