@@ -1,0 +1,7 @@
+Pinned native headers: mathdot-4.8 a3d52a8b4e5a5c717b7abcc857d21bdb1833d42c, cloud existing source checkout.
+Separate native translation units only; full engine not linked.
+g++ -O2 -std=gnu++17 -fno-exceptions -fPIE -ffp-contract=off -Wall -Wextra -Wno-unused-parameter -Wshadow -DDEBUG_ENABLED -DTHREADS_ENABLED -DUNIX_ENABLED -DLINUXBSD_ENABLED -I. -Ithirdparty/linuxbsd_headers -Iplatform/linuxbsd -c MODULE/mathdot_locomotion.cpp -o locomotion.o
+g++ (same flags) -c MODULE/register_types.cpp -o register_types.o
+ar rcs libmodule_mathdot_locomotion.a locomotion.o register_types.o
+Both compile commands succeeded without diagnostics; archive SHA256 7d25d5ef89be63eb73e024f6998695afc8735cd727c37e0c8ab9d51a172f72ec.
+

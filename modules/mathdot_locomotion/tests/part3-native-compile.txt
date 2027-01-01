@@ -1,0 +1,6 @@
+Pinned Mathdot 4.8 base a3d52a8b4e5a5c717b7abcc857d21bdb1833d42c; part 2 direct parent 7d38275d57da1a2f399ebf312288bfb1d9833672.
+Actual final native translation units compiled separately, no linked engine:
+g++ -O2 -std=gnu++17 -fno-exceptions -fPIE -ffp-contract=off -Wall -Wextra -Wno-unused-parameter -Wshadow -DDEBUG_ENABLED -DTHREADS_ENABLED -DUNIX_ENABLED -DLINUXBSD_ENABLED -I. -Ithirdparty/linuxbsd_headers -Iplatform/linuxbsd -c MODULE/mathdot_locomotion.cpp -o locomotion.o
+g++ (same flags) -c MODULE/register_types.cpp -o register_types.o
+ar rcs libmodule_mathdot_locomotion.a locomotion.o register_types.o
+Zero compiler diagnostics. SHA256 3f9a55f4cd3d8a3806ca5576aa27693a65810e3900462a880e99e85f0eade2dc.

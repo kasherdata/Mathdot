@@ -1,0 +1,7 @@
+Import("env")
+Import("env_modules")
+local_env=env_modules.Clone()
+objects=[]
+local_env.add_source_files(objects,"*.cpp")
+env.modules_sources += objects
+

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotMotionMatchTable" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>Immutable shared 24-dimensional motion matching index.</brief_description>
+ <description>Load from a baked feature resource. Worker queries contain only numeric data. Does not select or drive animation itself.</description>
+ <tutorials></tutorials>
+ <methods>
+  <method name="configure"><return type="bool" /><param index="0" name="features" type="PackedFloat32Array" /><param index="1" name="scales" type="PackedFloat32Array" /><param index="2" name="clips" type="PackedStringArray" /><param index="3" name="times" type="PackedFloat32Array" /><param index="4" name="durations" type="PackedFloat32Array" /><param index="5" name="flags" type="PackedByteArray" /><description>Configure immutable 24-dimensional feature index once.</description></method>
+  <method name="get_row_count" qualifiers="const"><return type="int" /><description>Number of rows.</description></method>
+  <method name="get_eligible_count" qualifiers="const"><return type="int" /><description>Number of eligible rows.</description></method>
+  <method name="get_last_error" qualifiers="const"><return type="String" /><description>Latest configuration diagnostic.</description></method>
+  <method name="get_clip" qualifiers="const"><return type="String" /><param index="0" name="row" type="int" /><description>Clip name.</description></method>
+  <method name="get_time" qualifiers="const"><return type="float" /><param index="0" name="row" type="int" /><description>Source time.</description></method>
+  <method name="get_duration" qualifiers="const"><return type="float" /><param index="0" name="row" type="int" /><description>Clip duration.</description></method>
+  <method name="get_flags" qualifiers="const"><return type="int" /><param index="0" name="row" type="int" /><description>Source row flags.</description></method>
+  <method name="is_protected_clip" qualifiers="const"><return type="bool" /><param index="0" name="clip" type="String" /><description>Whether a clip is protected from matching interruption.</description></method>
+ </methods>
+</class>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotMeadowBaker" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+<brief_description>Deterministic meadow instance-buffer baker.</brief_description>
+<description>Bakes bounded tiles in editor/loading time. Density and height grids are normalized tile-space with matching dimensions. The result contains 16 floats per instance (transform and custom data), plus a stable one-quarter distant subset. Nothing runs unless called.</description>
+<tutorials></tutorials>
+<methods><method name="bake_tile" qualifiers="const"><return type="Dictionary"/><param index="0" name="settings" type="Dictionary"/><param index="1" name="density" type="PackedFloat32Array"/><param index="2" name="height" type="PackedFloat32Array"/><param index="3" name="grid_side" type="int"/><description>Returns buffers/counts or an explicit error. Use from editor or a preparation worker, not every frame.</description></method></methods>
+</class>

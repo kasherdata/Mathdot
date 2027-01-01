@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotHands3D" inherits="SkeletonModifier3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>Opt-in visual two-arm wrist and articulated finger grip modifier.</brief_description>
+ <description>Applies pre-baked finger angles and bounded two-link wrist alignment after upstream animation. No character or object transforms changed. Unreachable wrists preserve upstream animation and report an error.</description>
+ <tutorials></tutorials>
+ <methods>
+  <method name="configure_arm"><return type="bool"/><param index="0" name="side" type="int"/><param index="1" name="bones" type="PackedStringArray"/><param index="2" name="pole" type="Vector3"/><description>Sets a direct upper arm, elbow, wrist chain and elbow pole in parent-local coordinates.</description></method>
+  <method name="configure_digit"><return type="bool"/><param index="0" name="side" type="int"/><param index="1" name="finger" type="int"/><param index="2" name="bones" type="PackedStringArray"/><param index="3" name="axes" type="PackedVector3Array"/><param index="4" name="angles" type="Vector3"/><description>Sets a distinct direct wrist-rooted three-joint digit, authored local curl axes, and baked angles in radians.</description></method>
+  <method name="set_grip_target"><return type="bool"/><param index="0" name="side" type="int"/><param index="1" name="target" type="Transform3D"/><description>Sets an externally supplied world wrist target; does not move any gameplay node.</description></method>
+  <method name="clear_grip"><return type="void"/><param index="0" name="side" type="int"/><description>Releases explicit target; clear target NodePath separately.</description></method>
+  <method name="get_last_error" qualifiers="const"><return type="String"/><description>Returns the latest diagnostic.</description></method>
+  <method name="get_unreachable_mask" qualifiers="const"><return type="int"/><description>Left bit 0, right bit 1 indicate invalid or physically unreachable wrist target.</description></method>
+ </methods>
+ <members>
+  <member name="left_target" type="NodePath" setter="set_left_target" getter="get_left_target" default="NodePath(&quot;&quot;)">Optional moving left grip marker relative to this modifier.</member>
+  <member name="right_target" type="NodePath" setter="set_right_target" getter="get_right_target" default="NodePath(&quot;&quot;)">Optional moving right grip marker relative to this modifier.</member>
+  <member name="pose_blend" type="float" setter="set_pose_blend" getter="get_pose_blend" default="1.0">Blend against upstream pose. Contact accuracy applies only at full blend.</member>
+ </members>
+</class>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotForestTree3D" inherits="MeshInstance3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>Seeded editor tree builder with ordinary indexed LODs, wind and optional directional picture.</brief_description>
+ <description>
+   Choose species, seed and nominal height, then set bake_now in the Inspector or call bake explicitly. The bake creates an ordinary ArrayMesh with materials and a child MeshInstance3D containing the optional directional picture. Save the scene after baking. Re-bake replaces the generated resources; it does not mutate other instances of the old mesh. Roots assume the tree's local origin is the ground plane; actual uneven terrain fitting is not automatic. At runtime wind is a vertex shader, and shake temporarily updates an instance uniform. The far picture approximates the static shape and cannot capture changes to foliage or self-shadowing exactly.
+ </description>
+ <tutorials></tutorials>
+ <methods>
+  <method name="bake">
+   <return type="bool" />
+   <description>Build the selected tree and optional picture. Requires the node to be in the scene tree. This is synchronous authoring work, not a per-frame operation. Returns false and reports get_last_error on refusal.</description>
+  </method>
+  <method name="get_last_error" qualifiers="const">
+   <return type="String" />
+   <description>Last explicit bake refusal, or an empty string after success.</description>
+  </method>
+  <method name="shake">
+   <return type="void" />
+   <param index="0" name="strength" type="float" />
+   <param index="1" name="shed" type="float" default="0.0" />
+   <description>Apply a decaying visual shake and optionally remove another fraction of leaves. Starts a bounded one-shot GPU leaf-fall approximation for living trees. Does not modify collision or tree topology.</description>
+  </method>
+ </methods>
+ <members>
+  <member name="atlas_size" type="int" setter="set_atlas_size" getter="get_atlas_size" default="96">Pixels per view in the eight azimuth by three elevation picture atlas. Re-bake required.</member>
+  <member name="bake_now" type="bool" setter="set_bake_now" getter="get_bake_now" default="false">Momentary editor-only bake trigger. Save the generated scene afterward.</member>
+  <member name="height" type="float" setter="set_height" getter="get_height" default="6.0">Nominal tree height from 0.5 to 30 metres. Actual foliage extent varies. Re-bake required.</member>
+  <member name="leaf_loss" type="float" setter="set_leaf_loss" getter="get_leaf_loss" default="0.0">Deterministic fraction of leaves removed by the geometry shader. The baked picture remains unchanged.</member>
+  <member name="lod_end" type="float" setter="set_lod_end" getter="get_lod_end" default="110.0">Distance to baked bounds centre at which the geometry is fully replaced by the picture. Must exceed lod_start. Re-bake required.</member>
+  <member name="lod_start" type="float" setter="set_lod_start" getter="get_lod_start" default="90.0">Distance to baked bounds centre at which the approximate picture transition begins. Re-bake required.</member>
+  <member name="picture_enabled" type="bool" setter="set_picture_enabled" getter="is_picture_enabled" default="false">Bake a 24-view colour and normal atlas. Off uses geometry LODs at all distances. Re-bake required.</member>
+  <member name="species" type="int" setter="set_species" getter="get_species" default="0">Oak, cypress, palm, olive, pine, dead, or bush, in that order. Re-bake required.</member>
+  <member name="tree_seed" type="int" setter="set_tree_seed" getter="get_tree_seed" default="1">Deterministic seed. Re-bake required.</member>
+  <member name="wind_strength" type="float" setter="set_wind_strength" getter="get_wind_strength" default="0.4">Shader sway intensity. Zero disables sway on this instance.</member>
+ </members>
+</class>

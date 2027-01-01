@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotMistGrid" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+<brief_description>Bounded ground-mist transport snapshot kernel.</brief_description>
+<description>Runs conservative finite-volume density transport through a supplied 2D solid mask and ambient relaxation target. Inputs are immutable numeric arrays. Intended for worker-side calculation; output is a new density snapshot and mass diagnostics. No scene state, renderer or actors are changed.</description>
+<tutorials></tutorials>
+<methods><method name="step_grid" qualifiers="const"><return type="Dictionary"/><param index="0" name="density" type="PackedFloat32Array"/><param index="1" name="solid" type="PackedByteArray"/><param index="2" name="target" type="PackedFloat32Array"/><param index="3" name="wakes" type="PackedFloat32Array"/><param index="4" name="settings" type="Dictionary"/><description>Returns updated density and mass diagnostics, or an explicit error. Up to 96 square cells per dimension and 64 wakes. Wakes are six floats per event (local x,z from domain corner; radius, strength, local x,z velocities).</description></method></methods>
+</class>

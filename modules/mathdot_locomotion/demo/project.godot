@@ -1,0 +1,10 @@
+config_version=5
+[application]
+config/name="Mathdot Locomotion"
+run/main_scene="res://demo.tscn"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/mathdot_locomotion_contacts/plugin.cfg", "res://addons/mathdot_motion_table/plugin.cfg")

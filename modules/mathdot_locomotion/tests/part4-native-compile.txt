@@ -1,0 +1,4 @@
+Pinned engine a3d52a8b4e5a5c717b7abcc857d21bdb1833d42c
+Flags: -O2 -std=gnu++17 -fno-exceptions -fPIE -ffp-contract=off -Wall -Wextra -Wno-unused-parameter -Wshadow -DDEBUG_ENABLED -DTHREADS_ENABLED -DUNIX_ENABLED -DLINUXBSD_ENABLED -I. -Ithirdparty/linuxbsd_headers -Iplatform/linuxbsd
+2bc66822889a396b37be5992bd94eaa7ccb232763e32b11b18920a190e052328  /workspace/scratch/6ad32e86360f/locomotion-work/libmodule_mathdot_locomotion.a
+All three translation units compiled and archived; no linked native runtime.

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotSurfaceLiquids3D" inherits="Node3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>Opt-in conservative static-surface liquid transport for cosmetic spills.</brief_description>
+	<description>Supplies a worker-updated vertex atlas and cosmetic droplet positions from an authored graph. The game owns locomotion, collision and fire effects. All graph coordinates are node-local metres; volumes in the ledger are cubic metres.</description>
+	<tutorials></tutorials>
+	<methods>
+		<method name="configure">
+			<return type="bool" />
+			<param index="0" name="centers" type="PackedVector3Array" />
+			<param index="1" name="areas" type="PackedFloat32Array" />
+			<param index="2" name="boundaries" type="PackedFloat32Array" />
+			<param index="3" name="cell_vertices" type="PackedInt32Array" />
+			<param index="4" name="vertex_count" type="int" />
+			<param index="5" name="endpoints" type="PackedInt32Array" />
+			<param index="6" name="widths" type="PackedFloat32Array" />
+			<param index="7" name="lengths" type="PackedFloat32Array" />
+			<param index="8" name="kinds" type="PackedInt32Array" />
+			<description>Configure an immutable graph with three vertex indices per cell, two endpoints per link, measured surface areas and exposed boundary lengths. Link kinds are ordinary surface (0), stone joint (1), downward drip (2). Clears the previous simulation only on success.</description>
+		</method>
+		<method name="pour"><return type="bool" /><param index="0" name="cell" type="int" /><param index="1" name="kind" type="int" /><param index="2" name="litres" type="float" /><description>Queue a cosmetic spill in litres. Kinds wine (0), oil (1), rain (2), potion (3), stylized red fluid (4).</description></method>
+		<method name="foot_contact"><return type="bool" /><param index="0" name="foot_id" type="int" /><param index="1" name="cell" type="int" /><param index="2" name="pickup" type="float" default="0.25" /><param index="3" name="deposit" type="float" default="0.5" /><description>Move bounded fractions between a cell and one of 100 sole reservoirs. Game calls at actual foot contact. Never moves actors.</description></method>
+		<method name="request_oil_effect"><return type="bool" /><param index="0" name="cell" type="int" /><description>Signal a cosmetic effect request if this cell contains oil. No ignition or fire simulation.</description></method>
+		<method name="advance"><return type="int" /><param index="0" name="steps" type="int" /><description>Manual bounded fixed ticks, for tools and tests. Automatic processing must be disabled.</description></method>
+		<method name="is_pending" qualifiers="const"><return type="bool" /><description>Whether a background update is in flight.</description></method>
+		<method name="get_cell_count" qualifiers="const"><return type="int" /><description>Number of authored cells.</description></method>
+		<method name="get_vertex_count" qualifiers="const"><return type="int" /><description>Number of welded vertices.</description></method>
+		<method name="get_ticks" qualifiers="const"><return type="int" /><description>Completed simulation ticks at 30 Hz.</description></method>
+		<method name="get_dropped_ticks" qualifiers="const"><return type="int" /><description>Fixed ticks discarded under worker overload.</description></method>
+		<method name="get_volumes" qualifiers="const"><return type="PackedFloat64Array" /><description>Five cubic metre volumes per cell.</description></method>
+		<method name="get_ledger" qualifiers="const"><return type="PackedFloat64Array" /><description>For each of five fluid types: cumulative poured, surface, airborne, sole and evaporated volumes in cubic metres.</description></method>
+		<method name="get_vertex_rgba8" qualifiers="const"><return type="PackedByteArray" /><description>256-wide padded RGBA8 vertex atlas containing cosmetic color and square-root encoded depth.</description></method>
+		<method name="get_drips" qualifiers="const"><return type="PackedFloat32Array" /><description>Up to 512 visible drip samples, seven floats each: xyz, radius, rgb. Visual cap never affects conserved volume.</description></method>
+	</methods>
+	<members>
+		<member name="automatic" type="bool" setter="set_automatic" getter="is_automatic" default="true">Run fixed ticks asynchronously when transport is active.</member>
+		<member name="evaporation_scale" type="float" setter="set_evaporation_scale" getter="get_evaporation_scale" default="1.0">Multiply cosmetic edge drying; zero disables drying.</member>
+	</members>
+	<signals>
+		<signal name="snapshot_changed"><description>A new render/data snapshot is ready on the main thread.</description></signal>
+		<signal name="oil_effect_requested"><param index="0" name="cell" type="int" /><param index="1" name="represented_litres" type="float" /><description>An explicit game-owned effect request.</description></signal>
+	</signals>
+</class>

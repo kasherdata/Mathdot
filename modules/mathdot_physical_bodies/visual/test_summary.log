@@ -1,0 +1,8 @@
+Final stock Godot export:
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+NATIVE TEST checks=73083 violations=0 stopped_3s=20/20 max_speed_3s=0.0675325319171 blend_step=0.13844436407089 max_joint_gap_m=0.0372538305819 max_relative_angle_deg=49.8205062967185 visual_projection_samples=115330 projected_local_error_m=0.0 avg_engine_physics_ms=157.288124999999 peak_engine_physics_ms=244.998
+PHYSICAL VISUAL frames=4
+Earlier no-export timing:
+NATIVE TEST checks=73063 violations=0 stopped_3s=20/20 max_speed_3s=0.0675325319171 blend_step=0.13844436407089 max_joint_gap_m=0.0372538305819 max_relative_angle_deg=49.8205062967185 visual_projection_samples=128860 projected_local_error_m=0.0 avg_engine_physics_ms=18.437875 peak_engine_physics_ms=53.127
+Default Jolt 10/2 pre-pose-variation test:
+NATIVE TEST checks=69380 violations=0 stopped_3s=20/20 max_speed_3s=0.01016989909112 blend_step=0.13844436407089 max_joint_gap_m=0.04406897351146 max_relative_angle_deg=59.3041556573896

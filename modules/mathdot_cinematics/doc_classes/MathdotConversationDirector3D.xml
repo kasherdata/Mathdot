@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotConversationDirector3D" inherits="Node3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>Opt-in dialogue camera and motivated local fill lights.</brief_description>
+	<description>Directs dialogue with two to five designer-supplied face markers and bounded physics visibility tests. Automatically selects wide, two-person, over-the-shoulder and close shots on a fixed line side, or accepts an exact fixed override. Added lights fade on when an automatic shot is available and off on end. Does not edit actor materials, poses or existing scene lighting. Ordinary CameraAttributesPractical supplies optional depth of field. No work occurs until begin is called.</description>
+	<tutorials></tutorials>
+	<methods>
+		<method name="begin"><return type="bool"/><description>Validates distinct live anchors, establishes the first pair's dialogue axis, and begins candidate selection. Call after actors are in the tree.</description></method>
+		<method name="set_speaker"><return type="bool"/><param index="0" name="index" type="int"/><param index="1" name="tension" type="float" default="0.0"/><description>Selects speaker index and tension from zero to one. An existing fixed shot is not replaced.</description></method>
+		<method name="advance_seconds"><return type="bool"/><param index="0" name="delta" type="float"/><description>Advances a bounded time step of at most 0.25 seconds. For manual mode call from a physics tick only.</description></method>
+		<method name="end"><return type="void"/><description>Fades out local lights and restores the previous camera after completion.</description></method>
+		<method name="set_fixed_shot"><return type="bool"/><param index="0" name="transform" type="Transform3D"/><param index="1" name="fov" type="float" default="40.0"/><description>Explicit designer camera transform and FOV. This may intentionally violate the line or visibility rule.</description></method>
+		<method name="clear_fixed_shot"><return type="void"/><description>Resumes automatic candidate selection.</description></method>
+		<method name="get_camera" qualifiers="const"><return type="Camera3D"/><description>Gets the dedicated conversation camera, or null before begin.</description></method>
+		<method name="get_shot_style" qualifiers="const"><return type="int"/><description>Current style: -1 none, 0 wide, 1 two-shot, 2 over-the-shoulder, 3 close, 4 fixed.</description></method>
+		<method name="get_visible_fraction" qualifiers="const"><return type="float"/><description>Last physics update's fraction of five speaker marker rays clear and within the framing margin. Not a rendered mask.</description></method>
+		<method name="get_line_side" qualifiers="const"><return type="float"/><description>Signed camera offset on the initially established side, in meters. Positive for automatic shots.</description></method>
+		<method name="is_active" qualifiers="const"><return type="bool"/><description>Whether selection, dialogue or fade-out is running.</description></method>
+	</methods>
+	<members>
+		<member name="head_paths" type="NodePath[]" setter="set_head_paths" getter="get_head_paths" default="[]">Two to five face-center markers outside the collision surface, with basis front pointing toward the listener.</member>
+		<member name="source_direction" type="Vector3" setter="set_source_direction" getter="get_source_direction" default="Vector3(1, 1, 1)">Direction from faces toward the authored ambient light source.</member>
+		<member name="light_tint" type="Color" setter="set_light_tint" getter="get_light_tint" default="Color(1, 0.83, 0.65, 1)">Designer-matched fill color.</member>
+		<member name="fill_energy" type="float" setter="set_fill_energy" getter="get_fill_energy" default="0.6">Peak local fill, from zero to two.</member>
+		<member name="fade_seconds" type="float" setter="set_fade_seconds" getter="get_fade_seconds" default="0.65">Light fade time in seconds.</member>
+		<member name="collision_mask" type="int" setter="set_collision_mask" getter="get_collision_mask" default="1">Physics layers containing visible obstacles and other actor occluders.</member>
+		<member name="positive_z" type="bool" setter="set_positive_z" getter="get_positive_z" default="false">Use local positive Z as a face marker's front direction instead of negative Z.</member>
+		<member name="manual" type="bool" setter="set_manual" getter="get_manual" default="false">Use explicit physics-safe advancement instead of callbacks.</member>
+		<member name="depth_of_field" type="bool" setter="set_depth_of_field" getter="get_depth_of_field" default="true">Use standard far-only practical depth of field for over-the-shoulder and close shots.</member>
+	</members>
+</class>

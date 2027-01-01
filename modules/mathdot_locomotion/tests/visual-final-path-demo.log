@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PATH EVENT mode=0 clip=idle
+PATH EVENT mode=2 clip=start_l
+PATH EVENT mode=1 clip=walk
+PATH EVENT mode=2 clip=start_r
+PATH EVENT mode=1 clip=walk
+PATH EVENT mode=3 clip=stop_r
+PATH EVENT mode=0 clip=idle
+PATH EVENT mode=4 clip=turn_r
+PATH EVENT mode=4 clip=turn_l
+PATH EVENT mode=0 clip=idle
+PATH EVENT mode=2 clip=start_r
+PATH EVENT mode=1 clip=walk
+PATH EVENT mode=3 clip=stop_l
+PATH EVENT mode=0 clip=idle
+PATH DEMO COMPLETE frames=262 event requests=14

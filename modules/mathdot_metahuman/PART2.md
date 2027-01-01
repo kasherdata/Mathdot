@@ -1,0 +1,12 @@
+# Part 2 — explicit skeleton mapping, rest-bind preservation and influence reduction
+
+The offline merger accepts already imported Skeleton3D nodes in metres and explicit part transforms to bring them into one common Godot coordinate frame. Shared identical or explicitly aliased bones are merged only if topology and rest position agree within the chosen tolerance; no guessed neck offsets. Unique helper bones remain present. The body is the first part and owns common rest transforms. Part-local basis differences can be accounted for by rebasing skin bind matrices: G_target B_target = A_part G_source B_source, preserving the affine rest product. Importer FBX already converts scene units; do not scale twice. For an asset whose axes or origin are wrong, supply a measured part transform. The same function exposes index maps and a humanoid BoneMap; missing bones remain missing and should be reviewed. This handles named or indexed binds, but it does not yet produce a merged MeshInstance3D scene from all material surfaces, nor convert pre-import FBX >8 weights. The native helper accepts source arrays before any importer truncation, combines duplicates and projects by selecting the top k normalized weights and adding the discarded mass/k to each. The squared L2 error is least among cardinality-k simplex weights; it is not posed geometric error, which depends on actual transforms. Author a helper mapping explicitly in helper_drive.gd and add it beneath the Skeleton3D; this is a local rotational approximation, not a verified MetaHuman corrective deformation. It must not overlap existing animation or DNA controls; per-rig helpers and shoulder appearance require direct testing.
+
+Stock Godot 4.8 headless: 8 assertions in demo/test_skeleton.gd, actual Skeleton3D and Skin resources, joined shared neck, mapping, preservation of nonidentical rest basis matrix products, misaligned refusal. Native helper standalone tests: 9,003 assertions, 3,000 random small vectors with independently exhaustive supports, invalid input and duplicate bones. Both Linux C++ translation units compiled against pinned Mathdot headers without diagnostic, archived but not linked. No actual real character, UE, renderer, shoulder geometry animation or helper callback acceptance; no screenshot claimed.
+
+Run:
+```
+godot --headless --path modules/mathdot_metahuman --script res://demo/test_skeleton.gd
+g++ -O2 -std=c++17 modules/mathdot_metahuman/tests/weight_test.cpp -o weight_test && ./weight_test
+```
+

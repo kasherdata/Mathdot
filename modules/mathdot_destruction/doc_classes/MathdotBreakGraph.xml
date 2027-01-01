@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotBreakGraph" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>Bounded, authored dependency graph for fictional breakaway game decorations.</brief_description>
+ <description>Propagates a scripted release through a topologically ordered prerequisite graph. It does not compute structural loads, damage thresholds or physical stability.</description>
+ <tutorials></tutorials>
+ <methods>
+  <method name="propagate" qualifiers="const">
+   <return type="PackedByteArray" />
+   <param index="0" name="offsets" type="PackedInt32Array" />
+   <param index="1" name="dependencies" type="PackedInt32Array" />
+   <param index="2" name="released" type="PackedByteArray" />
+   <param index="3" name="event" type="int" />
+   <description>Returns the new monotone release bit vector. A piece releases if any authored prerequisite has released. Each prerequisite must have a lower index. Malformed input returns an empty array. Bounded to 512 pieces and 4096 dependency entries.</description>
+  </method>
+ </methods>
+</class>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotSpellFX3D" inherits="Node3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>Opt-in spell timing and local colored light.</brief_description>
+	<description>Runs a bounded gather, release, impact and afterglow over an explicit duration. Allocates one hidden OmniLight3D when prepared or started. Does not affect gameplay or modify existing shaders.</description>
+	<tutorials></tutorials>
+	<methods>
+		<method name="prepare_light"><return type="bool" /><description>Allocate the hidden local light during level loading.</description></method>
+		<method name="start"><return type="bool" /><param index="0" name="gather" type="float" default="0.35" /><param index="1" name="release" type="float" default="0.2" /><param index="2" name="hit" type="float" default="0.16" /><param index="3" name="fade" type="float" default="0.75" /><param index="4" name="seed" type="int" default="0" /><description>Starts a finite effect after validating duration and scene tree membership.</description></method>
+		<method name="advance_seconds"><return type="bool" /><param index="0" name="delta" type="float" /><description>Advance explicit deterministic time, when manual mode selected.</description></method>
+		<method name="stop"><return type="void" /><description>Stop immediately and disable processing/light.</description></method>
+	</methods>
+	<members>
+		<member name="quality" type="int" setter="set_quality" getter="get_quality" default="1">0–2 authored visual quality; optional shadows only in quality 2.</member>
+		<member name="tint" type="Color" setter="set_tint" getter="get_tint" default="Color(1, 1, 1, 1)">Matching local colored light.</member>
+		<member name="light_energy" type="float" setter="set_light_energy" getter="get_light_energy" default="3.0">Peak energy multiplier.</member>
+		<member name="light_radius" type="float" setter="set_light_radius" getter="get_light_radius" default="4.0">Local light distance in world units.</member>
+		<member name="manual" type="bool" setter="set_manual" getter="get_manual" default="false">Use explicit advancement rather than process callbacks.</member>
+		<member name="shadows" type="bool" setter="set_shadows" getter="get_shadows" default="false">Opt-in shadows in quality 2.</member>
+	</members>
+</class>
+
