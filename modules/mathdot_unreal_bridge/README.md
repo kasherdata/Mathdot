@@ -1,9 +1,9 @@
-# Mathdot level bridge — stages 1–3 IN PROGRESS
+# Mathdot level bridge — supported static path validated, real-source comparison pending
 
 ## Existing baseline checked first
 Mathdot base a3d52a8b already has native `GLTFDocument.append_from_file()` / `generate_scene()` and `MultiMesh.set_instance_transform()`. The existing review-only Mathdot MetaHuman transfer module handles selected character assets and has its own mock exporter/importer. It is not a full level adapter. This work uses the documented public Unreal editor Python API, and extends ordinary glTF import instead of copying either engine's internals. No changes to engine code or reserved files.
 
-Stage 1 is a local, read-only editor export adapter and loss inventory, tested with synthetic objects. **No Unreal instance, native Mathdot class, rendering, or actual exported Unreal GLB has been run.** Not done when the Python mocks pass. Stage 2 now adds opt-in bake requests and bounded texture receipts (see [STAGE2.md](STAGE2.md)), tested with synthetic inputs only. Stage 3 now has a native adapter and actual stock headless synthetic import reference (see [STAGE3.md](STAGE3.md)); linked native and Forward+ pictures, realistic shared showcase, stages 4/5 remain open. No screenshots can yet exist for an importer that hasn't been implemented.
+Stage 1 is a local, read-only editor export adapter and loss inventory, tested with synthetic objects. **No real Unreal instance or real exported Unreal GLB has been run.** Not done when the Python mocks pass. Stage 2 now adds opt-in bake requests and bounded texture receipts (see [STAGE2.md](STAGE2.md)), tested with synthetic inputs only. Stage 3 now has a native adapter and actual stock headless synthetic import reference (see [STAGE3.md](STAGE3.md)); linked native and Forward+ pictures now pass; tracked reimport synthetic native tests and pictures pass as well. Realistic shared showcase and real-source Stage 5 comparison remain open.
 
 ## Stage 1 use (on an authorized copy of a level only)
 1. In Unreal Editor, enable the Python Editor Script Plugin and glTF Exporter plugins (if not already active), restart if required, load the intended level and all its intended world partition cells/sublevels.
@@ -50,4 +50,8 @@ Only original code and generated synthetic fixtures. No third-party source or co
 
 ### Stage 4: tracked source updates
 
-Use [STAGE4.md](STAGE4.md) for safe preview/apply reimports of explicitly tracked source placements. Local authored nodes and edited source leaves are retained; changed protected groups are refused and named, not guessed. Current stage4 stock-reference checks only; hosted linked renderer acceptance pending. Stage3 actual native evidence is in [STAGE3.md](STAGE3.md).
+Use [STAGE4.md](STAGE4.md) for safe preview/apply reimports of explicitly tracked source placements. Local authored nodes and edited source leaves are retained; changed protected groups are refused and named, not guessed. Stage4 linked native and Forward+ acceptance now passes (53 headless, 52 native graphical checks, zero failures); six genuine reimport pictures inspected. Stage3 actual native evidence is in [STAGE3.md](STAGE3.md).
+
+### Stage 5: matched-view comparison
+
+[STAGE5.md](STAGE5.md) provides actual synthetic renderer artifact evidence, the original-scene calibration/acceptance steps and the explicit loss inventory. The real Unreal run is not performed. The supported static path passes the 2,000-placement criterion; the broader feature list and cross-engine visual parity are not complete.
