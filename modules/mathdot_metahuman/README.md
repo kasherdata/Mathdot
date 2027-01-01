@@ -17,3 +17,4 @@ Primary public API documentation:
 Part 2: [skeleton merge and weight projection](PART2.md).
 Part 3: [optional DNA bake and explicit face application](PART3.md).
 Part 4: [hair cards and attachment](PART4.md).
+Part 5: [material adapters](PART5.md).
