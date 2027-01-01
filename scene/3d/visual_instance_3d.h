@@ -120,6 +120,12 @@ public:
 		VISIBILITY_RANGE_FADE_DEPENDENCIES = RSE::VISIBILITY_RANGE_FADE_DEPENDENCIES,
 	};
 
+	enum EffectResolution {
+		EFFECT_RESOLUTION_AUTOMATIC = RSE::EFFECT_RESOLUTION_AUTOMATIC,
+		EFFECT_RESOLUTION_FULL = RSE::EFFECT_RESOLUTION_FULL,
+		EFFECT_RESOLUTION_HALF = RSE::EFFECT_RESOLUTION_HALF,
+	};
+
 private:
 	ShadowCastingSetting shadow_casting_setting = SHADOW_CASTING_SETTING_ON;
 	Ref<Material> material_override;
@@ -132,6 +138,7 @@ private:
 	VisibilityRangeFadeMode visibility_range_fade_mode = VISIBILITY_RANGE_FADE_DISABLED;
 
 	float transparency = 0.0f;
+	EffectResolution mathdot_effect_resolution = EFFECT_RESOLUTION_AUTOMATIC;
 
 	float lod_bias = 1.0;
 
@@ -159,6 +166,9 @@ protected:
 public:
 	void set_cast_shadows_setting(ShadowCastingSetting p_shadow_casting_setting);
 	ShadowCastingSetting get_cast_shadows_setting() const;
+
+	void set_mathdot_effect_resolution(EffectResolution p_resolution);
+	EffectResolution get_mathdot_effect_resolution() const;
 
 	void set_transparency(float p_transparency);
 	float get_transparency() const;
@@ -221,3 +231,4 @@ VARIANT_ENUM_CAST(GeometryInstance3D::ShadowCastingSetting);
 VARIANT_ENUM_CAST(GeometryInstance3D::GIMode);
 VARIANT_ENUM_CAST(GeometryInstance3D::LightmapScale);
 VARIANT_ENUM_CAST(GeometryInstance3D::VisibilityRangeFadeMode);
+VARIANT_ENUM_CAST(GeometryInstance3D::EffectResolution);

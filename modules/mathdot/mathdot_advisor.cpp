@@ -86,6 +86,7 @@ enum FeatureId {
 	LAMP_SIZE_REFLECTIONS,
 	DECAL_MIPMAPS,
 	FINAL_PICTURE,
+	HALF_SIZE_EFFECTS,
 };
 
 struct Feature {
@@ -128,6 +129,10 @@ const Feature FEATURES[] = {
 			"One finished look in place of tone curve, glow and auto exposure. 1 is Film: dark rooms and bright windows both stay visible. 2 is Painted: toon colors stay as painted.",
 			"Rooms are too dark, windows are plain white, or painted colors come out grey. Better set for each level: Environment, group Mathdot Look.",
 			"3 to 6 percent of the frame in a real game at 1080p, 3 to 4 percent at 4K. Levels need their exposure, contrast and saturation set again." },
+	{ HALF_SIZE_EFFECTS, "rendering/mathdot/half_size_effects/mode", true, true, 1,
+			"Smoke, fire and spells are drawn at half size and put back with clean edges, so a quarter of their pixels are worked out. 1 does so only while they cover much of the screen, 2 always.",
+			"Fights fill the screen with layers of smoke and magic, and the graphics card is the limit. Easy to offer to players as \"Reduced spell effects in heavy combat\".",
+			"Effects get a little softer. Not timed on a graphics card yet. Sparks and other particles that look small stay sharp; GeometryInstance3D.mathdot_effect_resolution overrules that." },
 	{ BENT_NORMALS, "rendering/mathdot/exact_bent_normal_occlusion", true, true, 1,
 			"Reflections in creases darken by the exact amount instead of an estimate.",
 			"Materials use bent normal maps, for example on armor, skin and carved walls.",
@@ -279,6 +284,7 @@ struct Counts {
 	int skyless = 0;
 	int projectors = 0;
 	int sized_lamps = 0;
+	int particle_systems = 0;
 };
 
 void count_environment(const Ref<Environment> &p_environment, HashSet<ObjectID> &r_seen, Counts &r_counts) {
@@ -364,6 +370,7 @@ void count_nodes(Node *p_root, Counts &r_counts) {
 			}
 			count_primitive(mesh_instance->get_mesh(), seen, r_counts);
 		} else if (GPUParticles3D *particles = Object::cast_to<GPUParticles3D>(node)) {
+			r_counts.particle_systems++;
 			for (int i = 0; i < particles->get_draw_passes(); i++) {
 				count_primitive(particles->get_draw_pass_mesh(i), seen, r_counts);
 			}
@@ -389,7 +396,16 @@ Dictionary describe(const Feature &p_feature) {
 	if (p_feature.is_setting) {
 		const Variant current = ProjectSettings::get_singleton()->get_setting_with_override(p_feature.name);
 		entry["current"] = current;
-		entry["suggested"] = current.get_type() == Variant::FLOAT ? Variant(p_feature.suggested) : Variant(p_feature.suggested != 0.0);
+		switch (current.get_type()) {
+			case Variant::FLOAT:
+				entry["suggested"] = p_feature.suggested;
+				break;
+			case Variant::INT:
+				entry["suggested"] = int(p_feature.suggested);
+				break;
+			default:
+				entry["suggested"] = p_feature.suggested != 0.0;
+		}
 	}
 	return entry;
 }
@@ -423,6 +439,10 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 		bool fits = false;
 		String found;
 		switch (feature.id) {
+			case HALF_SIZE_EFFECTS: {
+				fits = counts.particle_systems >= 4;
+				found = vformat("%d particle systems", counts.particle_systems);
+			} break;
 			case SSIL_SAMPLES: {
 				fits = counts.ssil > 0;
 				found = vformat("%d environments with SSIL", counts.ssil);

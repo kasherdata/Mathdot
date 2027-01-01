@@ -454,6 +454,11 @@ void SceneShaderForwardClustered::ShaderData::_create_pipeline(PipelineKey p_pip
 				blend_state.attachments = { sum, sum, RD::PipelineColorBlendState::Attachment() };
 			}
 
+			if ((p_pipeline_key.color_pass_flags & PIPELINE_COLOR_PASS_FLAG_HALF_SIZE) && blend_mode == BLEND_MODE_ADD) {
+				// Added light covers nothing of what is behind it.
+				blend_state.attachments.write[0].src_alpha_blend_factor = RD::BLEND_FACTOR_ZERO;
+			}
+
 			if (depth_draw == DEPTH_DRAW_OPAQUE) {
 				depth_stencil_state.enable_depth_write = false; //alpha does not draw depth
 			}

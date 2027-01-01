@@ -43,6 +43,7 @@
 #include "servers/rendering/renderer_rd/shaders/effects/octmap_filter_raster.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/octmap_roughness.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/octmap_roughness_raster.glsl.gen.h"
+#include "servers/rendering/renderer_rd/shaders/effects/half_size_effects.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/moment_transparency_merge.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/specular_merge.glsl.gen.h"
 
@@ -364,6 +365,26 @@ private:
 		PipelineCacheRD pipeline;
 	} moment_transparency_merge;
 
+	// Effects drawn at half size
+
+	enum HalfSizeEffectsMode {
+		HALF_SIZE_EFFECTS_SHRINK_DEPTH,
+		HALF_SIZE_EFFECTS_MERGE,
+		HALF_SIZE_EFFECTS_MAX
+	};
+
+	struct HalfSizeEffectsPushConstant {
+		float depth_to_distance[4];
+	};
+
+	static HalfSizeEffectsPushConstant _get_half_size_effects_push_constant(const Projection &p_projection);
+
+	struct HalfSizeEffects {
+		HalfSizeEffectsShaderRD shader;
+		RID shader_version;
+		PipelineCacheRD pipelines[HALF_SIZE_EFFECTS_MAX];
+	} half_size_effects;
+
 	static CopyEffects *singleton;
 
 public:
@@ -404,6 +425,8 @@ public:
 	void octmap_roughness(RID p_source_rd_texture, RID p_dest_texture, uint32_t p_sample_count, float p_roughness, uint32_t p_source_size, uint32_t p_dest_size, float p_border_size);
 	void octmap_roughness_raster(RID p_source_rd_texture, RID p_dest_framebuffer, uint32_t p_sample_count, float p_roughness, uint32_t p_source_size, uint32_t p_dest_size, float p_border_size);
 
+	void shrink_depth_for_effects(RID p_dest_framebuffer, RID p_depth, const Projection &p_projection);
+	void merge_half_size_effects(RID p_dest_framebuffer, RID p_depth, RID p_half_depth, RID p_half_color, const Projection &p_projection);
 	void merge_moment_transparency(RID p_dest_framebuffer, RID p_absorbance, RID p_color, const Rect2 &p_region);
 	void merge_specular(RID p_dest_framebuffer, RID p_specular, RID p_base, RID p_reflection, uint32_t p_view_count);
 };

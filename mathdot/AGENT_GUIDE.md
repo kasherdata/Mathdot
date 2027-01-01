@@ -43,6 +43,17 @@ A shader that writes `DEPTH` should put its costly work inside `if (!IN_SHADOW_P
 
 `Environment.mathdot_look` replaces the tone curve, glow and auto exposure of a level: Film for realistic games, Painted for toon shaded ones. It is off by default. [looks/README.md](looks/README.md) has starting points for halls, caves, nights and dusk. Set the environment's own contrast and saturation back to 1 first, or colors get too strong. To let players choose, leave `mathdot_look` at 1 (Off) or set it to 2 (Film) from the game's graphics menu. In a real game it cost 3 to 6 % of the frame at 1080p and 3 to 4 % at 4K.
 
+## Reduced spell effects in heavy combat
+
+`rendering/mathdot/half_size_effects/mode` draws smoke, fire and spells at half size, with clean edges at everything solid. It can change while the game runs, so a graphics menu needs one line:
+
+```gdscript
+# 0: off, 1: only while effects cover much of the screen, 2: always
+ProjectSettings.set_setting("rendering/mathdot/half_size_effects/mode", 1)
+```
+
+Save the player's choice in the game's own settings file, and set it before the first level loads. Then the shaders for it are ready in time. Keep `visibility_aabb` of particles close to them, because mode 1 judges by it. Lightning, runes and other sharp shapes look better with `mathdot_effect_resolution = EFFECT_RESOLUTION_FULL`. Smoke on meshes or from `CPUParticles3D` only takes part with `EFFECT_RESOLUTION_HALF`.
+
 ## Older repairs that the advisor doesn't list
 
 These are merged, off by default and tested again on 2026-12-30 ([results](checks/earlier-tests/README.md)). They repair a picture or an import. None is a speedup, and their cost in a full game isn't known. Judge them by pictures of your own game.

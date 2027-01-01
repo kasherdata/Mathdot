@@ -244,6 +244,15 @@ Ref<Material> GeometryInstance3D::get_material_overlay() const {
 	return material_overlay;
 }
 
+void GeometryInstance3D::set_mathdot_effect_resolution(EffectResolution p_resolution) {
+	mathdot_effect_resolution = p_resolution;
+	RS::get_singleton()->instance_geometry_set_mathdot_effect_resolution(get_instance(), RSE::EffectResolution(p_resolution));
+}
+
+GeometryInstance3D::EffectResolution GeometryInstance3D::get_mathdot_effect_resolution() const {
+	return mathdot_effect_resolution;
+}
+
 void GeometryInstance3D::set_transparency(float p_transparency) {
 	transparency = CLAMP(p_transparency, 0.0f, 1.0f);
 	RS::get_singleton()->instance_geometry_set_transparency(get_instance(), transparency);
@@ -576,6 +585,9 @@ void GeometryInstance3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_lod_bias", "bias"), &GeometryInstance3D::set_lod_bias);
 	ClassDB::bind_method(D_METHOD("get_lod_bias"), &GeometryInstance3D::get_lod_bias);
 
+	ClassDB::bind_method(D_METHOD("set_mathdot_effect_resolution", "resolution"), &GeometryInstance3D::set_mathdot_effect_resolution);
+	ClassDB::bind_method(D_METHOD("get_mathdot_effect_resolution"), &GeometryInstance3D::get_mathdot_effect_resolution);
+
 	ClassDB::bind_method(D_METHOD("set_transparency", "transparency"), &GeometryInstance3D::set_transparency);
 	ClassDB::bind_method(D_METHOD("get_transparency"), &GeometryInstance3D::get_transparency);
 
@@ -621,6 +633,7 @@ void GeometryInstance3D::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "material_override", PROPERTY_HINT_RESOURCE_TYPE, "BaseMaterial3D,ShaderMaterial", PROPERTY_USAGE_DEFAULT), "set_material_override", "get_material_override");
 	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "material_overlay", PROPERTY_HINT_RESOURCE_TYPE, "BaseMaterial3D,ShaderMaterial", PROPERTY_USAGE_DEFAULT), "set_material_overlay", "get_material_overlay");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "transparency", PROPERTY_HINT_RANGE, "0.0,1.0,0.01"), "set_transparency", "get_transparency");
+	ADD_PROPERTY(PropertyInfo(Variant::INT, "mathdot_effect_resolution", PROPERTY_HINT_ENUM, "Automatic,Full,Half"), "set_mathdot_effect_resolution", "get_mathdot_effect_resolution");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "cast_shadow", PROPERTY_HINT_ENUM, "Off,On,Double-Sided,Shadows Only"), "set_cast_shadows_setting", "get_cast_shadows_setting");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "extra_cull_margin", PROPERTY_HINT_RANGE, "0,16384,0.01,suffix:m"), "set_extra_cull_margin", "get_extra_cull_margin");
 	ADD_PROPERTY(PropertyInfo(Variant::AABB, "custom_aabb", PROPERTY_HINT_NONE, "suffix:m"), "set_custom_aabb", "get_custom_aabb");
@@ -659,6 +672,10 @@ void GeometryInstance3D::_bind_methods() {
 	BIND_ENUM_CONSTANT(VISIBILITY_RANGE_FADE_DISABLED);
 	BIND_ENUM_CONSTANT(VISIBILITY_RANGE_FADE_SELF);
 	BIND_ENUM_CONSTANT(VISIBILITY_RANGE_FADE_DEPENDENCIES);
+
+	BIND_ENUM_CONSTANT(EFFECT_RESOLUTION_AUTOMATIC);
+	BIND_ENUM_CONSTANT(EFFECT_RESOLUTION_FULL);
+	BIND_ENUM_CONSTANT(EFFECT_RESOLUTION_HALF);
 }
 
 GeometryInstance3D::GeometryInstance3D() {

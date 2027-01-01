@@ -3238,6 +3238,7 @@ void RenderingServer::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("instance_set_surface_override_material", "instance", "surface", "material"), &RenderingServer::instance_set_surface_override_material);
 	ClassDB::bind_method(D_METHOD("instance_set_visible", "instance", "visible"), &RenderingServer::instance_set_visible);
 	ClassDB::bind_method(D_METHOD("instance_geometry_set_transparency", "instance", "transparency"), &RenderingServer::instance_geometry_set_transparency);
+	ClassDB::bind_method(D_METHOD("instance_geometry_set_mathdot_effect_resolution", "instance", "resolution"), &RenderingServer::instance_geometry_set_mathdot_effect_resolution);
 
 	ClassDB::bind_method(D_METHOD("instance_teleport", "instance"), &RenderingServer::instance_teleport);
 
@@ -3296,6 +3297,10 @@ void RenderingServer::_bind_methods() {
 	BIND_ENUM_CONSTANT(RSE::VISIBILITY_RANGE_FADE_DISABLED);
 	BIND_ENUM_CONSTANT(RSE::VISIBILITY_RANGE_FADE_SELF);
 	BIND_ENUM_CONSTANT(RSE::VISIBILITY_RANGE_FADE_DEPENDENCIES);
+
+	BIND_ENUM_CONSTANT(RSE::EFFECT_RESOLUTION_AUTOMATIC);
+	BIND_ENUM_CONSTANT(RSE::EFFECT_RESOLUTION_FULL);
+	BIND_ENUM_CONSTANT(RSE::EFFECT_RESOLUTION_HALF);
 
 	/* Bake 3D Object */
 
@@ -3752,6 +3757,9 @@ void RenderingServer::init() {
 	GLOBAL_DEF_RST("rendering/mathdot/taa_reset_offscreen", false);
 	GLOBAL_DEF_RST("rendering/mathdot/even_reflection_blur", false);
 	GLOBAL_DEF_RST(PropertyInfo(Variant::FLOAT, "rendering/mathdot/soft_sun_shadow_blend", PROPERTY_HINT_RANGE, "0.05,1.0,0.01"), 1.0);
+
+	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/half_size_effects/mode", PROPERTY_HINT_ENUM, "Off,In Heavy Scenes,Always"), 0);
+	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/half_size_effects/heavy_coverage", PROPERTY_HINT_RANGE, "0.1,50,0.1,or_greater"), 3.0);
 
 	GLOBAL_DEF_BASIC(PropertyInfo(Variant::INT, "rendering/mathdot/final_picture/look", PROPERTY_HINT_ENUM, "Off,Film,Painted"), 0);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/final_picture/metering", PROPERTY_HINT_RANGE, "0,1.3,0.01"), 1.0);

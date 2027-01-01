@@ -33,6 +33,7 @@
 #include "../mathdot_advisor.h"
 
 #include "core/config/project_settings.h"
+#include "scene/3d/gpu_particles_3d.h"
 #include "scene/3d/light_3d.h"
 #include "scene/3d/node_3d.h"
 #include "scene/3d/world_environment.h"
@@ -105,6 +106,12 @@ TEST_CASE("[SceneTree][Mathdot][Advisor] Finds the conditions of a scene") {
 	CHECK(fits(result, hard_sun));
 	CHECK_FALSE(fits(result, soft_sun));
 
+	const String half_size = "rendering/mathdot/half_size_effects/mode";
+	CHECK_FALSE(fits(result, half_size));
+	for (int i = 0; i < 4; i++) {
+		root->add_child(memnew(GPUParticles3D));
+	}
+
 	lamp->set_shadow(true);
 	sun->set_param(Light3D::PARAM_SIZE, 0.5);
 	for (int i = 0; i < 32; i++) {
@@ -113,6 +120,7 @@ TEST_CASE("[SceneTree][Mathdot][Advisor] Finds the conditions of a scene") {
 	result = MathdotAdvisor::scan(root);
 	CHECK(fits(result, lamps));
 	CHECK(fits(result, cluster));
+	CHECK(fits(result, half_size));
 	CHECK(fits(result, soft_sun));
 	CHECK_FALSE(fits(result, hard_sun));
 

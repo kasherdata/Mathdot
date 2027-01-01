@@ -29,6 +29,18 @@ Do not enable experimental rendering options by default. F82 metal Fresnel remai
 - **An eye needs to know its lids.** Four numbers and two corners describe the opening well enough (off by 0.03 of the eyeball's radius on one face), and give both the darkening and a sharp enough lid shadow where shadow maps are too coarse.
 - **Light through thin things needs care at the outline that the lamp sees.** A filtered texel mixes near and far, so somewhere the measured thickness is zero and a bright line appears. Reading two texels further inside, along the normal, removes it without more reads.
 
+## 2026-12-31 — Smoke and spells at half size, and three ideas looked at
+
+**REVIEW, branch `review/claude-half-size-effects`. Off by default, timed in a small scene (Direct3D 12: 2.24 to 1.03 ms with 10 clouds of smoke), not in a game yet.** Setting `rendering/mathdot/half_size_effects/mode`. Pictures, numbers and steps for timing: [checks/half-size-effects](checks/half-size-effects/README.md). The method itself is well known; these are the things that turned out to matter:
+
+- **Keep both sides of an edge in the small depth picture.** One half of its pixels, like the black fields of a chessboard, keeps the nearest of four depths, the other half the farthest. Whatever a full-size pixel belongs to, one of its four small neighbors nearly always has the same depth. Thin railings stay clean that way. Do this only at real edges: on a flat floor, changing between nearest and farthest cuts an effect at two heights in turn and draws a dotted line along the floor. There the average of the four depths is exact.
+- **Effects must read the same small depth that they are tested against.** Soft particles fade out near surfaces by reading the depth texture. If that is still the full-size one, they fade by the railing's depth in small pixels that stand for the wall behind it. This drew a dotted line along every edge. With the small depth for both, pixels that are off by more than 32 of 255 fell from 280 to 40.
+- **Added light must not count as cover.** Blending with Add usually adds to alpha as well. In a picture that is laid over the scene later, that would darken the background. Only the alpha factor has to change.
+- **Light lists need no new grid.** A half-size pixel lies in the same screen tile if the tile size is halved along with the picture.
+- **Whatever switches on in the middle of a fight has to have its shaders ready.** Otherwise the help arrives with a stutter.
+
+**Faster search for traced reflections (planes in the depth pyramid): negative result, not built.** It needs 26 to 39 % fewer reads per ray in a processor test, but on a Radeon RX 9060 XT all 64 steps together take only 0.05 to 0.27 ms. The rest of the 1.3 ms for reflections lies elsewhere. **Load-following resolution:** looked at with a small test, not built. Both: [research/graphics-ideas-2026-12-31](research/graphics-ideas-2026-12-31/README.md).
+
 ## 2026-12-30 — Relief that writes depth: where its cost comes from
 
 **STABLE, merged on 2026-12-30.** Better lines in the shader piece `deep_relief`, and `render_mode depth_only_behind`. Numbers: [checks/applied-research-5](checks/applied-research-5/README.md).
