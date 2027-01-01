@@ -539,3 +539,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [google-p2-spatial-index-forest-32](google-p2-spatial-index-forest-32/README.md)
 - +32 proposed4281/11003,28924 lines; calculated ordinary dynamic kd/grid wins simplified logarithmic forest; HOLD cluster hybrid profiling.
+
+## 2027-01-01 — [gln-rotating-shutter-coverage](gln-rotating-shutter-coverage/README.md)
+- +12 explicit1275 lines canonical unchanged; calculated rotating opaque rectangle continuous shutter error ~96% below32 samples, fixed orientation exact ordinary; HOLD visual/GPU.
+
+## 2027-01-01 — [grh-lib-box-density-prefix](grh-lib-box-density-prefix/README.md)
+- +8 proposed334/495,1818 lines; calculated 3D prefix updates strongly reduce dense large box additions but F32 leakage; bounded fixed point specialist HOLD.
+
+## 2027-01-01 — [google-p2-stable-angular-event-32](google-p2-stable-angular-event-32/README.md)
+- +32 proposed4313/11003,29344 lines; calculated stable ordinary quadratic root avoids3318 zero events in8192 F32; hold actual source audit.
