@@ -53,7 +53,7 @@ Not measured on a graphics card. On a processor, which is no guide for one, a pu
 
 - A pixel has one sharp reflection. It is the film's, or the metal's if the film lies on metal. The other one is made from the bounced light.
 - Dust is 15 to 45 % too dark at the very rim of round things.
-- The film has no thickness that shifts what is below it, and water has no edge that bends up. For lakes and rivers there is `MathdotWater3D`.
+- The film has no thickness that shifts what is below it, and water has no edge that bends up. For lakes and rivers there is `MathdotWaterBody3D`.
 - No caustics.
 - Not with per-vertex shading or `specular_hair`.
 - A light() function of your own lights the surface as if it were bare; the layers are added after it.
