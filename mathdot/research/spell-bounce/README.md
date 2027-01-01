@@ -31,6 +31,7 @@ The same scene gives the same numbers in every frame. A flying fireball lights t
 - **Voxels stand out.** A ray ends one cell before the middle of a voxel. Patches are moved back by that cell. View rays go on to just inside the voxel's face (-0.35 cells). At -0.5, light came through thin walls at an angle, where voxels only touch at their edges.
 - **Light along the foot of a wall.** Seen from a patch 5 m away, a place just behind a wall and the wall itself are at the same distance. So each place also looks around by itself, in 16 directions up to 2 m. That took the light behind a 4 cm wall to a ninth.
 - **A spell that hits a wall** ends in the wall's voxels. Its rays start in front of them. SDFGI's walls are hollow, and the nearest way out may lead into the wall, so the side with more room wins.
+- **Corners.** A place at the very edge of a wall lies in the voxels of the next wall, which then hides itself. That left a row of dark spots along corners. Light is now looked for a few centimeters further out.
 - **Patches on the same wall** may stand out by half a cell and would shine along it, very bright next to an impact. Patch and place have to be clearly in front of each other.
 - **Fitted numbers:** what the view rays lose on open floors (a tenth, factor 1.1), how much of the gap is filled (1.3), the softness of the view test (one cell and 0.18 of the distance). Fitted in this hall, then checked from other cameras, at other places of the fireball and with the hall turned by 30 and 45 degrees.
 
@@ -48,6 +49,7 @@ Cost grows with the number of rays, not of walls or things: 256 + 256 x 256 rays
 - Surfaces are as coarse as SDFGI's voxels (10 cm near the camera by default), and dull.
 - In 4 cm walls at an angle a little light still gets through, about a fiftieth of the hall's.
 - While a fireball creeps along at 3 m/s, shaded walls change by about half a brightness step of 255 more than they should from frame to frame, near edges of pillars by more. More `rays` help.
+- Far from the camera, where voxels are 20 cm and more, a thin dark line can stay along the edge between wall and ceiling.
 - SDFGI has to be on. Forward+ only. Area lights and VR are not done.
 
 ## Sources
