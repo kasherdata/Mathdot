@@ -163,12 +163,15 @@ func build() -> void:
 	var dark := stone(Color(0.34, 0.14, 0.11), Color(0.6, 0.42, 0.3), 0.3, 0.5)
 	var half := SPACING * 1.5 + 1.0
 	box(Vector3(5, -0.25, 0), Vector3(11, 0.5, half * 2.0 + 1.0), marble)
-	box(Vector3(5, 6.25, 0), Vector3(11, 0.5, half * 2.0 + 1.0), wall)
+	var hides: Array[MeshInstance3D] = [box(Vector3(5, 6.25, 0), Vector3(11, 0.5, half * 2.0 + 1.0), wall)]
 	for side: float in [-1.0, 1.0]:
-		box(Vector3(5, 3, side * (half + 0.25)), Vector3(11, 6, 0.5), wall)
+		hides.append(box(Vector3(5, 3, side * (half + 0.25)), Vector3(11, 6, 0.5), wall))
 		for x: float in [2.4, 5.6, 8.8]:
 			column(Vector3(x, 0, side * (half - 0.45)), 0.24, 6.0, dark)
-	box(Vector3(10.75, 3, 0), Vector3(0.5, 6, half * 2.0), wall)
+	hides.append(box(Vector3(10.75, 3, 0), Vector3(0.5, 6, half * 2.0), wall))
+	if a.cam == "game": # As games do: what stands between the camera and the hall only keeps its shadow.
+		for i: int in [0, 2, 3]:
+			hides[i].cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	# The wall with the windows.
 	box(Vector3(-0.2, (MIDDLE - PANE.y * 0.5) * 0.5, 0), Vector3(0.4, MIDDLE - PANE.y * 0.5, half * 2.0), wall)
 	box(Vector3(-0.2, (MIDDLE + PANE.y * 0.5 + 6.0) * 0.5, 0), Vector3(0.4, 6.0 - MIDDLE - PANE.y * 0.5, half * 2.0), wall)
@@ -213,7 +216,7 @@ func lamps() -> void:
 	gold.metallic = 1.0
 	gold.roughness = 0.3
 	for at: Vector3 in [Vector3(3.2, 0, -2.7), Vector3(6.4, 0, -2.9), Vector3(1.6, 0, 2.9), Vector3(5.4, 0, 3.3)]:
-		column(at, 0.035, 1.35, gold)
+		column(at, 0.035, 1.48, gold)
 		var ball := SphereMesh.new()
 		ball.radius = 0.14
 		ball.height = 0.28
