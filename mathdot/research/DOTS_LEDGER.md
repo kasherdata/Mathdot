@@ -401,3 +401,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [GLn shared approximate basis costs](gln-approximate-basis-cost/README.md)
 - +12 explicit989 lines, canonical unchanged; calculated rank-cost submodularity counterexample 3>2, ordinary SVD/QR + maximum residual tests HOLD.
+
+## 2027-01-01 — [Google P2: approximate directional basis certification](google-p2-directional-basis-32/README.md)
+- +32 proposed3833/11003,28727 lines. Calculated gap .1, trace deficit .0001 gives axis bound1.812°; ordinary eigensolve HOLD.
+
+## 2027-01-01 — [GRH Lib: derivative-certified windowed detail bandwidth](grh-lib-fourier-bandwidth/README.md)
+- +8 proposed214/495,1934 lines; smooth-window Fourier tail O(K^(1−m)), standard derivative/EWA baseline HOLD.
+
+## 2027-01-01 — [GLn slow-variation versus local temporal coverage](gln-local-coverage-reuse/README.md)
+- +12 explicit987 lines, canonical unchanged; calculated .2px shift yields51 local codes despite .0001042 frame-average mismatch, ordinary local rejection HOLD.
