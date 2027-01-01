@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotRope3D" inherits="Node3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>Opt-in bounded, fixed-step rope simulation in world coordinates.</brief_description>
+	<description>Provides a rope path solver with one or two pinned endpoints, manual stepping or automatic worker-pool updates, explicit wind and contact impulses. The companion script constructs rendered tubes, chain links, endpoint watchers, contact sensors and a swinging payload. Lengths and all points are in world units. An impossible pinned span is flagged rather than shortening the anchors. Automatic results are delivered asynchronously.</description>
+	<methods>
+		<method name="configure">
+			<return type="bool" />
+			<param index="0" name="start" type="Vector3" />
+			<param index="1" name="end" type="Vector3" />
+			<param index="2" name="both" type="bool" />
+			<param index="3" name="length" type="float" />
+			<param index="4" name="segments" type="int" default="16" />
+			<description>Initialize a 0.05–100 m rope with 4–32 segments (odd counts round up). Returns false for invalid input or a live worker task.</description>
+		</method>
+		<method name="set_anchor_positions">
+			<return type="bool" /><param index="0" name="start" type="Vector3" /><param index="1" name="end" type="Vector3" />
+			<description>Set world anchor positions. Large discontinuities reset path and velocity. Returns false on malformed input or a full command queue.</description>
+		</method>
+		<method name="set_wind"><return type="bool" /><param index="0" name="acceleration" type="Vector3" /><description>Set constant world wind acceleration; a changed value wakes the rope.</description></method>
+		<method name="apply_impulse"><return type="bool" /><param index="0" name="point" type="Vector3" /><param index="1" name="velocity" type="Vector3" /><description>Apply a bounded change of velocity at the closest unpinned point and wake the rope.</description></method>
+		<method name="advance"><return type="int" /><param index="0" name="seconds" type="float" /><description>Manually advance (use automatic=false); returns number of 120 Hz steps, -1 if a worker is live.</description></method>
+		<method name="get_points" qualifiers="const"><return type="PackedVector3Array" /><description>Last completed world-space path.</description></method>
+		<method name="get_current_length" qualifiers="const"><return type="float" /><description>Sum of segment lengths in world units.</description></method>
+		<method name="get_ticks" qualifiers="const"><return type="int" /><description>Completed simulation step count.</description></method>
+		<method name="is_sleeping" qualifiers="const"><return type="bool" /><description>True only when settled and no worker is live. Automatic processing is disabled.</description></method>
+		<method name="is_overstretched" qualifiers="const"><return type="bool" /><description>True when the two pinned anchors are farther apart than the rope length.</description></method>
+		<method name="is_worker_pending" qualifiers="const"><return type="bool" /><description>True while an automatic worker snapshot is in flight.</description></method>
+		<method name="tube_arrays" qualifiers="const"><return type="Dictionary" /><param index="0" name="sides" type="int" /><param index="1" name="radius" type="float" /><param index="2" name="twist" type="float" /><description>Build smooth normals and indexed tube arrays from the last completed path. Returns an empty dictionary for invalid geometry parameters.</description></method>
+	</methods>
+	<members><member name="automatic" type="bool" setter="set_automatic" getter="is_automatic" default="true">Use asynchronous physics updates. Set false before deterministic manual calls; allow any pending worker to complete first.</member></members>
+	<signals><signal name="points_changed"><description>Emitted on the main thread after configure, manual update, or automatic worker result publication.</description></signal></signals>
+</class>
