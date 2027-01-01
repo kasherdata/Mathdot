@@ -25,7 +25,7 @@ jobs:
       - name: Install build and software Vulkan tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential clang lld ccache pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools libx11-dev libxcursor-dev libxinerama-dev libxi-dev libxrandr-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
+          sudo apt-get install -y build-essential clang lld ccache time pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools libx11-dev libxcursor-dev libxinerama-dev libxi-dev libxrandr-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
           python3 -m venv "$RUNNER_TEMP/dots-venv"
           "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard
           echo "$RUNNER_TEMP/dots-venv/bin" >> "$GITHUB_PATH"
@@ -76,8 +76,26 @@ jobs:
           chmod 700 "$XDG_RUNTIME_DIR"
           export DOTS_ARTIFACT_DIR="$PWD/artifacts/showcase-pictures"
           mkdir -p "$DOTS_ARTIFACT_DIR"
-          xvfb-run -a -s "-screen 0 960x540x24" timeout 1800 "$DOTS_ENGINE" --path modules/mathdot_dots_showcase/demo --rendering-method forward_plus --rendering-driver vulkan --resolution 960x540 -- --capture 2>&1 | tee artifacts/showcase-render.log
+          xvfb-run -a -s "-screen 0 960x540x24" timeout 1800 "$DOTS_ENGINE" --path modules/mathdot_dots_showcase/demo --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --capture 2>&1 | tee artifacts/showcase-render.log
           test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 15
+      - name: No-feature native base build and matched A/B
+        run: |
+          set -euo pipefail
+          BASE=a3d52a8b4e5a5c717b7abcc857d21bdb1833d42c
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin "$BASE"
+          test "$(git rev-parse FETCH_HEAD)" = "$BASE"
+          BASE_DIR="$RUNNER_TEMP/dots-no-feature-base"
+          git worktree add --detach "$BASE_DIR" "$BASE"
+          git diff --name-status "$BASE" HEAD > artifacts/no-feature-source-diff.txt
+          { git rev-parse HEAD; git -C "$BASE_DIR" rev-parse HEAD; gcc --version; clang --version; } > artifacts/no-feature-build-identity.txt
+          (cd "$BASE_DIR" && scons platform=linuxbsd target=editor tests=yes scu_build=all debug_symbols=no linker=lld -j2) 2>&1 | tee artifacts/no-feature-base-build.log
+          BASE_ENGINE="$(find "$BASE_DIR/bin" -maxdepth 1 -type f -executable -name 'godot.linuxbsd.editor*' -print -quit)"
+          test -n "$BASE_ENGINE"
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-no-feature-vulkan"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          bash mathdot/checks/dots-no-feature/run_ab.sh "$BASE_ENGINE" "$DOTS_ENGINE" "$PWD/artifacts/no-feature-ab" 2>&1 | tee artifacts/no-feature-ab.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

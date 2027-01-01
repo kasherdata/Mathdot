@@ -198,7 +198,7 @@ func build_avatar()->void:
 
 func build_lighting()->void:
 	world=WorldEnvironment.new();world.environment=Environment.new();world.environment.tonemap_mode=Environment.TONE_MAPPER_ACES;add_child(world)
-	var sky:=Sky.new();sky_material=ProceduralSkyMaterial.new();sky.sky_material=sky_material;world.environment.sky=sky;world.environment.background_mode=Environment.BG_SKY
+	var sky:=Sky.new();sky.process_mode=Sky.PROCESS_MODE_QUALITY;sky_material=ProceduralSkyMaterial.new();sky.sky_material=sky_material;world.environment.sky=sky;world.environment.background_mode=Environment.BG_SKY
 	world.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	sun=DirectionalLight3D.new();add_child(sun);sun.shadow_enabled=true;sun.directional_shadow_max_distance=55.0
 	camera=Camera3D.new();add_child(camera);camera.current=true;camera.fov=50;camera.near=.08;camera.far=160
@@ -207,12 +207,12 @@ func set_light(mode:String,cellar:bool=false)->void:
 	var env:=world.environment
 	for l in stage_lamps:l.visible=mode=="night" and not cellar
 	for l in cellar_lamps:l.visible=cellar
-	sun.visible=mode!="night" and not cellar
+	sun.visible=not cellar # At night this is an explicitly authored low-energy moon light.
 	var window_mat:StandardMaterial3D=materials.window
 	window_mat.emission_enabled=mode=="night" and not cellar
 	window_mat.emission=Color(1.0,.46,.11);window_mat.emission_energy_multiplier=.45
 	if cellar:
-		env.ambient_light_color=Color(.33,.35,.43);env.ambient_light_energy=.065;return
+		env.ambient_light_color=Color(.45,.43,.42);env.ambient_light_energy=.16;return
 	if mode=="noon":
 		sun.rotation_degrees=Vector3(-61,-32,0);sun.light_color=Color(1,.96,.88);sun.light_energy=1.1
 		env.ambient_light_color=Color(.63,.77,.96);env.ambient_light_energy=.44
@@ -222,7 +222,8 @@ func set_light(mode:String,cellar:bool=false)->void:
 		env.ambient_light_color=Color(.49,.58,.80);env.ambient_light_energy=.31
 		sky_material.sky_top_color=Color(.22,.31,.53);sky_material.sky_horizon_color=Color(.84,.55,.35)
 	else:
-		env.ambient_light_color=Color(.19,.25,.46);env.ambient_light_energy=.20
+		sun.rotation_degrees=Vector3(-24,35,0);sun.light_color=Color(.56,.70,1.0);sun.light_energy=.13
+		env.ambient_light_color=Color(.36,.45,.63);env.ambient_light_energy=.30
 		sky_material.sky_top_color=Color(.015,.023,.06);sky_material.sky_horizon_color=Color(.05,.065,.12)
 
 func _ready()->void:
@@ -264,9 +265,9 @@ func capture()->void:
 		var modes:Array=["night"] if label=="cellar" else ["low_sun"] if label=="face" or label=="quay" else ["noon","low_sun","night"]
 		for mode in modes:
 			set_light(mode,label=="cellar");camera.position=at+(view[2] as Vector3).normalized()*float(view[3]);camera.look_at(at)
-			for j in 3:
+			for j in 5:
 				await get_tree().process_frame;await RenderingServer.frame_post_draw
 			var pic:=get_viewport().get_texture().get_image()
-			if pic==null or pic.is_empty() or pic.save_png(out.path_join(label+"_"+mode+".png"))!=OK:push_error("Showcase capture failed");get_tree().quit(2);return
+			if pic==null or pic.is_empty() or pic.get_size()!=Vector2i(960,540) or pic.save_png(out.path_join(label+"_"+mode+".png"))!=OK:push_error("Showcase capture failed");get_tree().quit(2);return
 			print("SHOWCASE_CAPTURE ",label," ",mode)
 	get_tree().quit(0)
