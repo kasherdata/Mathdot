@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotWindow3D" inherits="MeshInstance3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>An opt-in facade aperture that shades a virtual room behind glass.</brief_description>
+ <description>
+  Attach this node to a wall in front of its facade. Its planar mesh should span local XY aperture coordinates centered at the origin, at local Z=0. The default front is +Z; reverse it with [member reverse_face]. Rotated, nonuniformly scaled nodes and shared planar aperture meshes are supported. Interior walls, furnishings, gathered curtains, moving silhouettes, candle flicker and dirt use a shared shader with deterministic per-instance settings. No real room geometry or physics is added. The wall itself, frame and glazing bars are ordinary authored geometry. Tiny details fade with screen footprint. The optional shadowless street light approximates spill and is disabled by default. Update [member dusk] on a coarse clock; there is no idle process callback.
+ </description>
+ <tutorials></tutorials>
+ <members>
+  <member name="aperture_size" type="Vector2" setter="set_aperture_size" getter="get_aperture_size" default="Vector2(1.1, 1.45)">Local aperture width and height before node scale. A default or QuadMesh aperture is duplicated when this size is edited; custom ArrayMesh geometry remains unchanged and must match these dimensions.</member>
+  <member name="room_depth" type="float" setter="set_room_depth" getter="get_room_depth" default="2.5">Virtual depth in local metres before node scale.</member>
+  <member name="dusk" type="float" setter="set_dusk" getter="get_dusk" default="1.0">Clock input from 0 (unlit) to 1 (all scheduled windows lit). Each room has a deterministic eased schedule.</member>
+  <member name="detail" type="float" setter="set_detail" getter="get_detail" default="1.0">Strength of furnishings and fine curtain detail before automatic screen-footprint fading.</member>
+  <member name="dirt" type="float" setter="set_dirt" getter="get_dirt" default="0.22">Corner grime and subtle deterministic pane distortion.</member>
+  <member name="street_energy" type="float" setter="set_street_energy" getter="get_street_energy" default="0.0">Optional shadowless OmniLight3D energy. Zero creates no light; its energy follows the dusk schedule. Does not compute actual transmitted radiance or shadows. Budget the number of enabled lights separately.</member>
+  <member name="room_seed" type="int" setter="set_room_seed" getter="get_room_seed" default="0">Seed controlling room furnishings, colors, silhouette timing and dusk schedule. Unique seeds prevent matching adjacent windows.</member>
+  <member name="reverse_face" type="bool" setter="set_reverse_face" getter="is_reverse_face" default="false">Render from local -Z rather than +Z. Only the selected exterior side is drawn.</member>
+  <member name="flat_comparator" type="bool" setter="set_flat_comparator" getter="is_flat_comparator" default="false">Replace virtual room shading with a flat warm color under the same schedule and glass treatment for a visual comparison. This is not a cheaper GPU timing control.</member>
+ </members>
+</class>
