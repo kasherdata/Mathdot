@@ -141,6 +141,43 @@ public:
 	void follow(const Vector3 &p_at, LocalVector<Follow> &r_follow) const;
 
 private:
+	// Internal generated neutral fixture only. Not script-bound or selected by
+	// the ordinary mesh/cage path. A caller must establish actual mesh/collider
+	// ownership and the co-moving rigid frame before constructing this record.
+	friend class MathdotFlesh3D;
+	friend struct MathdotFleshConformingSlabTest;
+	struct ConformingSlabFixture {
+		Vector3i divisions; // deliberately restricted to 1 or 2 on each axis
+		float h = 0.0f;
+		float mount_stiffness_per_area = 0.0f; // N/m^3, explicit test spring
+		uint64_t soft_owner = 0;
+		uint64_t holder_owner = 0;
+		uint64_t vertex_owner[8] = {};
+		Vector3 holder_min;
+		Vector3 holder_max; // top exactly z=0; separate actual rigid box
+		int bone = -1;
+	};
+	struct ConformingSlabSupport {
+		struct Node {
+			uint64_t owner = 0;
+			float area = 0.0f; // actual mounted base area associated with this sorted point
+			uint32_t adjacent_cells = 0;
+		};
+		const MathdotFleshBody *source = nullptr;
+		uint64_t generation = 0;
+		uint64_t soft_owner = 0;
+		uint64_t holder_owner = 0;
+		Vector3i divisions;
+		float h = 0.0f;
+		Vector3 holder_min;
+		Vector3 holder_max;
+		LocalVector<Node> nodes; // sorted point indices
+	};
+	String _build_conforming_slab(const ConformingSlabFixture &p_fixture, const LocalVector<Skin> &p_skin, const LocalVector<uint32_t> &p_triangles, float p_firm, ConformingSlabSupport &r_support);
+	bool _follow_conforming_slab(const ConformingSlabSupport &p_support, const Vector3 &p_at, LocalVector<Follow> &r_follow) const;
+
+	bool conforming_slab_active = false;
+	uint64_t conforming_slab_generation = 0;
 	Vector3i low; // First cell of the coarse grid.
 	Vector3i size;
 	LocalVector<int32_t> point_at; // For each corner of the coarse grid.

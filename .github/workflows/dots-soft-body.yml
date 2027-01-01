@@ -1,4 +1,4 @@
-name: Dots neutral initialization parity
+name: Dots neutral conforming cage validation
 on:
   push:
     branches:
@@ -20,6 +20,7 @@ jobs:
       CCACHE_MAXSIZE: 3G
       LIBGL_ALWAYS_SOFTWARE: '1'
       GALLIVM_PERF: no_aos_sampling
+      CORRECTED_EXACT: 959ba3b782d59e6f497bd5d6837313f45b882641
       LEGACY_EXACT: 74044731154752b9cc6398ccb217f29f31a4e033
     steps:
       - uses: actions/checkout@v4
@@ -48,7 +49,10 @@ jobs:
           test "$(git rev-parse "$LEGACY_EXACT:modules/mathdot/mathdot_flesh_3d.cpp")" = 4dc6a013de9b3cd10bbab3d90fcfe05f3499273c
           test "$(git rev-parse "$LEGACY_EXACT:modules/mathdot/mathdot_flesh_3d.h")" = 6bb8c25a274173c3e47432c00d01a3133a250a85
           test "$(git rev-parse "$LEGACY_EXACT:modules/mathdot/mathdot_flesh_body.cpp")" = 080244b24ede24568351d0236a05678242a9225f
-          test "$(git hash-object modules/mathdot/mathdot_flesh_body.cpp)" = 3035bb79c09ecffba42e0a85d19ff85e98a8caf0
+          test "$(git hash-object modules/mathdot/mathdot_flesh_body.cpp)" = 663ccdf18d3273806b44b9ba01f68e37f7c0002a
+          test "$(git hash-object modules/mathdot/mathdot_flesh_body.h)" = 47f686b207cce488562e320ea61e00ac96b5d067
+          test "$(git hash-object modules/mathdot/mathdot_flesh_mass_test.h)" = eff6c34c8d6b35180ca014f0dfad8c8b783aa4ba
+          if ! git cat-file -e "$CORRECTED_EXACT^{commit}"; then git fetch --depth=1 origin "$CORRECTED_EXACT"; fi
           # The test header is in the owner-approved source prefix. Native discovery
           # accepts tests/*.h only; this untracked test-build stub is temporary.
           test ! -e modules/mathdot/tests/test_mathdot_flesh_mass_init.h
@@ -77,6 +81,8 @@ jobs:
           "$SOFT_ENGINE" --headless --test --test-case="*MathdotFlesh*" 2>&1 | tee artifacts/flesh-engine-tests.log
           "$SOFT_ENGINE" --headless --test --test-case="*Soft mass accumulation initializes*,*Repeated native coarse and fine cages*" 2>&1 | tee artifacts/soft-mass-native-tests-candidate.log
           grep -Eq 'test cases:[[:space:]]+2 [|][[:space:]]+2 passed' artifacts/soft-mass-native-tests-candidate.log
+          "$SOFT_ENGINE" --headless --test --test-case="*Internal conforming slab*,*Internal Q1 slab*,*Internal slab invalid owner*" 2>&1 | tee artifacts/conforming-native-tests.log
+          grep -Eq 'test cases:[[:space:]]+3 [|][[:space:]]+3 passed' artifacts/conforming-native-tests.log
           "$SOFT_ENGINE" --headless --editor --path mathdot/checks/soft-flesh/project --import 2>&1 | tee artifacts/native-import.log
           for pads in 1 2; do for radius in .065 .10; do
             for scene in standing front_press side_press cylinders; do
@@ -93,10 +99,13 @@ jobs:
         run: |
           set -euo pipefail
           git restore --source="$LEGACY_EXACT" -- modules/mathdot/mathdot_flesh_3d.cpp modules/mathdot/mathdot_flesh_3d.h modules/mathdot/mathdot_flesh.glsl
+          git restore --source="$CORRECTED_EXACT" -- modules/mathdot/mathdot_flesh_body.cpp modules/mathdot/mathdot_flesh_body.h modules/mathdot/mathdot_flesh_mass_test.h
           test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 4dc6a013de9b3cd10bbab3d90fcfe05f3499273c
           test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = 6bb8c25a274173c3e47432c00d01a3133a250a85
           test "$(git hash-object modules/mathdot/mathdot_flesh.glsl)" = e059103144e400cb7882819c5ae1884e31109eae
           test "$(git hash-object modules/mathdot/mathdot_flesh_body.cpp)" = 3035bb79c09ecffba42e0a85d19ff85e98a8caf0
+          test "$(git hash-object modules/mathdot/mathdot_flesh_body.h)" = 3fa7f2821f4b01cccf4cd6a56ffe1809a63bd1d4
+          test "$(git hash-object modules/mathdot/mathdot_flesh_mass_test.h)" = e8cfbc44720f1fc9707a8b7cbb3e1a05a6bcfb50
           git apply --check mathdot/checks/soft-flesh/stage2diag/legacy-trace.patch
           git apply mathdot/checks/soft-flesh/stage2diag/legacy-trace.patch
           test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 692668dfc542955e83700de0b0de9a98ae7c0fcd
@@ -120,7 +129,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-neutral-initialization-parity
+          name: dots-neutral-conforming-cage
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn

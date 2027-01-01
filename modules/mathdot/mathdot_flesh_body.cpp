@@ -32,6 +32,8 @@
 
 #include "core/math/geometry_3d.h"
 
+#include <utility>
+
 namespace {
 
 // Shear stiffness of soft tissue in pascals: relaxed muscle under a layer of fat.
@@ -368,6 +370,8 @@ int MathdotFleshBody::_find(Part p_part, int p_side) const {
 }
 
 String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVector<uint32_t> &p_triangles, float p_cell_size) {
+	// Ordinary rebuild invalidates only the internal generated-fixture certificate.
+	conforming_slab_active = false;
 	points.clear();
 	cells.clear();
 	limbs.clear();
@@ -1026,6 +1030,8 @@ void MathdotFleshBody::_skip_limbs() {
 }
 
 void MathdotFleshBody::sort(float p_firm) {
+	// Any subsequent sort can reorder the private fixture support indices.
+	conforming_slab_active = false;
 	struct Order {
 		uint64_t key;
 		uint32_t which;
@@ -1130,4 +1136,236 @@ void MathdotFleshBody::follow(const Vector3 &p_at, LocalVector<Follow> &r_follow
 		one.share /= sum;
 		one.slope = (one.slope - slope_sum * one.share) / sum;
 	}
+}
+
+// The regular generated neutral slab is deliberately not a special case of
+// build(): shell half-occupancy and shared voxel addresses cannot certify its
+// actual full-volume, independently owned interface.
+String MathdotFleshBody::_build_conforming_slab(const ConformingSlabFixture &p_fixture, const LocalVector<Skin> &p_skin, const LocalVector<uint32_t> &p_triangles, float p_firm, ConformingSlabSupport &r_support) {
+	const Vector3i n = p_fixture.divisions;
+	const float h = p_fixture.h;
+	if (conforming_slab_generation == ~uint64_t(0)) {
+		return "Conforming slab fixture generation exhausted.";
+	}
+	if (n.x < 1 || n.x > 2 || n.y < 1 || n.y > 2 || n.z < 1 || n.z > 2 || !Math::is_finite(h) || h <= 0.0f || !Math::is_finite(p_firm) || p_firm <= 0.0f || !Math::is_finite(p_fixture.mount_stiffness_per_area) || p_fixture.mount_stiffness_per_area <= 0.0f) {
+		return "Invalid conforming slab dimensions or test stiffness.";
+	}
+	const Vector3 extent = Vector3(n) * h;
+	if (!extent.is_finite() || p_fixture.soft_owner == 0 || p_fixture.holder_owner == 0 || p_fixture.soft_owner == p_fixture.holder_owner || p_fixture.bone < 0 || uint32_t(p_fixture.bone) >= bones.size() || bones[p_fixture.bone].part <= PART_FIRM || bones[p_fixture.bone].part >= PART_MAX) {
+		return "Invalid independent slab owner or bone.";
+	}
+	if (!p_fixture.holder_min.is_finite() || !p_fixture.holder_max.is_finite() || p_fixture.holder_min.x > 0 || p_fixture.holder_min.y > 0 || p_fixture.holder_min.z >= 0 || p_fixture.holder_max.x < extent.x || p_fixture.holder_max.y < extent.y || p_fixture.holder_max.z != 0) {
+		return "The actual holder box must contain the complete flat slab base.";
+	}
+	// Generated exact box: eight ordered corners, single soft rigid-frame bone,
+	// exactly two consistently outward Godot-clockwise triangles on each side.
+	if (p_skin.size() != 8 || p_triangles.size() != 36) {
+		return "Only the exact generated eight-corner slab mesh is supported.";
+	}
+	for (int i = 0; i < 8; i++) {
+		const Vector3 expected((i & 4) ? extent.x : 0, (i & 2) ? extent.y : 0, (i & 1) ? extent.z : 0);
+		const Skin &v = p_skin[i];
+		if (p_fixture.vertex_owner[i] != p_fixture.soft_owner || v.at != expected || v.bones[0] != p_fixture.bone || v.weights[0] != 1.0f) {
+			return "The generated slab corner ownership, position or bone is invalid.";
+		}
+		for (int b = 1; b < 8; b++) {
+			if (v.weights[b] != 0.0f) {
+				return "The generated slab cannot blend independent bones.";
+			}
+		}
+	}
+	uint32_t face_masks[6] = {};
+	uint32_t face_counts[6] = {};
+	for (uint32_t t = 0; t < p_triangles.size(); t += 3) {
+		const uint32_t a = p_triangles[t], b = p_triangles[t + 1], c = p_triangles[t + 2];
+		if (a >= 8 || b >= 8 || c >= 8 || a == b || a == c || b == c) {
+			return "Invalid generated slab triangle.";
+		}
+		int axis = -1;
+		int side = -1;
+		for (int j = 0; j < 3; j++) {
+			const uint32_t bit = 4u >> j;
+			if ((a & bit) == (b & bit) && (a & bit) == (c & bit)) {
+				if (axis >= 0) {
+					return "Degenerate generated slab side.";
+				}
+				axis = j;
+				side = (a & bit) ? 1 : 0;
+			}
+		}
+		if (axis < 0) {
+			return "A slab triangle is not on a box face.";
+		}
+		const Vector3 normal = (p_skin[b].at - p_skin[a].at).cross(p_skin[c].at - p_skin[a].at);
+		if (!normal.is_finite() || !(normal[axis] * (side ? 1.0f : -1.0f) < 0.0f)) {
+			return "A generated slab triangle is not outward clockwise.";
+		}
+		const int face = axis * 2 + side;
+		const uint32_t mask = (1u << a) | (1u << b) | (1u << c);
+		if (++face_counts[face] > 2) {
+			return "The slab side contains extra triangles.";
+		}
+		if (face_counts[face] == 1) {
+			face_masks[face] = mask;
+		} else {
+			const uint32_t common = face_masks[face] & mask;
+			int first = -1, second = -1;
+			for (int i = 0; i < 8; i++) {
+				if (common & (1u << i)) {
+					if (first < 0) {
+						first = i;
+					} else if (second < 0) {
+						second = i;
+					} else {
+						return "Repeated generated slab triangle.";
+					}
+				}
+			}
+			const int diagonal = first ^ second;
+			if (first < 0 || second < 0 || (diagonal != 3 && diagonal != 5 && diagonal != 6)) {
+				return "The generated slab faces do not share a true diagonal.";
+			}
+		}
+	}
+	for (uint32_t count : face_counts) {
+		if (count != 2) {
+			return "The generated slab is not closed.";
+		}
+	}
+	const float cell_mass = DENSITY * h * h * h;
+	const float cell_area = h * h;
+	const float mass_share = cell_mass / 8.0f;
+	const float area_share = cell_area / 4.0f;
+	if (!Math::is_finite(cell_mass) || !Math::is_finite(cell_area) || !Math::is_finite(mass_share) || mass_share < 1e-9f || area_share <= 0.0f) {
+		return "The conforming slab cannot represent its physical mass.";
+	}
+	// Transactional setup: only a successful, entirely fresh, conforming
+	// owner-only cage replaces the destination. The separate holder has no DOFs.
+	MathdotFleshBody candidate;
+	candidate.bones = bones;
+	candidate.cell_size = h;
+	candidate.height = extent.y;
+	candidate.low = Vector3i();
+	candidate.size = n;
+	const Vector3i ps = n + Vector3i(1, 1, 1);
+	const auto index_of = [&](const Vector3i &p_at) -> uint32_t { return (p_at.x * ps.y + p_at.y) * ps.z + p_at.z; };
+	const uint32_t point_count = ps.x * ps.y * ps.z;
+	if (point_count > MAX_POINTS) {
+		return "The conforming slab exceeds the native point limit.";
+	}
+	candidate.point_at.resize(point_count);
+	LocalVector<ConformingSlabSupport::Node> by_grid;
+	by_grid.resize_initialized(point_count);
+	for (int x = 0; x < ps.x; x++) {
+		for (int y = 0; y < ps.y; y++) {
+			for (int z = 0; z < ps.z; z++) {
+				const uint32_t i = index_of(Vector3i(x, y, z));
+				Point point;
+				point.at = Vector3(x, y, z) * h;
+				point.weights.add(p_fixture.bone, 1.0f);
+				const float depth = MIN(MIN(point.at.x, extent.x - point.at.x), MIN(MIN(point.at.y, extent.y - point.at.y), MIN(point.at.z, extent.z - point.at.z)));
+				point.outside = -depth;
+				point.near_skin = depth < MAX(h * 1.3f, extent.y * 0.0115f);
+				candidate.point_at[i] = candidate.points.size();
+				candidate.points.push_back(point);
+				by_grid[i].owner = p_fixture.soft_owner;
+			}
+		}
+	}
+	for (int x = 0; x < n.x; x++) {
+		for (int y = 0; y < n.y; y++) {
+			for (int z = 0; z < n.z; z++) {
+				Cell cell;
+				cell.full = 1.0f;
+				cell.stiffness[bones[p_fixture.bone].part] = STIFFNESS[bones[p_fixture.bone].part];
+				for (int k = 0; k < 8; k++) {
+					// Match the existing native cage corner order, x bit2/z bit0.
+					const Vector3i at(x + (k >> 2 & 1), y + (k >> 1 & 1), z + (k & 1));
+					const uint32_t grid = index_of(at);
+					const uint32_t i = candidate.point_at[grid];
+					cell.points[k] = i;
+					candidate.points[i].mass += mass_share;
+					by_grid[grid].adjacent_cells++;
+					if (at.z == 0) {
+						by_grid[grid].area += area_share;
+					}
+				}
+				candidate.cells.push_back(cell);
+			}
+		}
+	}
+	for (uint32_t i = 0; i < point_count; i++) {
+		Point &point = candidate.points[candidate.point_at[i]];
+		point.hold = by_grid[i].area * p_fixture.mount_stiffness_per_area;
+		if (!Math::is_finite(point.mass) || !Math::is_finite(point.hold) || point.mass < 1e-9f || !Math::is_finite(point.mass * p_firm) || point.hold >= point.mass * p_firm) {
+			return "Conforming slab nodes must remain naturally moving under the unchanged sort.";
+		}
+	}
+	candidate.sort(p_firm);
+	if (candidate.moving_points != point_count || candidate.moving_cells != candidate.cells.size()) {
+		return "The explicit slab must not promote still points.";
+	}
+	ConformingSlabSupport support;
+	support.soft_owner = p_fixture.soft_owner;
+	support.holder_owner = p_fixture.holder_owner;
+	support.divisions = n;
+	support.h = h;
+	support.holder_min = p_fixture.holder_min;
+	support.holder_max = p_fixture.holder_max;
+	support.nodes.resize_initialized(point_count);
+	for (uint32_t i = 0; i < point_count; i++) {
+		support.nodes[candidate.point_at[i]] = by_grid[i];
+	}
+	candidate.conforming_slab_active = true;
+	candidate.conforming_slab_generation = conforming_slab_generation + 1;
+	support.source = this;
+	support.generation = candidate.conforming_slab_generation;
+	*this = std::move(candidate);
+	r_support = std::move(support);
+	return String();
+}
+
+// Owner-specific Q1 interpolation for this generated cage only. Do not
+// change follow() or use this on arbitrary meshes or mixed owner cages.
+bool MathdotFleshBody::_follow_conforming_slab(const ConformingSlabSupport &p_support, const Vector3 &p_at, LocalVector<Follow> &r_follow) const {
+	if (!conforming_slab_active || p_support.source != this || p_support.generation != conforming_slab_generation || !p_at.is_finite() || p_support.soft_owner == 0 || p_support.holder_owner == 0 || p_support.soft_owner == p_support.holder_owner || p_support.h != cell_size || !Math::is_finite(cell_size) || cell_size <= 0.0f || low != Vector3i() || p_support.divisions != size || p_support.nodes.size() != points.size() || size.x < 1 || size.y < 1 || size.z < 1 || size.x > 2 || size.y > 2 || size.z > 2) {
+		return false;
+	}
+	const Vector3 extent = Vector3(size) * cell_size;
+	Vector3 f;
+	Vector3i base;
+	for (int j = 0; j < 3; j++) {
+		if (p_at[j] < 0 || p_at[j] > extent[j]) {
+			return false;
+		}
+		const float p = p_at[j] / cell_size;
+		base[j] = MIN(int(Math::floor(p)), size[j] - 1);
+		f[j] = p_at[j] == extent[j] ? 1.0f : (p_at[j] - base[j] * cell_size) / cell_size;
+		if (base[j] < 0 || !Math::is_finite(f[j]) || f[j] < 0 || f[j] > 1) {
+			return false;
+		}
+	}
+	const Vector3i ps = size + Vector3i(1, 1, 1);
+	if (point_at.size() != uint32_t(ps.x * ps.y * ps.z)) {
+		return false;
+	}
+	LocalVector<Follow> result;
+	for (int k = 0; k < 8; k++) {
+		const Vector3i bit(k >> 2 & 1, k >> 1 & 1, k & 1);
+		const Vector3i at = base + bit;
+		const int32_t i = point_at[(at.x * ps.y + at.y) * ps.z + at.z];
+		if (i < 0 || uint32_t(i) >= points.size() || p_support.nodes[i].owner != p_support.soft_owner || points[i].at != Vector3(at) * cell_size) {
+			return false;
+		}
+		const Vector3 share(bit.x ? f.x : 1.0f - f.x, bit.y ? f.y : 1.0f - f.y, bit.z ? f.z : 1.0f - f.z);
+		const Vector3 sign(bit.x ? 1.0f : -1.0f, bit.y ? 1.0f : -1.0f, bit.z ? 1.0f : -1.0f);
+		Follow one;
+		one.point = i;
+		one.share = share.x * share.y * share.z;
+		one.slope = Vector3(sign.x * share.y * share.z, sign.y * share.x * share.z, sign.z * share.x * share.y) / cell_size;
+		// Keep derivative-only opposite-face nodes; their share is exactly zero.
+		result.push_back(one);
+	}
+	r_follow = std::move(result);
+	return true;
 }
