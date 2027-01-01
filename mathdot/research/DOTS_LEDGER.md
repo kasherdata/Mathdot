@@ -308,3 +308,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - 2107 selected source lines. Positive filter cannot have exact flat passband around zero unless delta; finite taps break ideal stopband. Ordinary filter tradeoff HOLD.
 ## 2027-01-01 — [GLn diffusion 12 source screens](gln-diffusion-12/README.md)
 - 12 distinct files1200 lines, no canonical increment. Ordinary positive conservative graph diffusion stronger, nonlocal jumps require measured topology. HOLD.
+
+## 2027-01-01 — [Google P2 next32 geometry and mechanics screens](google-p2-hull-homogenization-32/README.md)
+- +32 proposed3417/11003,27449 primary+635 support. Actual published GPU hull loop defect and constrained homogenization; ordinary-first HOLD.
+## 2027-01-01 — [GRH Lib coupled two-rate stable transport](grh-lib-two-rate-transport/README.md)
+- +8 proposed108/495,1373 lines. Calculated FP32 near-equal gap subtraction35.914% error vs stable3.47e−9 relative, known expm1; HOLD actual matching solver only.
+## 2027-01-01 — [OpenAI Dec31 sphere bending analogy](openai-dec31-sphere-bending/README.md)
+- 19 selected windows2649 lines; ordinary small spherical membrane spectral stiffness, no arbitrary soap/cloth claim. HOLD source-only.
+## 2027-01-01 — [GLn quaternion continuous tangent averaging](gln-quaternion-ggx-average/README.md)
+- +12 distinct1060 selected lines; no cumulative add. Calculated NDF +50.3% vs geom-mean isotropic at selected angle, Smith masking not accounted. HOLD conventional full-BRDF table first.

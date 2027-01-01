@@ -1,0 +1,34 @@
+id	module	blob	selected_lines	assessment
+2108.12942	OneDimQuantitative.lean	b9dc3f9c8c0d93211eba8749bf12372f5951b831	841-870	positive periodic 1D homogenization
+2108.12658	ClusteringGuarantees.lean	d5a0f2ca4dc04aec75d6ad8fe2d7050d30a44489	933-960	stochastic matrix clustering
+2108.12483	SecondOrder.lean	4ffdd3f1a1ed42e20cb76945bef688c27bc2d0e5	659-688	second-order fold compatibility
+2108.06620	PinnedGridshell.lean	3f45bf75ef1e4c897492fc7c1ef80005fa651ac1	469-498	pinned gridshell stress
+2108.03772	CentralStencil.lean	e65d9f0dcb50041152d3b7dd5d78570a9f4e97cb	553-587	fractional stencil
+2107.10489	Composition.lean	c9fdd7ee879b16d29cd5ad17141140bfb6332ddc	626-660	fractional discrete residual
+2102.12408	LossConvergence.lean	693328784ca75039a99cca5b39f33181306d5cd8	832-858	smooth specular approximation existence
+2102.12186	BackwardStability.lean	1bd78d2cbf3210c8f6f1610ee901e811206990b6	728-756	conditional structured QR
+2102.11383	SchemeAndConservation.lean	48473a36918362057f54aad6a7fcc52f826a2b37	1283-1310	periodic moving mesh mass
+2102.04435	HighResLimiters.lean	a52ad8bdf8c12125e837b2e425a7f77fcbf8c95e	948-977	asymmetric TVD limiter
+2102.03303	SteinerLengthTheorem.lean	849e9c7cef422b3f99fbf100dc1ecb2f5db25cf1	876-896	planar Steiner bound
+2102.01857	ConservationExactness.lean	43abcfc10b33a7102a4593074e738a2604465b70	1197-1214	exact DG redistribution
+2101.12520	ConvergenceComparison.lean	cd32ac220c7c23523de81c07c763742d20076509	462-496	fracture witness
+2101.08605	ContinuousLengthScale.lean	4f7cdf07b3b2819f20f54427e8d7a0974e15d3c6	1383-1398	conditional cavity thickness
+2101.08168	ConvergenceAndRates.lean	1923e72191dc3583822662e44036d62b5b4df887	814-841	Nesterov inverse smoothness
+2101.07846	ModifiedConvergence.lean	15ce3a0bf89b3106c237e7ef07492177274b43df	1001-1020	conditional split ODE
+2101.05762	MainTheorem.lean	a0c1fca688499fc2632298225cf32931050200ec	259-285	abstract intrinsic metric
+2101.03446	ErrorPropagation.lean	df9d823b962797d9825d53f0a7384e5c5d0ff040	684-718	contractive stochastic accumulation
+2101.02593	TwoSkewedSectors.lean	dcdde60a679214cdddf8654407083dbc7732a71c	919-945	circular sector inradius
+2012.15538	PolymericExtrema.lean	d59ef5a027217d4840ca83a4a04a65182848e3f7	789-817	particular wave amplitude
+2012.11216	BalancingPrinciples.lean	20f8a1bb0c66fd64c745269f121da319df34577b	622-638	regularization known errors
+2012.03658	ContinuousAllocation.lean	c5c9d9bcc1cdc1baed9b65753f40bd6bb8dce3b1	236-259	covariance sample allocation
+2009.12714	GlobalConvergence.lean	f5b0de99ffabd6de3575f8cd592090ae79796dfd	725-751	conditional exponential RK5
+2007.08123	OverallBounds.lean	f24c270016c95ec190d56ca66c624dcfbbdb9b4a	303-335	rank partition
+2007.06571	LocalConvergence.lean	ae690dcaa6921c9a058bf2fada98cc317a13fa33	1209-1238	inverse cubic local rate
+1209.5091	SpectralGap.lean	df75e48025c65ac08dca0a14d4fb1c98c6da7d69	520-552	ordinary spectral geometry
+1205.1171	BottomUpGPU.lean	0f3f5b775e77824d65c5de2fc9be7ae435ddaff5	431-449;518 onward	hull outer loop defect
+1009.2045	AsymptoticEquivalence.lean	f0a997f89b7695e4af71423b6dfe45089aab0074	992-1020	frame asymptotic radii
+1005.5348	MatrixInversion.lean	e77e4cfb4335784e886aa906b52ac534cef17ee4	285-303	Cramer Rao covariance
+1005.4002	SphericalAndSmoothing.lean	6c58282bac83675b1ae3c30e85d0df8473d40ae7	1271-1294	conditional implicit smoothing
+0807.2619	HyperbolicTiling.lean	a2743f4a6ffbff19fd994813c02b4dbc03a7aaea	797-807	ideal triangle area
+0804.4305	BlockHouseholder.lean	b1405525276f684feee5fa87ac7611f0d5b32d63	536-559	ordinary Householder
+1205.1171	ConvexHull3D.lean	3f05af7b3699c44bf216a73c539f45f2a4af9d56	113-176	same work support not counted
