@@ -724,7 +724,7 @@ Task ID: LAYERED-SURFACES
 Owner: Cloud Claude
 Status: first version done 2027-01-01. Off by default.
 Base: review/claude-cloud-see-through (ab0ee9fb)
-Branch: review/claude-cloud-layered-surfaces (e9c5bcd0)
+Branch: review/claude-cloud-layered-surfaces (89b62250)
 New: groups Film of Water or Varnish, Dust and Gold Leaf in every 3D material,
   and FILM_*, DUST_*, LEAF_* in shaders. Each layer has its own reflection,
   also from traced and screen-space reflections, SDFGI, VoxelGI and probes.
