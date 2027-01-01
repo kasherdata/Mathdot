@@ -80,6 +80,13 @@ public:
 		Vector<uint8_t> point_muscles; // Empty without muscles.
 		Vector<uint8_t> links; // How the points of the second cage go along with the first one.
 		uint32_t bone_count = 0;
+		Vector<uint8_t> glide_interface; // Optional neutral planar interface: normal + reducible structural hold.
+		Vector<int> glide_bones;
+		PackedInt32Array glide_indices;
+		uint32_t glide_count = 0;
+		uint32_t glide_selected = 0;
+		uint32_t glide_recipe_mask = 0;
+
 	};
 
 	// The first cage fills the body. The second one, of finer cells, works only where something touches.
@@ -100,6 +107,8 @@ private:
 		PIPE_CELLS_PATCH,
 		PIPE_POINTS_PATCH,
 		PIPE_SHOW_PATCH,
+		PIPE_POINTS_GLIDE,
+		PIPE_POINTS_PATCH_GLIDE,
 		PIPE_MAX };
 	enum { BUFFER_POINTS,
 		BUFFER_POINT_CELLS,
@@ -123,6 +132,7 @@ private:
 		BUFFER_PRESSURES,
 		BUFFER_POINT_MUSCLES,
 		BUFFER_MUSCLES,
+		BUFFER_GLIDE_INTERFACE,
 		BUFFER_MAX };
 
 	// Shared by all figures.
@@ -134,6 +144,7 @@ private:
 	struct Cage {
 		RID buffers[BUFFER_MAX];
 		uint32_t points = 0;
+		uint32_t glide_count = 0;
 		bool ready = false;
 	};
 	Cage cages[CAGE_MAX];
@@ -142,6 +153,7 @@ private:
 	Mutex saved_mutex;
 	Vector<float> saved;
 	uint32_t saved_awake[2] = {};
+	uint64_t saved_glide_dispatches = 0;
 	bool joined = false; // Counted in users.
 
 	bool _create_cage(int p_cage);
@@ -159,6 +171,7 @@ public:
 	void free_all();
 	Vector<float> get_saved();
 	Vector2i get_awake();
+	uint64_t get_glide_dispatches();
 
 	Setup setups[CAGE_MAX];
 };
@@ -173,6 +186,14 @@ class MathdotFlesh3D : public Node {
 	float body_fat = -1.0f; // Negative: guessed.
 	float part_body_fat[MathdotFleshBody::PART_MAX]; // Negative: like the whole body.
 	float guessed_fat = 0.5f;
+	float glide = 0.0f;
+	float part_glide[MathdotFleshBody::PART_MAX];
+	Vector<int> glide_bones;
+	uint32_t glide_selected[MathdotFleshSolver::CAGE_MAX] = {};
+	PackedInt32Array glide_indices;
+	bool glide_refused = false;
+	String glide_reason;
+	float _get_glide(int p_part) const;
 	float _get_lean(int p_part) const; // 1 is lean, 0 average, -1 heavy.
 	float damping = 1.0f;
 	float gravity = 1.0f;
@@ -255,6 +276,10 @@ public:
 	float get_body_fat() const { return body_fat; }
 	void set_part_body_fat(int p_part, float p_fat);
 	float get_part_body_fat(int p_part) const;
+	void set_glide(float p_glide);
+	float get_glide() const { return glide; }
+	void set_part_glide(int p_part, float p_glide);
+	float get_part_glide(int p_part) const;
 	void set_part_softness(int p_part, float p_softness);
 	float get_part_softness(int p_part) const;
 	void set_damping(float p_damping) { damping = CLAMP(p_damping, 0.0f, 3.0f); }
@@ -317,6 +342,7 @@ public:
 	void reset();
 	void rebuild();
 	Dictionary get_info() const;
+	PackedInt32Array get_glide_selected_points() const { return glide_indices; }
 	void set_saving(bool p_saving) { saving = p_saving; }
 	bool is_saving() const { return saving; }
 	PackedVector3Array get_saved_moves() const;

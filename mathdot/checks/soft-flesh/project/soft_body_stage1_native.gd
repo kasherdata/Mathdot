@@ -29,6 +29,12 @@ var shapes:Array[Node3D]=[]
 var plate_visuals:Array[MeshInstance3D]=[]
 var rows:Array[Dictionary]=[]
 var failures:int=0
+# Explicit neutral support recipe and opt-in only for Stage2A runs.
+var stage2:bool=false
+var glide_amount:float=0.0
+var glide_neck:float=-1.0
+var glide_meta:String="valid"
+var glide_expect:String="off"
 
 func arg(key:String,default_value:String)->String:
 	return str(cfg.get(key,default_value))
@@ -171,6 +177,14 @@ func read_config()->void:
 	if fps not in [20,30,60,120] or cell<.0084 or cell>.05 or fine<0 or (fine>0 and (fine<.0042 or fine>=cell)) or body_fat<0 or body_fat>1 or film_every<0 or film_every>120:fail("invalid cage/fps setting")
 	if not (is_equal_approx(plate_thickness,.30) or is_equal_approx(plate_thickness,.02)):fail("unknown plate thickness")
 	if steps_scale not in [1.0,2.0,4.0,8.0]:fail("unknown step scale")
+	stage2=arg("stage2","0")=="1"
+	if stage2:
+		glide_amount=float(arg("glide","0"));glide_neck=float(arg("glide_neck","-1"))
+		glide_meta=arg("glide_meta","valid");glide_expect=arg("glide_expect","off")
+		if not is_finite(glide_amount) or glide_amount<0.0 or glide_amount>1.0 or not is_finite(glide_neck) or glide_neck < -1.0 or glide_neck>1.0:
+			fail("invalid glide test inputs")
+		if glide_meta not in ["valid","none","malformed","pose_mismatch"] or glide_expect not in ["off","active","refused","later_refused","observe"]:
+			fail("invalid glide test recipe")
 
 func actuate(t:float)->Dictionary:
 	var turn:=0.0
@@ -185,6 +199,9 @@ func actuate(t:float)->Dictionary:
 		shift.z=.35*.2*(u*u*u-.5*u*u*u*u)+.35*clampf(t-.5,0,.5)
 	elif scenario=="teleport" and t>=1.0:shift.x=3.0
 	rig.rotation_degrees=Vector3(turn,0,0);rig.position=shift
+	if stage2 and glide_meta=="pose_mismatch":
+		# Deliberately break co-motion on a neutral fixture, not a normal pose.
+		skeleton.set_bone_pose_position(1,Vector3(0,0,.01) if t>=3.0 else Vector3.ZERO)
 	var close:=smoothstep(.3,2.0,t)-smoothstep(3.0,3.12 if scenario=="release" else 4.2,t)
 	var front:=radius+.002-(.027/.065)*radius*close
 	var initial:=radius+.002+(1.08*radius if pad_count==2 else 0.0)
@@ -225,6 +242,16 @@ func make_flesh()->void:
 	# Identical to original ball.gd soft=1 conversion, no independently calibrated anchor.
 	flesh.set("softness",4000.0/700.0/5.0);flesh.set("softness_neck",5.0);flesh.set("touch_itself",false)
 	flesh.set("body_fat",body_fat);flesh.set("fade_end",0.0);flesh.call("set_saving",true)
+	if stage2 and flesh.has_method("set_glide"):
+		if glide_meta!="none":
+			var recipes:Array=[]
+			for cx in centers:
+				recipes.append({"center":Vector3(cx,0,0),"normal":Vector3.BACK,"radius":-radius if glide_meta=="malformed" else radius,"support_bone":"Holder"})
+			flesh.set_meta("_mathdot_glide_planes",recipes)
+		flesh.call("set_glide",glide_amount)
+		flesh.set("glide_neck",glide_neck)
+	elif stage2 and (glide_amount>0.0 or glide_neck>0.0):
+		fail("glide requested on legacy/native implementation absent")
 	skeleton.add_child(flesh)
 	var paths:Array[NodePath]=[]
 	for shape in colliders:paths.append(flesh.get_path_to(shape))
@@ -288,6 +315,23 @@ func _run()->void:
 	var points:PackedVector3Array=flesh.call("get_cage_points")
 	if not initial_info.get("ready",false) or not initial_info.get("shown",false) or points.size()<8 or not finite_points(points,points.size()):
 		fail("native cage not ready/shown or invalid rest points: "+str(initial_info));get_tree().quit(2);return
+	var glide_indices:Array=[]
+	if stage2:
+		if flesh.has_method("get_glide_selected_points"):
+			glide_indices=Array(flesh.call("get_glide_selected_points"))
+		var expected_count:int=int(initial_info.get("glide_touch_points",0) if fine>0.0 else initial_info.get("glide_body_points",0))
+		var unique:Dictionary={}
+		for index in glide_indices:
+			if int(index)<0 or int(index)>=points.size() or unique.has(index):fail("invalid or duplicate selected interface index")
+			unique[index]=true
+		if expected_count!=glide_indices.size():fail("configured point count != selected indices")
+		var configured:bool=bool(initial_info.get("glide_configured",false))
+		var dispatched:int=int(initial_info.get("glide_dispatched_steps",0))
+		if glide_expect in ["active","later_refused"] and (not configured or dispatched<=0 or glide_indices.is_empty()):fail("glide did not select/submit: "+str(initial_info))
+		if glide_expect in ["off","refused"] and (configured or dispatched!=0):fail("unexpected glide submission")
+		if glide_expect=="refused" and not initial_info.get("glide_refused",false):fail("expected refusal missing")
+		write_json(out.path_join("stage2_preflight.json"),{"info":initial_info,"glide_indices":glide_indices,"glide":glide_amount,"glide_neck":glide_neck,"recipe":glide_meta,"expect":glide_expect,"failures":failures})
+		if failures>0:get_tree().quit(2);return
 	var cage_file:=FileAccess.open(out.path_join("cage_points.f32"),FileAccess.WRITE)
 	var motion_file:=FileAccess.open(out.path_join("moves.f32"),FileAccess.WRITE)
 	if cage_file==null or motion_file==null:fail("raw readback output unavailable");get_tree().quit(2);return
@@ -312,7 +356,10 @@ func _run()->void:
 		# assertion of coherence. Evaluator may show legacy two-frame sensitivity.
 		state["steps"]=int(info.get("steps",0));state["moving_cells"]=int(info.get("moving_cells",0));state["cells"]=int(info.get("cells",0))
 		state["touch_steps"]=int(info.get("touch_steps",0));state["touch_cells"]=int(info.get("touch_cells",0));state["touch_cells_awake"]=int(info.get("touch_cells_awake",0))
-		state["frame_msec_cpu"]=float(info.get("frame_msec",0.0));rows.append(state)
+		state["frame_msec_cpu"]=float(info.get("frame_msec",0.0))
+		if stage2:
+			state["glide_configured"]=bool(info.get("glide_configured",false));state["glide_dispatched_steps"]=int(info.get("glide_dispatched_steps",0));state["glide_refused"]=bool(info.get("glide_refused",false))
+		rows.append(state)
 		if frame==0:key_picture(out.path_join("key_start.png"))
 		if frame==roundi(2.8*fps):key_picture(out.path_join("key_loaded.png"))
 		if frame==5*fps:key_picture(out.path_join("key_end.png"))
@@ -327,6 +374,11 @@ func _run()->void:
 	motion_file.close()
 	if not diag_done:fail("requested coherent snapshot did not arrive")
 	if rows.size()!=5*fps+1:fail("incomplete frame sequence")
+	if stage2:
+		if glide_expect=="active" and (not final_info.get("glide_configured",false) or int(final_info.get("glide_dispatched_steps",0))<=0):fail("glide dropped during valid pose")
+		if glide_expect=="later_refused" and (not final_info.get("glide_refused",false) or final_info.get("glide_configured",false)):fail("pose mismatch did not latch refusal")
+		if glide_expect in ["off","refused"] and int(final_info.get("glide_dispatched_steps",0))!=0:fail("legacy/refused dispatched glide")
+		write_json(out.path_join("stage2_final.json"),{"info":final_info,"glide_indices":glide_indices,"failures":failures})
 	write_json(out.path_join("frames.json"),rows)
 	write_json(out.path_join("manifest.json"),{"schema":"soft-body-stage1-v1","backend":RenderingServer.get_current_rendering_method(),"native_display_readback":true,"complete":failures==0,"failures":failures,"scenario":scenario,"radius":radius,"centers_x":centers,"pads":pad_count,"pad_soft_weight":weight,"weight":arg("weight","weak"),"body_fat":body_fat,"fps":fps,"cell":cell,"fine":fine,"steps_scale":steps_scale,"plate_thickness":plate_thickness,"cage_count":points.size(),"frames":rows.size(),"probes":probes,"warmup_seconds":.5,"native_initial":initial_info,"native_final":final_info,"readback_time":"asynchronous observed post-draw timestamp; no source frame tag","solver_cylinder":"capsule approximation of CylinderShape3D","probe_cap":"internal deformed partition closure, not rendered skin"})
 	print("SOFT_BODY_STAGE1_RUN ",scenario," radius=",radius," pads=",pad_count," weight=",weight," points=",points.size()," frames=",rows.size()," failures=",failures)

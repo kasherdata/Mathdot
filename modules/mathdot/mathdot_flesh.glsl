@@ -9,6 +9,8 @@ gather_patch = "#define MODE_GATHER\n#define PATCH";
 cells_patch = "#define MODE_CELLS\n#define PATCH";
 points_patch = "#define MODE_POINTS\n#define PATCH";
 show_patch = "#define MODE_SHOW\n#define PATCH";
+points_glide = "#define MODE_POINTS\n#define GLIDE";
+points_patch_glide = "#define MODE_POINTS\n#define PATCH\n#define GLIDE";
 
 #[compute]
 
@@ -98,6 +100,13 @@ layout(set = 0, binding = 6, std430) buffer restrict Motions {
 	Motion data[];
 }
 motions;
+#endif
+
+#ifdef GLIDE
+layout(set = 0, binding = 22, std430) buffer restrict readonly GlideInterfaces {
+	vec4 data[]; // Rest-space unit plane normal, reducible structural hold per kg.
+}
+glide_interfaces;
 #endif
 
 #if defined(MODE_CELLS) || defined(MODE_POINTS)
@@ -599,6 +608,9 @@ void main() {
 	vec4 pull = pulls.data[n];
 	float hold = floor(m.speed.w);
 	float reach = (m.speed.w - hold) * 0.128;
+#ifdef GLIDE
+	float structural_cap = hold;
+#endif
 	vec3 moved = m.moved.xyz;
 	if (reach > 0.0) {
 		// Skin and sheaths give way easily at first, then ever less. Without that, a hard swing would throw flesh about like a sack.
@@ -607,8 +619,30 @@ void main() {
 	}
 	vec3 speed = m.speed.xyz;
 	// The hold of the bone is solved for the end of the step, so that it can't overshoot.
+#ifdef GLIDE
+	vec4 support = glide_interfaces.data[n];
+	if (support.w > 0.0 && structural_cap < 4e5) {
+		// The normal response, nonlinear sheath hold and non-structural
+		// additions are retained. Only the selected tangential component
+		// of the structural spring is reducible. Use the two implicit
+		// eigenspaces, not a new integration or contact order.
+		vec3 normal = support.xyz;
+		float tangent_hold = hold - min(support.w, structural_cap * 0.95);
+		vec3 accelerated = speed + (force * pull.w + pull.xyz) * time;
+		vec3 xn = normal * dot(normal, moved);
+		vec3 vn = normal * dot(normal, accelerated);
+		vec3 vt = accelerated - vn;
+		float decay = 1.0 + time * params.drag;
+		float coefficient = time * (time + params.lag);
+		speed = (vn - xn * (time * hold)) / (decay + coefficient * hold)
+				+ (vt - (moved - xn) * (time * tangent_hold)) / (decay + coefficient * tangent_hold);
+	} else {
+#endif
 	speed += (force * pull.w + pull.xyz) * time - moved * (time * hold);
 	speed /= 1.0 + time * (time + params.lag) * hold + time * params.drag;
+#ifdef GLIDE
+	}
+#endif
 	vec3 next = moved + speed * time;
 	if (m.moved.w == TOUCHED) {
 		for (int i = 0; i < 3; i++) {

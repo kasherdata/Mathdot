@@ -1,0 +1,98 @@
+{
+  "scope": "system shaderc compiler, no GPU runtime",
+  "legacy": {
+    "prepare": {
+      "bytes": 34616,
+      "sha256": "55cf0fa1298ed8100ca274ce6fbccf2f0242e26a741cd04f348c5a20a2596b79"
+    },
+    "cells": {
+      "bytes": 12676,
+      "sha256": "7124f3da82a142abcf300dd7f37540366accd882757964e9323964089ca4e078"
+    },
+    "points": {
+      "bytes": 9188,
+      "sha256": "d0d182575c00ce179952d096eaa0a81359e8ca63b588a9b1f17f23ae4f689b7a"
+    },
+    "show": {
+      "bytes": 3352,
+      "sha256": "2636ae66aac073f6f71e42fcae154e6a07e749752e51d30e63424f6d9600ff13"
+    },
+    "prepare_patch": {
+      "bytes": 40272,
+      "sha256": "a4b641d9fd4f0f24abcdc3593a471f7ece370e516cf4174dd1ee69626791e9f8"
+    },
+    "gather_patch": {
+      "bytes": 3576,
+      "sha256": "bb8b859bd9249ac30d2ce8008db521378ef9e2770d5c4596397c702430973c73"
+    },
+    "cells_patch": {
+      "bytes": 13652,
+      "sha256": "ec21bbc98a8b389df43548b8a68e3de497a8f9cfab39d9537a4f75e6cb897327"
+    },
+    "points_patch": {
+      "bytes": 10104,
+      "sha256": "0f35f10403b089cc6d975749d13a12ec5cee2d5059aeb7c0711b07adb6885d35"
+    },
+    "show_patch": {
+      "bytes": 4256,
+      "sha256": "a7d332c9bb734c749c49e8b12239063dcf455e510a63643c173cf3475c720067"
+    }
+  },
+  "candidate": {
+    "prepare": {
+      "bytes": 34616,
+      "sha256": "55cf0fa1298ed8100ca274ce6fbccf2f0242e26a741cd04f348c5a20a2596b79"
+    },
+    "cells": {
+      "bytes": 12676,
+      "sha256": "7124f3da82a142abcf300dd7f37540366accd882757964e9323964089ca4e078"
+    },
+    "points": {
+      "bytes": 9188,
+      "sha256": "d0d182575c00ce179952d096eaa0a81359e8ca63b588a9b1f17f23ae4f689b7a"
+    },
+    "show": {
+      "bytes": 3352,
+      "sha256": "2636ae66aac073f6f71e42fcae154e6a07e749752e51d30e63424f6d9600ff13"
+    },
+    "prepare_patch": {
+      "bytes": 40272,
+      "sha256": "a4b641d9fd4f0f24abcdc3593a471f7ece370e516cf4174dd1ee69626791e9f8"
+    },
+    "gather_patch": {
+      "bytes": 3576,
+      "sha256": "bb8b859bd9249ac30d2ce8008db521378ef9e2770d5c4596397c702430973c73"
+    },
+    "cells_patch": {
+      "bytes": 13652,
+      "sha256": "ec21bbc98a8b389df43548b8a68e3de497a8f9cfab39d9537a4f75e6cb897327"
+    },
+    "points_patch": {
+      "bytes": 10104,
+      "sha256": "0f35f10403b089cc6d975749d13a12ec5cee2d5059aeb7c0711b07adb6885d35"
+    },
+    "show_patch": {
+      "bytes": 4256,
+      "sha256": "a7d332c9bb734c749c49e8b12239063dcf455e510a63643c173cf3475c720067"
+    },
+    "points_glide": {
+      "bytes": 11592,
+      "sha256": "709a1cfc647da304e1c46a580b18a9c739f66e4ccfdb2155a907bfb39a8b21d8"
+    },
+    "points_patch_glide": {
+      "bytes": 12508,
+      "sha256": "d94e9343d7b97e7fe5fdcbc28e8bdc0fff5f68a330393bbd1ef3135affc62371"
+    }
+  },
+  "legacy_byte_identical": {
+    "prepare": true,
+    "cells": true,
+    "points": true,
+    "show": true,
+    "prepare_patch": true,
+    "gather_patch": true,
+    "cells_patch": true,
+    "points_patch": true,
+    "show_patch": true
+  }
+}

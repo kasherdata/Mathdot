@@ -70,7 +70,7 @@ constexpr float FAT_SOFTER = 0.65f; // Softer than that, arms crumple when they 
 // Meters that flesh moves before skin and sheaths are taut.
 constexpr float REACH = 0.12f; // Any less, and flesh moves less than in the reference physics.
 constexpr float REACH_LEAN = 0.012f;
-constexpr float REACH_BREAST = 0.045f;
+constexpr float REACH_CHEST = 0.045f;
 constexpr float REACH_FAT = 0.055f; // Any more, and soft arms crumple when they are shaken.
 // How much of a part is muscle that bone holds, in a lean body.
 const float MUSCULAR[MathdotFleshBody::PART_MAX] = { 0.0f, 0.3f, 1.0f, 1.0f, 1.0f, 1.0f, 0.7f, 0.6f, 1.0f, 1.0f, 1.0f, 1.0f };
@@ -102,7 +102,7 @@ void MathdotFleshSolver::create(const Ref<RefCounted> &p_setup) {
 			file->print_errors("mathdot_flesh_shader");
 			ERR_FAIL_MSG("Can't compile the shader of MathdotFlesh3D.");
 		}
-		const char *names[PIPE_MAX] = { "prepare", "cells", "points", "show", "prepare_patch", "gather_patch", "cells_patch", "points_patch", "show_patch" };
+		const char *names[PIPE_MAX] = { "prepare", "cells", "points", "show", "prepare_patch", "gather_patch", "cells_patch", "points_patch", "show_patch", "points_glide", "points_patch_glide" };
 		for (int i = 0; i < PIPE_MAX; i++) {
 			shaders[i] = rd->shader_create_from_spirv(file->get_spirv_stages(names[i]));
 			ERR_FAIL_COND(shaders[i].is_null());
@@ -147,6 +147,14 @@ bool MathdotFleshSolver::_create_cage(int p_cage) {
 	cage.buffers[BUFFER_TURN] = turn;
 	cage.buffers[BUFFER_PRESSURES] = empty(cells * sizeof(float));
 	cage.buffers[BUFFER_POINT_MUSCLES] = setup.point_muscles.is_empty() ? empty(vec4_size) : filled(setup.point_muscles);
+	// Only opt-in, explicitly supported cages allocate the extra record.
+	cage.glide_count = 0;
+	if (!setup.glide_interface.is_empty()) {
+		ERR_FAIL_COND_V(setup.glide_count == 0 || setup.glide_count > points || uint64_t(setup.glide_count) * vec4_size != uint64_t(setup.glide_interface.size()), false);
+		cage.buffers[BUFFER_GLIDE_INTERFACE] = filled(setup.glide_interface);
+		ERR_FAIL_COND_V(cage.buffers[BUFFER_GLIDE_INTERFACE].is_null(), false);
+		cage.glide_count = setup.glide_count;
+	}
 	if (p_cage == CAGE_BODY) {
 		cage.buffers[BUFFER_BONES] = empty(setup.bone_count * 48);
 		cage.buffers[BUFFER_SHAPES] = empty(MAX_SHAPES * SHAPE_FLOATS * sizeof(float));
@@ -185,18 +193,26 @@ bool MathdotFleshSolver::_create_cage(int p_cage) {
 		cell | bits({ BUFFER_BLOCKS }),
 		point | bits({ BUFFER_BLOCKS }),
 		show | bits({ BUFFER_PULLS }),
+		point | bits({ BUFFER_GLIDE_INTERFACE }),
+		point | bits({ BUFFER_BLOCKS, BUFFER_GLIDE_INTERFACE }),
 	};
 	const int first = p_cage == CAGE_BODY ? PIPE_PREPARE : PIPE_PREPARE_PATCH;
 	const int last = p_cage == CAGE_BODY ? PIPE_SHOW : PIPE_SHOW_PATCH;
-	for (int i = first; i <= last; i++) {
+	const auto make_set = [&](int p_pipe) {
 		Vector<RD::Uniform> uniforms;
 		for (int b = 0; b < BUFFER_MAX; b++) {
-			if (uses[i] & (1u << b)) {
+			if (uses[p_pipe] & (1u << b)) {
 				uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, b, cage.buffers[b]));
 			}
 		}
-		sets[i] = rd->uniform_set_create(uniforms, shaders[i], 0);
-		ERR_FAIL_COND_V(sets[i].is_null(), false);
+		sets[p_pipe] = rd->uniform_set_create(uniforms, shaders[p_pipe], 0);
+		return sets[p_pipe].is_valid();
+	};
+	for (int i = first; i <= last; i++) {
+		ERR_FAIL_COND_V(!make_set(i), false);
+	}
+	if (cage.glide_count > 0) {
+		ERR_FAIL_COND_V(!make_set(p_cage == CAGE_BODY ? PIPE_POINTS_GLIDE : PIPE_POINTS_PATCH_GLIDE), false);
 	}
 	return true;
 }
@@ -228,6 +244,10 @@ void MathdotFleshSolver::step(const Vector<uint8_t> &p_push, const Vector<uint8_
 		rd->buffer_update(drawn.buffers[BUFFER_SHOWN], drawn.points * 4 * sizeof(float), p_muscles.size(), p_muscles.ptr());
 	}
 	const Push *push = reinterpret_cast<const Push *>(p_push.ptr());
+	// Bit 8 is an opt-in dispatch selector only; the legacy shader uses its
+	// existing flags. Never run an unmatched coarse/fine pair.
+	const bool glide_step = (push[0].flags & 8u) != 0 && whole.glide_count > 0 && whole.glide_count == push[0].point_count &&
+			(!patch.ready || (patch.glide_count > 0 && patch.glide_count == push[1].point_count));
 	rd->draw_command_begin_label("Mathdot Flesh");
 	RD::ComputeListID list = rd->compute_list_begin();
 	const auto bind = [&](int p_pipe, int p_cage) {
@@ -243,7 +263,7 @@ void MathdotFleshSolver::step(const Vector<uint8_t> &p_push, const Vector<uint8_
 	run(PIPE_PREPARE, CAGE_BODY, push[0].point_count);
 	for (int i = 0; i < p_steps[0]; i++) {
 		run(PIPE_CELLS, CAGE_BODY, push[0].cell_count);
-		run(PIPE_POINTS, CAGE_BODY, push[0].point_count);
+		run(glide_step ? PIPE_POINTS_GLIDE : PIPE_POINTS, CAGE_BODY, push[0].point_count);
 	}
 	run(PIPE_SHOW, CAGE_BODY, push[0].point_count);
 	rd->compute_list_end();
@@ -257,7 +277,7 @@ void MathdotFleshSolver::step(const Vector<uint8_t> &p_push, const Vector<uint8_
 			bind(PIPE_CELLS_PATCH, CAGE_TOUCH);
 			rd->compute_list_dispatch_indirect(list, patch.buffers[BUFFER_COUNTS], 3 * sizeof(uint32_t));
 			rd->compute_list_add_barrier(list);
-			bind(PIPE_POINTS_PATCH, CAGE_TOUCH);
+			bind(glide_step ? PIPE_POINTS_PATCH_GLIDE : PIPE_POINTS_PATCH, CAGE_TOUCH);
 			rd->compute_list_dispatch_indirect(list, patch.buffers[BUFFER_COUNTS], 0);
 			rd->compute_list_add_barrier(list);
 		}
@@ -266,11 +286,20 @@ void MathdotFleshSolver::step(const Vector<uint8_t> &p_push, const Vector<uint8_
 	}
 	rd->draw_command_end_label();
 	if (p_save) {
+		if (whole.glide_count > 0 && glide_step) {
+			MutexLock lock(saved_mutex);
+			saved_glide_dispatches += p_steps[0] + (patch.ready ? p_steps[1] : 0);
+		}
 		rd->buffer_get_data_async(_get_shown(), callable_mp(this, &MathdotFleshSolver::_saved));
 		if (patch.ready) {
 			rd->buffer_get_data_async(patch.buffers[BUFFER_COUNTS], callable_mp(this, &MathdotFleshSolver::_saved_counts));
 		}
 	}
+}
+
+uint64_t MathdotFleshSolver::get_glide_dispatches() {
+	MutexLock lock(saved_mutex);
+	return saved_glide_dispatches;
 }
 
 void MathdotFleshSolver::_saved_counts(const Vector<uint8_t> &p_data) {
@@ -317,6 +346,7 @@ void MathdotFleshSolver::free_all() {
 			buffer = RID();
 		}
 		cages[i].ready = false;
+		cages[i].glide_count = 0;
 	}
 	if (joined) {
 		joined = false;
@@ -433,7 +463,7 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 		float reach = 0.0f;
 		for (int k = 0; k < 4; k++) {
 			const float lean = _get_lean(p_body.bones[from.weights.bones[k]].part);
-			reach += from.weights.weights[k] * (lean > 0.0f ? Math::lerp(REACH, Math::lerp(REACH_BREAST, REACH_LEAN, from.muscle), lean) : Math::lerp(REACH, REACH_FAT, -lean));
+			reach += from.weights.weights[k] * (lean > 0.0f ? Math::lerp(REACH, Math::lerp(REACH_CHEST, REACH_LEAN, from.muscle), lean) : Math::lerp(REACH, REACH_FAT, -lean));
 		}
 		to.near_skin = (from.near_skin ? 1 : 0) | CLAMP(int(Math::round(reach / 0.004f)), 1, 31) << 1;
 	}
@@ -448,6 +478,161 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 	r_setup.point_cells = as_bytes(point_cells.ptr(), point_cells.size());
 	r_setup.cell_points = as_bytes(cell_points.ptr(), cell_points.size());
 	r_setup.bone_count = p_body.bones.size();
+	// First, deliberately narrow mechanical interface study. The neutral
+	// fixture supplies the exact circular base and rest plane as metadata.
+	// Never infer a support from the outer skin or from the scalar hold alone.
+	// Without a unique validated recipe this first variant remains legacy.
+	bool wants_glide = false;
+	for (int part = 0; part < MathdotFleshBody::PART_MAX; part++) {
+		wants_glide = wants_glide || _get_glide(part) > 0.0f;
+	}
+	if (wants_glide && has_meta("_mathdot_glide_planes") && p_body.moving_points > 0) {
+		struct PlaneSupport {
+			Vector3 center;
+			Vector3 normal;
+			float radius = 0.0f;
+			int bone = -1;
+		};
+		LocalVector<PlaneSupport> supports;
+		Vector3 low = p_body.points[0].at, high = low;
+		for (const MathdotFleshBody::Point &point : p_body.points) {
+			for (int axis = 0; axis < 3; axis++) {
+				low[axis] = MIN(low[axis], point.at[axis]);
+				high[axis] = MAX(high[axis], point.at[axis]);
+			}
+		}
+		const Vector3 extent = high - low;
+		const float largest = MAX(extent.x, MAX(extent.y, extent.z));
+		const Variant raw = get_meta("_mathdot_glide_planes");
+		bool valid = raw.get_type() == Variant::ARRAY && low.is_finite() && high.is_finite() && Math::is_finite(largest) && Math::is_finite(p_scale) && p_scale > 0.0f && Math::is_finite(p_body.cell_size) && p_body.cell_size > 0.0f;
+		Array recipes;
+		if (valid) {
+			recipes = raw;
+		}
+		valid = valid && recipes.size() > 0 && recipes.size() <= 8;
+		for (int j = 0; valid && j < recipes.size(); j++) {
+			if (recipes[j].get_type() != Variant::DICTIONARY) {
+				valid = false;
+				break;
+			}
+			const Dictionary recipe = recipes[j];
+			if (recipe.size() != 4 || !recipe.has("center") || !recipe.has("normal") || !recipe.has("radius") || !recipe.has("support_bone")) {
+				valid = false;
+				break;
+			}
+			const Variant cv = recipe["center"], nv = recipe["normal"], rv = recipe["radius"], bv = recipe["support_bone"];
+			if (cv.get_type() != Variant::VECTOR3 || nv.get_type() != Variant::VECTOR3 || (rv.get_type() != Variant::FLOAT && rv.get_type() != Variant::INT) || (bv.get_type() != Variant::STRING && bv.get_type() != Variant::STRING_NAME)) {
+				valid = false;
+				break;
+			}
+			PlaneSupport support;
+			const Vector3 center = cv, normal = nv;
+			support.center = front.xform(center);
+			support.normal = front.xform(normal);
+			support.radius = float(rv);
+			const String bone_name = bv;
+			for (uint32_t b = 0; b < p_body.bones.size(); b++) {
+				if (p_body.bones[b].name == bone_name && p_body.bones[b].part == MathdotFleshBody::PART_FIRM) {
+					support.bone = int(b);
+					break;
+				}
+			}
+			bool center_in_bounds = true;
+			for (int axis = 0; axis < 3; axis++) {
+				center_in_bounds = center_in_bounds && support.center[axis] >= low[axis] - p_body.cell_size && support.center[axis] <= high[axis] + p_body.cell_size;
+			}
+			if (!support.center.is_finite() || !center_in_bounds || !support.normal.is_finite() || !Math::is_finite(support.radius) || support.radius <= 0.5f * p_body.cell_size || support.radius > largest || !Math::is_finite(support.radius * support.radius) || Math::abs(support.normal.length_squared() - 1.0f) > 1e-4f || support.bone < 0 || (!supports.is_empty() && supports[0].bone != support.bone)) {
+				valid = false;
+				break;
+			}
+			support.normal.normalize();
+			supports.push_back(support);
+		}
+		if (valid) {
+			struct GlidePoint {
+				float normal[3] = {};
+				float reducible = 0.0f;
+			};
+			static_assert(sizeof(GlidePoint) == 16);
+			LocalVector<GlidePoint> glide_points;
+			glide_points.resize_initialized(p_body.moving_points);
+			r_setup.glide_bones.push_back(supports[0].bone);
+			uint32_t selected = 0;
+			uint32_t support_mask = 0;
+			for (uint32_t i = 0; i < p_body.moving_points; i++) {
+				const MathdotFleshBody::Point &point = p_body.points[i];
+				const float base_hold = point.hold * p_scale * points[i].inverse_mass;
+				if (!(base_hold > 0.0f) || points[i].hold >= FIRM) {
+					continue; // Firm and unheld points remain scalar.
+				}
+				const float band = 0.5f * p_body.cell_size;
+				const PlaneSupport *match = nullptr;
+				float local_depth = 0.0f;
+				bool ambiguous = false;
+				for (const PlaneSupport &support : supports) {
+					const Vector3 delta = point.at - support.center;
+					const float d = delta.dot(support.normal);
+					const float radial2 = (delta - support.normal * d).length_squared();
+					const float inside = support.radius - band;
+					if (Math::is_finite(d) && Math::is_finite(radial2) && d >= -p_body.cell_size * 1e-6f && d <= band && radial2 <= inside * inside) {
+						if (match) {
+							ambiguous = true;
+							break;
+						}
+						match = &support;
+						// Exact neutral hemisphere thickness, not distance to skin.
+						local_depth = Math::sqrt(MAX(support.radius * support.radius - radial2, 0.0f)) * p_scale;
+					}
+				}
+				if (!match || ambiguous) {
+					continue;
+				}
+				float soft_weight = 0.0f, amount = 0.0f;
+				for (int b = 0; b < 4; b++) {
+					const int bone = point.weights.bones[b];
+					const float w = point.weights.weights[b];
+					if (w <= 0.0f) {
+						continue;
+					}
+					const int part = p_body.bones[bone].part;
+					if (part != MathdotFleshBody::PART_FIRM) {
+						const float fat = CLAMP(0.5f * (1.0f - _get_lean(part)), 0.0f, 1.0f);
+						amount += w * _get_glide(part) * Math::lerp(0.25f, 1.0f, fat);
+						soft_weight += w;
+					}
+				}
+				if (soft_weight <= 0.0f || amount <= 0.0f) {
+					continue;
+				}
+				// Declared sensitivity (not material calibration): preserve at
+				// least 5% of structural tangential hold; less glide on a thin
+				// layer and at lean weights. Normal/lean/muscle/sheath unchanged.
+				const float fraction = 0.95f * CLAMP(amount, 0.0f, 1.0f) * Math::smoothstep(0.01f, 0.05f, local_depth);
+				const float reducible = Math::floor(base_hold) * fraction;
+				if (!(reducible > 0.0f)) {
+					continue;
+				}
+				glide_points[i].normal[0] = match->normal.x;
+				glide_points[i].normal[1] = match->normal.y;
+				glide_points[i].normal[2] = match->normal.z;
+				glide_points[i].reducible = reducible;
+				selected++;
+				r_setup.glide_indices.push_back(i);
+				support_mask |= 1u << uint32_t(match - supports.ptr());
+				for (int b = 0; b < 4; b++) {
+					if (point.weights.weights[b] > 0.0f && !r_setup.glide_bones.has(point.weights.bones[b])) {
+						r_setup.glide_bones.push_back(point.weights.bones[b]);
+					}
+				}
+			}
+			if (selected > 0 && support_mask == (1u << supports.size()) - 1u) {
+				r_setup.glide_recipe_mask = support_mask;
+				r_setup.glide_count = p_body.moving_points;
+				r_setup.glide_selected = selected;
+				r_setup.glide_interface = as_bytes(glide_points.ptr(), glide_points.size());
+			}
+		}
+	}
 	if (has_muscles) {
 		LocalVector<uint32_t> mine;
 		mine.resize_initialized(p_body.points.size() * 4);
@@ -601,6 +786,11 @@ void MathdotFlesh3D::_build() {
 		rest_inverse[i] = skeleton->get_bone_global_rest(i).affine_inverse() * Transform3D(front.inverse(), Vector3());
 	}
 
+	glide_bones.clear();
+	glide_indices.clear();
+	glide_selected[0] = glide_selected[1] = 0;
+	glide_refused = false;
+	glide_reason = String();
 	solver.instantiate();
 	_fill_setup(body, scale, solver->setups[MathdotFleshSolver::CAGE_BODY]);
 	solver->setups[MathdotFleshSolver::CAGE_BODY].stiffness = _make_stiffness(body, stiffest[0]);
@@ -626,6 +816,34 @@ void MathdotFlesh3D::_build() {
 			links.push_back(one);
 		}
 		setup.links = as_bytes(links.ptr(), links.size());
+	}
+	bool wants_glide = false;
+	for (int part = 0; part < MathdotFleshBody::PART_MAX; part++) {
+		wants_glide = wants_glide || _get_glide(part) > 0.0f;
+	}
+	if (wants_glide) {
+		const bool both_supported = solver->setups[0].glide_selected > 0 && (touch_body.points.is_empty() || (solver->setups[1].glide_selected > 0 && solver->setups[0].glide_recipe_mask == solver->setups[1].glide_recipe_mask));
+		if (both_supported) {
+			glide_indices = solver->setups[touch_body.points.is_empty() ? 0 : 1].glide_indices;
+			for (int cage = 0; cage < MathdotFleshSolver::CAGE_MAX; cage++) {
+				glide_selected[cage] = solver->setups[cage].glide_selected;
+				for (const int bone : solver->setups[cage].glide_bones) {
+					if (!glide_bones.has(bone)) {
+						glide_bones.push_back(bone);
+					}
+				}
+			}
+		} else {
+			glide_refused = true;
+			glide_reason = "No unique supported planar interface in every active cage";
+			for (int cage = 0; cage < MathdotFleshSolver::CAGE_MAX; cage++) {
+				MathdotFleshSolver::Setup &setup = solver->setups[cage];
+				setup.glide_interface.clear();
+				setup.glide_bones.clear();
+				setup.glide_indices.clear();
+				setup.glide_count = setup.glide_selected = setup.glide_recipe_mask = 0;
+			}
+		}
 	}
 	RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::create).bind(Ref<RefCounted>(solver)));
 
@@ -1133,6 +1351,29 @@ void MathdotFlesh3D::_before_draw() {
 	}
 	origin = to_world.origin;
 
+	// The shader displacements live in the skinning frame. Admit a plane
+	// only while every affected influence co-moves rigidly with its
+	// designated support. Latch refusal on a violation rather than switching
+	// an interface on and off. The legacy solver retains local motion history.
+	if (!glide_refused && !glide_bones.is_empty()) {
+		const int first = glide_bones[0];
+		const float *base = matrices.ptr() + first * 12;
+		const Vector3 r0(base[0], base[1], base[2]), r1(base[4], base[5], base[6]), r2(base[8], base[9], base[10]);
+		const float scale2 = built_scale * built_scale;
+		const float tol = MAX(scale2 * 1e-4f, 1e-12f);
+		bool valid = r0.is_finite() && r1.is_finite() && r2.is_finite() && Math::abs(r0.length_squared() - scale2) <= tol && Math::abs(r1.length_squared() - scale2) <= tol && Math::abs(r2.length_squared() - scale2) <= tol && Math::abs(r0.dot(r1)) <= tol && Math::abs(r0.dot(r2)) <= tol && Math::abs(r1.dot(r2)) <= tol && r0.dot(r1.cross(r2)) > 0.0f;
+		for (const int bone : glide_bones) {
+			const float *test = matrices.ptr() + bone * 12;
+			for (int k = 0; k < 12; k++) {
+				valid = valid && Math::is_finite(test[k]) && Math::abs(test[k] - base[k]) <= (k % 4 == 3 ? 1e-5f : MAX(built_scale * 1e-5f, 1e-8f));
+			}
+		}
+		if (!valid) {
+			glide_refused = true;
+			glide_reason = "Planar support bone influences no longer share a rigid frame";
+		}
+	}
+
 	LocalVector<float> muscle_numbers;
 	if (has_muscles) {
 		LocalVector<Transform3D> moves;
@@ -1234,7 +1475,7 @@ void MathdotFlesh3D::_before_draw() {
 	push.point_count = body.moving_points;
 	push.cell_count = body.moving_cells;
 	push.shape_count = shapes.size() / MathdotFleshSolver::SHAPE_FLOATS;
-	push.flags = (restart ? 1 : 0) | (jumped ? 2 : 0) | (has_muscles ? 4 : 0);
+	push.flags = (restart ? 1 : 0) | (jumped ? 2 : 0) | (has_muscles ? 4 : 0) | ((!glide_refused && glide_selected[0] > 0) ? 8 : 0);
 	push.cell_size = body.cell_size * built_scale;
 	push.squeeze = SQUEEZE;
 	push.lag = LAG * damping;
@@ -1302,6 +1543,11 @@ void MathdotFlesh3D::_clear() {
 		fine_skins.clear();
 	}
 	meshes.clear();
+	glide_bones.clear();
+	glide_indices.clear();
+	glide_selected[0] = glide_selected[1] = 0;
+	glide_refused = false;
+	glide_reason = String();
 	built = false;
 	failed = false;
 	restart = true;
@@ -1367,6 +1613,34 @@ float MathdotFlesh3D::get_part_body_fat(int p_part) const {
 float MathdotFlesh3D::_get_lean(int p_part) const {
 	const float fat = part_body_fat[p_part] >= 0.0f ? part_body_fat[p_part] : (body_fat >= 0.0f ? body_fat : guessed_fat);
 	return 1.0f - 2.0f * fat;
+}
+
+void MathdotFlesh3D::set_glide(float p_glide) {
+	ERR_FAIL_COND(!Math::is_finite(p_glide));
+	const float value = CLAMP(p_glide, 0.0f, 1.0f);
+	if (glide != value) {
+		glide = value;
+		rebuild();
+	}
+}
+
+void MathdotFlesh3D::set_part_glide(int p_part, float p_glide) {
+	ERR_FAIL_INDEX(p_part, MathdotFleshBody::PART_MAX);
+	ERR_FAIL_COND(!Math::is_finite(p_glide));
+	const float value = p_glide < 0.0f ? -1.0f : MIN(p_glide, 1.0f);
+	if (part_glide[p_part] != value) {
+		part_glide[p_part] = value;
+		rebuild();
+	}
+}
+
+float MathdotFlesh3D::get_part_glide(int p_part) const {
+	ERR_FAIL_INDEX_V(p_part, MathdotFleshBody::PART_MAX, -1.0f);
+	return part_glide[p_part];
+}
+
+float MathdotFlesh3D::_get_glide(int p_part) const {
+	return p_part == MathdotFleshBody::PART_FIRM ? 0.0f : (part_glide[p_part] < 0.0f ? glide : part_glide[p_part]);
 }
 
 void MathdotFlesh3D::set_part_softness(int p_part, float p_softness) {
@@ -1489,6 +1763,18 @@ Dictionary MathdotFlesh3D::get_info() const {
 	info["frame_msec"] = frame_usec / 1000.0;
 	info["body_fat"] = body_fat >= 0.0f ? body_fat : guessed_fat;
 	info["shown"] = shown;
+	bool wants_glide = false;
+	for (int part = 0; part < MathdotFleshBody::PART_MAX; part++) {
+		wants_glide = wants_glide || _get_glide(part) > 0.0f;
+	}
+	if (wants_glide) {
+		info["glide_configured"] = !glide_refused && glide_selected[0] > 0;
+		info["glide_dispatched_steps"] = solver.is_valid() ? solver->get_glide_dispatches() : 0; // Submission count while saving; not a GPU completion timestamp.
+		info["glide_body_points"] = glide_selected[0];
+		info["glide_touch_points"] = glide_selected[1];
+		info["glide_refused"] = glide_refused;
+		info["glide_reason"] = glide_reason;
+	}
 	Array limbs;
 	for (const MathdotFleshBody::Limb &limb : body.limbs) {
 		Dictionary one;
@@ -1545,6 +1831,7 @@ void MathdotFlesh3D::_bind_methods() {
 	BIND_PROPERTY(Variant::NODE_PATH, skeleton, PROPERTY_HINT_NODE_PATH_VALID_TYPES, "Skeleton3D");
 	BIND_PROPERTY(Variant::FLOAT, softness, PROPERTY_HINT_RANGE, "0.05,5,0.01,exp");
 	BIND_PROPERTY(Variant::FLOAT, body_fat, PROPERTY_HINT_RANGE, "-1,1,0.01");
+	BIND_PROPERTY(Variant::FLOAT, glide, PROPERTY_HINT_RANGE, "0,1,0.01");
 	BIND_PROPERTY(Variant::FLOAT, damping, PROPERTY_HINT_RANGE, "0,3,0.01");
 	BIND_PROPERTY(Variant::FLOAT, gravity, PROPERTY_HINT_RANGE, "0,2,0.01,or_greater");
 	BIND_PROPERTY(Variant::FLOAT, strength, PROPERTY_HINT_RANGE, "0,3,0.01");
@@ -1566,6 +1853,13 @@ void MathdotFlesh3D::_bind_methods() {
 	ADD_GROUP("Body Fat of Parts", "body_fat_");
 	for (const Pair<const char *, int> &part : parts) {
 		ADD_PROPERTYI(PropertyInfo(Variant::FLOAT, String("body_fat_") + part.first, PROPERTY_HINT_RANGE, "-1,1,0.01"), "set_part_body_fat", "get_part_body_fat", part.second);
+	}
+
+	ClassDB::bind_method(D_METHOD("set_part_glide", "part", "glide"), &MathdotFlesh3D::set_part_glide);
+	ClassDB::bind_method(D_METHOD("get_part_glide", "part"), &MathdotFlesh3D::get_part_glide);
+	ADD_GROUP("Glide of Parts", "glide_");
+	for (const Pair<const char *, int> &part : parts) {
+		ADD_PROPERTYI(PropertyInfo(Variant::FLOAT, String("glide_") + part.first, PROPERTY_HINT_RANGE, "-1,1,0.01"), "set_part_glide", "get_part_glide", part.second);
 	}
 
 	ADD_GROUP("Touch", "");
@@ -1606,6 +1900,7 @@ void MathdotFlesh3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("reset"), &MathdotFlesh3D::reset);
 	ClassDB::bind_method(D_METHOD("rebuild"), &MathdotFlesh3D::rebuild);
 	ClassDB::bind_method(D_METHOD("get_info"), &MathdotFlesh3D::get_info);
+	ClassDB::bind_method(D_METHOD("get_glide_selected_points"), &MathdotFlesh3D::get_glide_selected_points);
 	ClassDB::bind_method(D_METHOD("set_saving", "saving"), &MathdotFlesh3D::set_saving);
 	ClassDB::bind_method(D_METHOD("is_saving"), &MathdotFlesh3D::is_saving);
 	ClassDB::bind_method(D_METHOD("get_saved_moves"), &MathdotFlesh3D::get_saved_moves);
@@ -1617,6 +1912,9 @@ MathdotFlesh3D::MathdotFlesh3D() {
 		one = 1.0f;
 	}
 	for (float &one : part_body_fat) {
+		one = -1.0f;
+	}
+	for (float &one : part_glide) {
 		one = -1.0f;
 	}
 }
