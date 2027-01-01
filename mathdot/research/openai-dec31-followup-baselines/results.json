@@ -1,0 +1,44 @@
+{
+  "scope": "calculated polynomial and R8 classifier only",
+  "polynomial_samples": 16388,
+  "results": [
+    {
+      "c": 0.18,
+      "h": 0.08,
+      "rms": {
+        "late_taylor": 7.978764613820342e-06,
+        "chebyshev": 2.0951498997007155e-06,
+        "linear_lut": 2.693175901534357e-05
+      }
+    },
+    {
+      "c": 0.55,
+      "h": 0.12,
+      "rms": {
+        "late_taylor": 0.00025430265083440366,
+        "chebyshev": 6.696489549152359e-05,
+        "linear_lut": 0.00172165482439794
+      }
+    },
+    {
+      "c": 0.86,
+      "h": 0.09,
+      "rms": {
+        "late_taylor": 0.00031138873219348874,
+        "chebyshev": 8.188308084907313e-05,
+        "linear_lut": 0.005118878570188406
+      }
+    },
+    {
+      "c": 0.5,
+      "h": 0.45,
+      "rms": {
+        "late_taylor": 0.04697235031936059,
+        "chebyshev": 0.012705921424515145,
+        "linear_lut": 0.05480194950510198
+      }
+    }
+  ],
+  "variance_cutoff_min": 0.010102051443364402,
+  "equal_classifier_codes": 256
+}

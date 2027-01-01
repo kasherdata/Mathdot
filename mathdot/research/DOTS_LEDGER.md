@@ -39,3 +39,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - **Test:** 800 synthetic two-carrier cases; root-bracketed analytic reference cross-checked against 32,768 taps; ordinary 8–64 tap and adaptive signed-interval comparisons.
 - **Numbers:** 610/800 admitted under width .004, zero observed bound misses; hybrid RMS .0004703 versus 64 taps .0005483; ordinary adaptive .0000003004 at mean146.95 nodes. No actual runtime measurement.
 - **Result: HOLD.** Avoids fallback on 76.25% selected synthetic inputs, conditional specialist, not generic antialiasing/blur, actual game size and equal-cost GPU untested.
+
+### 2027-01-01 — [Six follow-up ordinary-baseline gates](openai-dec31-followup-baselines/README.md)
+
+- **Idea:** Test whether further proof-derived chirp, contiguous-map, optical focus, coverage, shifted polynomial and pole interpolation techniques beat mature numerical alternatives.
+- **Test:** Six worker-calculated synthetic studies, root reproduced 16,388 polynomial samples and all 256 R8 classifier codes.
+- **Numbers:** Ordinary cached prefix/suffix radius 2.58× paper global bound; ordinary Chebyshev 3.7–3.8× lower RMS than delayed truncation; variance classifier exactly redundant; 64-pole MFS only 1.07% near-boundary error reduction with severe coefficient cancellation.
+- **Result: REJECT/HOLD.** Ordinary methods dominate or offer a more robust baseline. No native renderer/time/visible evidence. Retain selected regression controls only.
