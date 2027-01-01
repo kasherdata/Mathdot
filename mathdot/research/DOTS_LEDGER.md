@@ -572,3 +572,15 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [google-p2-logistic-front-filter-32](google-p2-logistic-front-filter-32/README.md)
 - +32 proposed4409/11003,32344 lines; calculated analytic logistic front accurate, ordinary LUT worst.001707; specialist HOLD.
+
+## 2027-01-01 — [gln-bent-tube-volume-map](gln-bent-tube-volume-map/README.md)
+- +12 explicit1147 lines canonical unchanged; calculated circular tube volume-preserving material map, surface strain ~33% lower; ordinary UV-only stronger when volume irrelevant, HOLD.
+
+## 2027-01-01 — [grh-lib-translation-history-loss](grh-lib-translation-history-loss/README.md)
+- +8 proposed366/495,1999 lines; calculated repeated bilinear loses contrast, ordinary source texture sampling wins; HOLD authoring diagnostic.
+
+## 2027-01-01 — [google-p2-local-elastic-residual-32](google-p2-local-elastic-residual-32/README.md)
+- +32 proposed4441/11003,32622 lines; calculated residual-certified anchored scalar chain local savings under weak coupling, strong coupling loses; HOLD.
+
+## 2027-01-01 — [anthropic-formal-math-footprint-trace](anthropic-formal-math-footprint-trace/README.md)
+- +8 distinct Anthropic formal-math source bodies,614 lines, corpus6480 total (targeted source screen); exact ordinary PSD gate wins over trace-power; REJECT.
