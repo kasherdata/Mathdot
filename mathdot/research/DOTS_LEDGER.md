@@ -563,3 +563,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [google-p2-gaussian-cubature-32](google-p2-gaussian-cubature-32/README.md)
 - +32 proposed4377/11003,27964 lines; calculated five-point Gaussian cubature sometimes helps but exact analytic convolution superior; HOLD.
+
+## 2027-01-01 — [gln-two-layer-translucency-moments](gln-two-layer-translucency-moments/README.md)
+- +12 explicit1329 lines canonical unchanged; calculated exact two separated layers moments beat weighted approximation, count/condition essential; HOLD.
+
+## 2027-01-01 — [grh-lib-heterogeneous-transmittance](grh-lib-heterogeneous-transmittance/README.md)
+- +8 proposed358/495,1988 lines; calculated half transparency extremely thin loses, ordinary F32 product/log already strong; HOLD guard.
+
+## 2027-01-01 — [google-p2-logistic-front-filter-32](google-p2-logistic-front-filter-32/README.md)
+- +32 proposed4409/11003,32344 lines; calculated analytic logistic front accurate, ordinary LUT worst.001707; specialist HOLD.
