@@ -290,3 +290,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - 11 windows/10 manuscripts ~1591 returned lines. Positive quadrature under invariant features and grid alias counterexample; ordinary SH/positive cubature stronger. HOLD source-only.
 ## 2027-01-01 — [GLn 12 nonlinear transport screens](gln-nonlinear-transport-12/README.md)
 - 12 exact distinct files982 selected lines, no canonical increment. Ordinary coupling and Taylor bounds; GGX α=.02 loses75% peak within1.146°. HOLD existing adaptive joint method.
+
+## 2027-01-01 — [Google P2 32 trilinear and numerical geometry screens](google-p2-trilinear-geometry-32/README.md)
+- +32 proposed3353/11003,32698 lines+151 support. Strict hexa determinant boundary criterion targeted cages only; ordinary interval/BVH baseline. HOLD source-only.
+## 2027-01-01 — [GRH Lib conservative affine SDF interpolation](grh-lib-affine-sdf-bound/README.md)
+- +8 proposed92/495,2040 lines. Calculated local 1mm cell bound .377492mm vs global .866025; proven under true Lipschitz samples and bounded quantization. Ordinary stronger per-corner/BVH, HOLD; possible outfit proposal diagnostic only.
+## 2027-01-01 — [OpenAI Dec31 endpoint constrained dynamics](openai-dec31-endpoint-dynamics/README.md)
+- 10 further windows1710 lines; illustrative unstable amplification9.6e10 avoided by ordinary two-endpoint solve, no live guarantee. HOLD source-only.
+## 2027-01-01 — [GLn bilinear geometry chart bounds](gln-bilinear-chart-qa/README.md)
+- +12 distinct actual1269 selected lines, no canonical count increment. Ordinary Jacobian/SVD angular/stretch cert for explicit bilinear surface, cannot infer arbitrary interior. HOLD no renderer.
