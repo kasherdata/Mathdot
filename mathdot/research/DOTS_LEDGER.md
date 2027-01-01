@@ -476,3 +476,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [Google P2: contractivity versus stiff decay](google-p2-damping-stiffness-32/README.md)
 - +32 proposed4057/11003,29520 lines; calculated z100 midpoint sign-flips and retains .670 after10 steps; ordinary L-stable/exponential damping HOLD.
+
+## 2027-01-01 — [grh-lib-frequency-truncation-product](grh-lib-frequency-truncation-product/README.md)
+- +8 proposed278/495, 2000 lines; calculated beat RMS .0565685 from separate filtering, ordinary joint filtering HOLD.
+
+## 2027-01-01 — [gln-compact-bump-bandwidth](gln-compact-bump-bandwidth/README.md)
+- +12 substantive1045 lines, canonical unchanged; calculated compact bump loses to quintic at practical 16/32/64 cutoff; ordinary filtering HOLD.
+
+## 2027-01-01 — [google-p2-fractional-relaxation-32](google-p2-fractional-relaxation-32/README.md)
+- +32 proposed4089/11003,29223 lines; calculated fractional tails slower than exponential but ordinary Prony/Maxwell HOLD.
