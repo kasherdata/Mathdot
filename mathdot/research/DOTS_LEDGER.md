@@ -240,3 +240,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - Cloth-specific extension of prior horizon study: 9,984 modeled queries; exact finite prefix direct match ≤4.8e−15, 8 moment knots lose equal-payload ordinary24 LUT every material; coarse yarn shadows plausible under low sun not actual game appearance. HOLD ordinary lookup A/B only.
 ## 2027-01-01 — [Coherent wave space-time highlight moments](water-coherent-wave-glint-moments/README.md)
 - 27,648 calculated wave glints, independent moment RMS14.37→joint5.63 display codes, ordinary32 midpoint3.54/GL32 2.93, joint beats GL1/32 cases. HOLD coherent authoring specialist; no actual water BRDF/TAA/renderer or GPU claim.
+
+## 2027-01-01 — [Google P2 sixteen selected-source screens](google-p2-sixteen-source-techniques/README.md)
+- 16 disjoint IDs, 3,225/11,003 proposed,14,115 retrieved lines; pigment exposure, homography, common-volume AABB and planar cross-fields useful familiar theory. Strong ordinary authoring/validation sufficient, no contrived numerical test, no theorem verified.
+## 2027-01-01 — [Extended Riemann cited prerequisites](erh-four-prerequisite-techniques/README.md)
+- Four primary selected sources; pairwise touching spheres need not share a point, ordinary exact enclosure/intersection required; bitsets/SVD/Hermite preferred in other transfers. Source-only, no novel numerical or renderer claim.
+## 2027-01-01 — [GRH supporting Lib and affine density](grh-lib-affine-density/README.md)
+- Six selected Lib sources distinct from dedicated46; proposed52 dedicated register,1,184 returned lines;4800 authored affine fog shapes, naive alpha RMS .06440, log truncations .00992→.00012, ordinary exact determinant cheaper and exact. REJECT approximation, HOLD optional mass-conserving authored parcel. No proof verification or actual GPU render.
+## 2027-01-01 — [Emissive coverage, temporal stability and glow](emissive-coverage-temporal-glow/README.md)
+- 110,592 modeled projected queries/method; inferred TAA coverage fails, wide trail flux3.49×; tent exact input flux but loses ordinary16 coverage5/6. HOLD standard coverage and existing thresholdless glow; actual imagery and renderer costs untested.

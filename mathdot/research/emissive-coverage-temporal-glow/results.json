@@ -1,0 +1,480 @@
+{
+  "rows": [
+    {
+      "name": "tiny-square",
+      "l": 0.22,
+      "w": 0.22,
+      "E": 80,
+      "expectedFlux": 3.86958,
+      "methods": {
+        "jitter_TAA": {
+          "fullCodeRMS": 7.716900935336512,
+          "signalCodeRMS": 27.938760465275305,
+          "haloCodeRMS": 7.571611928809523,
+          "signalGt8": 0.4450784593437946,
+          "fluxRelativeRMS": 0.9999961185427696,
+          "fluxRatio": 0.00000388157023022059,
+          "fluxMaxRelative": 1,
+          "temporalCodeRMS": 5.624774460992147
+        },
+        "inferred_coverage_from_TAA": {
+          "fullCodeRMS": 7.700509607817077,
+          "signalCodeRMS": 27.879267787672177,
+          "haloCodeRMS": 7.569310559186972,
+          "signalGt8": 0.4450784593437946,
+          "fluxRelativeRMS": 0.9997013054555169,
+          "fluxRatio": 0.00029936689959213453,
+          "fluxMaxRelative": 1,
+          "temporalCodeRMS": 5.606133124185414
+        },
+        "ordinary_16_coverage": {
+          "fullCodeRMS": 4.717449226137337,
+          "signalCodeRMS": 17.082128501870994,
+          "haloCodeRMS": 4.447382100321427,
+          "signalGt8": 0.14835948644793154,
+          "fluxRelativeRMS": 0.5850208298976878,
+          "fluxRatio": 0.9281379132231408,
+          "fluxMaxRelative": 1,
+          "temporalCodeRMS": 5.973728271935135
+        },
+        "ordinary_16_coverage_TAA": {
+          "fullCodeRMS": 7.415026562137705,
+          "signalCodeRMS": 26.846785191668534,
+          "haloCodeRMS": 8.926812900382387,
+          "signalGt8": 0.4144079885877318,
+          "fluxRelativeRMS": 0.9528180639479732,
+          "fluxRatio": 0.11473420173939083,
+          "fluxMaxRelative": 1,
+          "temporalCodeRMS": 5.87911031352489
+        },
+        "analytic_coverage_TAA": {
+          "fullCodeRMS": 5.869604787232282,
+          "signalCodeRMS": 21.270078159251725,
+          "haloCodeRMS": 17.633952630128324,
+          "signalGt8": 0.1890156918687589,
+          "fluxRelativeRMS": 0.5067413812794533,
+          "fluxRatio": 0.5310871361533519,
+          "fluxMaxRelative": 0.7705597791281085,
+          "temporalCodeRMS": 5.591778772300359
+        },
+        "flux_tent_sprite": {
+          "fullCodeRMS": 4.842501704244308,
+          "signalCodeRMS": 17.554319553230044,
+          "haloCodeRMS": 17.239610904613073,
+          "signalGt8": 0.07988587731811697,
+          "fluxRelativeRMS": 1.6184142622847344e-16,
+          "fluxRatio": 1,
+          "fluxMaxRelative": 2.220446049250313e-16,
+          "temporalCodeRMS": 5.609422264361422
+        },
+        "exact_input_thresholded_glow": {
+          "fullCodeRMS": 0.7258959161498423,
+          "signalCodeRMS": 2.571177278561429,
+          "haloCodeRMS": 2.423712986894793,
+          "signalGt8": 0,
+          "fluxRelativeRMS": 3.3836757915421843e-13,
+          "fluxRatio": 1.0000000000000093,
+          "fluxMaxRelative": 8.992806499463768e-13,
+          "temporalCodeRMS": 0.5360110916607151
+        }
+      }
+    },
+    {
+      "name": "tiny-square-hi",
+      "l": 0.22,
+      "w": 0.22,
+      "E": 320,
+      "expectedFlux": 15.485579999999999,
+      "methods": {
+        "jitter_TAA": {
+          "fullCodeRMS": 11.213438253766578,
+          "signalCodeRMS": 31.81629010443734,
+          "haloCodeRMS": 19.45531092069107,
+          "signalGt8": 0.6935201401050788,
+          "fluxRelativeRMS": 0.9999992947255973,
+          "fluxRatio": 7.052781332465256e-7,
+          "fluxMaxRelative": 1,
+          "temporalCodeRMS": 5.769023051225585
+        },
+        "inferred_coverage_from_TAA": {
+          "fullCodeRMS": 11.178147957163487,
+          "signalCodeRMS": 31.715926993880213,
+          "haloCodeRMS": 19.449923837068816,
+          "signalGt8": 0.6935201401050788,
+          "fluxRelativeRMS": 0.9997847709050446,
+          "fluxRatio": 0.00021557772321175594,
+          "fluxMaxRelative": 1,
+          "temporalCodeRMS": 5.727254267340717
+        },
+        "ordinary_16_coverage": {
+          "fullCodeRMS": 6.945021463805366,
+          "signalCodeRMS": 19.70651142933511,
+          "haloCodeRMS": 11.477736475382395,
+          "signalGt8": 0.2434325744308231,
+          "fluxRelativeRMS": 0.6089722693447989,
+          "fluxRatio": 0.8877840909090912,
+          "fluxMaxRelative": 1,
+          "temporalCodeRMS": 10.030847515381042
+        },
+        "ordinary_16_coverage_TAA": {
+          "fullCodeRMS": 11.03722658336473,
+          "signalCodeRMS": 31.31632366506512,
+          "haloCodeRMS": 19.164773556902652,
+          "signalGt8": 0.6729422066549913,
+          "fluxRelativeRMS": 0.9855356769417555,
+          "fluxRatio": 0.04041461474706471,
+          "fluxMaxRelative": 1,
+          "temporalCodeRMS": 6.131111271095725
+        },
+        "analytic_coverage_TAA": {
+          "fullCodeRMS": 8.423469391409528,
+          "signalCodeRMS": 23.9213265725471,
+          "haloCodeRMS": 23.25576236491546,
+          "signalGt8": 0.3064798598949212,
+          "fluxRelativeRMS": 0.43663087784752463,
+          "fluxRatio": 0.60644171978323,
+          "fluxMaxRelative": 0.7165174923691524,
+          "temporalCodeRMS": 6.683272998369131
+        },
+        "flux_tent_sprite": {
+          "fullCodeRMS": 6.205071068890959,
+          "signalCodeRMS": 17.619374272148146,
+          "haloCodeRMS": 16.927941789676904,
+          "signalGt8": 0.03984238178633975,
+          "fluxRelativeRMS": 1.3877787807814457e-16,
+          "fluxRatio": 1,
+          "fluxMaxRelative": 2.220446049250313e-16,
+          "temporalCodeRMS": 6.81833242936073
+        },
+        "exact_input_thresholded_glow": {
+          "fullCodeRMS": 0.5728206611535427,
+          "signalCodeRMS": 1.6195923275414787,
+          "haloCodeRMS": 1.560955080775438,
+          "signalGt8": 0,
+          "fluxRelativeRMS": 1.9488034523910016e-13,
+          "fluxRatio": 0.9999999999999836,
+          "fluxMaxRelative": 5.689893001203927e-13,
+          "temporalCodeRMS": 0.4462058466407965
+        }
+      }
+    },
+    {
+      "name": "thin-trail",
+      "l": 5,
+      "w": 0.12,
+      "E": 80,
+      "expectedFlux": 47.97,
+      "methods": {
+        "jitter_TAA": {
+          "fullCodeRMS": 23.033891767680704,
+          "signalCodeRMS": 50.01843719564377,
+          "haloCodeRMS": 28.665482540268954,
+          "signalGt8": 0.7486562579984642,
+          "fluxRelativeRMS": 0.9795093665332132,
+          "fluxRatio": 0.09920576346223083,
+          "fluxMaxRelative": 1,
+          "temporalCodeRMS": 6.9215523891494595
+        },
+        "inferred_coverage_from_TAA": {
+          "fullCodeRMS": 23.20597380819036,
+          "signalCodeRMS": 50.38705067581402,
+          "haloCodeRMS": 29.869446634258278,
+          "signalGt8": 0.7547990785769132,
+          "fluxRelativeRMS": 1.3178711655983502,
+          "fluxRatio": 0.24037908833045132,
+          "fluxMaxRelative": 5.015278532712546,
+          "temporalCodeRMS": 9.542758727695103
+        },
+        "ordinary_16_coverage": {
+          "fullCodeRMS": 5.008523634874291,
+          "signalCodeRMS": 10.876158293101517,
+          "haloCodeRMS": 2.225463370464968,
+          "signalGt8": 0.03634502175582288,
+          "fluxRelativeRMS": 0.08177249202139368,
+          "fluxRatio": 0.9993489583333337,
+          "fluxMaxRelative": 0.16666666666666663,
+          "temporalCodeRMS": 6.995510945769033
+        },
+        "ordinary_16_coverage_TAA": {
+          "fullCodeRMS": 11.318947889297723,
+          "signalCodeRMS": 24.57899315528466,
+          "haloCodeRMS": 24.131081930399432,
+          "signalGt8": 0.17583823905810084,
+          "fluxRelativeRMS": 0.04600524148664126,
+          "fluxRatio": 1.0258522382216666,
+          "fluxMaxRelative": 0.07091590639817769,
+          "temporalCodeRMS": 6.195100260186277
+        },
+        "analytic_coverage_TAA": {
+          "fullCodeRMS": 11.907465755562752,
+          "signalCodeRMS": 25.856130882555696,
+          "haloCodeRMS": 25.617869215338995,
+          "signalGt8": 0.20066547222933198,
+          "fluxRelativeRMS": 0.05156139346579571,
+          "fluxRatio": 1.0426509825324002,
+          "fluxMaxRelative": 0.0774559330677067,
+          "temporalCodeRMS": 5.935416176616192
+        },
+        "flux_tent_sprite": {
+          "fullCodeRMS": 6.021406489641154,
+          "signalCodeRMS": 13.078210112757388,
+          "haloCodeRMS": 11.695247290639777,
+          "signalGt8": 0.07192219093933964,
+          "fluxRelativeRMS": 3.3537189618722464e-16,
+          "fluxRatio": 1.0000000000000002,
+          "fluxMaxRelative": 6.661338147750939e-16,
+          "temporalCodeRMS": 4.624311867361328
+        },
+        "exact_input_thresholded_glow": {
+          "fullCodeRMS": 1.4844951627926968,
+          "signalCodeRMS": 3.218481477844818,
+          "haloCodeRMS": 3.2025803316576082,
+          "signalGt8": 0,
+          "fluxRelativeRMS": 2.5352397658096407e-14,
+          "fluxRatio": 0.9999999999999922,
+          "fluxMaxRelative": 8.026912468039882e-14,
+          "temporalCodeRMS": 0.6688182306864373
+        }
+      }
+    },
+    {
+      "name": "thin-trail-hi",
+      "l": 5,
+      "w": 0.12,
+      "E": 320,
+      "expectedFlux": 191.97,
+      "methods": {
+        "jitter_TAA": {
+          "fullCodeRMS": 35.44005331026644,
+          "signalCodeRMS": 67.04086644251929,
+          "haloCodeRMS": 54.86047336260047,
+          "signalGt8": 0.8227184466019417,
+          "fluxRelativeRMS": 0.9794401071743254,
+          "fluxRatio": 0.09906173176137949,
+          "fluxMaxRelative": 1,
+          "temporalCodeRMS": 8.31073140883839
+        },
+        "inferred_coverage_from_TAA": {
+          "fullCodeRMS": 35.57968923524963,
+          "signalCodeRMS": 67.29968705789825,
+          "haloCodeRMS": 55.59878979830067,
+          "signalGt8": 0.8258252427184466,
+          "fluxRelativeRMS": 1.442245203721441,
+          "fluxRatio": 0.2714072420026612,
+          "fluxMaxRelative": 6.011031326247178,
+          "temporalCodeRMS": 12.44247933078219
+        },
+        "ordinary_16_coverage": {
+          "fullCodeRMS": 3.9772831213026594,
+          "signalCodeRMS": 7.520277499103036,
+          "haloCodeRMS": 3.6294937081284133,
+          "signalGt8": 0.05766990291262136,
+          "fluxRelativeRMS": 0.0817724920213936,
+          "fluxRatio": 0.9993489583333334,
+          "fluxMaxRelative": 0.16666666666666685,
+          "temporalCodeRMS": 5.590059103327912
+        },
+        "ordinary_16_coverage_TAA": {
+          "fullCodeRMS": 9.582960514177454,
+          "signalCodeRMS": 18.112922016541685,
+          "haloCodeRMS": 18.153184298613414,
+          "signalGt8": 0.2928155339805825,
+          "fluxRelativeRMS": 0.09769194300200272,
+          "fluxRatio": 1.093116122294841,
+          "fluxMaxRelative": 0.14814995794899555,
+          "temporalCodeRMS": 5.234175179004149
+        },
+        "analytic_coverage_TAA": {
+          "fullCodeRMS": 9.874725851616578,
+          "signalCodeRMS": 18.665991913000852,
+          "haloCodeRMS": 18.778647989394756,
+          "signalGt8": 0.23631067961165048,
+          "fluxRelativeRMS": 0.040770997780103506,
+          "fluxRatio": 1.031684600485981,
+          "fluxMaxRelative": 0.06498627589333683,
+          "temporalCodeRMS": 4.942930334339393
+        },
+        "flux_tent_sprite": {
+          "fullCodeRMS": 4.707711305482866,
+          "signalCodeRMS": 8.905069007316218,
+          "haloCodeRMS": 8.357951371094174,
+          "signalGt8": 0.050679611650485436,
+          "fluxRelativeRMS": 3.930134622883246e-16,
+          "fluxRatio": 0.9999999999999999,
+          "fluxMaxRelative": 5.551115123125783e-16,
+          "temporalCodeRMS": 3.8211556787953396
+        },
+        "exact_input_thresholded_glow": {
+          "fullCodeRMS": 0.6551493632728561,
+          "signalCodeRMS": 1.2384241134119578,
+          "haloCodeRMS": 1.2148399663140714,
+          "signalGt8": 0,
+          "fluxRelativeRMS": 2.551966321671475e-14,
+          "fluxRatio": 0.999999999999992,
+          "fluxMaxRelative": 8.071321389024888e-14,
+          "temporalCodeRMS": 0.3295451787013608
+        }
+      }
+    },
+    {
+      "name": "mid-trail",
+      "l": 4,
+      "w": 0.35,
+      "E": 40,
+      "expectedFlux": 55.93,
+      "methods": {
+        "jitter_TAA": {
+          "fullCodeRMS": 23.966551106514174,
+          "signalCodeRMS": 52.125302129255836,
+          "haloCodeRMS": 32.391985928387236,
+          "signalGt8": 0.7658536585365854,
+          "fluxRelativeRMS": 0.9999838136790032,
+          "fluxRatio": 0.000016186396443879424,
+          "fluxMaxRelative": 1,
+          "temporalCodeRMS": 7.042885299189264
+        },
+        "inferred_coverage_from_TAA": {
+          "fullCodeRMS": 23.761330199056744,
+          "signalCodeRMS": 51.67879339853711,
+          "haloCodeRMS": 32.32782454620423,
+          "signalGt8": 0.7653401797175866,
+          "fluxRelativeRMS": 0.9993549513925434,
+          "fluxRatio": 0.0006451676382805671,
+          "fluxMaxRelative": 1,
+          "temporalCodeRMS": 6.979929357286786
+        },
+        "ordinary_16_coverage": {
+          "fullCodeRMS": 2.2568790404208947,
+          "signalCodeRMS": 4.908788289154007,
+          "haloCodeRMS": 0.8811872336303468,
+          "signalGt8": 0.017201540436456997,
+          "fluxRelativeRMS": 0.02678571428571428,
+          "fluxRatio": 0.9988839285714292,
+          "fluxMaxRelative": 0.06249999999999989,
+          "temporalCodeRMS": 3.178991968532889
+        },
+        "ordinary_16_coverage_TAA": {
+          "fullCodeRMS": 10.773244158900596,
+          "signalCodeRMS": 23.431308562908207,
+          "haloCodeRMS": 22.596280106668885,
+          "signalGt8": 0.1712451861360719,
+          "fluxRelativeRMS": 0.09084841427716749,
+          "fluxRatio": 0.9667368405742136,
+          "fluxMaxRelative": 0.17399384001929719,
+          "temporalCodeRMS": 7.919280586251329
+        },
+        "analytic_coverage_TAA": {
+          "fullCodeRMS": 10.955813739300504,
+          "signalCodeRMS": 23.827856475849796,
+          "haloCodeRMS": 23.056603168500455,
+          "signalGt8": 0.18202824133504492,
+          "fluxRelativeRMS": 0.10482096597427713,
+          "fluxRatio": 0.9750385580989337,
+          "fluxMaxRelative": 0.18805178915845966,
+          "temporalCodeRMS": 7.733190934332598
+        },
+        "flux_tent_sprite": {
+          "fullCodeRMS": 5.030595332101683,
+          "signalCodeRMS": 10.942849938507326,
+          "haloCodeRMS": 8.267515470383543,
+          "signalGt8": 0.05725288831835687,
+          "fluxRelativeRMS": 3.1646225226420963e-16,
+          "fluxRatio": 1.0000000000000002,
+          "fluxMaxRelative": 4.440892098500626e-16,
+          "temporalCodeRMS": 6.066148134202164
+        },
+        "exact_input_thresholded_glow": {
+          "fullCodeRMS": 1.2372548852049834,
+          "signalCodeRMS": 2.6871117806017373,
+          "haloCodeRMS": 2.6567436168771232,
+          "signalGt8": 0,
+          "fluxRelativeRMS": 7.543953198200717e-15,
+          "fluxRatio": 1,
+          "fluxMaxRelative": 2.098321516541546e-14,
+          "temporalCodeRMS": 0.7167090584993733
+        }
+      }
+    },
+    {
+      "name": "wide-trail",
+      "l": 4,
+      "w": 0.9,
+      "E": 40,
+      "expectedFlux": 143.82000000000002,
+      "methods": {
+        "jitter_TAA": {
+          "fullCodeRMS": 6.87766864132472,
+          "signalCodeRMS": 13.573416262799215,
+          "haloCodeRMS": 11.94173164072725,
+          "signalGt8": 0.24561032367251956,
+          "fluxRelativeRMS": 0.15275985143536727,
+          "fluxRatio": 0.8525793007636059,
+          "fluxMaxRelative": 0.2372136315230069,
+          "temporalCodeRMS": 4.888141535788057
+        },
+        "inferred_coverage_from_TAA": {
+          "fullCodeRMS": 21.97758277084939,
+          "signalCodeRMS": 43.14536555030164,
+          "haloCodeRMS": 43.921844369407594,
+          "signalGt8": 0.9278612227628517,
+          "fluxRelativeRMS": 2.578236329433157,
+          "fluxRatio": 3.4909076505464096,
+          "fluxMaxRelative": 3.2065107304726146,
+          "temporalCodeRMS": 6.854344370876466
+        },
+        "ordinary_16_coverage": {
+          "fullCodeRMS": 1.3415549389177346,
+          "signalCodeRMS": 2.6488575443310944,
+          "haloCodeRMS": 0.4026998784232597,
+          "signalGt8": 0.014385445314152739,
+          "fluxRelativeRMS": 0.008189219732687913,
+          "fluxRatio": 1.0015190972222214,
+          "fluxMaxRelative": 0.010416666666666963,
+          "temporalCodeRMS": 1.8607845199057897
+        },
+        "ordinary_16_coverage_TAA": {
+          "fullCodeRMS": 9.005418110808801,
+          "signalCodeRMS": 17.76701393882545,
+          "haloCodeRMS": 17.172586891877987,
+          "signalGt8": 0.2113391157182145,
+          "fluxRelativeRMS": 0.03487752977652213,
+          "fluxRatio": 1.020552572901631,
+          "fluxMaxRelative": 0.0613476515147533,
+          "temporalCodeRMS": 4.587588485841391
+        },
+        "analytic_coverage_TAA": {
+          "fullCodeRMS": 8.6935306994819,
+          "signalCodeRMS": 17.154233862984494,
+          "haloCodeRMS": 16.553285070562787,
+          "signalGt8": 0.1624709117833721,
+          "fluxRelativeRMS": 0.030135535999738342,
+          "fluxRatio": 0.987077275757984,
+          "fluxMaxRelative": 0.06556196698677963,
+          "temporalCodeRMS": 4.344630898429401
+        },
+        "flux_tent_sprite": {
+          "fullCodeRMS": 1.9953504846218164,
+          "signalCodeRMS": 3.9395463540726876,
+          "haloCodeRMS": 2.70143547218161,
+          "signalGt8": 0.027290035963613287,
+          "fluxRelativeRMS": 2.1499376424746292e-16,
+          "fluxRatio": 1,
+          "fluxMaxRelative": 4.440892098500626e-16,
+          "temporalCodeRMS": 2.321747571483206
+        },
+        "exact_input_thresholded_glow": {
+          "fullCodeRMS": 0.9643430357038265,
+          "signalCodeRMS": 1.9021188082093323,
+          "haloCodeRMS": 1.8853109782645003,
+          "signalGt8": 0,
+          "fluxRelativeRMS": 3.144046442494437e-15,
+          "fluxRatio": 1.0000000000000004,
+          "fluxMaxRelative": 7.993605777301127e-15,
+          "temporalCodeRMS": 0.4241523089140856
+        }
+      }
+    }
+  ],
+  "maxAreaError": 4.829470157119431e-14,
+  "maxTentError": 1.1368683772161603e-13
+}

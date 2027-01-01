@@ -1,0 +1,226 @@
+{
+  "agg": [
+    {
+      "q": 0.05,
+      "m": 1,
+      "n": 1200,
+      "rmsError": 0.00017653163224797488,
+      "maxError": 0.0004680906957409414,
+      "boundAdmit": 1200,
+      "observedPass": 1200,
+      "uncorrectedRMS": 0.010646810972380719,
+      "uncorrectedOver1Code": 389
+    },
+    {
+      "q": 0.05,
+      "m": 2,
+      "n": 1200,
+      "rmsError": 0.000003343865758314841,
+      "maxError": 0.000010734814408386306,
+      "boundAdmit": 1200,
+      "observedPass": 1200,
+      "uncorrectedRMS": 0.010646810972380719,
+      "uncorrectedOver1Code": 389
+    },
+    {
+      "q": 0.05,
+      "m": 3,
+      "n": 1200,
+      "rmsError": 8.142330914636884e-8,
+      "maxError": 3.6324293284373255e-7,
+      "boundAdmit": 1200,
+      "observedPass": 1200,
+      "uncorrectedRMS": 0.010646810972380719,
+      "uncorrectedOver1Code": 389
+    },
+    {
+      "q": 0.05,
+      "m": 4,
+      "n": 1200,
+      "rmsError": 2.0343806762995843e-9,
+      "maxError": 1.3129366038810986e-8,
+      "boundAdmit": 1200,
+      "observedPass": 1200,
+      "uncorrectedRMS": 0.010646810972380719,
+      "uncorrectedOver1Code": 389
+    },
+    {
+      "q": 0.15,
+      "m": 1,
+      "n": 1200,
+      "rmsError": 0.0015928392034842613,
+      "maxError": 0.004394239880552986,
+      "boundAdmit": 330,
+      "observedPass": 1176,
+      "uncorrectedRMS": 0.03130041091271438,
+      "uncorrectedOver1Code": 519
+    },
+    {
+      "q": 0.15,
+      "m": 2,
+      "n": 1200,
+      "rmsError": 0.00008771237232371842,
+      "maxError": 0.00029396968252659583,
+      "boundAdmit": 1200,
+      "observedPass": 1200,
+      "uncorrectedRMS": 0.03130041091271438,
+      "uncorrectedOver1Code": 519
+    },
+    {
+      "q": 0.15,
+      "m": 3,
+      "n": 1200,
+      "rmsError": 0.000006537958945185603,
+      "maxError": 0.000028197408662222756,
+      "boundAdmit": 1200,
+      "observedPass": 1200,
+      "uncorrectedRMS": 0.03130041091271438,
+      "uncorrectedOver1Code": 519
+    },
+    {
+      "q": 0.15,
+      "m": 4,
+      "n": 1200,
+      "rmsError": 4.6469684107423386e-7,
+      "maxError": 0.0000030384285126805466,
+      "boundAdmit": 1200,
+      "observedPass": 1200,
+      "uncorrectedRMS": 0.03130041091271438,
+      "uncorrectedOver1Code": 519
+    },
+    {
+      "q": 0.3,
+      "m": 1,
+      "n": 1200,
+      "rmsError": 0.006186956193325969,
+      "maxError": 0.019028629851421175,
+      "boundAdmit": 0,
+      "observedPass": 758,
+      "uncorrectedRMS": 0.059973024300649526,
+      "uncorrectedOver1Code": 663
+    },
+    {
+      "q": 0.3,
+      "m": 2,
+      "n": 1200,
+      "rmsError": 0.0007016132400897112,
+      "maxError": 0.003746491748214398,
+      "boundAdmit": 330,
+      "observedPass": 1200,
+      "uncorrectedRMS": 0.059973024300649526,
+      "uncorrectedOver1Code": 663
+    },
+    {
+      "q": 0.3,
+      "m": 3,
+      "n": 1200,
+      "rmsError": 0.0001032872141407852,
+      "maxError": 0.0008314395526183294,
+      "boundAdmit": 1200,
+      "observedPass": 1200,
+      "uncorrectedRMS": 0.059973024300649526,
+      "uncorrectedOver1Code": 663
+    },
+    {
+      "q": 0.3,
+      "m": 4,
+      "n": 1200,
+      "rmsError": 0.000015657784928964615,
+      "maxError": 0.00019587065080894916,
+      "boundAdmit": 1200,
+      "observedPass": 1200,
+      "uncorrectedRMS": 0.059973024300649526,
+      "uncorrectedOver1Code": 663
+    },
+    {
+      "q": 0.5,
+      "m": 1,
+      "n": 1200,
+      "rmsError": 0.01878000222598539,
+      "maxError": 0.057267352308203456,
+      "boundAdmit": 0,
+      "observedPass": 530,
+      "uncorrectedRMS": 0.1090845301188051,
+      "uncorrectedOver1Code": 771
+    },
+    {
+      "q": 0.5,
+      "m": 2,
+      "n": 1200,
+      "rmsError": 0.0036371470623086243,
+      "maxError": 0.016997602679122426,
+      "boundAdmit": 6,
+      "observedPass": 950,
+      "uncorrectedRMS": 0.1090845301188051,
+      "uncorrectedOver1Code": 771
+    },
+    {
+      "q": 0.5,
+      "m": 3,
+      "n": 1200,
+      "rmsError": 0.0009103396048938635,
+      "maxError": 0.00633987093331434,
+      "boundAdmit": 94,
+      "observedPass": 1194,
+      "uncorrectedRMS": 0.1090845301188051,
+      "uncorrectedOver1Code": 771
+    },
+    {
+      "q": 0.5,
+      "m": 4,
+      "n": 1200,
+      "rmsError": 0.0002392125096154542,
+      "maxError": 0.00241708687096992,
+      "boundAdmit": 374,
+      "observedPass": 1200,
+      "uncorrectedRMS": 0.1090845301188051,
+      "uncorrectedOver1Code": 771
+    },
+    {
+      "q": "all",
+      "m": 1,
+      "n": 4800,
+      "rmsError": 0.009918860956424025,
+      "maxError": 0.057267352308203456,
+      "boundAdmit": 1530,
+      "observedPass": 3664,
+      "uncorrectedRMS": 0.06439966743352242,
+      "uncorrectedOver1Code": 2342
+    },
+    {
+      "q": "all",
+      "m": 2,
+      "n": 4800,
+      "rmsError": 0.0018526200725746695,
+      "maxError": 0.016997602679122426,
+      "boundAdmit": 2736,
+      "observedPass": 4550,
+      "uncorrectedRMS": 0.06439966743352242,
+      "uncorrectedOver1Code": 2342
+    },
+    {
+      "q": "all",
+      "m": 3,
+      "n": 4800,
+      "rmsError": 0.0004581018435839909,
+      "maxError": 0.00633987093331434,
+      "boundAdmit": 3694,
+      "observedPass": 4794,
+      "uncorrectedRMS": 0.06439966743352242,
+      "uncorrectedOver1Code": 2342
+    },
+    {
+      "q": "all",
+      "m": 4,
+      "n": 4800,
+      "rmsError": 0.00011986242836341412,
+      "maxError": 0.00241708687096992,
+      "boundAdmit": 3974,
+      "observedPass": 4800,
+      "uncorrectedRMS": 0.06439966743352242,
+      "uncorrectedOver1Code": 2342
+    }
+  ],
+  "bad": 0,
+  "detDelta": 8.881784197001252e-16
+}
