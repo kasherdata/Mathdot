@@ -545,10 +545,18 @@ vec3 mathdot_relief_place(vec3 vertex, vec2 uv, vec3 view, vec3 to_eye, vec3 hit
 
 // 1.0 where the light reaches the point that mathdot_relief() found, 0.0 in the shadow of the relief.
 // `to_light` is in the same directions as `to_eye`.
+// From afar, mathdot_relief() finds its point on a smaller mipmap, which can lie below the sharp one that the light is
+// followed through here. So this starts on the sharp one again. Otherwise stones would shade themselves, in wide bands.
 float mathdot_relief_light(sampler2D tex, vec3 hit, vec3 to_light, float depth) {
 	if (to_light.z <= 0.0) {
 		return 0.0;
 	}
+	ivec2 size = textureSize(tex, 0);
+	vec2 at = hit.xy * vec2(size) - 0.5;
+	ivec2 cell = ivec2(floor(at));
+	at -= vec2(cell);
+	hit.z = mix(mix(mathdot_relief_texel(tex, cell, size, 0), mathdot_relief_texel(tex, cell + ivec2(1, 0), size, 0), at.x),
+			mix(mathdot_relief_texel(tex, cell + ivec2(0, 1), size, 0), mathdot_relief_texel(tex, cell + ivec2(1, 1), size, 0), at.x), at.y);
 	float up = 1.0 - hit.z;
 	vec3 along = vec3(to_light.xy / max(to_light.z, 0.05) * depth * up, up);
 	vec3 from = vec3(hit.xy, hit.z) + along * 0.02;
