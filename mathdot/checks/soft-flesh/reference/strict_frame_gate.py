@@ -88,9 +88,34 @@ def strict_frame_gate(flat,objective,g,J,volume_ratio,bounds,ids,weights,center,
     lam=res.x[:-1];t=float(res.x[-1]);residual=g[free]-C@lam;comp=lam*np.asarray(slacks)
     if not np.isfinite(np.r_[residual,comp]).all():
         return reject('nonfinite_kkt',**summary)
-    station=float(np.max(abs(residual),initial=0.));min_lam=float(np.min(lam,initial=0.));compmax=float(np.max(abs(comp),initial=0.))
+    station=float(np.max(abs(residual),initial=0.));min_lam=float(lam.min()) if lam.size else 0.;compmax=float(np.max(abs(comp),initial=0.))
     audit=dict(stationarity_inf=station,min_multiplier=min_lam,complementarity=compmax,lp_t=t,
                near_contacts=contacts,active_bounds=m-contacts,**summary)
     if station>st or min_lam < -bt or compmax>ct or t < -bt or station>t+2e-9:
         return reject('kkt_unresolved',**audit)
     return dict(accept=True,reason='numerical_kkt',**audit)
+
+from neutral_support_reference import cylinder_tet_violations
+from neutral_static_reference import boundary_contact_diagnostic
+def strict_trial_gate(d,trial,pred,gravity,bounds,ids,weights,center,axis,margin):
+    trial=np.asarray(trial,float);pred=np.asarray(pred,float);gravity=np.asarray(gravity,float)
+    try:
+        center=np.asarray(center,float);axis=np.asarray(axis,float)
+        if center.shape!=(3,) or axis.shape!=(3,) or not np.isfinite(np.r_[center,axis,margin]).all() or abs(np.linalg.norm(axis)-1)>1e-10 or margin not in (0.,1e-7):
+            return reject('unsupported_margin_or_axis')
+        if trial.shape!=d.x.shape or pred.shape!=trial.shape or gravity.shape!=(3,) or not np.isfinite(np.r_[trial.ravel(),pred.ravel(),gravity]).all():
+            return reject('nonfinite_trial_or_input')
+        F,_,J=d.s.deformation(trial)
+        if not np.isfinite(np.r_[F.ravel(),J.ravel(),d.s.vol,d.s.rest_volume]).all() or np.min(J)<=.05 or d.s.rest_volume<=0:
+            return reject('element_or_volume')
+        volume=float(np.dot(d.s.vol,J)/d.s.rest_volume)
+        obj,g=d.objective(trial.ravel(),pred,gravity)
+        bad,_,uncertain,gap,n_candidates=cylinder_tet_violations(trial[d.s.t],center,axis)
+        bd=boundary_contact_diagnostic(trial,d.s.surface)
+        out=strict_frame_gate(trial.ravel(),obj,g,J,volume,bounds,ids,weights,center,axis,margin,
+          len(bad),uncertain,gap,bd['possible_contacts'])
+        out.update(violating_tets=len(bad),uncertain_tets=int(uncertain),witness_candidates=int(n_candidates),
+                   possible_self_contacts=int(bd['possible_contacts']),volume_ratio=volume,min_J=float(min(J)))
+        return out
+    except (ValueError,RuntimeError,FloatingPointError,np.linalg.LinAlgError) as e:
+        return reject('reference_exception',message=str(e))
