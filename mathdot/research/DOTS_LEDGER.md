@@ -336,3 +336,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - +8 proposed134/495 dedicated,2040 lines. Calculated Gaussian tail counts narrow1 direct, wide0 Fourier harmonics; standard dual series/filtering HOLD.
 ## 2027-01-01 — [GLn Moreau compliance tradeoff](gln-moreau-compliance/README.md)
 - 12 distinct explicit modules1169 lines, no canonical increment. Calculated penetration increases by λF under same load, ordinary compliant contact/CCD stronger. HOLD.
+
+## 2027-01-01 — [Google P2 next32 angular moments](google-p2-angular-moments-32/README.md)
+- +32 proposed3545/11003,30986 lines. Calculated uniform positive density passes corrected 1/9<1/5<1/3, standard moment PSD remains baseline. HOLD.
+## 2027-01-01 — [GRH Lib reduced diffusion residual](grh-lib-polynomial-chain-residual/README.md)
+- +8 proposed142/495 dedicated,3096 selected lines. Calculated .000455731 cumulative error for α=.98, ε=1e−5,120 fixed steps. Conventional Krylov/modal/multigrid HOLD.
+## 2027-01-01 — [GLn XOR-aligned Fourier masks](gln-xor-mask-fourier/README.md)
+- +12 explicit distinct905 lines, no cumulative add. Calculated aligned {0,1,2,3} support fails ordinary shifted {1,2,3,4}; SAT/mips/Haar ordinary preferred. HOLD.
