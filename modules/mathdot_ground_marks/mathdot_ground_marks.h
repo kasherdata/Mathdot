@@ -20,10 +20,16 @@ public:
     };
 
 private:
-    struct Cell {
-        float strength[4] = { 0, 0, 0, 0 };
-        Vector2 push;
+    // Marks live in square tiles of world cells, so that fading and packing run
+    // over plain arrays. Empty tiles are freed, and far ones when there are too many.
+    static constexpr int TILE_SHIFT = 5;
+    static constexpr int TILE_SIDE = 1 << TILE_SHIFT;
+    static constexpr int TILE_CELLS = TILE_SIDE * TILE_SIDE;
+    struct Tile {
+        float strength[4][TILE_CELLS] = {};
+        Vector2 push[TILE_CELLS];
         double time = 0;
+        bool used[4] = {}; // Kinds of marks this tile holds.
     };
     struct Walker {
         ObjectID id;
@@ -33,16 +39,18 @@ private:
         float spacing = 0.15f;
     };
 
-    static constexpr int MAX_CELLS = 262144;
+    // The largest window touches 33 x 33 tiles, so this always covers it.
+    static constexpr int MAX_TILES = 2048;
     static constexpr int MAX_WALKERS = 256;
     static constexpr float EPSILON = 1.0f / 255.0f;
 
-    HashMap<Vector2i, Cell> cells;
+    HashMap<Vector2i, Tile *> tiles;
     Vector<Walker> walkers;
     Vector<Ref<ShaderMaterial>> materials;
-    Ref<Image> scalar_image, push_image;
+    // Two of each, used in turn: a separate render thread may still read the last one.
+    Ref<Image> scalar_images[2], push_images[2];
+    int next_image = 0;
     Ref<ImageTexture> scalar_texture, push_texture;
-    PackedByteArray scalar_bytes, push_bytes;
     Vector2i window_cell;
     NodePath follow_target;
     bool automatic_update = true;
@@ -59,9 +67,11 @@ private:
     bool _to_cell(const Vector2 &p_world, Vector2i &r_cell) const;
     void _refresh_materials();
     void _update_walkers();
-    void _decay(Cell &r_cell) const;
+    void _decay(Tile &r_tile) const;
+    Tile *_get_or_add_tile(const Vector2i &p_key);
+    void _drop_far_tiles();
+    void _free_tiles();
     void _prune();
-    bool _insert(const Vector2i &p_cell, MarkKind p_kind, float p_value, const Vector2 &p_push);
     bool _stamp(const Vector2 &p_position, const Vector2 &p_forward, float p_half_width, float p_half_length, MarkKind p_kind, float p_strength, int p_foot);
     void _reset_map();
     Vector2 _target_position() const;
@@ -103,10 +113,12 @@ public:
     static Ref<ShaderInclude> get_shader_include();
     Vector2 get_window_origin() const;
     Dictionary sample(const Vector3 &p_world) const;
-    int get_active_cell_count() const { return cells.size(); }
+    int get_active_cell_count() const;
     int get_character_count() const { return walkers.size(); }
     void clear_marks();
     void advance(double p_delta);
     void refresh();
+
+    ~MathdotGroundMarks();
 };
 VARIANT_ENUM_CAST(MathdotGroundMarks::MarkKind);

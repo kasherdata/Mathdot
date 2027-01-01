@@ -25,59 +25,100 @@ bool MathdotGroundMarks::_to_cell(const Vector2 &p_world, Vector2i &r_cell) cons
     return true;
 }
 
-void MathdotGroundMarks::_decay(Cell &r_cell) const {
-    const double elapsed = now - r_cell.time;
+void MathdotGroundMarks::_decay(Tile &r_tile) const {
+    const double elapsed = now - r_tile.time;
     if (elapsed <= 0.0) {
         return;
     }
     for (int channel = 0; channel < 4; ++channel) {
-        r_cell.strength[channel] *= float(std::exp2(-elapsed / half_life[channel]));
-        if (r_cell.strength[channel] < EPSILON) {
-            r_cell.strength[channel] = 0.0f;
+        if (!r_tile.used[channel]) {
+            continue;
         }
+        const float factor = float(std::exp2(-elapsed / half_life[channel]));
+        bool used = false;
+        float *strength = r_tile.strength[channel];
+        for (int index = 0; index < TILE_CELLS; ++index) {
+            const float value = strength[index] * factor;
+            strength[index] = value < EPSILON ? 0.0f : value;
+            used |= value >= EPSILON;
+        }
+        r_tile.used[channel] = used;
     }
-    if (r_cell.strength[GRASS] == 0.0f) {
-        r_cell.push = Vector2();
-    }
-    r_cell.time = now;
+    r_tile.time = now;
 }
 
 void MathdotGroundMarks::_prune() {
     LocalVector<Vector2i> expired;
-    for (KeyValue<Vector2i, Cell> &entry : cells) {
-        _decay(entry.value);
-        if (entry.value.strength[0] == 0.0f && entry.value.strength[1] == 0.0f && entry.value.strength[2] == 0.0f && entry.value.strength[3] == 0.0f) {
+    for (KeyValue<Vector2i, Tile *> &entry : tiles) {
+        _decay(*entry.value);
+        if (!entry.value->used[0] && !entry.value->used[1] && !entry.value->used[2] && !entry.value->used[3]) {
             expired.push_back(entry.key);
         }
     }
     for (const Vector2i &key : expired) {
-        cells.erase(key);
+        memdelete(tiles[key]);
+        tiles.erase(key);
     }
 }
 
-bool MathdotGroundMarks::_insert(const Vector2i &p_cell, MarkKind p_kind, float p_value, const Vector2 &p_push) {
-    if (p_value < EPSILON) {
-        return true;
+MathdotGroundMarks::Tile *MathdotGroundMarks::_get_or_add_tile(const Vector2i &p_key) {
+    Tile **found = tiles.getptr(p_key);
+    if (found) {
+        _decay(**found);
+        return *found;
     }
-    Cell *entry = cells.getptr(p_cell);
-    if (!entry) {
-        if (cells.size() >= MAX_CELLS) {
-            return false;
+    Tile *tile = memnew(Tile);
+    tile->time = now;
+    tiles.insert(p_key, tile);
+    return tile;
+}
+
+// New marks are never refused because of old ones. The tiles farthest from the window go first.
+void MathdotGroundMarks::_drop_far_tiles() {
+    if (tiles.size() <= MAX_TILES) {
+        return;
+    }
+    struct Far {
+        int64_t distance;
+        Vector2i key;
+        bool operator<(const Far &p_other) const { return distance > p_other.distance; }
+    };
+    const int half = resolution / 2;
+    const Vector2i center((window_cell.x + half) >> TILE_SHIFT, (window_cell.y + half) >> TILE_SHIFT);
+    LocalVector<Far> order;
+    for (const KeyValue<Vector2i, Tile *> &entry : tiles) {
+        const int64_t x = int64_t(entry.key.x) - center.x;
+        const int64_t y = int64_t(entry.key.y) - center.y;
+        order.push_back({ MAX(x < 0 ? -x : x, y < 0 ? -y : y), entry.key });
+    }
+    order.sort();
+    const uint32_t excess = tiles.size() - MAX_TILES;
+    for (uint32_t index = 0; index < excess; ++index) {
+        memdelete(tiles[order[index].key]);
+        tiles.erase(order[index].key);
+    }
+}
+
+void MathdotGroundMarks::_free_tiles() {
+    for (KeyValue<Vector2i, Tile *> &entry : tiles) {
+        memdelete(entry.value);
+    }
+    tiles.clear();
+}
+
+int MathdotGroundMarks::get_active_cell_count() const {
+    int count = 0;
+    for (const KeyValue<Vector2i, Tile *> &entry : tiles) {
+        const Tile &tile = *entry.value;
+        for (int index = 0; index < TILE_CELLS; ++index) {
+            count += tile.strength[0][index] > 0.0f || tile.strength[1][index] > 0.0f || tile.strength[2][index] > 0.0f || tile.strength[3][index] > 0.0f;
         }
-        Cell value;
-        value.time = now;
-        cells.insert(p_cell, value);
-        entry = cells.getptr(p_cell);
     }
-    _decay(*entry);
-    if (p_value >= entry->strength[p_kind]) {
-        entry->strength[p_kind] = p_value;
-        if (p_kind == GRASS) {
-            entry->push = p_push;
-        }
-    }
-    dirty = true;
-    return true;
+    return count;
+}
+
+MathdotGroundMarks::~MathdotGroundMarks() {
+    _free_tiles();
 }
 
 bool MathdotGroundMarks::_stamp(const Vector2 &p_position, const Vector2 &p_forward, float p_half_width, float p_half_length, MarkKind p_kind, float p_strength, int p_foot) {
@@ -100,13 +141,9 @@ bool MathdotGroundMarks::_stamp(const Vector2 &p_position, const Vector2 &p_forw
     const int extent = int(std::ceil(MAX(p_half_width, p_half_length) * 1.5 / unit)) + 1;
     const Vector2 push = p_forward.length_squared() > 0.000001f ? p_forward.normalized() : Vector2();
 
-    // First collect touched samples so a capacity refusal never inserts half a mark.
-    struct Touch {
-        Vector2i coord;
-        float value;
-    };
-    LocalVector<Touch> touched;
-    int missing = 0;
+    bool touched = false;
+    Tile *tile = nullptr;
+    Vector2i tile_key;
     for (int z = -extent; z <= extent; ++z) {
         for (int x = -extent; x <= extent; ++x) {
             const Vector2i coord = center_cell + Vector2i(x, z);
@@ -127,27 +164,27 @@ bool MathdotGroundMarks::_stamp(const Vector2 &p_position, const Vector2 &p_forw
             if (mark < EPSILON) {
                 continue;
             }
-            touched.push_back({ coord, mark });
-            missing += cells.has(coord) ? 0 : 1;
+            const Vector2i key(coord.x >> TILE_SHIFT, coord.y >> TILE_SHIFT);
+            if (!tile || key != tile_key) {
+                tile = _get_or_add_tile(key);
+                tile_key = key;
+            }
+            const int index = ((coord.y & (TILE_SIDE - 1)) << TILE_SHIFT) + (coord.x & (TILE_SIDE - 1));
+            tile->used[p_kind] = true;
+            if (mark >= tile->strength[p_kind][index]) {
+                tile->strength[p_kind][index] = mark;
+                if (p_kind == GRASS) {
+                    tile->push[index] = push;
+                }
+            }
+            touched = true;
         }
     }
-    if (touched.is_empty()) {
-        return false;
+    if (touched) {
+        dirty = true;
+        _drop_far_tiles();
     }
-    if (cells.size() + missing > MAX_CELLS) {
-        _prune();
-        missing = 0;
-        for (const Touch &touch : touched) {
-            missing += cells.has(touch.coord) ? 0 : 1;
-        }
-        if (cells.size() + missing > MAX_CELLS) {
-            return false;
-        }
-    }
-    for (const Touch &touch : touched) {
-        _insert(touch.coord, p_kind, touch.value, push);
-    }
-    return true;
+    return touched;
 }
 
 bool MathdotGroundMarks::add_footprint(const Vector3 &p_world, const Vector2 &p_forward, bool p_left, float p_width, float p_length, float p_strength) {
@@ -236,38 +273,46 @@ Vector2 MathdotGroundMarks::get_window_origin() const {
 Dictionary MathdotGroundMarks::sample(const Vector3 &p_world) const {
     Dictionary result;
     Vector2i coord;
-    Cell cell;
     const bool valid = _to_cell(Vector2(p_world.x, p_world.z), coord);
-    const Cell *entry = valid ? cells.getptr(coord) : nullptr;
+    Tile *const *entry = valid ? tiles.getptr(Vector2i(coord.x >> TILE_SHIFT, coord.y >> TILE_SHIFT)) : nullptr;
+    float strength[4] = { 0, 0, 0, 0 };
+    Vector2 push;
     if (entry) {
-        cell = *entry;
-        _decay(cell);
+        const Tile &tile = **entry;
+        const int index = ((coord.y & (TILE_SIDE - 1)) << TILE_SHIFT) + (coord.x & (TILE_SIDE - 1));
+        for (int channel = 0; channel < 4; ++channel) {
+            const float value = tile.strength[channel][index] * float(std::exp2(-(now - tile.time) / half_life[channel]));
+            strength[channel] = value < EPSILON ? 0.0f : value;
+        }
+        push = tile.push[index] * strength[GRASS];
     }
     const Vector2i relative = coord - window_cell;
     result["visible"] = valid && has_window && relative.x >= 0 && relative.y >= 0 && relative.x < resolution && relative.y < resolution;
-    result["footprint"] = cell.strength[FOOTPRINT];
-    result["grass"] = cell.strength[GRASS];
-    result["scorch"] = cell.strength[SCORCH];
-    result["wet"] = cell.strength[WET];
-    result["push"] = cell.push * cell.strength[GRASS];
+    result["footprint"] = strength[FOOTPRINT];
+    result["grass"] = strength[GRASS];
+    result["scorch"] = strength[SCORCH];
+    result["wet"] = strength[WET];
+    result["push"] = push;
     return result;
 }
 
 void MathdotGroundMarks::_reset_map() {
-    cells.clear();
+    _free_tiles();
     has_window = false;
     dirty = true;
     scalar_texture.unref();
     push_texture.unref();
-    scalar_image.unref();
-    push_image.unref();
+    for (int index = 0; index < 2; ++index) {
+        scalar_images[index].unref();
+        push_images[index].unref();
+    }
     for (const Ref<ShaderMaterial> &material : materials) {
         material->set_shader_parameter("mathdot_marks_span", 0.0f);
     }
 }
 
 void MathdotGroundMarks::clear_marks() {
-    cells.clear();
+    _free_tiles();
     dirty = true;
 }
 
@@ -341,7 +386,7 @@ void MathdotGroundMarks::refresh() {
     }
     const Vector2i new_window = center - Vector2i(resolution / 2, resolution / 2);
     const bool moved = !has_window || new_window != window_cell;
-    const bool alive_before_prune = !cells.is_empty();
+    const bool alive_before_prune = !tiles.is_empty();
     _prune();
     if (!dirty && !moved && !alive_before_prune) {
         return;
@@ -349,41 +394,56 @@ void MathdotGroundMarks::refresh() {
     window_cell = new_window;
     has_window = true;
     const int bytes = resolution * resolution * 4;
-    scalar_bytes.resize(bytes);
-    push_bytes.resize(bytes);
-    uint8_t *scalars = scalar_bytes.ptrw();
-    uint8_t *push = push_bytes.ptrw();
+    Ref<Image> &scalar_image = scalar_images[next_image];
+    Ref<Image> &push_image = push_images[next_image];
+    next_image ^= 1;
+    if (scalar_image.is_null()) {
+        scalar_image = Image::create_empty(resolution, resolution, false, Image::FORMAT_RGBA8);
+        push_image = Image::create_empty(resolution, resolution, false, Image::FORMAT_RGBA8);
+    }
+    uint8_t *scalars = scalar_image->ptrw();
+    uint8_t *push = push_image->ptrw();
     memset(scalars, 0, bytes);
     // Direction is signed, encoded with a zero at byte 128. Exact zero for
     // untouched cells, and no diffusion from cleared/reused memory.
     memset(push, 128, bytes);
-    for (const KeyValue<Vector2i, Cell> &entry : cells) {
-        const Vector2i local = entry.key - window_cell;
-        if (local.x < 0 || local.y < 0 || local.x >= resolution || local.y >= resolution) {
-            continue;
-        }
-        const int offset = (local.y * resolution + local.x) * 4;
+    for (const KeyValue<Vector2i, Tile *> &entry : tiles) {
+        const Tile &tile = *entry.value;
+        const Vector2i base = entry.key * TILE_SIDE - window_cell;
+        const int x_from = MAX(0, -base.x);
+        const int x_to = MIN(TILE_SIDE, resolution - base.x);
+        const int y_from = MAX(0, -base.y);
+        const int y_to = MIN(TILE_SIDE, resolution - base.y);
         for (int channel = 0; channel < 4; ++channel) {
-            scalars[offset + channel] = uint8_t(CLAMP(int(std::round(entry.value.strength[channel] * 255.0f)), 0, 255));
+            if (!tile.used[channel]) {
+                continue;
+            }
+            for (int y = y_from; y < y_to; ++y) {
+                const float *strength = tile.strength[channel] + (y << TILE_SHIFT);
+                uint8_t *row = scalars + (size_t(base.y + y) * resolution + base.x + x_from) * 4 + channel;
+                for (int x = x_from; x < x_to; ++x, row += 4) {
+                    *row = uint8_t(strength[x] * 255.0f + 0.5f); // Always from 0 to 1.
+                }
+            }
         }
-        const Vector2 vector = entry.value.push * entry.value.strength[GRASS];
-        push[offset] = uint8_t(CLAMP(int(std::round(vector.x * 127.0f)) + 128, 1, 255));
-        push[offset + 1] = uint8_t(CLAMP(int(std::round(vector.y * 127.0f)) + 128, 1, 255));
+        for (int y = y_from; tile.used[GRASS] && y < y_to; ++y) {
+            for (int x = x_from; x < x_to; ++x) {
+                const int index = (y << TILE_SHIFT) + x;
+                const int offset = ((base.y + y) * resolution + base.x + x) * 4;
+                const float grass = tile.strength[GRASS][index];
+                if (grass > 0.0f) {
+                    push[offset] = uint8_t(tile.push[index].x * grass * 127.0f + 128.5f); // From 1 to 255.
+                    push[offset + 1] = uint8_t(tile.push[index].y * grass * 127.0f + 128.5f);
+                }
+            }
+        }
     }
-    if (scalar_image.is_null()) {
-        scalar_image = Image::create_from_data(resolution, resolution, false, Image::FORMAT_RGBA8, scalar_bytes);
-        push_image = Image::create_from_data(resolution, resolution, false, Image::FORMAT_RGBA8, push_bytes);
+    if (scalar_texture.is_null()) {
         scalar_texture = ImageTexture::create_from_image(scalar_image);
         push_texture = ImageTexture::create_from_image(push_image);
     } else {
-        if (scalar_image->get_data() != scalar_bytes) {
-            scalar_image->set_data(resolution, resolution, false, Image::FORMAT_RGBA8, scalar_bytes);
-            scalar_texture->update(scalar_image);
-        }
-        if (push_image->get_data() != push_bytes) {
-            push_image->set_data(resolution, resolution, false, Image::FORMAT_RGBA8, push_bytes);
-            push_texture->update(push_image);
-        }
+        scalar_texture->update(scalar_image);
+        push_texture->update(push_image);
     }
     _refresh_materials();
     dirty = false;

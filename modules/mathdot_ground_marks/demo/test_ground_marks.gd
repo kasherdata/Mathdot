@@ -65,7 +65,8 @@ func _run() -> void:
     # The headless dummy renderer can return no Image, so record that limit.
     var tex := marks.get_scalar_texture()
     var img := tex.get_image()
-    if img != null and not img.is_empty():
+    # The headless renderer also ignores texture updates, so its picture stays old.
+    if img != null and not img.is_empty() and DisplayServer.get_name() != "headless":
         var unit := marks.map_size / marks.resolution
         var pixel := Vector2i(floor((target.x - marks.get_window_origin().x) / unit),
             floor((target.z - marks.get_window_origin().y) / unit))
@@ -127,10 +128,18 @@ func _run() -> void:
     check(marks.get_character_count() == 0, "unregister failed")
     marks.advance(360.0)
     check(marks.get_active_cell_count() == 0, "expired cells not pruned")
-    marks.map_size = 8.0
+    # Old marks must never stop new ones, however crowded the map is.
     marks.resolution = 1024
-    check(not marks.add_round_mark(Vector3.ZERO, MathdotGroundMarks.SCORCH, 3.0), "oversized capacity stamp admitted")
-    check(marks.get_active_cell_count() == 0, "capacity refusal left a partial stamp")
+    marks.map_size = 30.0
+    marks.scorch_half_life = 1000.0
+    marks.refresh()
+    var spot := Vector3.ZERO
+    for i in range(400):
+        spot = Vector3(fmod(i * 3.7, 120.0) - 60.0, 0, fmod(i * 7.3, 120.0) - 60.0)
+        check(marks.add_round_mark(spot, MathdotGroundMarks.SCORCH, 3.0), "mark %d refused on a crowded map" % i)
+    check(marks.add_round_mark(Vector3.ZERO, MathdotGroundMarks.SCORCH, 1.0), "mark under the hero refused on a crowded map")
+    marks.refresh()
+    check(float(marks.sample(Vector3.ZERO).scorch) > 0.9, "mark under the hero lost on a crowded map")
     var include_resource := load("res://ground_marks.gdshaderinc") as ShaderInclude
     check(include_resource != null and include_resource.code.strip_edges() == marks.get_shader_include().code.strip_edges(), "packaged shader include differs from module")
     check(marks.get_shader_include().code.contains("mathdot_marks_dent_normal"), "missing shader source")
