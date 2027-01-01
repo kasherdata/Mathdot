@@ -606,6 +606,26 @@ Not known: time on a card (four more texel reads per light, and false shadows
   no longer end the search early), Direct3D 12, Windows.
 ```
 
+### FOG-SMOKE-BEAMS
+
+```text
+Task ID: FOG-SMOKE-BEAMS
+Owner: Cloud Claude
+Status: started 2026-12-31. Off by default.
+Base: review/claude-cloud-together-5 (208e1b45)
+Branch: review/claude-cloud-fog-smoke-beams (new)
+Goal: lamps and spell lights cast visible beams and shadows through fog,
+  smoke and the gas of MathdotFire3D.
+Files: modules/mathdot_fire/ (volume and shadow shader, lamp),
+  shaders/environment/volumetric_fog_process.glsl,
+  shaders/scene_forward_lights_inc.glsl and scene_forward_clustered.glsl:
+  only how see-through materials receive lamp shadows, and where fog ends on gas
+  New: mathdot/checks/fog-smoke-beams/
+Not touched: bounced light, the sun on solid surfaces, sorting of see-through
+  things, spell light that bounces. Those are other claims or come later.
+Baseline: path traced pictures of the same room.
+```
+
 ## Not claimed, free to take
 
 Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, F82 metal, or lightmap probes. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
