@@ -608,3 +608,15 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [anthropic-formal-math-covariance-repair](anthropic-formal-math-covariance-repair/README.md)
 - +12 Anthropic selected source bodies,866 lines cumulative32/6480 targeted; calculated PSD positive part improves raw but ordinary correlation clamp and 16-bit stronger; REJECT.
+
+## 2027-01-01 — [gln-log-roughness-moment-mixture](gln-log-roughness-moment-mixture/README.md)
+- +12 explicit modules,1150 lines; calculated log-roughness moment mixture reduces changing mip mixture error .052669→.004626 but ordinary offline fit .004432; conditional extra lobes/storage; HOLD.
+
+## 2027-01-01 — [grh-lib-rotating-frame-motifs](grh-lib-rotating-frame-motifs/README.md)
+- +8 proposed390/495,1982 selected lines; calculated collapsed repeated transforms worse precision than explicit, random-access specialist HOLD.
+
+## 2027-01-01 — [google-p2-affine-diffuse-terminator-32](google-p2-affine-diffuse-terminator-32/README.md)
+- +32 proposed4537/11003,27770 lines; calculated stable affine diffuse AA exact for flat gradients but loses to strong 64 taps as curvature grows; HOLD.
+
+## 2027-01-01 — [anthropic-formal-math-taper-fir](anthropic-formal-math-taper-fir/README.md)
+- +12 Anthropic selected bodies 1119 lines, total44/6480; calculated 33-tap conventional LS reduces Gevrey pass/stop RMS 75%/64%; REJECT.
