@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotLivingFace3D" inherits="SkeletonModifier3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>Opt-in facial articulation, emotion and listener motion.</brief_description>
+ <description>
+  Bind per-instance facial mesh blend shapes using ARKit-compatible names or a custom mapping. Supply nonoverlapping timed viseme cues or brief audio feature samples. Timed bilabial cues override emotional opening. The audio feature preview is not phoneme recognition. The modifier can optionally rotate authored jaw, eyes and head bones; it does not replace the game animation or modify shared mesh resources. Set the audio clock every update. Freeing the node or disabling it restores captured mapped mesh values.
+ </description>
+ <tutorials></tutorials>
+ <methods>
+  <method name="bind_meshes"><return type="bool"/><param index="0" name="paths" type="NodePath[]"/><param index="1" name="mapping" type="Dictionary" default="{}"/><description>Bind paths relative to this node and optional canonical-to-authored shape names. Empty destination disables a shape. Rebind after changing mesh resources. Returns false on invalid paths or conflicting mapping.</description></method>
+  <method name="configure_bones"><return type="bool"/><param index="0" name="names" type="PackedStringArray"/><param index="1" name="jaw_axis" type="Vector3" default="Vector3(1, 0, 0)"/><description>Jaw, left eye, right eye and head bone names; empty names skip bones. Set the local jaw hinge axis explicitly.</description></method>
+  <method name="set_cues"><return type="bool"/><param index="0" name="rows" type="Array"/><description>Each row is [start seconds, end seconds, viseme ID, stress]. Sorted, nonoverlapping. See README for IDs.</description></method>
+  <method name="set_speech_time"><return type="bool"/><param index="0" name="seconds" type="float"/><description>Set the speech clock, normally from the audio player.</description></method>
+  <method name="clear_cues"><return type="void"/><description>Clear timed speech and return to listener mode.</description></method>
+  <method name="feed_pcm"><return type="bool"/><param index="0" name="samples" type="PackedFloat32Array"/><description>Feed 2 to 4096 normalized mono samples for a crude energy and spectral texture preview; this is not transcription.</description></method>
+  <method name="set_audio_features"><return type="bool"/><param index="0" name="energy" type="float"/><param index="1" name="texture" type="float"/><description>Feed normalized editor-baked or live features.</description></method>
+  <method name="set_emotion"><return type="bool"/><param index="0" name="id" type="int"/><param index="1" name="strength" type="float"/><description>Set emotion 0 to 7 and strength 0 to 1. Speech closure has priority.</description></method>
+  <method name="set_gaze_angles"><return type="bool"/><param index="0" name="yaw" type="float"/><param index="1" name="pitch" type="float"/><description>Supply desired face-local gaze angles in radians. Eye movement precedes the slower head response.</description></method>
+  <method name="get_coefficients" qualifiers="const"><return type="PackedFloat32Array"/><description>Return the latest 52 normalized coefficients.</description></method>
+  <method name="coefficient_names" qualifiers="static"><return type="PackedStringArray"/><description>Return canonical names in coefficient order.</description></method>
+  <method name="get_last_error" qualifiers="const"><return type="String"/><description>Last refusal or invalidation.</description></method>
+  <method name="get_breath" qualifiers="const"><return type="float"/><description>Procedural signed breathing signal, to connect to authored chest or shoulders.</description></method>
+  <method name="get_head_angles" qualifiers="const"><return type="Vector2"/><description>Procedural yaw and pitch, including stress nod.</description></method>
+  <method name="restore_meshes"><return type="void"/><description>Restore and remove current instance bindings.</description></method>
+ </methods>
+ <members>
+  <member name="seed" type="int" setter="set_seed" getter="get_seed" default="1">Deterministic listener variation.</member>
+  <member name="simple" type="bool" setter="set_simple" getter="is_simple" default="false">Only jaw opening, lip closure and blinks on distant characters.</member>
+  <member name="forward_positive" type="bool" setter="set_forward_positive" getter="is_forward_positive" default="false">Reverse local jaw and gaze rotation sign for positive Z-facing rigs. Per-bone axes still require authoring.</member>
+ </members>
+</class>
