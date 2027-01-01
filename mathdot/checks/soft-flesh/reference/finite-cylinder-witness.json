@@ -1,0 +1,25 @@
+{
+  "seed": 20270101,
+  "ordinary_tets": 2500,
+  "clear": 1327,
+  "qp_success": 2191,
+  "interior": 1173,
+  "axially_disjoint": 309,
+  "max_abs_distance_error": 3.0041986763188164e-07,
+  "max_abs_squared_distance_error": 1.4477308241112041e-13,
+  "witness_features": {
+    "segment": 1369,
+    "vertex": 571,
+    "triangle": 251
+  },
+  "witness_bary_error": 2.220446049250313e-16,
+  "witness_axial_excess": 5.551115123125783e-16,
+  "witness_radial_consistency": 8.881784197001252e-16,
+  "rigid_reverse_cases": 300,
+  "rigid_reverse_class_diff": 0,
+  "rigid_reverse_max_distance_error": 8.548717289613705e-14,
+  "cap_tangent_status": "uncertain_boundary",
+  "scope": "float64 numerical static witness only, not certified clearance or CCD",
+  "qp_fail": 0,
+  "distance_or_class_mismatch": 0
+}

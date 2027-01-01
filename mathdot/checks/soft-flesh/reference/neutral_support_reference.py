@@ -87,7 +87,7 @@ def segment_tet_distance(X,A,B):
     return np.sqrt(np.maximum(best,0)),weights,axis_t
 
 
-def run(n,radius,anchor,slip=.5):
+def run(n,radius,anchor,slip=.5,active_contact=False):
     s=Specimen(n,radius,anchor,50);x=s.p.copy();gravity=np.zeros(3)
     nodes=np.arange(len(x))
     ids=np.repeat(nodes[:,None],4,axis=1);weights=np.zeros((len(x),4));weights[:,0]=1.
@@ -98,6 +98,15 @@ def run(n,radius,anchor,slip=.5):
     keys=set();records=[];res=None;status='STATIC_SUPPORT_CANDIDATE'
     for load in np.linspace(0.,1.,21):
         c=np.array([0.,-1.55+load,.45])
+        # An optional working-set reduction is strictly an offline reference
+        # optimization. Re-evaluate full closed-tet constraints after every
+        # solve. An omitted sample may not certify a penetrated result.
+        if active_contact:
+            points=np.einsum('nk,nkj->nj',weights,x[ids]);keep=capsule(points,c,a)[0] < .25
+            ids=ids[keep];weights=weights[keep]
+            if len(ids)==0:
+                raise RuntimeError('empty capsule working set')
+            keys=set()
         for refine in range(9):
             def constraint(flat):
                 pts=np.einsum('nk,nkj->nj',weights,flat.reshape(-1,3)[ids])
@@ -162,7 +171,7 @@ def run(n,radius,anchor,slip=.5):
                   achieved_load=records[-1]['load'],continuous_path_records=records,
                   min_tet_axis_gap_m=float(gap.min()*radius),
                   contact_adjusted_kkt=kkt,
-                  scope='one neutral mechanical specimen; numerical closed-tet capsule clearance, discrete static continuation; not actual cylinder, paired, dynamic or native result')
+                  active_contact=active_contact, scope='one neutral mechanical specimen; numerical closed-tet capsule clearance, discrete static continuation; not actual cylinder, paired, dynamic or native result')
     return result
 
 
@@ -171,6 +180,7 @@ def main():
     p.add_argument('--n',type=int,choices=[2,3,4],required=True)
     p.add_argument('--radius',type=float,choices=[.065,.10],default=.065)
     p.add_argument('--anchor',type=float,choices=[.2,8.],default=.2)
+    p.add_argument('--active-contact',action='store_true',help='refine a local working set with full tet clearance witness')
     a=p.parse_args()
-    print(json.dumps(run(a.n,a.radius,a.anchor),allow_nan=False))
+    print(json.dumps(run(a.n,a.radius,a.anchor,active_contact=a.active_contact),allow_nan=False))
 if __name__=='__main__':main()
