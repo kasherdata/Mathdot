@@ -6,7 +6,7 @@
     <description>
         Stores finite-lived marks on an integer grid in world XZ. Follow a character and bind the two linear textures to cooperating materials using [method bind_material] or the supplied shader include. Different mark types have independent half-lives. Offscreen marks keep their remaining value until they expire. Supports one horizontal layer per instance; does not change collisions or ordinary materials. No automatic character footsteps are added, but registered moving characters compress grass. Changing resolution or span clears marks.
     </description>
-    <tutorials />
+    <tutorials></tutorials>
     <methods>
         <method name="add_footprint">
             <return type="bool" />

@@ -6,7 +6,7 @@
 	<description>
 		Connects up to 33 points, preserving each primary segment endpoint, with deterministic jagged lines, optional branches, flicker, and pooled local lights. The ribbon faces the current camera. For manual deterministic stepping, disable processing and call [method rebuild]. The visual is not a physical electrical simulation. Material blending is non-additive.
 	</description>
-	<tutorials />
+	<tutorials></tutorials>
 	<methods>
 		<method name="get_bolt_paths" qualifiers="const">
 			<return type="Array" />

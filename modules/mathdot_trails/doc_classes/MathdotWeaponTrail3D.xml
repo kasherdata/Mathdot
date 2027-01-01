@@ -6,7 +6,7 @@
 	<description>
 		Assign two Node3D marker paths for process-frame tracking, or disable processing and supply explicit world-space samples with monotonically increasing timestamps. Finalized intervals use bounded cubic Hermite interpolation and the latest interval uses one-sided slopes. A reversed edge pair is omitted rather than creating a twisted quad. This cannot reconstruct completely unobserved motion. The material is non-additive and mesh capacity is reused. Disabling clears the trail.
 	</description>
-	<tutorials />
+	<tutorials></tutorials>
 	<methods>
 		<method name="clear">
 			<return type="void" />
