@@ -14,7 +14,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 170
     env:
-      CCACHE_DIR: ${{ runner.temp }}/dots-ccache
       CCACHE_MAXSIZE: 3G
       GALLIVM_PERF: no_aos_sampling
       LIBGL_ALWAYS_SOFTWARE: '1'
@@ -31,6 +30,8 @@ jobs:
           "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard
           echo "$RUNNER_TEMP/dots-venv/bin" >> "$GITHUB_PATH"
           echo "/usr/lib/ccache" >> "$GITHUB_PATH"
+          export CCACHE_DIR="$RUNNER_TEMP/dots-ccache"
+          echo "CCACHE_DIR=$CCACHE_DIR" >> "$GITHUB_ENV"
           mkdir -p "$CCACHE_DIR" artifacts
       - uses: actions/cache@v4
         with:
