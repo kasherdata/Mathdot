@@ -17,9 +17,13 @@
 // lit voxels or in the sky. Few rays are noisy, so the result is averaged over time and
 // over neighboring pixels.
 //
-// Besides the light E, each ray adds G = L * d / dot(d, n), the change of the light with
-// the normal. dot(G, m) is the light for another normal m close to n. The average can
-// then mix pixels with different normals, and normal maps stay visible.
+// Besides the light E, each ray adds G, the change of the light with the normal: L * d / dot(d, n),
+// without its part along n. E + dot(G, m) is the light for another normal m close to n. The average
+// can then mix pixels with different normals, and normal maps stay visible.
+//
+// The part along n has to go. Turning away from n loses light on one side and gains new light on the
+// other, which no ray of n has seen. With that part, only the loss counted, and everything round or
+// bumpy came out too dark. Without it, even light from all around stays even.
 //
 // Sources: see "Detailed bounced light" in mathdot/SOURCES.md.
 
@@ -299,7 +303,7 @@ bool trace_voxels(vec3 origin, vec3 dir, float start, float leave, out float hit
 #ifdef MODE_TRACE
 
 layout(rgba16f, set = 1, binding = 0) uniform restrict writeonly image2D out_light; // Light, and the distance of the hits.
-layout(rgba16f, set = 1, binding = 1) uniform restrict writeonly image2D out_change; // G, and dot(G, n).
+layout(rgba16f, set = 1, binding = 1) uniform restrict writeonly image2D out_change; // G.
 layout(rgba16f, set = 1, binding = 2) uniform restrict writeonly image2D out_guide; // Depth, unused, normal.
 
 layout(set = 1, binding = 3) uniform texture2D last_frame;
@@ -428,7 +432,6 @@ void main() {
 
 	vec3 light_sum = vec3(0.0);
 	vec3 change_sum = vec3(0.0);
-	float change_along_sum = 0.0;
 	float distance_sum = 0.0;
 
 	vec3 origin = vertex + normal * (-vertex.z * 0.0015 + 0.002);
@@ -486,16 +489,15 @@ void main() {
 		y = min(y, scene.max_radiance);
 
 		float along = dot(dir, normal);
-		vec3 change = dir * (y / max(along, 0.15));
+		vec3 change = (dir - normal * along) * (y / max(along, 0.15));
 		light_sum += light;
 		change_sum += change;
-		change_along_sum += dot(change, normal);
 		distance_sum += min(hit_distance, 100.0);
 	}
 
 	float w = 1.0 / float(scene.ray_count);
 	imageStore(out_light, pos, vec4(light_sum * w, distance_sum * w));
-	imageStore(out_change, pos, vec4(change_sum, change_along_sum) * w);
+	imageStore(out_change, pos, vec4(change_sum * w, 0.0));
 	imageStore(out_guide, pos, vec4(-vertex.z, 0.0, octahedron_encode(normal)));
 }
 
@@ -868,7 +870,7 @@ void main() {
 	change /= sum;
 
 	float y = max(luminance(light.rgb), 1e-6);
-	float turned = y + dot(change.xyz, normal) - change.w;
+	float turned = y + dot(change.xyz, normal);
 	vec3 flat_light = light.rgb;
 	light.rgb *= clamp(turned / y, 0.25, 2.5);
 
@@ -881,7 +883,7 @@ void main() {
 	bool perspective = scene.projection[3][3] == 0.0;
 	vec3 view = perspective ? normalize(view_position((vec2(pos) + 0.5) / vec2(scene.screen_size), depth)) : vec3(0.0, 0.0, -1.0);
 	vec3 mirrored = reflect(view, normal);
-	float toward = clamp((y + dot(change.xyz, mirrored) - change.w) / y, 0.25, 2.5);
+	float toward = clamp((y + dot(change.xyz, mirrored)) / y, 0.25, 2.5);
 	reflection.rgb = mix(reflection.rgb, flat_light * toward, smoothstep(0.35, 0.65, roughness));
 
 	imageStore(ambient_buffer, pos, vec4(light.rgb, ambient.a));

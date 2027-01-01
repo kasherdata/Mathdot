@@ -111,7 +111,11 @@ The ceiling then lost light (0.92 0.93 0.88), because some shine does arrive the
 
 ## The math that is ours: light that remembers its slope
 
-Averaging pixels with different normals usually washes normal maps out. Here a ray adds two numbers instead of one: the light `L`, and `G = L d / dot(d, n)`. For another normal `m` near `n`, the light is `sum of L dot(d, m) / dot(d, n)`, which is `dot(G, m)`. So `G` can be averaged over time and over neighbors with other normals, and the last step turns the average to each pixel's own normal. The scale is `(E + dot(G, normal) - dot(G, n)) / E`, limited to 0.25 to 2.5, and `dot(d, n)` isn't taken below 0.15, so a grazing ray can't blow up. It costs one more texture per pass. The idea of a gradient is from Ward and Heckbert, 1992; carrying it through this filter was worked out here. How much it gains was not measured on its own.
+Averaging pixels with different normals usually washes normal maps out. Here a ray adds two numbers instead of one: the light `L`, and its slope `G = L (d / dot(d, n) - n)`, where `d` is its direction. For another normal `m` near `n`, the light is `E + dot(G, m)`. `G` can be averaged over time and over neighbors with other normals, and the last step turns the average to each pixel's own normal. The scale is `(E + dot(G, normal)) / E`, limited to 0.25 to 2.5, and `dot(d, n)` isn't taken below 0.15, so a grazing ray can't blow up. It costs one more texture per pass. The idea of a gradient is from Ward and Heckbert, 1992; carrying it through this filter was worked out here.
+
+**A fault in the first versions, repaired on 2026-12-31.** They left out the `- n`. Then `dot(G, m)` is `sum of L dot(d, m)` over the directions above `n`. Above `m` there are others: turning away from `n` loses light on one side and gains new light on the other. Only the loss was counted. Under an even sky of brightness 1 the answer was `cos(angle)` instead of 1, so wherever the filter mixed normals, the light came out too low, never too high. Flat walls were right, which is why the hall looked fine. Round people and walls with normal maps lost 15 to 20 % of their light in the shade, and rough shine at a flat angle nearly all of it, which took the white off dark cloth.
+
+Without the part along `n`, an even sky gives 1 for every normal, and a sky of two even halves, a bright one and a dark one, comes out exact as well when seen from a surface that stands across their border. Light from one single direction is now overestimated by `(1 - cos(angle)) dot(d, n)`, so places lit by one small bright spot can come out slightly too bright. [Numbers](../../checks/shaded-sides/README.md): people in the shade 0.86 of the path tracer's light before and 1.02 now, walls 0.81 and 0.96.
 
 ## Tried for less noise, and left out: correcting an old answer
 
@@ -141,7 +145,7 @@ What it needs: the depth and the normals with roughness of the frame, the lit pi
 3. **Rays from the picture.** One pixel of four sends one ray per frame, spread by the cosine around its normal. First along the depth buffer, for 8 cells or a quarter of the distance to the camera, whichever is longer, in 20 steps, short ones first. Then through the model, then the sky.
 4. **What a hit is worth.** Visible and dull (roughness above 0.7): the last frame, but at most 1.6 times what the model has there, because the frame also holds shine that only the camera gets. Visible and glossy (below 0.5): the model, mixed in between. Not visible: the model.
 5. **Average.** Over time, 32 frames, dropped where the depth doesn't fit. Then five passes over 3x3 neighbors with steps of 1, 2, 4, 8 and 16 pixels, weighted by distance from the plane, the angle between the normals to the fourth power, and a radius of about a third of the mean length of the rays.
-6. **Every pixel** takes the average of its neighbors in the coarse picture and turns it to its own normal with the slope (next to `L`, average `G`, see above).
+6. **Every pixel** takes the average of its neighbors in the coarse picture and turns it to its own normal with the slope (next to `L`, average `G`, see above, and don't forget to take out its part along the normal).
 
 Traps that cost the most time, in any engine with voxels:
 

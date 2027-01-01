@@ -60,6 +60,8 @@ The card's numbers are from `1eab06ab` plus the mark, measured by the PC's Claud
 
 **Off is off:** against the second version with setting 0, no pixel differs without SDFGI. With it, the difference is 0.005 to 0.007 of 255. Two runs of one engine differ by 0.005.
 
+**Shaded sides of people and bumpy walls** were 15 to 20 % too dark until 2026-12-31. Repaired: [shaded-sides](../shaded-sides/README.md). The tables above are from before.
+
 ## Light that leaks into a closed room
 
 A white room without any opening stands in the sun, so everything inside should be black. Average brightness inside, 1 is white:
