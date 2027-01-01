@@ -1,0 +1,124 @@
+{
+  "artifact_sha256": "f31a80c38b0465876312acca549fe24d1d277bf56aeaab973f3458eed30c07cd",
+  "scope": "Observed native displayed points, not internal hold / moving count; exact nonzero motion over all captured frames.",
+  "front_press": {
+    "cell_m": 0.0252,
+    "point_count": 633,
+    "frames": 301,
+    "observed_nonzero_count": 605,
+    "last_nonzero_point": 604,
+    "all_earlier_points_nonzero": true,
+    "recipe_disks": [
+      {
+        "center_x_m": -0.0702,
+        "half_band_m": 0.0126,
+        "geometric_qualifiers": 14,
+        "minimum_id": 101,
+        "maximum_id": 189,
+        "nonzero_observed": 14,
+        "peak_component_m": 0.00025717445532791317,
+        "observed_moving_min_z_m": 0.0
+      },
+      {
+        "center_x_m": 0.0702,
+        "half_band_m": 0.0126,
+        "geometric_qualifiers": 14,
+        "minimum_id": 299,
+        "maximum_id": 410,
+        "nonzero_observed": 14,
+        "peak_component_m": 0.00025715320953167975,
+        "observed_moving_min_z_m": 0.0
+      }
+    ]
+  },
+  "side_press": {
+    "cell_m": 0.0252,
+    "point_count": 633,
+    "frames": 301,
+    "observed_nonzero_count": 605,
+    "last_nonzero_point": 604,
+    "all_earlier_points_nonzero": true,
+    "recipe_disks": [
+      {
+        "center_x_m": -0.0702,
+        "half_band_m": 0.0126,
+        "geometric_qualifiers": 14,
+        "minimum_id": 101,
+        "maximum_id": 189,
+        "nonzero_observed": 14,
+        "peak_component_m": 0.032303329557180405,
+        "observed_moving_min_z_m": 0.0
+      },
+      {
+        "center_x_m": 0.0702,
+        "half_band_m": 0.0126,
+        "geometric_qualifiers": 14,
+        "minimum_id": 299,
+        "maximum_id": 410,
+        "nonzero_observed": 14,
+        "peak_component_m": 0.0323047935962677,
+        "observed_moving_min_z_m": 0.0
+      }
+    ]
+  },
+  "front-press-fine": {
+    "cell_m": 0.0084,
+    "point_count": 9495,
+    "frames": 301,
+    "observed_nonzero_count": 6330,
+    "last_nonzero_point": 6329,
+    "all_earlier_points_nonzero": true,
+    "recipe_disks": [
+      {
+        "center_x_m": -0.0702,
+        "half_band_m": 0.0042,
+        "geometric_qualifiers": 164,
+        "minimum_id": 6851,
+        "maximum_id": 9193,
+        "nonzero_observed": 0,
+        "peak_component_m": 0.0,
+        "observed_moving_min_z_m": 0.008400008082389832
+      },
+      {
+        "center_x_m": 0.0702,
+        "half_band_m": 0.0042,
+        "geometric_qualifiers": 164,
+        "minimum_id": 8232,
+        "maximum_id": 9484,
+        "nonzero_observed": 0,
+        "peak_component_m": 0.0,
+        "observed_moving_min_z_m": 0.008400008082389832
+      }
+    ]
+  },
+  "side-press-fine": {
+    "cell_m": 0.0084,
+    "point_count": 9495,
+    "frames": 301,
+    "observed_nonzero_count": 6330,
+    "last_nonzero_point": 6329,
+    "all_earlier_points_nonzero": true,
+    "recipe_disks": [
+      {
+        "center_x_m": -0.0702,
+        "half_band_m": 0.0042,
+        "geometric_qualifiers": 164,
+        "minimum_id": 6851,
+        "maximum_id": 9193,
+        "nonzero_observed": 0,
+        "peak_component_m": 0.0,
+        "observed_moving_min_z_m": 0.008400008082389832
+      },
+      {
+        "center_x_m": 0.0702,
+        "half_band_m": 0.0042,
+        "geometric_qualifiers": 164,
+        "minimum_id": 8232,
+        "maximum_id": 9484,
+        "nonzero_observed": 0,
+        "peak_component_m": 0.0,
+        "observed_moving_min_z_m": 0.008400008082389832
+      }
+    ]
+  }
+}
