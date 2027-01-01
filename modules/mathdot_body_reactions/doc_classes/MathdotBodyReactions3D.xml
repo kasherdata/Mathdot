@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotBodyReactions3D" inherits="SkeletonModifier3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Flinching from blows and leaning into curves, on top of any animation.
+	</brief_description>
+	<description>
+		Turns the bones above the hips only. Place it after modifiers that plant the feet.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="add_hit">
+			<return type="bool" />
+			<param index="0" name="place" type="Vector3" />
+			<param index="1" name="direction" type="Vector3" />
+			<param index="2" name="strength" type="float" default="1.0" />
+			<description>
+				Strikes the body at a place, in a direction, both in world coordinates. Returns [code]false[/code] if nothing can react.
+			</description>
+		</method>
+		<method name="clear_reactions">
+			<return type="void" />
+			<description>
+				Puts the body back at once.
+			</description>
+		</method>
+		<method name="get_reacting_bones">
+			<return type="PackedStringArray" />
+			<description>
+				The bones that move, as found in this skeleton.
+			</description>
+		</method>
+		<method name="is_at_rest" qualifiers="const">
+			<return type="bool" />
+			<description>
+				[code]true[/code] while nothing is added to the animation.
+			</description>
+		</method>
+		<method name="set_motion">
+			<return type="void" />
+			<param index="0" name="acceleration" type="Vector3" />
+			<param index="1" name="turning" type="float" />
+			<description>
+				What to lean for, with [member follow_motion] off: acceleration in m/s² in world coordinates, and turning in radians per second.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="arm_strength" type="float" setter="set_arm_strength" getter="get_arm_strength" default="1.0">
+			How much the arms swing.
+		</member>
+		<member name="follow_motion" type="bool" setter="set_follow_motion" getter="is_following_motion" default="true">
+			If [code]true[/code], leaning follows the movement of the skeleton itself.
+		</member>
+		<member name="head_bone" type="String" setter="set_head_bone" getter="get_head_bone" default="&quot;&quot;">
+			Name of the head, if it isn't found by itself.
+		</member>
+		<member name="hit_strength" type="float" setter="set_hit_strength" getter="get_hit_strength" default="1.0">
+			Scales every blow.
+		</member>
+		<member name="lean_strength" type="float" setter="set_lean_strength" getter="get_lean_strength" default="1.0">
+			How much the body leans into curves, starts and stops. 0 turns it off.
+		</member>
+		<member name="left_hand_bone" type="String" setter="set_left_hand_bone" getter="get_left_hand_bone" default="&quot;&quot;">
+			Name of the left hand, if it isn't found by itself.
+		</member>
+		<member name="right_hand_bone" type="String" setter="set_right_hand_bone" getter="get_right_hand_bone" default="&quot;&quot;">
+			Name of the right hand, if it isn't found by itself.
+		</member>
+		<member name="still_bones" type="PackedStringArray" setter="set_still_bones" getter="get_still_bones" default="PackedStringArray()">
+			More bones that must not move, with everything that carries them. Feet are found by themselves.
+		</member>
+	</members>
+</class>
