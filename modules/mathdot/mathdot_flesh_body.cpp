@@ -741,7 +741,7 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 			extra[which].held += stiffness;
 		}
 	}
-	LocalVector<float> breast_mass;
+	LocalVector<float> soft_mass;
 	for (uint32_t c = 0; c < cells.size(); c++) {
 		cells[c].full = extra[c].full;
 		for (int k = 0; k < 8; k++) {
@@ -771,8 +771,8 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 			point.weights.add(extra[c].weights, 1.0f);
 			point.mass += extra[c].full * DENSITY * cell_size * cell_size * cell_size / 8.0f;
 			point.hold += HOLD * extra[c].held * cell_size / 8.0f;
-			breast_mass.resize(points.size());
-			breast_mass[which] += extra[c].breast * DENSITY * cell_size * cell_size * cell_size / 8.0f;
+			soft_mass.resize_initialized(points.size());
+			soft_mass[which] += extra[c].breast * DENSITY * cell_size * cell_size * cell_size / 8.0f;
 		}
 	}
 	if (points.size() > MAX_POINTS) {
@@ -780,7 +780,7 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 	}
 	for (uint32_t i = 0; i < points.size(); i++) {
 		points[i].weights.normalize();
-		points[i].muscle = 1.0f - CLAMP(breast_mass[i] / MAX(points[i].mass, 1e-12f), 0.0f, 1.0f);
+		points[i].muscle = 1.0f - CLAMP(soft_mass[i] / MAX(points[i].mass, 1e-12f), 0.0f, 1.0f);
 	}
 	_make_limbs(p_skin);
 	_skip_limbs();

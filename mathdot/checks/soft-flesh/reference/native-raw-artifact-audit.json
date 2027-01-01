@@ -1,0 +1,657 @@
+{
+  "runs": {
+    "candidate/front_press-1": {
+      "sequences": 331,
+      "points_sha256": "9f5efbba43c4f5b133f7088719edb85be4ffaa98204d36318540b66469fef4b6",
+      "count": 633,
+      "nonfinite_hold": [],
+      "finite_hold": 633,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "candidate/inverted-1": {
+      "sequences": 331,
+      "points_sha256": "9f5efbba43c4f5b133f7088719edb85be4ffaa98204d36318540b66469fef4b6",
+      "count": 633,
+      "nonfinite_hold": [],
+      "finite_hold": 633,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "candidate/lean75-1": {
+      "sequences": 331,
+      "points_sha256": "9f5efbba43c4f5b133f7088719edb85be4ffaa98204d36318540b66469fef4b6",
+      "count": 633,
+      "nonfinite_hold": [],
+      "finite_hold": 633,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "candidate/lean75-2": {
+      "sequences": 331,
+      "points_sha256": "9f5efbba43c4f5b133f7088719edb85be4ffaa98204d36318540b66469fef4b6",
+      "count": 633,
+      "nonfinite_hold": [],
+      "finite_hold": 633,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "candidate/side_press-1": {
+      "sequences": 331,
+      "points_sha256": "cea8fc63de2646ee2000bbb217341db8967c699597601d3e85881f0a54eb99eb",
+      "count": 633,
+      "nonfinite_hold": [
+        496
+      ],
+      "finite_hold": 632,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "candidate/standing-1": {
+      "sequences": 331,
+      "points_sha256": "9f5efbba43c4f5b133f7088719edb85be4ffaa98204d36318540b66469fef4b6",
+      "count": 633,
+      "nonfinite_hold": [],
+      "finite_hold": 633,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "candidate/sudden_stop-1": {
+      "sequences": 331,
+      "points_sha256": "9f5efbba43c4f5b133f7088719edb85be4ffaa98204d36318540b66469fef4b6",
+      "count": 633,
+      "nonfinite_hold": [],
+      "finite_hold": 633,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "candidate/sudden_stop-2": {
+      "sequences": 331,
+      "points_sha256": "9f5efbba43c4f5b133f7088719edb85be4ffaa98204d36318540b66469fef4b6",
+      "count": 633,
+      "nonfinite_hold": [],
+      "finite_hold": 633,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "legacy/front_press-1": {
+      "sequences": 331,
+      "points_sha256": "9f5efbba43c4f5b133f7088719edb85be4ffaa98204d36318540b66469fef4b6",
+      "count": 633,
+      "nonfinite_hold": [],
+      "finite_hold": 633,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "legacy/inverted-1": {
+      "sequences": 331,
+      "points_sha256": "cea8fc63de2646ee2000bbb217341db8967c699597601d3e85881f0a54eb99eb",
+      "count": 633,
+      "nonfinite_hold": [
+        496
+      ],
+      "finite_hold": 632,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "legacy/lean75-1": {
+      "sequences": 331,
+      "points_sha256": "9f5efbba43c4f5b133f7088719edb85be4ffaa98204d36318540b66469fef4b6",
+      "count": 633,
+      "nonfinite_hold": [],
+      "finite_hold": 633,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "legacy/lean75-2": {
+      "sequences": 331,
+      "points_sha256": "9f5efbba43c4f5b133f7088719edb85be4ffaa98204d36318540b66469fef4b6",
+      "count": 633,
+      "nonfinite_hold": [],
+      "finite_hold": 633,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "legacy/side_press-1": {
+      "sequences": 331,
+      "points_sha256": "cea8fc63de2646ee2000bbb217341db8967c699597601d3e85881f0a54eb99eb",
+      "count": 633,
+      "nonfinite_hold": [
+        496
+      ],
+      "finite_hold": 632,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "legacy/standing-1": {
+      "sequences": 331,
+      "points_sha256": "b28c536df40a06d696fabf8fe5e4f515818b6177f748fcf81f0b52f767f2e0fe",
+      "count": 633,
+      "nonfinite_hold": [
+        48,
+        105,
+        136,
+        142,
+        348,
+        484,
+        493
+      ],
+      "finite_hold": 626,
+      "firm_finite": 339,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "legacy/sudden_stop-1": {
+      "sequences": 331,
+      "points_sha256": "cea8fc63de2646ee2000bbb217341db8967c699597601d3e85881f0a54eb99eb",
+      "count": 633,
+      "nonfinite_hold": [
+        496
+      ],
+      "finite_hold": 632,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    },
+    "legacy/sudden_stop-2": {
+      "sequences": 331,
+      "points_sha256": "9f5efbba43c4f5b133f7088719edb85be4ffaa98204d36318540b66469fef4b6",
+      "count": 633,
+      "nonfinite_hold": [],
+      "finite_hold": 633,
+      "firm_finite": 340,
+      "output_len": 11152,
+      "first_output_sha256": "092c667b76c7effd6f56020f7f156915a53fda19501b1bb61582f4a6dd0c0e2a",
+      "output_nonfinite_f32_words": 0
+    }
+  },
+  "pairs": {
+    "front_press": {
+      "candidate-1 vs legacy-1": {
+        "setup_exact": true,
+        "setup_differences": [],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "last_output_mismatch": null,
+        "peak_xyz": null,
+        "peak_point496": null
+      }
+    },
+    "inverted": {
+      "candidate-1 vs legacy-1": {
+        "setup_exact": false,
+        "setup_differences": [
+          {
+            "cage": 0,
+            "field": "points",
+            "len_a": 30384,
+            "len_b": 30384,
+            "byte_offsets": [
+              23844,
+              23845,
+              23846,
+              23847
+            ],
+            "words": [
+              {
+                "point": 496,
+                "offset": 36,
+                "a_hex": "00000000",
+                "b_hex": "ffffffff",
+                "a_f32": 0.0,
+                "b_f32": "nan"
+              }
+            ]
+          }
+        ],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 282,
+        "first_output_mismatch": {
+          "sequence": 50,
+          "marker": 19,
+          "differing_vec4_count": 357,
+          "max_xyz": 7.568571335083349e-05,
+          "max_point": 496,
+          "point496_xyz": 7.568571335083349e-05
+        },
+        "last_output_mismatch": 331,
+        "peak_xyz": {
+          "sequence": 116,
+          "marker": 85,
+          "differing_vec4_count": 605,
+          "max_xyz": 0.03555912345108552,
+          "max_point": 496,
+          "point496_xyz": 0.03555912345108552
+        },
+        "peak_point496": {
+          "sequence": 116,
+          "marker": 85,
+          "differing_vec4_count": 605,
+          "max_xyz": 0.03555912345108552,
+          "max_point": 496,
+          "point496_xyz": 0.03555912345108552
+        }
+      }
+    },
+    "lean75": {
+      "candidate-1 vs candidate-2": {
+        "setup_exact": true,
+        "setup_differences": [],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "last_output_mismatch": null,
+        "peak_xyz": null,
+        "peak_point496": null
+      },
+      "candidate-1 vs legacy-1": {
+        "setup_exact": true,
+        "setup_differences": [],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "last_output_mismatch": null,
+        "peak_xyz": null,
+        "peak_point496": null
+      },
+      "candidate-1 vs legacy-2": {
+        "setup_exact": true,
+        "setup_differences": [],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "last_output_mismatch": null,
+        "peak_xyz": null,
+        "peak_point496": null
+      },
+      "candidate-2 vs legacy-1": {
+        "setup_exact": true,
+        "setup_differences": [],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "last_output_mismatch": null,
+        "peak_xyz": null,
+        "peak_point496": null
+      },
+      "candidate-2 vs legacy-2": {
+        "setup_exact": true,
+        "setup_differences": [],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "last_output_mismatch": null,
+        "peak_xyz": null,
+        "peak_point496": null
+      },
+      "legacy-1 vs legacy-2": {
+        "setup_exact": true,
+        "setup_differences": [],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "last_output_mismatch": null,
+        "peak_xyz": null,
+        "peak_point496": null
+      }
+    },
+    "side_press": {
+      "candidate-1 vs legacy-1": {
+        "setup_exact": true,
+        "setup_differences": [],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "last_output_mismatch": null,
+        "peak_xyz": null,
+        "peak_point496": null
+      }
+    },
+    "standing": {
+      "candidate-1 vs legacy-1": {
+        "setup_exact": false,
+        "setup_differences": [
+          {
+            "cage": 0,
+            "field": "points",
+            "len_a": 30384,
+            "len_b": 30384,
+            "byte_offsets": [
+              2340,
+              2341,
+              2342,
+              2343,
+              5076,
+              5077,
+              5078,
+              5079,
+              6564,
+              6565,
+              6566,
+              6567,
+              6852,
+              6853,
+              6854,
+              6855,
+              16740,
+              16741,
+              16742,
+              16743,
+              23268,
+              23269,
+              23270,
+              23271,
+              23700,
+              23701,
+              23702,
+              23703
+            ],
+            "words": [
+              {
+                "point": 48,
+                "offset": 36,
+                "a_hex": "67abe648",
+                "b_hex": "c04ce07f",
+                "a_f32": 472411.21875,
+                "b_f32": "nan"
+              },
+              {
+                "point": 105,
+                "offset": 36,
+                "a_hex": "00000000",
+                "b_hex": "d04de07f",
+                "a_f32": 0.0,
+                "b_f32": "nan"
+              },
+              {
+                "point": 136,
+                "offset": 36,
+                "a_hex": "00000000",
+                "b_hex": "504be07f",
+                "a_f32": 0.0,
+                "b_f32": "nan"
+              },
+              {
+                "point": 142,
+                "offset": 36,
+                "a_hex": "00000000",
+                "b_hex": "204be07f",
+                "a_f32": 0.0,
+                "b_f32": "nan"
+              },
+              {
+                "point": 348,
+                "offset": 36,
+                "a_hex": "00000000",
+                "b_hex": "404be07f",
+                "a_f32": 0.0,
+                "b_f32": "nan"
+              },
+              {
+                "point": 484,
+                "offset": 36,
+                "a_hex": "00000000",
+                "b_hex": "d04de07f",
+                "a_f32": 0.0,
+                "b_f32": "nan"
+              },
+              {
+                "point": 493,
+                "offset": 36,
+                "a_hex": "00000000",
+                "b_hex": "c04ce07f",
+                "a_f32": 0.0,
+                "b_f32": "nan"
+              }
+            ]
+          }
+        ],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "last_output_mismatch": null,
+        "peak_xyz": null,
+        "peak_point496": null
+      }
+    },
+    "sudden_stop": {
+      "candidate-1 vs candidate-2": {
+        "setup_exact": true,
+        "setup_differences": [],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "last_output_mismatch": null,
+        "peak_xyz": null,
+        "peak_point496": null
+      },
+      "candidate-1 vs legacy-1": {
+        "setup_exact": false,
+        "setup_differences": [
+          {
+            "cage": 0,
+            "field": "points",
+            "len_a": 30384,
+            "len_b": 30384,
+            "byte_offsets": [
+              23844,
+              23845,
+              23846,
+              23847
+            ],
+            "words": [
+              {
+                "point": 496,
+                "offset": 36,
+                "a_hex": "00000000",
+                "b_hex": "ffffffff",
+                "a_f32": 0.0,
+                "b_f32": "nan"
+              }
+            ]
+          }
+        ],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 282,
+        "first_output_mismatch": {
+          "sequence": 50,
+          "marker": 19,
+          "differing_vec4_count": 368,
+          "max_xyz": 1.8243829952200144e-05,
+          "max_point": 496,
+          "point496_xyz": 1.8243829952200144e-05
+        },
+        "last_output_mismatch": 331,
+        "peak_xyz": {
+          "sequence": 93,
+          "marker": 62,
+          "differing_vec4_count": 605,
+          "max_xyz": 0.0049386657827505875,
+          "max_point": 496,
+          "point496_xyz": 0.0049386657827505875
+        },
+        "peak_point496": {
+          "sequence": 93,
+          "marker": 62,
+          "differing_vec4_count": 605,
+          "max_xyz": 0.0049386657827505875,
+          "max_point": 496,
+          "point496_xyz": 0.0049386657827505875
+        }
+      },
+      "candidate-1 vs legacy-2": {
+        "setup_exact": true,
+        "setup_differences": [],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "last_output_mismatch": null,
+        "peak_xyz": null,
+        "peak_point496": null
+      },
+      "candidate-2 vs legacy-1": {
+        "setup_exact": false,
+        "setup_differences": [
+          {
+            "cage": 0,
+            "field": "points",
+            "len_a": 30384,
+            "len_b": 30384,
+            "byte_offsets": [
+              23844,
+              23845,
+              23846,
+              23847
+            ],
+            "words": [
+              {
+                "point": 496,
+                "offset": 36,
+                "a_hex": "00000000",
+                "b_hex": "ffffffff",
+                "a_f32": 0.0,
+                "b_f32": "nan"
+              }
+            ]
+          }
+        ],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 282,
+        "first_output_mismatch": {
+          "sequence": 50,
+          "marker": 19,
+          "differing_vec4_count": 368,
+          "max_xyz": 1.8243829952200144e-05,
+          "max_point": 496,
+          "point496_xyz": 1.8243829952200144e-05
+        },
+        "last_output_mismatch": 331,
+        "peak_xyz": {
+          "sequence": 93,
+          "marker": 62,
+          "differing_vec4_count": 605,
+          "max_xyz": 0.0049386657827505875,
+          "max_point": 496,
+          "point496_xyz": 0.0049386657827505875
+        },
+        "peak_point496": {
+          "sequence": 93,
+          "marker": 62,
+          "differing_vec4_count": 605,
+          "max_xyz": 0.0049386657827505875,
+          "max_point": 496,
+          "point496_xyz": 0.0049386657827505875
+        }
+      },
+      "candidate-2 vs legacy-2": {
+        "setup_exact": true,
+        "setup_differences": [],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "last_output_mismatch": null,
+        "peak_xyz": null,
+        "peak_point496": null
+      },
+      "legacy-1 vs legacy-2": {
+        "setup_exact": false,
+        "setup_differences": [
+          {
+            "cage": 0,
+            "field": "points",
+            "len_a": 30384,
+            "len_b": 30384,
+            "byte_offsets": [
+              23844,
+              23845,
+              23846,
+              23847
+            ],
+            "words": [
+              {
+                "point": 496,
+                "offset": 36,
+                "a_hex": "ffffffff",
+                "b_hex": "00000000",
+                "a_f32": "nan",
+                "b_f32": 0.0
+              }
+            ]
+          }
+        ],
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 282,
+        "first_output_mismatch": {
+          "sequence": 50,
+          "marker": 19,
+          "differing_vec4_count": 368,
+          "max_xyz": 1.8243829952200144e-05,
+          "max_point": 496,
+          "point496_xyz": 1.8243829952200144e-05
+        },
+        "last_output_mismatch": 331,
+        "peak_xyz": {
+          "sequence": 93,
+          "marker": 62,
+          "differing_vec4_count": 605,
+          "max_xyz": 0.0049386657827505875,
+          "max_point": 496,
+          "point496_xyz": 0.0049386657827505875
+        },
+        "peak_point496": {
+          "sequence": 93,
+          "marker": 62,
+          "differing_vec4_count": 605,
+          "max_xyz": 0.0049386657827505875,
+          "max_point": 496,
+          "point496_xyz": 0.0049386657827505875
+        }
+      }
+    }
+  }
+}

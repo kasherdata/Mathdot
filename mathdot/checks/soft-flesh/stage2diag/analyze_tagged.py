@@ -17,6 +17,18 @@ def readp(p):
     if len(base64.b64decode(setup['front'],validate=True))!=36 or not setup['setup']:raise ValueError('bad setup')
     for record in setup['setup']:
         for field in ('points','point_cells','cell_points','stiffness','point_muscles','links'):base64.b64decode(record[field],validate=True)
+        # ABI: GpuPoint is 48 bytes: four initial floats, eight uint16,
+        # inverse_mass/hold floats, then two uint32. Never reinterpret integer
+        # fields as float. The setup must be finite before comparison.
+        pts=base64.b64decode(record['points'],validate=True)
+        if not pts or len(pts)%48:raise ValueError('invalid GpuPoint setup size')
+        for i in range(len(pts)//48):
+            off=48*i
+            floats=(*struct.unpack_from('<4f',pts,off),*struct.unpack_from('<2f',pts,off+32))
+            if not all(math.isfinite(x) for x in floats):
+                bad=[k for k,value in zip(('rest_x','rest_y','rest_z','outside','inverse_mass','hold'),floats) if not math.isfinite(value)]
+                raise ValueError(f'nonfinite GpuPoint setup cage={record.get("cage")} point={i} fields={bad}')
+            if floats[4]<=0 or floats[5]<0:raise ValueError(f'invalid point mass or hold cage={record.get("cage")} point={i}')
     if any(status.get(k)!=len(rows) for k in ('executed','submitted','completed','queued_sequence','last_sequence','fixture_received')):raise ValueError('native count mismatch')
     markers={r['marker'] for r in rows}
     missing=list(set(range(301))-markers)
@@ -86,8 +98,10 @@ def main(root):
     if not any((x.get('max_drained_batch') or 0)>1 for x in out['queue_status'].values()):out['missing_or_invalid']['queue_control']='No multi-completion drain observed.'
     print(json.dumps(out,indent=2,allow_nan=False))
     (root/'tagged-report.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
-    # A diagnostic can execute successfully even if origin-aligned comparisons
-    # disagree, but missing evidence is an execution failure. No acceptance claim.
-    return 2 if out['missing_or_invalid'] else 0
+    # This follow-up isolates a known uninitialized accumulator; require all
+    # exact finite zero-mode pairs. This is not physical acceptance.
+    bad=[(scene,pair) for scene,cases in out['cases'].items() for pair,r in cases.items() if not r['comparison_ready'] or r['output_mismatch_count']]
+    pair_count=sum(len(cases) for cases in out['cases'].values())
+    return 2 if out['missing_or_invalid'] else (3 if bad or pair_count!=16 else 0)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('root',type=Path);raise SystemExit(main(p.parse_args().root))
