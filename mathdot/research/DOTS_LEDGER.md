@@ -689,3 +689,18 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [anthropic-formal-math-defensive-light-mixture](anthropic-formal-math-defensive-light-mixture/README.md)
 - +12 Anthropic876 lines,total116/6480; calculated bounded stale-light proposal loses moving occluder/bright cases; ordinary invalidation wins REJECT.
+
+## 2027-01-01 — [gln-global-light-thinning](gln-global-light-thinning/README.md)
+- +12 GLn1271 lines; calculated global 16-light thinning loses ordinary local selection/tail, REJECT.
+
+## 2027-01-01 — [grh-lib-projective-stripe-coverage](grh-lib-projective-stripe-coverage/README.md)
+- +8 proposed446/495,2000 lines; calculated projective stripe mean/affine guard reduces high-density clip work68.4%; HOLD specialist.
+
+## 2027-01-01 — [google-p2-stable-decorative-wave-filter-32](google-p2-stable-decorative-wave-filter-32/README.md)
+- +32 proposed4761/11003,27219 lines; calculated stable wave average but ordinary LUT/primitive already strong; HOLD.
+
+## 2027-01-01 — [anthropic-formal-math-gaussian-shutter](anthropic-formal-math-gaussian-shutter/README.md)
+- +12 Anthropic947 lines,total128/6480; calculated exact shutter single Gaussian below one code, expensive thin/subpixel cases; HOLD specialist.
+
+## 2027-01-01 — [gaussian-pixel-box-overlap-followup](gaussian-pixel-box-overlap-followup/README.md)
+- No new sources; 552,960 calculated moving pixel-frames show precomposited overlap error 1.53 codes vs ordinary8² .047, REJECT general.
