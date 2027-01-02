@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SOURCE_PHASE_REFUSED roof Height/normal slope agreement too weak: -0.0184
+SOURCE_PHASE_FIT stone { "ok": true, "size": 16, "slope_correlation": 0.47482856332926, "fitted_m_per_unit": 0.04905908540803, "applied_m_per_unit": 0.04251625554555, "minimum": 0.11743108928204, "maximum": 0.94064563512802, "fitted_relief_m": 0.04038615271379, "applied_relief_m": 0.035, "cap_limited": true }
+SOURCE_PHASE_HARBOR mode=detail patches=6 triangles=11766 peaks_m={ "roof": 0.0, "stone": 0.03441232264671 }
+SOURCE_PHASE_DISPOSITION accepted_patches=6 refused=["roof: Height/normal slope agreement too weak: -0.0184"]
+SHOWCASE_AVATAR bones=80 morphs=175
+SHOWCASE_MAP geometry=184 assets={ "coast_land_rocks_02": 1, "boulder_01": 8, "wooden_lantern_01": 9, "wooden_barrels_01": 3, "wooden_crate_01": 4, "wooden_table_02": 2, "wooden_stool_02": 3, &"avatar": 1 } missing=[]
+SHOWCASE_ARCHITECTURE parts=50 triangles=7580 relief_enabled=false relief_triangles=0 relief_payload=0

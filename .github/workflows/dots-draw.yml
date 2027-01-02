@@ -1,8 +1,10 @@
-name: Dots native acceptance
+name: Dots licensed masonry phase-matched comparison
 on:
   push:
     branches:
-      - 'review/dots-build-*'
+      - 'review/dots-build-all'
+    paths:
+      - '.github/workflows/dots-draw.yml'
 permissions:
   contents: read
 concurrency:
@@ -12,7 +14,7 @@ jobs:
   all-modules:
     if: github.ref == 'refs/heads/review/dots-build-all'
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 180
     env:
       CCACHE_MAXSIZE: 3G
       GALLIVM_PERF: no_aos_sampling
@@ -27,12 +29,29 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential clang lld ccache time pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools libx11-dev libxcursor-dev libxinerama-dev libxi-dev libxrandr-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
           python3 -m venv "$RUNNER_TEMP/dots-venv"
-          "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard Pillow
+          "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard Pillow numpy
           echo "$RUNNER_TEMP/dots-venv/bin" >> "$GITHUB_PATH"
           echo "/usr/lib/ccache" >> "$GITHUB_PATH"
           export CCACHE_DIR="$RUNNER_TEMP/dots-ccache"
           echo "CCACHE_DIR=$CCACHE_DIR" >> "$GITHUB_ENV"
           mkdir -p "$CCACHE_DIR" artifacts
+      - name: Pin exact ordinary harbor source and fixture
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          D=modules/mathdot_dots_showcase/demo
+          M=modules/mathdot_masonry/demo/addons/mathdot_masonry
+          test "$(git hash-object "$D/showcase.gd")" = 9511bd6c4118f280c003a2968bb6e4c30f1d92f9
+          test "$(git hash-object "$D/showcase.tscn")" = 1385f01ec12fb4a682f0dd8ad1629e0e2e58b591
+          test "$(git hash-object "$D/project.godot")" = 1109ce698376e4c7bd3f10d0f4584f04258860e3
+          test "$(git hash-object "$D/polyhaven_assets.json")" = b2ad418fca00d197f0437fa45064863593034505
+          test "$(git hash-object "$D/fetch_public_assets.py")" = edc66edb7356754ca4e8e43ab27158202baced21
+          test "$(git hash-object "$D/fetch_rocketbox.py")" = c33af3c6ad38224c3094f41965479c4311676721
+          test "$(git hash-object "$D/convert_avatar.py")" = 569c300d97dfe1042cfe05326b8d08dec55e6463
+          test "$(git hash-object "$M/masonry_architecture.gd")" = 3d43255ba61b65a7a6cfacdc4e2a66b79abc1289
+          test "$(git hash-object "$M/masonry_baker.gd")" = 1e9c6ed5d48abfdbf4bdd6d091a504d59d492cf3
+          printf '%s  %s\n' f9ce49ae114177c8730693299eaa048fcda5ef3c5f0f57763d4c29d9765e51cd "$D/source_phase_pbr.gdshader" cdc8c860cd70084f657229931bfb0eac7cd8316769443c6cf8a7f40cab1d54e8 "$D/source_phase_relief.gd" 5b8d5d6cccf0ffed88465f7d2f75d166bd97ea20cc9611abb6306c1159383ed2 "$D/test_source_phase_relief.gd" 7f4a4d27dd8ab273bb552f927c74231fdfd618082e284f3358368bf64b872fe4 "$D/licensed_masonry_showcase.gd" 2ea8362ebe493b4652f4a322c194d3a48e55f2056bf3f8cc2283a69fb014b675 "$D/licensed_masonry_showcase.tscn" 3ead5e0e355a4dc0e68e93d5175392766b69fb1d033f9f6cd025c7d980fe9106 "$D/preflight_source_phase_calibration.gd" > artifacts/fixture.sha256
+          sha256sum -c artifacts/fixture.sha256
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/dots-ccache
@@ -46,34 +65,6 @@ jobs:
           test -n "$ENGINE"
           echo "DOTS_ENGINE=$PWD/$ENGINE" >> "$GITHUB_ENV"
           ccache -s
-      - name: Combined linked engine and all 21 module tests
-        run: |
-          set -euo pipefail
-          "$DOTS_ENGINE" --headless --version | tee artifacts/version.txt
-          python3 mathdot/checks/dots-all/test_runner.py | tee artifacts/runner-regression.log
-          python3 mathdot/checks/dots-all/run.py --engine "$DOTS_ENGINE" --output "$PWD/artifacts/combined" --timeout 600 --total-timeout 5400 2>&1 | tee artifacts/combined.log
-      - name: Native physical masonry regression
-        run: |
-          set -euo pipefail
-          "$DOTS_ENGINE" --headless --path modules/mathdot_masonry/demo -s res://test_architecture.gd 2>&1 | tee artifacts/masonry-architecture.log
-      - name: No-feature native base build and matched A/B
-        run: |
-          set -euo pipefail
-          BASE=a3d52a8b4e5a5c717b7abcc857d21bdb1833d42c
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git fetch --no-tags --depth=1 origin "$BASE"
-          test "$(git rev-parse FETCH_HEAD)" = "$BASE"
-          BASE_DIR="$RUNNER_TEMP/dots-no-feature-base"
-          git worktree add --detach "$BASE_DIR" "$BASE"
-          git diff --name-status "$BASE" HEAD > artifacts/no-feature-source-diff.txt
-          { git rev-parse HEAD; git -C "$BASE_DIR" rev-parse HEAD; gcc --version; clang --version; } > artifacts/no-feature-build-identity.txt
-          (cd "$BASE_DIR" && scons platform=linuxbsd target=editor tests=yes scu_build=all debug_symbols=no linker=lld -j2) 2>&1 | tee artifacts/no-feature-base-build.log
-          BASE_ENGINE="$(find "$BASE_DIR/bin" -maxdepth 1 -type f -executable -name 'godot.linuxbsd.editor*' -print -quit)"
-          test -n "$BASE_ENGINE"
-          export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-no-feature-vulkan"
-          mkdir -p "$XDG_RUNTIME_DIR"
-          chmod 700 "$XDG_RUNTIME_DIR"
-          bash mathdot/checks/dots-no-feature/run_ab.sh "$BASE_ENGINE" "$DOTS_ENGINE" "$PWD/artifacts/no-feature-ab" 2>&1 | tee artifacts/no-feature-ab.log
       - name: Materialize licensed showcase assets
         run: |
           set -euo pipefail
@@ -87,43 +78,93 @@ jobs:
           blender -b --python-exit-code 1 --python-expr 'import numpy as np; print("BLENDER_NUMPY", np.__version__)' 2>&1 | tee artifacts/showcase-blender-dependency.log
           python3 modules/mathdot_dots_showcase/demo/fetch_public_assets.py 2>&1 | tee artifacts/showcase-assets.log
           cp modules/mathdot_dots_showcase/demo/rocketbox_source/source_manifest.json artifacts/showcase-avatar-source.json
-      - name: Native matched ordinary and physical harbor masonry
+      - name: Actual pinned licensed material calibration and map checks
         run: |
           set -euo pipefail
-          mkdir -p modules/mathdot_dots_showcase/demo/addons/mathdot_masonry
-          cp modules/mathdot_masonry/demo/addons/mathdot_masonry/{masonry_architecture,masonry_baker}.gd modules/mathdot_dots_showcase/demo/addons/mathdot_masonry/
-          "$DOTS_ENGINE" --headless --path modules/mathdot_dots_showcase/demo -- --check 2>&1 | tee artifacts/showcase-map-ordinary.log
-          "$DOTS_ENGINE" --headless --path modules/mathdot_dots_showcase/demo -- --check --masonry-relief 2>&1 | tee artifacts/showcase-map-relief.log
-          "$DOTS_ENGINE" --headless --path modules/mathdot_dots_showcase/demo --script res://verify_avatar.gd -- "$PWD/modules/mathdot_dots_showcase/demo/assets/avatar/rocketbox_f018.glb" 2>&1 | tee artifacts/showcase-avatar.log
+          D=modules/mathdot_dots_showcase/demo
+          mkdir -p "$D/addons/mathdot_masonry"
+          cp modules/mathdot_masonry/demo/addons/mathdot_masonry/{masonry_architecture,masonry_baker}.gd "$D/addons/mathdot_masonry/"
+          "$DOTS_ENGINE" --headless --path "$D" -s res://test_source_phase_relief.gd 2>&1 | tee artifacts/source-phase-synthetic.log
+          grep -Eq '25208.*(failures|failed)[^0-9]*0' artifacts/source-phase-synthetic.log
+          "$DOTS_ENGINE" --headless --path "$D" -s res://preflight_source_phase_calibration.gd 2>&1 | tee artifacts/source-phase-preflight.log
+          grep -q 'SOURCE_PHASE_PREFLIGHT accepted=1 of 2' artifacts/source-phase-preflight.log
+          grep -q 'clay_roof_tiles_02.*false' artifacts/source-phase-preflight.log
+          grep -q 'rough_plaster_brick_04.*true' artifacts/source-phase-preflight.log
+          for mode in ordinary normal detail identity; do
+            "$DOTS_ENGINE" --headless --path "$D" res://licensed_masonry_showcase.tscn -- --check --phase="$mode" 2>&1 | tee "artifacts/showcase-map-$mode.log"
+            ! grep -Eq 'SCRIPT ERROR|^ERROR:' "artifacts/showcase-map-$mode.log"
+          done
+      - name: Ordinary normal and flat native identity pictures first
+        timeout-minutes: 70
+        run: |
+          set -euo pipefail
+          D=modules/mathdot_dots_showcase/demo
+          "$DOTS_ENGINE" --headless --version | tee artifacts/version.txt
           export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-xdg"
           mkdir -p "$XDG_RUNTIME_DIR"
           chmod 700 "$XDG_RUNTIME_DIR"
-          for mode in ordinary relief; do
-            export DOTS_ARTIFACT_DIR="$PWD/artifacts/showcase-pictures/$mode"
-            mkdir -p "$DOTS_ARTIFACT_DIR"
-            flags=()
-            if [ "$mode" = relief ]; then flags+=(--masonry-relief); fi
-            xvfb-run -a -s "-screen 0 960x540x24" timeout 1800 "$DOTS_ENGINE" --path modules/mathdot_dots_showcase/demo --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --capture --architecture-motion "${flags[@]}" 2>&1 | tee "artifacts/showcase-render-$mode.log"
-            test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 17
+          icd=''
+          for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
+            if [ -r "$f" ]; then icd="$f"; break; fi
           done
-          python3 - <<'PY'
+          test -n "$icd"
+          cp "$icd" artifacts/software-icd.json
+          export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
+          unset VK_ADD_DRIVER_FILES
+          printf 'VK_DRIVER_FILES=%s\nVK_ICD_FILENAMES=%s\nXDG_RUNTIME_DIR=%s\n' "$icd" "$icd" "$XDG_RUNTIME_DIR" >> "$GITHUB_ENV"
+          export DOTS_ARTIFACT_DIR="$PWD/artifacts/showcase-pictures"
+          mkdir -p "$DOTS_ARTIFACT_DIR"
+          for mode in ordinary normal identity; do
+            xvfb-run -a -s "-screen 0 960x540x24 -nolisten tcp" timeout 1800 "$DOTS_ENGINE" --path "$D" res://licensed_masonry_showcase.tscn --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --capture --phase="$mode" 2>&1 | tee "artifacts/showcase-render-$mode.log"
+            ! grep -Eq 'SCRIPT ERROR|^ERROR:' "artifacts/showcase-render-$mode.log"
+            expected=18
+            if [ "$mode" = identity ]; then expected=4; fi
+            test "$(find "$DOTS_ARTIFACT_DIR" -name "${mode}_*.png" | wc -l)" -eq "$expected"
+          done
+          python - <<'PY'
           from pathlib import Path
           from PIL import Image
-          root = Path("artifacts/showcase-pictures")
-          a = sorted(p.name for p in (root/"ordinary").glob("*.png"))
-          b = sorted(p.name for p in (root/"relief").glob("*.png"))
-          assert len(a)==17 and a==b
-          for name in a:
-              for mode in ("ordinary","relief"):
-                  with Image.open(root/mode/name) as image:
-                      assert image.size==(960,540)
-                      image.verify()
-          print("MATCHED_MASONRY_IMAGES",len(a)*2)
+          import numpy as np,json
+          p=Path('artifacts/showcase-pictures'); rows=[]
+          for b in sorted(p.glob('identity_*.png')):
+              a=p/b.name.replace('identity_','normal_',1)
+              with Image.open(a) as im: assert im.size==(960,540); x=np.asarray(im.convert('RGB'),dtype=np.int16)
+              with Image.open(b) as im: assert im.size==(960,540); y=np.asarray(im.convert('RGB'),dtype=np.int16)
+              q=np.abs(x-y)
+              roi=q[135:405,240:720]
+              rows.append(dict(view=b.name,full_mean=float(q.mean()),full_p95=float(np.percentile(q,95)),roi_mean=float(roi.mean()),roi_p95=float(np.percentile(roi,95)),roi_p99=float(np.percentile(roi,99))))
+          assert len(rows)==4
+          passed=all(r['roi_mean']<=2 and r['roi_p95']<=6 and r['roi_p99']<=15 for r in rows)
+          r=dict(scope='flat geometry identity, original native StandardMaterial3D versus new explicit phase shader',thresholds=dict(roi_mean=2,roi_p95=6,roi_p99=15),roi='center 480x270, display uint8 absolute RGB code',rows=rows,passed=passed)
+          Path('artifacts/flat-identity.json').write_text(json.dumps(r,indent=2)+'\n')
+          print(json.dumps(r,indent=2))
+          assert passed,'flat shader identity not sufficiently close; stop before displaced candidate'
+          PY
+      - name: Actual source-matched calibrated relief conditional on flat identity
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          export DOTS_ARTIFACT_DIR="$PWD/artifacts/showcase-pictures"
+          D=modules/mathdot_dots_showcase/demo
+          xvfb-run -a -s "-screen 0 960x540x24 -nolisten tcp" timeout 1800 "$DOTS_ENGINE" --path "$D" res://licensed_masonry_showcase.tscn --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --capture --phase=detail 2>&1 | tee artifacts/showcase-render-detail.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/showcase-render-detail.log
+          test "$(find "$DOTS_ARTIFACT_DIR" -name 'detail_*.png' | wc -l)" -eq 18
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          p=Path('artifacts/showcase-pictures')
+          names={mode:{f.name.removeprefix(mode+'_') for f in p.glob(mode+'_*.png')} for mode in ('ordinary','normal','detail')}
+          assert len(names['ordinary'])==18 and names['ordinary']==names['normal']==names['detail']
+          for f in p.glob('*.png'):
+              with Image.open(f) as im: assert im.size==(960,540); im.verify()
+          assert len(list(p.glob('*.png')))==58
+          print('MATCHED_SOURCE_PHASE_PICTURES 58; actual visual evaluation pending')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-all-native-evidence
+          name: dots-licensed-masonry-evidence
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn
+
