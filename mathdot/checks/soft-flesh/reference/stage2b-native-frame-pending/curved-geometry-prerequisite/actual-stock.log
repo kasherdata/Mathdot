@@ -1,0 +1,91 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+{
+	"cases": [
+		{
+			"analytic_hemisphere_volume_m3": 0.000575173254994731,
+			"attachment_ids_sha256": "117f5a69053a069f2ab5dd12c7cc64e8b717cef5e4d5fd42f2ac28c6c792930d",
+			"attachment_nodes": 17,
+			"boundary_indices_sha256": "998e1579046afbf14acfcf75422a2dbdaf66895f8a2673d58400c8bd6fd6925e",
+			"boundary_positions_sha256": "1c6b4e579c932d09746ea5a181ffc4c6f5dac70bef962fb1474da57aa7b13459",
+			"boundary_triangles": 128,
+			"frustum_volume_m3": 0.000539170766679842,
+			"min_apex_scaled_determinant": 0.101513793263968,
+			"min_determinant_m3": 0.0000102604817952185,
+			"owner": 100,
+			"relative_analytic_error": 0.0625941302777831,
+			"skin_ids_sha256": "33ba8f43b80a3e7a9e5d5845c785cb27f27cf08ff20925b39dfa2d465198b87e",
+			"skin_vertices": 66,
+			"tets": 128,
+			"vertices": 67,
+			"volume_geometry_gate": false,
+			"volume_m3": 0.000539170785339295
+		},
+		{
+			"analytic_hemisphere_volume_m3": 0.000575173254994731,
+			"attachment_ids_sha256": "e5dfcc8920726941c3162d8d96f162229a04d1d7c9dbc4801412c2d21dc0a294",
+			"attachment_nodes": 33,
+			"boundary_indices_sha256": "336170294974cb321a9800b645cfc57e5d310365def4bdc17da5f9be923fc53e",
+			"boundary_positions_sha256": "8f2b55dad83c6191183dc226290e1db5ee23ab61325fa88f460ea7fb3395def6",
+			"boundary_triangles": 512,
+			"frustum_volume_m3": 0.000565994125281657,
+			"min_apex_scaled_determinant": 0.01567968179404,
+			"min_determinant_m3": 0.00000135942711779379,
+			"owner": 101,
+			"relative_analytic_error": 0.0159588697786635,
+			"skin_ids_sha256": "f014ff957a43d56f7047d79b1749fcc060d24b81fa3691b47cac6e14cd717341",
+			"skin_vertices": 258,
+			"tets": 512,
+			"vertices": 259,
+			"volume_geometry_gate": true,
+			"volume_m3": 0.0005659941399181
+		},
+		{
+			"analytic_hemisphere_volume_m3": 0.000575173254994731,
+			"attachment_ids_sha256": "4cdb1c996eb12d82ec5c9ea1c8c128103035503bb32fa220e2c09262d10282ca",
+			"attachment_nodes": 65,
+			"boundary_indices_sha256": "ca4f5efa8d6a7016c46c802cf919edf13740b627576a8c395f9f641aeef33f6b",
+			"boundary_positions_sha256": "059bf00f85a87d0c02b151c628db736f6cfa30ac6e46b14b3e579f7b3d505cc5",
+			"boundary_triangles": 2048,
+			"frustum_volume_m3": 0.000572867168051682,
+			"min_apex_scaled_determinant": 0.00208391006681035,
+			"min_determinant_m3": 0.000000172406921191803,
+			"owner": 102,
+			"relative_analytic_error": 0.00400936607044886,
+			"skin_ids_sha256": "5d3febb1da6a5504609724446b2cea42df211ed985225465b8345c6480b5f7c2",
+			"skin_vertices": 1026,
+			"tets": 2048,
+			"vertices": 1027,
+			"volume_geometry_gate": true,
+			"volume_m3": 0.000572867174861526
+		},
+		{
+			"analytic_hemisphere_volume_m3": 0.000575173254994731,
+			"attachment_ids_sha256": "ca0a39cda95eb2b8ec471ed967574fdcdd83bf7f2f361d45c42fcbd149ea2307",
+			"attachment_nodes": 129,
+			"boundary_indices_sha256": "a56494e2e4ce8868393b8c7b02a2c689425df25e6f415f37f5c41bc9609e016c",
+			"boundary_positions_sha256": "7f5fee448772ec2b5cb00f23cd941fe0e610801ab59e735b004f7c92ce3a27ca",
+			"boundary_triangles": 8192,
+			"frustum_volume_m3": 0.000574596024398292,
+			"min_apex_scaled_determinant": 0.000264694451321118,
+			"min_determinant_m3": 0.0000000216289266442044,
+			"owner": 103,
+			"relative_analytic_error": 0.00100357059589389,
+			"skin_ids_sha256": "71bdb5247ca41ba6704e47d2d41a35355428be700cfe735c3b5afd816a6bd699",
+			"skin_vertices": 4098,
+			"tets": 8192,
+			"vertices": 4099,
+			"volume_geometry_gate": true,
+			"volume_m3": 0.000574596028028474
+		}
+	],
+	"checks": 87576,
+	"failures": 0,
+	"limitations": [
+		"convex faceted ring frusta cone fan; skinny tets near apex, not a quality-converged FEM mesh",
+		"flat finite mount only, no curved barrel or contact test",
+		"no dynamic solver, no actual physics or visual acceptance",
+		"owner namespaces demonstrated in independent local geometry, no multi-pad simulation"
+	],
+	"mode": "native_faceted_hemisphere_geometry_ONLY_NO_DYNAMICS"
+}

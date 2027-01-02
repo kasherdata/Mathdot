@@ -1,0 +1,75 @@
+{
+  "source_blob": "940f2973befa7f840e0157005f2f2681fd2719e9",
+  "mode": "independent JavaScript arithmetic replay of float32 coordinate construction and signed tetrahedron incidence; no native GDScript execution",
+  "cases": [
+    {
+      "n": 16,
+      "m": 4,
+      "vertices": 67,
+      "tets": 128,
+      "B": 128,
+      "bad": 0,
+      "minD": 0.000010260481795218501,
+      "minScaled": 0.10151378385743846,
+      "volume": 0.0005391707853392946,
+      "relFrusta": 3.4607686749018325e-8,
+      "relativeError": 0.06259413027778307,
+      "gate": false
+    },
+    {
+      "n": 32,
+      "m": 8,
+      "vertices": 259,
+      "tets": 512,
+      "B": 512,
+      "bad": 0,
+      "minD": 0.0000013594271177937862,
+      "minScaled": 0.015679680845524173,
+      "volume": 0.0005659941399181004,
+      "relFrusta": 2.585970985271046e-8,
+      "relativeError": 0.01595886977866353,
+      "gate": true
+    },
+    {
+      "n": 64,
+      "m": 16,
+      "vertices": 1027,
+      "tets": 2048,
+      "B": 2048,
+      "bad": 0,
+      "minD": 1.7240692119180296e-7,
+      "minScaled": 0.002083909875484185,
+      "volume": 0.0005728671748615259,
+      "relFrusta": 1.1887300060434139e-8,
+      "relativeError": 0.00400936607044886,
+      "gate": true
+    },
+    {
+      "n": 128,
+      "m": 32,
+      "vertices": 4099,
+      "tets": 8192,
+      "B": 8192,
+      "bad": 0,
+      "minD": 2.162892664420442e-8,
+      "minScaled": 0.00026469441265354366,
+      "volume": 0.0005745960280284741,
+      "relFrusta": 6.317798078309945e-9,
+      "relativeError": 0.0010035705958938877,
+      "gate": true
+    }
+  ],
+  "criteria": {
+    "analytic_frusta_relative_tolerance": 0.000002,
+    "analytic_hemisphere_volume_error_gate": 0.03
+  },
+  "limitations": [
+    "No finite-quality tetra FEM, no dynamic deformation/contact tests, no native ArrayMesh acceptance, no physically matched curved barrel claim",
+    "Fan conditioning deteriorates as resolution increases; use quality-constrained interior remesh preserving boundary for authoritative physics"
+  ],
+  "references": [
+    "https://mfem.org/integration/",
+    "https://doc.freefem.org/documentation/finite-element.html",
+    "https://www.wias-berlin.de/software/tetgen/1.5/doc/manual/manual005.html"
+  ]
+}
