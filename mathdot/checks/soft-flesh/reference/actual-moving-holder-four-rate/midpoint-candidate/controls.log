@@ -1,0 +1,366 @@
+{
+  "scope": "TEST-ONLY four static steps and independent nonstationary work/full-tangent controls, no dynamic trajectory",
+  "source": "4aad933553f162d49358b09dbdb9353b20ab8b418b229d924cc77db4867d9270",
+  "trace": "7627f67d477d23551cd80b366891d48eb26df3ec3328ba8c95a0f35ede992dc1",
+  "q_release": "131dcc061341c2682cef108416b9f86a3382930dcf4cee2a9439dcdcef91b8b5",
+  "v_release": "06d5fdfc2b047748e371138e84867e50c04df9ac94bb068ba66050ba17357e8c",
+  "results": [
+    {
+      "rate_hz": 20,
+      "interface_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0.0,
+            "uniform_damping_N_s_m": 0.0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 1.4401620087450828e-13,
+            "hessian_directional_relative_error": 1.419689019122039e-12
+          }
+        ]
+      },
+      "tests": [
+        {
+          "state": "rest",
+          "relative_tangent_errors": [
+            8.658558100554469e-10,
+            8.453341382089198e-10,
+            1.4134214739587458e-09,
+            1.4981748689371792e-09,
+            1.129474901697991e-09,
+            9.482559790769062e-10,
+            6.893037862436063e-10,
+            1.174807992579911e-09
+          ],
+          "tangent_skew_max_N_m": 1.1368683772161603e-13,
+          "independent_work": {
+            "errors": {
+              "residual_N": 3.1696905943052387e-15,
+              "inertia_J": 0.0,
+              "cap_J": 0.0,
+              "interface_J": 0.0,
+              "material_J": 0.0,
+              "closure_J": 0.0
+            },
+            "interface_J": 0.0,
+            "material_J": 0.0,
+            "signed_NH_J": 0.0
+          }
+        },
+        {
+          "state": "actual_release",
+          "relative_tangent_errors": [
+            7.144503523300515e-10,
+            8.883624596107671e-10,
+            8.708658431570963e-10,
+            6.229448995203549e-10,
+            8.77574297483681e-10,
+            7.963275498017685e-10,
+            1.7185538830033945e-09,
+            7.624318857647593e-10
+          ],
+          "tangent_skew_max_N_m": 0.010677636431620119,
+          "independent_work": {
+            "errors": {
+              "residual_N": 4.363913744254155e-15,
+              "inertia_J": 0.0,
+              "cap_J": 6.776263578034403e-21,
+              "interface_J": 2.117582368135751e-22,
+              "material_J": 1.7205356741102976e-22,
+              "closure_J": 0.0
+            },
+            "interface_J": 1.4933421830961126e-06,
+            "material_J": 8.38541211698117e-08,
+            "signed_NH_J": -2.367381151072048e-13
+          }
+        }
+      ],
+      "zero_control": {
+        "q_sha256": "53aa788312a56fe07b929403a77e79ac0e9d851427c8d11e19bf77953358cb18",
+        "v_sha256": "df1b3bd3fe1decd819e19aaabd1c90b60c4b083dd48a7aa743681e131b9ffac9",
+        "stationarity_N": 3.1590406757407878e-15,
+        "evaluations": 1,
+        "iterations": 0,
+        "all_work_zero": true
+      }
+    },
+    {
+      "rate_hz": 30,
+      "interface_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0.0,
+            "uniform_damping_N_s_m": 0.0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 1.3168811744193598e-13,
+            "hessian_directional_relative_error": 2.0886833929090187e-12
+          }
+        ]
+      },
+      "tests": [
+        {
+          "state": "rest",
+          "relative_tangent_errors": [
+            1.0807289842557347e-09,
+            9.08229774665418e-10,
+            1.1228148061679678e-09,
+            1.0854928558645493e-09,
+            8.104449127652903e-10,
+            1.253666651136854e-09,
+            1.4450267945671577e-09,
+            8.521798512951833e-10
+          ],
+          "tangent_skew_max_N_m": 1.1368683772161603e-13,
+          "independent_work": {
+            "errors": {
+              "residual_N": 3.1696905943052387e-15,
+              "inertia_J": 0.0,
+              "cap_J": 0.0,
+              "interface_J": 0.0,
+              "material_J": 0.0,
+              "closure_J": 0.0
+            },
+            "interface_J": 0.0,
+            "material_J": 0.0,
+            "signed_NH_J": 0.0
+          }
+        },
+        {
+          "state": "actual_release",
+          "relative_tangent_errors": [
+            9.643465615041978e-10,
+            1.0005785593166804e-09,
+            9.783068338555402e-10,
+            8.354400905512357e-10,
+            9.38702407994381e-10,
+            7.64801431207091e-10,
+            7.308611836138392e-10,
+            1.1937856368280499e-09
+          ],
+          "tangent_skew_max_N_m": 0.01067763643159969,
+          "independent_work": {
+            "errors": {
+              "residual_N": 7.489141329520199e-15,
+              "inertia_J": 0.0,
+              "cap_J": 3.3881317890172014e-21,
+              "interface_J": 0.0,
+              "material_J": 9.926167350636332e-23,
+              "closure_J": 0.0
+            },
+            "interface_J": 9.95561455397408e-07,
+            "material_J": 5.5902588034070374e-08,
+            "signed_NH_J": -5.88707975140171e-14
+          }
+        }
+      ],
+      "zero_control": {
+        "q_sha256": "53aa788312a56fe07b929403a77e79ac0e9d851427c8d11e19bf77953358cb18",
+        "v_sha256": "df1b3bd3fe1decd819e19aaabd1c90b60c4b083dd48a7aa743681e131b9ffac9",
+        "stationarity_N": 3.1590406757407878e-15,
+        "evaluations": 1,
+        "iterations": 0,
+        "all_work_zero": true
+      }
+    },
+    {
+      "rate_hz": 60,
+      "interface_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0.0,
+            "uniform_damping_N_s_m": 0.0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 2.302282171330605e-13,
+            "hessian_directional_relative_error": 2.1951329642888595e-12
+          }
+        ]
+      },
+      "tests": [
+        {
+          "state": "rest",
+          "relative_tangent_errors": [
+            1.0054242588640905e-09,
+            1.115520681264234e-09,
+            8.807816929705148e-10,
+            1.0938036073154795e-09,
+            1.010963804644773e-09,
+            9.520774529467994e-10,
+            8.33262469815657e-10,
+            1.029042998370022e-09
+          ],
+          "tangent_skew_max_N_m": 1.1368683772161603e-13,
+          "independent_work": {
+            "errors": {
+              "residual_N": 3.1696905943052387e-15,
+              "inertia_J": 0.0,
+              "cap_J": 0.0,
+              "interface_J": 0.0,
+              "material_J": 0.0,
+              "closure_J": 0.0
+            },
+            "interface_J": 0.0,
+            "material_J": 0.0,
+            "signed_NH_J": 0.0
+          }
+        },
+        {
+          "state": "actual_release",
+          "relative_tangent_errors": [
+            6.571693747149262e-10,
+            1.0789839155406985e-09,
+            8.115379895471567e-10,
+            1.0776671887415952e-09,
+            9.7726294619269e-10,
+            8.230912959788886e-10,
+            8.630235034076893e-10,
+            9.418763794080163e-10
+          ],
+          "tangent_skew_max_N_m": 0.010677636431604132,
+          "independent_work": {
+            "errors": {
+              "residual_N": 4.5019898555355e-15,
+              "inertia_J": 5.421010862427522e-20,
+              "cap_J": 3.3881317890172014e-21,
+              "interface_J": 0.0,
+              "material_J": 2.9778502051908996e-22,
+              "closure_J": 5.421010862427522e-20
+            },
+            "interface_J": 4.977807276987048e-07,
+            "material_J": 2.7951217481805085e-08,
+            "signed_NH_J": -5.94996451502123e-15
+          }
+        }
+      ],
+      "zero_control": {
+        "q_sha256": "53aa788312a56fe07b929403a77e79ac0e9d851427c8d11e19bf77953358cb18",
+        "v_sha256": "df1b3bd3fe1decd819e19aaabd1c90b60c4b083dd48a7aa743681e131b9ffac9",
+        "stationarity_N": 3.1590406757407878e-15,
+        "evaluations": 1,
+        "iterations": 0,
+        "all_work_zero": true
+      }
+    },
+    {
+      "rate_hz": 120,
+      "interface_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0.0,
+            "uniform_damping_N_s_m": 0.0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 2.9178319916473017e-13,
+            "hessian_directional_relative_error": 3.7311334577516675e-12
+          }
+        ]
+      },
+      "tests": [
+        {
+          "state": "rest",
+          "relative_tangent_errors": [
+            9.324689146855882e-10,
+            9.32693429696155e-10,
+            1.207213612047224e-09,
+            7.710235205625208e-10,
+            1.3077135553493918e-09,
+            9.748738505737953e-10,
+            7.679445759016637e-10,
+            7.863299985467786e-10
+          ],
+          "tangent_skew_max_N_m": 1.1368683772161603e-13,
+          "independent_work": {
+            "errors": {
+              "residual_N": 3.1696905943052387e-15,
+              "inertia_J": 0.0,
+              "cap_J": 0.0,
+              "interface_J": 0.0,
+              "material_J": 0.0,
+              "closure_J": 0.0
+            },
+            "interface_J": 0.0,
+            "material_J": 0.0,
+            "signed_NH_J": 0.0
+          }
+        },
+        {
+          "state": "actual_release",
+          "relative_tangent_errors": [
+            1.3499089577816175e-09,
+            8.127391074870711e-10,
+            1.0636989384242608e-09,
+            8.80256060371269e-10,
+            8.439182088258485e-10,
+            8.691499706110887e-10,
+            6.953814843366731e-10,
+            7.922476420092293e-10
+          ],
+          "tangent_skew_max_N_m": 0.010677636431603243,
+          "independent_work": {
+            "errors": {
+              "residual_N": 4.429236925146407e-15,
+              "inertia_J": 0.0,
+              "cap_J": 2.541098841762901e-21,
+              "interface_J": 0.0,
+              "material_J": 8.768114493062093e-23,
+              "closure_J": 0.0
+            },
+            "interface_J": 2.4889036384935233e-07,
+            "material_J": 1.3975590201657768e-08,
+            "signed_NH_J": -6.546448186972142e-16
+          }
+        }
+      ],
+      "zero_control": {
+        "q_sha256": "53aa788312a56fe07b929403a77e79ac0e9d851427c8d11e19bf77953358cb18",
+        "v_sha256": "df1b3bd3fe1decd819e19aaabd1c90b60c4b083dd48a7aa743681e131b9ffac9",
+        "stationarity_N": 3.1590406757407878e-15,
+        "evaluations": 1,
+        "iterations": 0,
+        "all_work_zero": true
+      }
+    }
+  ],
+  "acceptance": "HOLD trajectory and exact boundary controls"
+}

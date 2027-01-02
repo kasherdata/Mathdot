@@ -1,0 +1,40 @@
+{
+  "scope": "all committed endpoint and true midpoint sampled states only, no swept/native/physical acceptance",
+  "source_manifest_sha256": "a4e32fcdafad61660fc37a6454bef86f42a037385dbe5e44eb80275b53808535",
+  "result": "PASS",
+  "chunks": [
+    {
+      "method": "be",
+      "kind": "endpoint",
+      "count": 721,
+      "audit_sha256": "3851071d46100eef8b65a3c1beb6b24609a8238053543df7f818efb38f1e0ff6",
+      "tets": 1107456,
+      "pairs": 94318336,
+      "exact_pairs": 2290275
+    },
+    {
+      "method": "midpoint",
+      "kind": "endpoint",
+      "count": 721,
+      "audit_sha256": "ecda1597f1e00d4db4da89a2a2db0806e0660ad9052663628eb59b4dd5c42725",
+      "tets": 1107456,
+      "pairs": 94318336,
+      "exact_pairs": 2290353
+    },
+    {
+      "method": "midpoint",
+      "kind": "midpoint",
+      "count": 720,
+      "audit_sha256": "b58b71f7330bcce10596159c707ddb69e4bbaa81de0f65ec838ac43b8ea3dd6c",
+      "tets": 1105920,
+      "pairs": 94187520,
+      "exact_pairs": 2286716
+    }
+  ],
+  "totals": {
+    "count": 2162,
+    "tets": 3320832,
+    "pairs": 282824192,
+    "exact_pairs": 6867344
+  }
+}
