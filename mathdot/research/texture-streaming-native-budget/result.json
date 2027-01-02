@@ -1,0 +1,459 @@
+{
+  "scope": "calculated BC block payload and nominal operation schedule; not measured GPU hard cap or exact thread timings",
+  "source_blob_streaming_cpp": "3c26b8b79dec3f91b3a54622b7acc263ba56bace",
+  "source_blob_streaming_h": "53a8ce031d676ce4d179fa519e51f663d90d64ec",
+  "native_source_reload_rate_default": 200,
+  "full_asset_texture_count": 384,
+  "per_texture_mip_suffix_bytes": [
+    22369648,
+    5592432,
+    1398128,
+    349552,
+    87408,
+    21872,
+    5488,
+    1392,
+    368,
+    112,
+    48,
+    32,
+    16
+  ],
+  "full_bytes": 8589944832,
+  "floor_mip3_bytes": 134227968,
+  "budget_bytes": 2147483648,
+  "source_hysteresis_high_bytes": 2254857830,
+  "source_hysteresis_low_bytes": 2040109466,
+  "target_above_budget_within_hysteresis": {
+    "bytes": 2254448640,
+    "full_textures": 92,
+    "mip1_textures": 18,
+    "mip3_textures": 274
+  },
+  "max_textures_at_target_with_rest_at_mip3": {
+    "0": {
+      "strict_payload_budget": 91,
+      "hysteresis_low": 86
+    },
+    "1": {
+      "strict_payload_budget": 383,
+      "hysteresis_low": 363
+    },
+    "2": {
+      "strict_payload_budget": 384,
+      "hysteresis_low": 384
+    }
+  },
+  "cold_material_transition_cases": [
+    {
+      "materials": 8,
+      "textures": 24,
+      "target_mip": 0,
+      "requested_resident_bytes": 662710272,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 72,
+      "nominal_steady_rate_seconds": 0.36,
+      "nominal_first_to_last_op_start_seconds": 0.355,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 0,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 144,
+      "approx_suffix_payload_read_bytes_if_no_cache": 704644992,
+      "flush_direct_ops": 24,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 536871552
+    },
+    {
+      "materials": 8,
+      "textures": 24,
+      "target_mip": 1,
+      "requested_resident_bytes": 260057088,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 48,
+      "nominal_steady_rate_seconds": 0.24,
+      "nominal_first_to_last_op_start_seconds": 0.235,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 0,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 96,
+      "approx_suffix_payload_read_bytes_if_no_cache": 167773440,
+      "flush_direct_ops": 24,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 134218368
+    },
+    {
+      "materials": 8,
+      "textures": 24,
+      "target_mip": 2,
+      "requested_resident_bytes": 159393792,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 24,
+      "nominal_steady_rate_seconds": 0.12,
+      "nominal_first_to_last_op_start_seconds": 0.115,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 0,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 48,
+      "approx_suffix_payload_read_bytes_if_no_cache": 33555072,
+      "flush_direct_ops": 24,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 33555072
+    },
+    {
+      "materials": 12,
+      "textures": 36,
+      "target_mip": 0,
+      "requested_resident_bytes": 926951424,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 108,
+      "nominal_steady_rate_seconds": 0.54,
+      "nominal_first_to_last_op_start_seconds": 0.535,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 8,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 216,
+      "approx_suffix_payload_read_bytes_if_no_cache": 1056967488,
+      "flush_direct_ops": 36,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 805307328
+    },
+    {
+      "materials": 12,
+      "textures": 36,
+      "target_mip": 1,
+      "requested_resident_bytes": 322971648,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 72,
+      "nominal_steady_rate_seconds": 0.36,
+      "nominal_first_to_last_op_start_seconds": 0.355,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 0,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 144,
+      "approx_suffix_payload_read_bytes_if_no_cache": 251660160,
+      "flush_direct_ops": 36,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 201327552
+    },
+    {
+      "materials": 12,
+      "textures": 36,
+      "target_mip": 2,
+      "requested_resident_bytes": 171976704,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 36,
+      "nominal_steady_rate_seconds": 0.18,
+      "nominal_first_to_last_op_start_seconds": 0.175,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 0,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 72,
+      "approx_suffix_payload_read_bytes_if_no_cache": 50332608,
+      "flush_direct_ops": 36,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 50332608
+    },
+    {
+      "materials": 24,
+      "textures": 72,
+      "target_mip": 0,
+      "requested_resident_bytes": 1719674880,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 216,
+      "nominal_steady_rate_seconds": 1.08,
+      "nominal_first_to_last_op_start_seconds": 1.075,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 116,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 432,
+      "approx_suffix_payload_read_bytes_if_no_cache": 2113934976,
+      "flush_direct_ops": 72,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 1610614656
+    },
+    {
+      "materials": 24,
+      "textures": 72,
+      "target_mip": 1,
+      "requested_resident_bytes": 511715328,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 144,
+      "nominal_steady_rate_seconds": 0.72,
+      "nominal_first_to_last_op_start_seconds": 0.715,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 44,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 288,
+      "approx_suffix_payload_read_bytes_if_no_cache": 503320320,
+      "flush_direct_ops": 72,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 402655104
+    },
+    {
+      "materials": 24,
+      "textures": 72,
+      "target_mip": 2,
+      "requested_resident_bytes": 209725440,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 72,
+      "nominal_steady_rate_seconds": 0.36,
+      "nominal_first_to_last_op_start_seconds": 0.355,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 0,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 144,
+      "approx_suffix_payload_read_bytes_if_no_cache": 100665216,
+      "flush_direct_ops": 72,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 100665216
+    },
+    {
+      "materials": 30,
+      "textures": 90,
+      "target_mip": 0,
+      "requested_resident_bytes": 2116036608,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 270,
+      "nominal_steady_rate_seconds": 1.35,
+      "nominal_first_to_last_op_start_seconds": 1.345,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 170,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 540,
+      "approx_suffix_payload_read_bytes_if_no_cache": 2642418720,
+      "flush_direct_ops": 90,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 2013268320
+    },
+    {
+      "materials": 30,
+      "textures": 90,
+      "target_mip": 1,
+      "requested_resident_bytes": 606087168,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 180,
+      "nominal_steady_rate_seconds": 0.9,
+      "nominal_first_to_last_op_start_seconds": 0.895,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 80,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 360,
+      "approx_suffix_payload_read_bytes_if_no_cache": 629150400,
+      "flush_direct_ops": 90,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 503318880
+    },
+    {
+      "materials": 30,
+      "textures": 90,
+      "target_mip": 2,
+      "requested_resident_bytes": 228599808,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 90,
+      "nominal_steady_rate_seconds": 0.45,
+      "nominal_first_to_last_op_start_seconds": 0.445,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 0,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 180,
+      "approx_suffix_payload_read_bytes_if_no_cache": 125831520,
+      "flush_direct_ops": 90,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 125831520
+    },
+    {
+      "materials": 32,
+      "textures": 96,
+      "target_mip": 0,
+      "requested_resident_bytes": 2248157184,
+      "fits_2GiB_payload": false,
+      "normal_reload_operations": 288,
+      "nominal_steady_rate_seconds": 1.44,
+      "nominal_first_to_last_op_start_seconds": 1.435,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 188,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 576,
+      "approx_suffix_payload_read_bytes_if_no_cache": 2818579968,
+      "flush_direct_ops": 96,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 2147486208
+    },
+    {
+      "materials": 32,
+      "textures": 96,
+      "target_mip": 1,
+      "requested_resident_bytes": 637544448,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 192,
+      "nominal_steady_rate_seconds": 0.96,
+      "nominal_first_to_last_op_start_seconds": 0.955,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 92,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 384,
+      "approx_suffix_payload_read_bytes_if_no_cache": 671093760,
+      "flush_direct_ops": 96,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 536873472
+    },
+    {
+      "materials": 32,
+      "textures": 96,
+      "target_mip": 2,
+      "requested_resident_bytes": 234891264,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 96,
+      "nominal_steady_rate_seconds": 0.48,
+      "nominal_first_to_last_op_start_seconds": 0.475,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 0,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 192,
+      "approx_suffix_payload_read_bytes_if_no_cache": 134220288,
+      "flush_direct_ops": 96,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 134220288
+    },
+    {
+      "materials": 40,
+      "textures": 120,
+      "target_mip": 0,
+      "requested_resident_bytes": 2776639488,
+      "fits_2GiB_payload": false,
+      "normal_reload_operations": 360,
+      "nominal_steady_rate_seconds": 1.8,
+      "nominal_first_to_last_op_start_seconds": 1.795,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 260,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 720,
+      "approx_suffix_payload_read_bytes_if_no_cache": 3523224960,
+      "flush_direct_ops": 120,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 2684357760
+    },
+    {
+      "materials": 40,
+      "textures": 120,
+      "target_mip": 1,
+      "requested_resident_bytes": 763373568,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 240,
+      "nominal_steady_rate_seconds": 1.2,
+      "nominal_first_to_last_op_start_seconds": 1.195,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 140,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 480,
+      "approx_suffix_payload_read_bytes_if_no_cache": 838867200,
+      "flush_direct_ops": 120,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 671091840
+    },
+    {
+      "materials": 40,
+      "textures": 120,
+      "target_mip": 2,
+      "requested_resident_bytes": 260057088,
+      "fits_2GiB_payload": true,
+      "normal_reload_operations": 120,
+      "nominal_steady_rate_seconds": 0.6,
+      "nominal_first_to_last_op_start_seconds": 0.595,
+      "operations_in_0_5s_steady": 100,
+      "at_least_unfinished_ops_after_0_5s_steady": 20,
+      "required_steady_rate_to_start_all_0_5s_ops_per_sec": 240,
+      "approx_suffix_payload_read_bytes_if_no_cache": 167775360,
+      "flush_direct_ops": 120,
+      "flush_direct_suffix_payload_read_bytes_if_no_cache": 167775360
+    }
+  ],
+  "illustrative_headroom": [
+    {
+      "nonstreamed_reserve_mib": 0,
+      "illustrative_new_full_replacements": 0,
+      "configuration_ceiling_mib_model": 1950,
+      "modeled_max_bytes_with_5pct": 2146959360
+    },
+    {
+      "nonstreamed_reserve_mib": 0,
+      "illustrative_new_full_replacements": 1,
+      "configuration_ceiling_mib_model": 1930,
+      "modeled_max_bytes_with_5pct": 2147308912
+    },
+    {
+      "nonstreamed_reserve_mib": 0,
+      "illustrative_new_full_replacements": 4,
+      "configuration_ceiling_mib_model": 1869,
+      "modeled_max_bytes_with_5pct": 2147256563
+    },
+    {
+      "nonstreamed_reserve_mib": 0,
+      "illustrative_new_full_replacements": 8,
+      "configuration_ceiling_mib_model": 1787,
+      "modeled_max_bytes_with_5pct": 2146452761
+    },
+    {
+      "nonstreamed_reserve_mib": 256,
+      "illustrative_new_full_replacements": 0,
+      "configuration_ceiling_mib_model": 1706,
+      "modeled_max_bytes_with_5pct": 2146749644
+    },
+    {
+      "nonstreamed_reserve_mib": 256,
+      "illustrative_new_full_replacements": 1,
+      "configuration_ceiling_mib_model": 1686,
+      "modeled_max_bytes_with_5pct": 2147099196
+    },
+    {
+      "nonstreamed_reserve_mib": 256,
+      "illustrative_new_full_replacements": 4,
+      "configuration_ceiling_mib_model": 1625,
+      "modeled_max_bytes_with_5pct": 2147046848
+    },
+    {
+      "nonstreamed_reserve_mib": 256,
+      "illustrative_new_full_replacements": 8,
+      "configuration_ceiling_mib_model": 1544,
+      "modeled_max_bytes_with_5pct": 2147344051
+    },
+    {
+      "nonstreamed_reserve_mib": 384,
+      "illustrative_new_full_replacements": 0,
+      "configuration_ceiling_mib_model": 1584,
+      "modeled_max_bytes_with_5pct": 2146644787
+    },
+    {
+      "nonstreamed_reserve_mib": 384,
+      "illustrative_new_full_replacements": 1,
+      "configuration_ceiling_mib_model": 1564,
+      "modeled_max_bytes_with_5pct": 2146994339
+    },
+    {
+      "nonstreamed_reserve_mib": 384,
+      "illustrative_new_full_replacements": 4,
+      "configuration_ceiling_mib_model": 1503,
+      "modeled_max_bytes_with_5pct": 2146941990
+    },
+    {
+      "nonstreamed_reserve_mib": 384,
+      "illustrative_new_full_replacements": 8,
+      "configuration_ceiling_mib_model": 1422,
+      "modeled_max_bytes_with_5pct": 2147239193
+    },
+    {
+      "nonstreamed_reserve_mib": 512,
+      "illustrative_new_full_replacements": 0,
+      "configuration_ceiling_mib_model": 1462,
+      "modeled_max_bytes_with_5pct": 2146539929
+    },
+    {
+      "nonstreamed_reserve_mib": 512,
+      "illustrative_new_full_replacements": 1,
+      "configuration_ceiling_mib_model": 1442,
+      "modeled_max_bytes_with_5pct": 2146889481
+    },
+    {
+      "nonstreamed_reserve_mib": 512,
+      "illustrative_new_full_replacements": 4,
+      "configuration_ceiling_mib_model": 1381,
+      "modeled_max_bytes_with_5pct": 2146837132
+    },
+    {
+      "nonstreamed_reserve_mib": 512,
+      "illustrative_new_full_replacements": 8,
+      "configuration_ceiling_mib_model": 1300,
+      "modeled_max_bytes_with_5pct": 2147134336
+    },
+    {
+      "nonstreamed_reserve_mib": 768,
+      "illustrative_new_full_replacements": 0,
+      "configuration_ceiling_mib_model": 1219,
+      "modeled_max_bytes_with_5pct": 2147431219
+    },
+    {
+      "nonstreamed_reserve_mib": 768,
+      "illustrative_new_full_replacements": 1,
+      "configuration_ceiling_mib_model": 1198,
+      "modeled_max_bytes_with_5pct": 2146679766
+    },
+    {
+      "nonstreamed_reserve_mib": 768,
+      "illustrative_new_full_replacements": 4,
+      "configuration_ceiling_mib_model": 1137,
+      "modeled_max_bytes_with_5pct": 2146627417
+    },
+    {
+      "nonstreamed_reserve_mib": 768,
+      "illustrative_new_full_replacements": 8,
+      "configuration_ceiling_mib_model": 1056,
+      "modeled_max_bytes_with_5pct": 2146924620
+    }
+  ]
+}
