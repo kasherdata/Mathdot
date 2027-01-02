@@ -1,0 +1,14 @@
+{
+  "scope": "actual linked Mathdot CPU test-only first60, independent measured-plane KKT and byte replay",
+  "steps": 60,
+  "rollback_exact": true,
+  "sibling_byte_exact": true,
+  "actual_render_frames": 60,
+  "max_q_error_vs_independent_reference_m": 2.889563588404087e-13,
+  "max_mesh_upload_error_m": 3.6291750854511307e-09,
+  "max_independent_residual_N": 1.6967078941217443e-06,
+  "max_independent_loaded": 9,
+  "min_J": 0.9747181056500239,
+  "max_volume_error": 0.0018687153905236897,
+  "actual_npz_sha256": "60374f96d82d5d3ae7b990946d0ec8dee8f1c044e4b1fb8d8e0d529ad7557702"
+}
