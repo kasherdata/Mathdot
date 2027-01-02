@@ -1,0 +1,44 @@
+{
+  "scope": "exact archived join and represented tail sample provenance; no swept/native claim",
+  "fixture_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "summary_sha256": "552c6c10202979ff1a4658f3df0712613ed46e7fac8f4d400d3e88d52ea40f08",
+  "prior_trace_sha256": "cff00ee69ccfd2a440e0eb60d5e6732053b98a171081a3ab2d82766d420eda18",
+  "join_q_sha256": "3b31f5e70381eaa3a7f0bdec27dd114eb6c1654043e5fbf068d8df4851f7fe95",
+  "join_v_sha256": "dd0799b3b5a843381794937bdb4df8004477e4d89c513fe14db7380983303760",
+  "completed_tail": 1440,
+  "chunks": [
+    {
+      "kind": "endpoint",
+      "count": 1000,
+      "first": 0,
+      "last": 999,
+      "frames": "tail_endpoint_0000_0999.json",
+      "sha256": "ced5cc6457a285cd6a0e7bbee4e07e273b39dcdbd36f45d3351acb5890572c62"
+    },
+    {
+      "kind": "endpoint",
+      "count": 441,
+      "first": 1000,
+      "last": 1440,
+      "frames": "tail_endpoint_1000_1440.json",
+      "sha256": "454ba58604142e8c854d5343fc7aa14cf58f7bfe5ad4111a486aa820ceef74d2"
+    },
+    {
+      "kind": "midpoint",
+      "count": 1000,
+      "first": 0,
+      "last": 999,
+      "frames": "tail_midpoint_0000_0999.json",
+      "sha256": "99a6ca8be45f85e8fa4e73b578d625223ae57066c3c3c994c383f1dee3138884"
+    },
+    {
+      "kind": "midpoint",
+      "count": 440,
+      "first": 1000,
+      "last": 1439,
+      "frames": "tail_midpoint_1000_1439.json",
+      "sha256": "31dfa57bbd292368592eb08e7c947327c81d8ce5851e46a3e16ddaceb02c3c60"
+    }
+  ],
+  "total_samples": 2881
+}

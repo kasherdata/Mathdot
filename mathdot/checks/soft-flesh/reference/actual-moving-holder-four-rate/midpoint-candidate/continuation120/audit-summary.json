@@ -1,0 +1,45 @@
+{
+  "scope": "continuation sampled endpoints and true midpoint only",
+  "result": "PASS",
+  "source_manifest_sha256": "d2681fe269be281949661777a463711bc32ed3d0da99e7c65980bc273a7647e9",
+  "chunks": [
+    {
+      "kind": "endpoint",
+      "count": 1000,
+      "audit_sha256": "819d2648e99747b950112bd176148918586054f4e76b6505b456d304a0d8f5f7",
+      "tets": 1536000,
+      "pairs": 130816000,
+      "exact_pairs": 3172382
+    },
+    {
+      "kind": "endpoint",
+      "count": 441,
+      "audit_sha256": "c72a58ad8196ed92b00410ca0cf49e71b2a75cb3ef8b803d042eacd924e16354",
+      "tets": 677376,
+      "pairs": 57689856,
+      "exact_pairs": 1399751
+    },
+    {
+      "kind": "midpoint",
+      "count": 1000,
+      "audit_sha256": "300564287b4165ca8dc586e9e82fd2b7029ad755afb3455d230b49d06e5f700a",
+      "tets": 1536000,
+      "pairs": 130816000,
+      "exact_pairs": 3171793
+    },
+    {
+      "kind": "midpoint",
+      "count": 440,
+      "audit_sha256": "fb9cbd3d4172197a2ccb0c31bdb9103a11fa098024ea30c1163d86067cf7a7fc",
+      "tets": 675840,
+      "pairs": 57559040,
+      "exact_pairs": 1396364
+    }
+  ],
+  "totals": {
+    "count": 2881,
+    "tets": 4425216,
+    "pairs": 376880896,
+    "exact_pairs": 9140290
+  }
+}
