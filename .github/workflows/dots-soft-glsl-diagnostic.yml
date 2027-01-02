@@ -1,4 +1,4 @@
-name: Dots native one-cell transaction exact buffer layout
+name: Dots native one-cell regression and two-cell global coupling
 on:
   push:
     branches:
@@ -34,7 +34,7 @@ jobs:
           echo "/usr/lib/ccache" >> "$GITHUB_PATH"
           echo "CCACHE_DIR=$RUNNER_TEMP/dots-soft-ccache" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/dots-soft-ccache" artifacts
-      - name: Pin exact native sources and apply three isolated test patches
+      - name: Pin exact native sources and apply four isolated test patches
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -57,7 +57,12 @@ jobs:
           test "$(git hash-object servers/rendering/rendering_device.cpp)" = 71af66d5c80638171d888ff885c49433193a2587
           test "$(git hash-object "$REF/native-frame-v3-host.patch")" = 386a4d56965af6785d92c6b9e7d50154c47b9c57
           test "$(git hash-object "$REF/audit_invalid_guard.py")" = f4d2a502c214fa5a57a9dc33949fe0ba7d171cad
-          printf '%s  %s\n' ca081610f9b50f5ec7fd9396429a738e03148f5726fb21012410ba0984adb987 "$REF/native-frame-v3-host.patch" 95b901827050e5c29a2cfd4fcbd985acec5ec875dcbe2e06aa1db087bc097793 "$REF/audit_invalid_guard.py" b7cc3a0e3e1e0f19b60bbb8413733f327082624dffd7dbe365a7da66ceabc40e "$PATCH" 23271367201ec96faaa6ef2a5e1ff2ef2d313f8ad9f5701a23d6f71acdee381d "$REF/native-frame-wrapper.patch" 826a884f790a139f18cb60c1cc6e03d3d3209e35e1dbacddf68dea82dd4c57c3 "$REF/native_solver_v3.glsl" 46f5040047deaf05128627d4d79b398620d6d43e64031c3ce76ac59ba2009fc0 "$REF/conditional_commit_v2.glsl" 9f7e7cdb6ac80a949d9f4716745c19631b0aa5db6ed2ef6894e7fcd5b6485465 "$REF/audit_native_frame_v3.py" > artifacts/source-pins.sha256
+          test "$(git hash-object "$REF/native-frame-two-cell-host.patch")" = 5def5f5d07ea83b35d31f4419f66e084606b4d8f
+          test "$(git hash-object "$REF/native_solver_two_cell.glsl")" = a43fb92324bc722736c27698917a0923a1a1a1d5
+          test "$(git hash-object "$REF/conditional_commit_two_cell.glsl")" = a795de2cf39a32700b1e7e005c3d80a74475b47b
+          test "$(git hash-object "$REF/audit_native_frame_two_cell.py")" = 2ae231aad6f71db9374c7d6738aec30e51714d2e
+          test "$(git hash-object "$REF/test_global_coupling.py")" = 7271d364887d0be152f5dc0a0c5efcf06a021c89
+          printf '%s  %s\n' ca081610f9b50f5ec7fd9396429a738e03148f5726fb21012410ba0984adb987 "$REF/native-frame-v3-host.patch" 95b901827050e5c29a2cfd4fcbd985acec5ec875dcbe2e06aa1db087bc097793 "$REF/audit_invalid_guard.py" b7cc3a0e3e1e0f19b60bbb8413733f327082624dffd7dbe365a7da66ceabc40e "$PATCH" 23271367201ec96faaa6ef2a5e1ff2ef2d313f8ad9f5701a23d6f71acdee381d "$REF/native-frame-wrapper.patch" 826a884f790a139f18cb60c1cc6e03d3d3209e35e1dbacddf68dea82dd4c57c3 "$REF/native_solver_v3.glsl" 46f5040047deaf05128627d4d79b398620d6d43e64031c3ce76ac59ba2009fc0 "$REF/conditional_commit_v2.glsl" 9f7e7cdb6ac80a949d9f4716745c19631b0aa5db6ed2ef6894e7fcd5b6485465 "$REF/audit_native_frame_v3.py" 6a5f3b7b33e019679ecd3ecdbcee8e27eefd36f0ebddad80aa6ba2f6b1dedd36 "$REF/native-frame-two-cell-host.patch" 97983690bdc39b0f46ee2ac4fd055cbca28bce4d70e0c0ea705b8c6253dfe69d "$REF/native_solver_two_cell.glsl" 8e6fc35936be3cf952610aa4d892d79ff555d4d41896f7e8c27dab002b4c0021 "$REF/conditional_commit_two_cell.glsl" 4733a18ce22c2e981b18d724b65dc04c93f7f660018e15760ec3c7abb9329104 "$REF/audit_native_frame_two_cell.py" ebc0aa5aeaecceb3b748bf6dd9ca7a6b0668a61cf154487bd4104f5fbfc6c3da "$REF/test_global_coupling.py" > artifacts/source-pins.sha256
           sha256sum -c artifacts/source-pins.sha256
           test ! -e "$FRAME"
           git apply --check "$PATCH"
@@ -78,6 +83,14 @@ jobs:
           test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = cfc8cb46f703d072b449110a33769cd2d160c3f5
           test "$(git hash-object modules/mathdot/mathdot_flesh_frame_test.inc)" = 115e642aa23d4dab2953154103bd75eb51cea533
           test "$(git hash-object "$FRAME/fixture/frame.gd")" = 442e7aa03a0185b6f7d1d71c8bf37d6878519399
+          git apply --check "$REF/native-frame-two-cell-host.patch"
+          git apply "$REF/native-frame-two-cell-host.patch"
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 8da874153ecd3afbf0dfe2e9ca80e3a25dc75651
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = cfc8cb46f703d072b449110a33769cd2d160c3f5
+          test "$(git hash-object modules/mathdot/mathdot_flesh_frame_test.inc)" = d1615703c26e94389609d4e1d6982d2a729f6d6e
+          test "$(git hash-object "$FRAME/fixture/frame.gd")" = 442e7aa03a0185b6f7d1d71c8bf37d6878519399
+          test "$(git hash-object "$FRAME/fixture/frame_two_cell.gd")" = d26adbf83359dd567d2e6bd6e067d616967ab29d
+          test "$(git hash-object "$FRAME/fixture/project.godot")" = 53ca62b4f1f927df3c9776fc4a0da5cdf25fc036
           gzip -dc "$REF/actual-early-refusal/raw-failed-result.json.gz" > "$RUNNER_TEMP/previous-actual-refusal.json"
           printf '%s  %s\n' a5da1fc40fe5515d3b37591dcdd971cb0d46c441ac113a927fcd1d7c581db2f4 "$RUNNER_TEMP/previous-actual-refusal.json" | sha256sum -c -
           python "$REF/audit_invalid_guard.py" "$RUNNER_TEMP/previous-actual-refusal.json" | tee artifacts/previous-early-refusal-audit.log
@@ -95,6 +108,15 @@ jobs:
           assert r['explicit_refusals']==26 and r['ordinary_dense_arithmetic_controls']==1
           assert r['actual_native_frames']==r['actual_native_dispatches']==0
           PY
+          PYTHONDONTWRITEBYTECODE=1 python "$REF/audit_native_frame_two_cell.py" --self-test | tee artifacts/two-cell-negative-controls.json
+          python - artifacts/two-cell-negative-controls.json <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r['mode']=='negative_controls_only' and r['passed'] is True
+          assert r['explicit_refusals']==29 and r['ordinary_dense_arithmetic_controls']==3
+          assert r['actual_native_frames']==r['actual_native_dispatches']==0
+          PY
+          PYTHONDONTWRITEBYTECODE=1 python "$REF/test_global_coupling.py" | tee artifacts/two-cell-source-controls.log
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/dots-soft-ccache
@@ -110,6 +132,7 @@ jobs:
           sha256sum "$ENGINE" > artifacts/candidate-binary.sha256
           "$ENGINE" --headless --version | tee artifacts/candidate-version.txt
       - name: Actual linked flesh and conforming regressions
+        id: native_regressions
         run: |
           set -euo pipefail
           export XDG_DATA_HOME="$RUNNER_TEMP/soft-body-data" XDG_CACHE_HOME="$RUNNER_TEMP/soft-body-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/soft-body-config"
@@ -122,7 +145,9 @@ jobs:
           grep -Eq 'test cases:[[:space:]]+3 [|][[:space:]]+3 passed' artifacts/conforming-native-tests.log
           "$SOFT_ENGINE" --headless --path mathdot/checks/soft-flesh/reference/stage2b-native-frame/fixture --script res://frame.gd --check-only 2>&1 | tee artifacts/frame-parser.log
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/frame-parser.log
-      - name: Actual native four-frame capture and independent raw audit
+          "$SOFT_ENGINE" --headless --path mathdot/checks/soft-flesh/reference/stage2b-native-frame/fixture --script res://frame_two_cell.gd --check-only 2>&1 | tee artifacts/frame-two-cell-parser.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/frame-two-cell-parser.log
+      - name: Actual native one-cell four-frame regression and independent raw audit
         timeout-minutes: 15
         run: |
           set -euo pipefail
@@ -180,11 +205,73 @@ jobs:
           r=json.load(open(sys.argv[1]))
           assert r['passed'] is True and r['mode']=='actual_native_frame_independent_raw_audit'
           assert r['verified_frames']==4 and r['verified_commits']==3 and r['verified_late_gpu_refusals']==1
+          assert r['verified_steps']==134 and r['verified_exact_retry_sibling'] is True
+          PY
+      - name: Actual native two-cell four-frame capture and independent raw audit
+        if: always() && steps.native_regressions.outcome == 'success'
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          REF="$PWD/mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending"
+          FRAME="$PWD/mathdot/checks/soft-flesh/reference/stage2b-native-frame"
+          ART="$PWD/artifacts/native-frame-two-cell"
+          mkdir -p "$ART"
+          test ! -e "$ART/actual-result.json"
+          sha256sum -c artifacts/candidate-binary.sha256 | tee "$ART/candidate-binary-check.log"
+          sha256sum "$SOFT_ENGINE" > "$ART/executed-binary.sha256"
+          test "$(cut -d' ' -f1 "$ART/executed-binary.sha256")" = "$(cut -d' ' -f1 artifacts/candidate-binary.sha256)"
+          sha256sum -c artifacts/source-pins.sha256
+          stage="$(mktemp -d "$RUNNER_TEMP/stage2b-frame-two-cell.XXXXXX")"
+          mkdir -p "$stage/fixture" "$stage/runtime" "$stage/cache" "$stage/config" "$stage/data"
+          chmod 700 "$stage/runtime"
+          cp "$FRAME/fixture/project.godot" "$FRAME/fixture/frame_two_cell.gd" "$stage/fixture/"
+          cp "$REF/native_solver_two_cell.glsl" "$REF/conditional_commit_two_cell.glsl" "$REF/audit_native_frame_two_cell.py" "$stage/"
+          cmp "$FRAME/fixture/frame_two_cell.gd" "$stage/fixture/frame_two_cell.gd"
+          cmp "$FRAME/fixture/project.godot" "$stage/fixture/project.godot"
+          for f in native_solver_two_cell.glsl conditional_commit_two_cell.glsl audit_native_frame_two_cell.py; do cmp "$REF/$f" "$stage/$f"; done
+          candidates=()
+          for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
+            if [ -r "$f" ]; then candidates+=("$f"); fi
+          done
+          test "${#candidates[@]}" -ge 1
+          icd="${candidates[0]}"
+          python - "$icd" <<'PY'
+          import json,pathlib,sys
+          d=json.loads(pathlib.Path(sys.argv[1]).read_text())
+          assert 'libvulkan_lvp.so' in d['ICD']['library_path'],d
+          PY
+          cp "$icd" "$ART/software-icd.json"
+          export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
+          unset VK_ADD_DRIVER_FILES
+          export XDG_RUNTIME_DIR="$stage/runtime" XDG_CACHE_HOME="$stage/cache" XDG_CONFIG_HOME="$stage/config" XDG_DATA_HOME="$stage/data"
+          timeout --signal=TERM --kill-after=10s 30s xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' vulkaninfo --summary > "$ART/vulkan-selected-summary.txt" 2>&1
+          set +e
+          timeout --signal=TERM --kill-after=15s 600s xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' "$SOFT_ENGINE" \
+            --path "$stage/fixture" --display-driver x11 --rendering-driver vulkan --rendering-method forward_plus --audio-driver Dummy \
+            --script frame_two_cell.gd -- --expected-engine-sha="$GITHUB_SHA" --out="$ART/actual-result.json" --point-shader="$stage/native_solver_two_cell.glsl" --commit-shader="$stage/conditional_commit_two_cell.glsl" 2>&1 | tee "$ART/actual-run.log"
+          frame_rc=${PIPESTATUS[0]}
+          set -e
+          echo "$frame_rc" > "$ART/actual-exit-code.txt"
+          test -s "$ART/actual-result.json"
+          set +e
+          PYTHONDONTWRITEBYTECODE=1 python "$stage/audit_native_frame_two_cell.py" "$ART/actual-result.json" --engine-sha "$GITHUB_SHA" --require-software 2>&1 | tee "$ART/raw-audit.json"
+          audit_rc=${PIPESTATUS[0]}
+          set -e
+          echo "$audit_rc" > "$ART/audit-exit-code.txt"
+          test "$frame_rc" -eq 0
+          test "$audit_rc" -eq 0
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' "$ART/actual-run.log"
+          python - "$ART/raw-audit.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r['passed'] is True and r['mode']=='actual_native_two_cell_independent_raw_audit'
+          assert r['verified_frames']==4 and r['verified_commits']==3 and r['verified_late_gpu_refusals']==1
+          assert r['verified_exact_retry_sibling'] is True
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-private-native-frame-v3-evidence
+          name: dots-private-native-frame-two-cell-evidence
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn
