@@ -1,8 +1,10 @@
-name: Dots native acceptance
+name: Dots masonry matched roof and wall finish
 on:
   push:
     branches:
-      - 'review/dots-build-*'
+      - 'review/dots-build-real-masonry'
+    paths:
+      - '.github/workflows/dots-draw.yml'
 permissions:
   contents: read
 concurrency:
@@ -54,7 +56,11 @@ jobs:
           "$DOTS_ENGINE" --headless --path modules/mathdot_masonry/demo --editor --import --quit 2>&1 | tee artifacts/import.log
           "$DOTS_ENGINE" --headless --path modules/mathdot_masonry/demo -s res://test_masonry.gd 2>&1 | tee artifacts/masonry-tests.log
           "$DOTS_ENGINE" --headless --path modules/mathdot_masonry/demo -s res://test_architecture.gd 2>&1 | tee artifacts/architecture-tests.log
-          "$DOTS_ENGINE" --headless --path modules/mathdot_masonry/demo -s res://ci_architecture_capture.gd -- --validate --relief 2>&1 | tee artifacts/architecture-fixture.log
+          "$DOTS_ENGINE" --headless --path modules/mathdot_masonry/demo -s res://test_roof_detail.gd 2>&1 | tee artifacts/roof-geometry-tests.log
+          grep -Eq 'ROOF_REPAIR_CHECKS [0-9]+ failures 0' artifacts/roof-geometry-tests.log
+          for mode in --prior --normal --detail; do
+            "$DOTS_ENGINE" --headless --path modules/mathdot_masonry/demo -s res://ci_masonry_repair_capture.gd -- --validate "$mode" 2>&1 | tee "artifacts/fixture${mode}.log"
+          done
       - name: Real Forward+ pictures on software Vulkan
         run: |
           set -euo pipefail
@@ -64,14 +70,15 @@ jobs:
           mkdir -p "$XDG_RUNTIME_DIR"
           chmod 700 "$XDG_RUNTIME_DIR"
           xvfb-run -a -s "-screen 0 960x540x24" vulkaninfo --summary 2>&1 | tee artifacts/vulkan.txt
-          for opt in "" "--relief" "--night" "--relief --night"; do
-            xvfb-run -a -s "-screen 0 960x540x24" timeout 180 "$DOTS_ENGINE" --path modules/mathdot_masonry/demo --rendering-method forward_plus --rendering-driver vulkan --resolution 960x540 --position 0,0 -s res://ci_architecture_capture.gd -- $opt 2>&1 | tee -a artifacts/render.log
+          for opt in "--prior" "--normal" "--detail" "--normal --night" "--detail --night"; do
+            xvfb-run -a -s "-screen 0 960x540x24" timeout 180 "$DOTS_ENGINE" --path modules/mathdot_masonry/demo --rendering-method forward_plus --rendering-driver vulkan --resolution 960x540 --position 0,0 -s res://ci_masonry_repair_capture.gd -- $opt 2>&1 | tee -a artifacts/render.log
           done
-          test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 20
+          test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 35
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-masonry-native-evidence
+          name: dots-masonry-matched-finish-evidence
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn
+

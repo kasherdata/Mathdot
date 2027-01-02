@@ -370,7 +370,7 @@ static func add_to(parent:Node3D,result:Dictionary,name_s:String="Architecture",
 ## aggregate triangle/estimated payload caps in addition to Baker's per-patch caps.
 ## Flat backing always remains. Coplanar charts may meet at corners, no claim
 ## of watertight relief overlays, and fallback is deliberately not used here.
-static func bake_relief(group:Node3D,settings_by_tag:Dictionary,triangle_limit:int,memory_limit:int,owner_node:Node=null) -> Dictionary:
+static func bake_relief(group:Node3D,settings_by_tag:Dictionary,triangle_limit:int,memory_limit:int,owner_node:Node=null,normal_only:bool=false) -> Dictionary:
 	if group==null or not group.is_inside_tree() or triangle_limit<1 or triangle_limit>250000 or memory_limit<1 or memory_limit>512*1048576:return fail("Invalid relief assembly/budget")
 	if owner_node!=null and owner_node!=group and not owner_node.is_ancestor_of(group):return fail("Relief owner must be ancestor")
 	var pending:Array=[];var tris:=0;var bytes:=0
@@ -384,6 +384,7 @@ static func bake_relief(group:Node3D,settings_by_tag:Dictionary,triangle_limit:i
 			if tag.is_empty() or not settings_by_tag.has(tag):continue
 			if not settings_by_tag[tag] is Dictionary:return fail("Invalid relief settings")
 			var s:Dictionary=settings_by_tag[tag].duplicate()
+			if s.has("finish_repair") and not s.finish_repair is bool:return fail("Invalid finish repair")
 			for required in ["style","width","height","depth","gap","missing","wear","seed","grain","res"]:
 				if not s.has(required) or not (s[required] is float or s[required] is int) or not is_finite(float(s[required])):return fail("Missing/nonfinite relief setting: "+required)
 			if not s.style is int or s.style<0 or s.style>6 or not s.seed is int or not s.res is int or s.res<64 or s.res>1024 or s.missing<0 or s.missing>1 or s.wear<0 or s.wear>1:return fail("Invalid relief style/seed/resolution or probabilities")
@@ -395,13 +396,14 @@ static func bake_relief(group:Node3D,settings_by_tag:Dictionary,triangle_limit:i
 			s.memory_limit=mini(int(s.get("memory_limit",memory_limit)),memory_limit-bytes)
 			var result:=Baker.generate(src,s)
 			if not result.ok:return fail("%s/%s: %s"%[src.name,p.name,result.get("error","relief refused")])
+			if normal_only and not result.fallback_supported:return fail("Matched normal control unsupported")
 			tris+=int(result.stats.triangles);bytes+=int(result.stats.estimated_bytes)
 			if tris>triangle_limit or bytes>memory_limit:return fail("Aggregate relief bound")
 			pending.append({"source":src,"result":result,"surface":p.surface})
 	if pending.is_empty():return fail("No selected planar charts")
 	for row in pending:
 		var high:=MeshInstance3D.new();high.name="MasonryDetail_%d"%row.surface
-		high.mesh=row.result.detail;high.set_meta("mathdot_masonry_bake",true)
+		high.mesh=row.result.flat if normal_only else row.result.detail;high.set_meta("mathdot_masonry_bake",true)
 		row.source.add_child(high,true)
 		if owner_node!=null:high.owner=owner_node
 	return {"ok":true,"patches":pending.size(),"triangles":tris,"estimated_bytes":bytes}

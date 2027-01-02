@@ -67,10 +67,15 @@ static func shape(cx: float, cy: float, w: float, h: float, i: int, j: int, s: D
 	var jitter := 0.07 if typ in [0,1,4] else 0.017
 	var worn := clampf(float(s.wear),0,1) * exp(-pow(cy/0.9,2.0))
 	var peak := r * lerpf(0.6,1.22,hash01(i,j,11+serial,seed)) * (1.0-0.56*worn)
+	var repair:bool=s.get("finish_repair",false)==true
+	if repair and hash01(i,j,201+serial,seed)<.15: peak*=lerpf(.22,.38,hash01(i,j,202+serial,seed))
 	var tilt := (hash01(i,j,12+serial,seed)-0.5)*peak*0.35
 	for k in 8:
 		var q: Vector2 = corners[k]
 		q += Vector2(hash01(i,j,2*k+29+serial,seed)-0.5,hash01(i,j,2*k+30+serial,seed)-0.5)*jitter
+		if repair and hash01(i,j,203+serial,seed)<.18:
+			var chip_corner:=int(hash01(i,j,204+serial,seed)*4.0)%4
+			if k==(2*chip_corner+1)%8 or k==(2*chip_corner+2)%8: q*=.68
 		var z := peak*(0.8+0.15*hash01(i,j,70+k+serial,seed)) + tilt*q.x
 		if typ == 2: z *= 0.65+0.7*(q.y+0.5) # overlapping roof tile look, no actual overlap
 		var inset := 0.79 if typ in [0,4] else 0.9
