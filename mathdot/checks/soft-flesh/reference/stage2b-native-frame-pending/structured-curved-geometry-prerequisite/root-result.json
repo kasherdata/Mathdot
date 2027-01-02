@@ -1,0 +1,139 @@
+{
+  "mode": "exact_f32_geometry_only",
+  "cases": [
+    {
+      "structured": {
+        "N": 2,
+        "owner": 102,
+        "vertices": 75,
+        "tets": 192,
+        "boundary": 128,
+        "cap_nodes": 25,
+        "skin_nodes": 66,
+        "min_det": 0.000010788288320723883,
+        "min_scaled_all_corners": 0.26425969552032696,
+        "max_edge_ratio": 2.1736478378856523,
+        "volume_m3": 0.0005363612688354232,
+        "relative_hemisphere_error": 0.06747877412982935,
+        "geometry_gate": false,
+        "exact_volume_closed": true,
+        "dome_faces": 96,
+        "cap_faces": 32,
+        "doubled_sphere_vertices": 98,
+        "one_winding_links": 98,
+        "rim_winding": 1,
+        "boundary_topological_certificate": true
+      },
+      "fan": {
+        "tets": 128,
+        "boundary": 128,
+        "min_scaled_all_corners": 0.10151378385743848,
+        "max_edge_ratio": 5.356548864526924,
+        "volume_m3": 0.0005391707853392946,
+        "relative_hemisphere_error": 0.06259413027778307,
+        "exact_volume_closed": true
+      }
+    },
+    {
+      "structured": {
+        "N": 4,
+        "owner": 104,
+        "vertices": 405,
+        "tets": 1536,
+        "boundary": 512,
+        "cap_nodes": 81,
+        "skin_nodes": 258,
+        "min_det": 0.0000010616658895966608,
+        "min_scaled_all_corners": 0.20346357327937883,
+        "max_edge_ratio": 2.3116960646102385,
+        "volume_m3": 0.000564953982993307,
+        "relative_hemisphere_error": 0.01776729344190045,
+        "geometry_gate": true,
+        "exact_volume_closed": true,
+        "dome_faces": 384,
+        "cap_faces": 128,
+        "doubled_sphere_vertices": 386,
+        "one_winding_links": 386,
+        "rim_winding": 1,
+        "boundary_topological_certificate": true
+      },
+      "fan": {
+        "tets": 512,
+        "boundary": 512,
+        "min_scaled_all_corners": 0.015679680845524173,
+        "max_edge_ratio": 18.400044191236447,
+        "volume_m3": 0.0005659941399181004,
+        "relative_hemisphere_error": 0.01595886977866353,
+        "exact_volume_closed": true
+      }
+    },
+    {
+      "structured": {
+        "N": 8,
+        "owner": 108,
+        "vertices": 2601,
+        "tets": 12288,
+        "boundary": 2048,
+        "cap_nodes": 289,
+        "skin_nodes": 1026,
+        "min_det": 1.1704295821378888e-7,
+        "min_scaled_all_corners": 0.17867534302453073,
+        "max_edge_ratio": 2.4782500111462262,
+        "volume_m3": 0.0005725840038855401,
+        "relative_hemisphere_error": 0.004501688989720133,
+        "geometry_gate": true,
+        "exact_volume_closed": true,
+        "dome_faces": 1536,
+        "cap_faces": 512,
+        "doubled_sphere_vertices": 1538,
+        "one_winding_links": 1538,
+        "rim_winding": 1,
+        "boundary_topological_certificate": true
+      },
+      "fan": {
+        "tets": 2048,
+        "boundary": 2048,
+        "min_scaled_all_corners": 0.002083909875484185,
+        "max_edge_ratio": 70.29938883982793,
+        "volume_m3": 0.0005728671748615259,
+        "relative_hemisphere_error": 0.00400936607044886,
+        "exact_volume_closed": true
+      }
+    },
+    {
+      "structured": {
+        "N": 16,
+        "owner": 116,
+        "vertices": 18513,
+        "tets": 98304,
+        "boundary": 8192,
+        "cap_nodes": 1089,
+        "skin_nodes": 4098,
+        "min_det": 1.3738002864720144e-8,
+        "min_scaled_all_corners": 0.167006628139221,
+        "max_edge_ratio": 2.5623815161402033,
+        "volume_m3": 0.0005745237530571254,
+        "relative_hemisphere_error": 0.001129228335924504,
+        "geometry_gate": true,
+        "exact_volume_closed": true,
+        "dome_faces": 6144,
+        "cap_faces": 2048,
+        "doubled_sphere_vertices": 6146,
+        "one_winding_links": 6146,
+        "rim_winding": 1,
+        "boundary_topological_certificate": true
+      },
+      "fan": {
+        "tets": 8192,
+        "boundary": 8192,
+        "min_scaled_all_corners": 0.00026469441265354366,
+        "max_edge_ratio": 277.8113577467521,
+        "volume_m3": 0.0005745960280284741,
+        "relative_hemisphere_error": 0.0010035705958938877,
+        "exact_volume_closed": true
+      }
+    }
+  ],
+  "nonoverlap_basis": "Lipman theorem 1 (boundary bijective + positive simplicial orientation). Exact doubled-spherical link degree and planar cap/rim degree certify boundary under standard manifold covering/degree argument. No dynamic/contact claim. Different own boundary from fan.",
+  "reference": "https://epubs.siam.org/doi/10.1137/130939754"
+}
