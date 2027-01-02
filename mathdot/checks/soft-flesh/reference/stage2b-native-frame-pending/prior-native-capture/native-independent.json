@@ -1,0 +1,60 @@
+{
+  "captures": [
+    {
+      "cells": 1,
+      "free_points": 8,
+      "max_pull_error_m_s2": 0.0,
+      "native_cells_dispatches": 1,
+      "native_device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "native_prepare_dispatches": 1,
+      "native_step_time_s": 0.0031464393250644207,
+      "native_stiffness_pa": 1529.4117431640625,
+      "native_vendor": "Unknown",
+      "owners": [
+        "41389393468",
+        "41490056770",
+        "41523611204"
+      ],
+      "points": 8,
+      "pose": "standing",
+      "q1_link_count": 64,
+      "q1_slope_components": 192,
+      "readback_bytes": 1124
+    },
+    {
+      "cells": 1,
+      "free_points": 8,
+      "max_pull_error_m_s2": 8.392333974427402e-07,
+      "native_cells_dispatches": 1,
+      "native_device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "native_prepare_dispatches": 1,
+      "native_step_time_s": 0.0031464393250644207,
+      "native_stiffness_pa": 1529.4117431640625,
+      "native_vendor": "Unknown",
+      "owners": [
+        "43033560638",
+        "43100669514",
+        "43134223937"
+      ],
+      "points": 8,
+      "pose": "inverted",
+      "q1_link_count": 64,
+      "q1_slope_components": 192,
+      "readback_bytes": 1124
+    }
+  ],
+  "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "engine_sha": "96349b401ba00827aca6b43014e079cc334ced0d",
+  "mode": "actual_native_vulkan_independent_raw_audit",
+  "passed": true,
+  "scope": "Restart source validation only; no contact or point simulation, dynamic motion, native frame or visual acceptance.",
+  "total_native_staging_bytes": 2248,
+  "verified_captures": 2,
+  "verified_cells_dispatches": 2,
+  "verified_explicit_holder_refusals": 1,
+  "verified_free_points": 16,
+  "verified_points_dispatches": 0,
+  "verified_prepare_dispatches": 2,
+  "verified_q1_links": 128,
+  "verified_show_dispatches": 0
+}

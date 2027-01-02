@@ -1,0 +1,730 @@
+--- a/modules/mathdot/mathdot_flesh_3d.cpp
++++ b/modules/mathdot/mathdot_flesh_3d.cpp
+@@ -44,7 +44,10 @@
+ #endif
+ #include "scene/3d/skeleton_3d.h"
+ #include "scene/main/viewport.h"
+-#include "scene/resources/3d/box_shape_3d.h"
++#include "scene/resources/3d/box_shape_3d.h"
++#ifdef MATHDOT_CONFORMING_CAPTURE_TEST
++#include "scene/resources/3d/world_boundary_shape_3d.h"
++#endif
+ #include "scene/resources/3d/capsule_shape_3d.h"
+ #include "scene/resources/3d/cylinder_shape_3d.h"
+ #include "scene/resources/3d/sphere_shape_3d.h"
+@@ -564,5 +567,6 @@
+ }
+ 
+ #ifdef MATHDOT_CONFORMING_CAPTURE_TEST
+-// Deliberately isolated capture, not a runtime readback path. The ordinary
++#include "mathdot_flesh_frame_test.inc"
++// Deliberately isolated capture, not a runtime readback path. The ordinary
+ // compiled PREPARE and CELLS run on a fresh private cage, never POINTS/SHOW.
+@@ -569,5 +573,15 @@
+-void MathdotFleshSolver::capture_conforming_inputs(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Dictionary &p_fixture, const Ref<RefCounted> &p_keep_alive) {
+-	Dictionary result = p_fixture.duplicate(true);
++void MathdotFleshSolver::capture_conforming_inputs(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Dictionary &p_fixture, const Ref<RefCounted> &p_keep_alive) {
++	if (bool(p_fixture.get("frame_mode", false))) {
++		Dictionary frame_result = _test_run_conforming_frames(p_push, p_bones, p_fixture, p_keep_alive);
++		MutexLock lock(conforming_capture_mutex);
++		const uint64_t owner = uint64_t(int64_t(frame_result["flesh_node"]));
++		if (conforming_capture_pending && owner == conforming_capture_owner) {
++			conforming_capture_result = frame_result;
++			conforming_capture_pending = false;
++		}
++		return;
++	}
++	Dictionary result = p_fixture.duplicate(true);
+ 	result["done"] = true;
+ 	result["ok"] = false;
+ 	RenderingDevice *rd = RD::get_singleton();
+@@ -735,7 +749,13 @@
+ // This test hook is unavailable in production builds. It admits exactly the
+ // generated single-cell scene, deriving owner identities and bounds from
+ // actual scene nodes rather than an untrusted geometry metadata dictionary.
+-Dictionary MathdotFlesh3D::_test_start_conforming_capture(const NodePath &p_mesh, const NodePath &p_holder) {
++Dictionary MathdotFlesh3D::_test_start_conforming_capture(const NodePath &p_mesh, const NodePath &p_holder) {
++	return _test_start_conforming_capture_impl(p_mesh, p_holder, NodePath(), String(), String());
++}
++Dictionary MathdotFlesh3D::_test_start_conforming_frame(const NodePath &p_mesh, const NodePath &p_holder, const NodePath &p_wall, const String &p_point_source, const String &p_commit_source) {
++	return _test_start_conforming_capture_impl(p_mesh, p_holder, p_wall, p_point_source, p_commit_source);
++}
++Dictionary MathdotFlesh3D::_test_start_conforming_capture_impl(const NodePath &p_mesh, const NodePath &p_holder, const NodePath &p_wall, const String &p_point_source, const String &p_commit_source) {
+ 	const auto refuse = [](const String &p_reason) {
+ 		Dictionary result;
+ 		result["accepted"] = false;
+@@ -771,7 +791,33 @@
+ 	if (pose_now.origin != Vector3() || pose_now.basis.determinant() != 1.0 || pose_now.basis.rows[0].dot(pose_now.basis.rows[1]) != 0.0 || pose_now.basis.rows[1].dot(pose_now.basis.rows[2]) != 0.0 || pose_now.basis.rows[0].dot(pose_now.basis.rows[2]) != 0.0) {
+ 		return refuse("Bone pose is not an exact proper rigid transform.");
+ 	}
+-	const Transform3D local_holder = pose_now.affine_inverse() * holder->get_global_transform();
++	const bool frame_mode = !p_wall.is_empty();
++	CollisionShape3D *wall_node = nullptr;
++	Plane wall_plane;
++	if (frame_mode) {
++		if (p_point_source.sha256_text() != "0586064b21308ef26de830e0e80f74e0ab8639f697b36d04d4666cbaddb7fe06" ||
++				p_commit_source.sha256_text() != "00a8fe2ea4c73b9f99db5f336ef3717692622c23a1ba597e0408402e7f092ab5") {
++			return refuse("Exact archived shader sources required.");
++		}
++		// Exact 180-degree bone rotation; no approximate 90-degree quaternion.
++		if (pose_now.basis.rows[0] != Vector3(-1, 0, 0) || pose_now.basis.rows[1] != Vector3(0, -1, 0) || pose_now.basis.rows[2] != Vector3(0, 0, 1)) {
++			return refuse("Frame fixture needs exact inverted pose for actual inward gravity.");
++		}
++		wall_node = Object::cast_to<CollisionShape3D>(get_node_or_null(p_wall));
++		if (!wall_node || wall_node == holder || wall_node->get_parent() == holder->get_parent() || wall_node->is_disabled() ||
++				!Object::cast_to<StaticBody3D>(wall_node->get_parent()) || wall_node->get_global_transform() != pose_now) {
++			return refuse("Separate actual static wall matching the rigid bone frame required.");
++		}
++		const Ref<WorldBoundaryShape3D> plane_shape = wall_node->get_shape();
++		if (plane_shape.is_null()) {
++			return refuse("Expected actual WorldBoundaryShape3D.");
++		}
++		wall_plane = plane_shape->get_plane();
++		if (wall_plane.normal != Vector3(0, -1, 0) || wall_plane.d != -(1.0f / 32.0f + 1.0f / 1024.0f)) {
++			return refuse("Actual wall must be exact dyadic upper-y halfspace.");
++		}
++	}
++	const Transform3D local_holder = pose_now.affine_inverse() * holder->get_global_transform();
+ 	if (local_holder.basis != Basis() || !local_holder.origin.is_finite()) {
+ 		return refuse("Actual holder is not co-moving in the exact bone frame.");
+ 	}
+@@ -909,8 +955,15 @@
+ 	const bool saved_restart = restart;
+ 	stiffest[0] = actual_stiffest;
+ 	restart = true;
+-	const int native_steps = _get_steps(0, push.frame_time, push);
+-	stiffest[0] = saved_stiffest;
++	const int native_steps = _get_steps(0, push.frame_time, push);
++	MathdotFleshSolver::Push normal_push = push;
++	int normal_steps = 0;
++	if (frame_mode) {
++		restart = false;
++		normal_push.flags = 0u;
++		normal_steps = _get_steps(0, normal_push.frame_time, normal_push);
++	}
++	stiffest[0] = saved_stiffest;
+ 	restart = saved_restart;
+ 	float matrices[12];
+ 	for (int row = 0; row < 3; row++) {
+@@ -936,7 +989,38 @@
+ 	metadata["native_restart_steps"] = native_steps;
+ 	metadata["mount_per_area"] = mount;
+ 	metadata["cell_size"] = h;
+-	metadata["capture_scope"] = "one prepared cell at restart; actual holder bounds validated, native contact/POINTS/SHOW not dispatched";
++	metadata["capture_scope"] = "one prepared cell at restart; actual holder bounds validated, native contact/POINTS/SHOW not dispatched";
++	if (frame_mode) {
++		const auto transform_bytes = [](const Transform3D &p_transform) {
++			float matrix[12];
++			for (int r = 0; r < 3; ++r) {
++				for (int c = 0; c < 3; ++c) {
++					matrix[r * 4 + c] = p_transform.basis.rows[r][c];
++				}
++				matrix[r * 4 + 3] = p_transform.origin[r];
++			}
++			return as_bytes(matrix, 12);
++		};
++		metadata["capture_scope"] = "private one-cell actual PREPARE/CELLS/SHOW with certified actual static holder and wall; staged solver and commit";
++		metadata["frame_mode"] = true;
++		metadata["point_source"] = p_point_source;
++		metadata["commit_source"] = p_commit_source;
++		metadata["native_normal_steps"] = normal_steps;
++		metadata["normal_push"] = as_bytes(&normal_push, 1);
++		metadata["wall_owner"] = int64_t(uint64_t(wall_node->get_instance_id()));
++		metadata["wall_global_transform_hex"] = transform_bytes(wall_node->get_global_transform());
++		metadata["bone_pose_hex"] = transform_bytes(pose_now);
++		metadata["holder_global_transform_hex"] = transform_bytes(holder->get_global_transform());
++		metadata["holder_box_size"] = box->get_size();
++		PackedFloat32Array plane_values;
++		for (int a = 0; a < 3; ++a) {
++			plane_values.push_back(wall_plane.normal[a]);
++		}
++		plane_values.push_back(wall_plane.d);
++		// Actual collider and bone transforms were verified equal above.
++		metadata["wall_shape_plane"] = plane_values;
++		metadata["wall_local_plane"] = plane_values;
++	}
+ 	const uint64_t capture_owner = uint64_t(get_instance_id());
+ 	metadata["flesh_node"] = int64_t(capture_owner);
+ 	{
+@@ -2498,7 +2582,8 @@
+ 
+ void MathdotFlesh3D::_bind_methods() {
+ #ifdef MATHDOT_CONFORMING_CAPTURE_TEST
+-	ClassDB::bind_method(D_METHOD("_test_start_conforming_capture", "mesh", "holder"), &MathdotFlesh3D::_test_start_conforming_capture);
++	ClassDB::bind_method(D_METHOD("_test_start_conforming_capture", "mesh", "holder"), &MathdotFlesh3D::_test_start_conforming_capture);
++	ClassDB::bind_method(D_METHOD("_test_start_conforming_frame", "mesh", "holder", "wall", "point_source", "commit_source"), &MathdotFlesh3D::_test_start_conforming_frame);
+ 	ClassDB::bind_method(D_METHOD("_test_get_conforming_capture"), &MathdotFlesh3D::_test_get_conforming_capture);
+ #endif
+ #define BIND_PROPERTY(m_type, m_name, m_hint, m_hint_text) \
+--- a/modules/mathdot/mathdot_flesh_3d.h
++++ b/modules/mathdot/mathdot_flesh_3d.h
+@@ -193,7 +193,8 @@
+ 
+ public:
+ 	// Defined/bound only in test builds; declarations do not change object layout.
+-	void capture_conforming_inputs(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Dictionary &p_fixture, const Ref<RefCounted> &p_keep_alive);
++	void capture_conforming_inputs(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Dictionary &p_fixture, const Ref<RefCounted> &p_keep_alive);
++	Dictionary _test_run_conforming_frames(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Dictionary &p_fixture, const Ref<RefCounted> &p_keep_alive);
+ 	void create(const Ref<RefCounted> &p_setup);
+ 	void set_stiffness(const Vector<uint8_t> &p_stiffness, int p_cage);
+ 	// p_push holds one Push for each cage.
+@@ -287,7 +288,9 @@
+ 	int64_t trace_marker = -1;
+ 
+ 	// Defined/bound only in test builds; no per-instance capture storage.
+-	Dictionary _test_start_conforming_capture(const NodePath &p_mesh, const NodePath &p_holder);
++	Dictionary _test_start_conforming_capture(const NodePath &p_mesh, const NodePath &p_holder);
++	Dictionary _test_start_conforming_capture_impl(const NodePath &p_mesh, const NodePath &p_holder, const NodePath &p_wall, const String &p_point_source, const String &p_commit_source);
++	Dictionary _test_start_conforming_frame(const NodePath &p_mesh, const NodePath &p_holder, const NodePath &p_wall, const String &p_point_source, const String &p_commit_source);
+ 	Dictionary _test_get_conforming_capture();
+ 	int build_usec = 0;
+ 	int last_steps[MathdotFleshSolver::CAGE_MAX] = {};
+--- /dev/null
++++ b/modules/mathdot/mathdot_flesh_frame_test.inc
+@@ -0,0 +1,292 @@
++// Source-only candidate. Included inside mathdot_flesh_3d.cpp under
++// MATHDOT_CONFORMING_CAPTURE_TEST after the corrected input-capture patch.
++// No production code path, no live mesh binding, no per-substep readback.
++Dictionary MathdotFleshSolver::_test_run_conforming_frames(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Dictionary &p_fixture, const Ref<RefCounted> &p_keep_alive) {
++	Dictionary result = p_fixture.duplicate(true);
++	result.erase("point_source");
++	result.erase("commit_source");
++	result["done"] = true;
++	result["ok"] = false;
++	result["reason"] = "Native frame wrapper incomplete.";
++	RenderingDevice *rd = RD::get_singleton();
++	const String point_source = p_fixture.get("point_source", String());
++	const String commit_source = p_fixture.get("commit_source", String());
++	const Vector<uint8_t> normal_bytes = p_fixture.get("normal_push", Vector<uint8_t>());
++	const PackedFloat32Array structural = p_fixture.get("raw_structural_hold_canonical", PackedFloat32Array());
++	const PackedFloat32Array wall = p_fixture.get("wall_local_plane", PackedFloat32Array());
++	const Vector3 holder_min = p_fixture.get("holder_min", Vector3());
++	const Vector3 holder_max = p_fixture.get("holder_max", Vector3());
++	const int restart_steps = p_fixture.get("native_restart_steps", 0);
++	const int normal_steps = p_fixture.get("native_normal_steps", 0);
++	const uint32_t generation = int64_t(p_fixture.get("generation", 0));
++	if (!rd || p_push.size() != sizeof(Push) || normal_bytes.size() != sizeof(Push) || p_bones.size() != 48 ||
++			structural.size() != 8 || wall.size() != 4 || restart_steps != 120 || normal_steps <= 2 || normal_steps > 128 || generation == 0 ||
++			point_source.sha256_text() != "0586064b21308ef26de830e0e80f74e0ab8639f697b36d04d4666cbaddb7fe06" ||
++			commit_source.sha256_text() != "00a8fe2ea4c73b9f99db5f336ef3717692622c23a1ba597e0408402e7f092ab5" ||
++			setups[CAGE_BODY].points.size() != 384 || setups[CAGE_BODY].point_cells.size() != 256 || setups[CAGE_BODY].cell_points.size() != 32 ||
++			setups[CAGE_BODY].stiffness.size() != 4 || !setups[CAGE_BODY].glide_interface.is_empty() || !setups[CAGE_TOUCH].points.is_empty()) {
++		return result;
++	}
++	Push startup, normal;
++	memcpy(&startup, p_push.ptr(), sizeof(Push));
++	memcpy(&normal, normal_bytes.ptr(), sizeof(Push));
++	if (startup.point_count != 8 || startup.cell_count != 1 || startup.shape_count != 0 || startup.flags != 1u ||
++			normal.point_count != 8 || normal.cell_count != 1 || normal.shape_count != 0 || normal.flags != 0u ||
++			startup.rub != 0.0f || normal.rub != 0.0f || startup.scale != 1.0f || normal.scale != 1.0f ||
++			wall[0] != 0.0f || wall[1] != -1.0f || wall[2] != 0.0f || wall[3] != -(1.0f / 32.0f + 1.0f / 1024.0f)) {
++		return result;
++	}
++	result["points"] = setups[CAGE_BODY].points;
++	result["point_cells"] = setups[CAGE_BODY].point_cells;
++	result["cell_points"] = setups[CAGE_BODY].cell_points;
++	result["stiffness"] = setups[CAGE_BODY].stiffness;
++	result["native_device_name"] = rd->get_device_name();
++	result["native_device_vendor"] = rd->get_device_vendor_name();
++	result["native_capture_kind"] = "actual_global_rd_private_frame_transaction";
++	Vector<RID> owned;
++	const auto track = [&](RID p_rid) {
++		if (p_rid.is_valid()) {
++			owned.push_back(p_rid);
++		}
++		return p_rid;
++	};
++	const auto alloc = [&](uint32_t p_size, uint8_t p_fill = 0) {
++		Vector<uint8_t> bytes;
++		bytes.resize(p_size);
++		memset(bytes.ptrw(), p_fill, p_size);
++		return track(rd->storage_buffer_create(p_size, bytes));
++	};
++	const auto make_shader = [&](const String &p_source, const String &p_label) {
++		Ref<RDShaderFile> file;
++		file.instantiate();
++		if (file->parse_versions_from_text(String("#[compute]\n") + p_source) != OK) {
++			file->print_errors(p_label);
++			return RID();
++		}
++		return track(rd->shader_create_from_spirv(file->get_spirv_stages(), p_label));
++	};
++	create(p_keep_alive);
++	do {
++		const Cage &cage = cages[CAGE_BODY];
++		if (!cage.ready || cages[CAGE_TOUCH].ready) {
++			break;
++		}
++		// Native allocation sizes, including the *entire* SHOWN muscle tail.
++		const int native_banks[9] = { BUFFER_MOTIONS, BUFFER_PULLS, BUFFER_FORCES, BUFFER_LASTS, BUFFER_WALLS, BUFFER_PRESSURES, BUFFER_SHOWN, BUFFER_TURN, BUFFER_BONES };
++		const uint32_t sizes[9] = { 256, 128, 96, 256, 384, 4, (8 + MathdotFleshMuscles::MAX_MUSCLES) * 16, 16, 48 };
++		const char *keys[9] = { "motion", "pulls", "forces", "lasts", "walls", "pressures", "shown", "turn", "bones" };
++		RID staged[9], committed[9], sibling[9];
++		bool allocation_ok = true;
++		uint32_t bank_bytes = 0;
++		for (int i = 0; i < 9; ++i) {
++			staged[i] = i == 7 ? alloc(sizes[i]) : cage.buffers[native_banks[i]];
++			committed[i] = alloc(sizes[i]);
++			sibling[i] = alloc(sizes[i]);
++			allocation_ok = allocation_ok && staged[i].is_valid() && committed[i].is_valid() && sibling[i].is_valid();
++			bank_bytes += sizes[i];
++		}
++		if (!allocation_ok) {
++			break;
++		}
++		const auto private_binding = [&](int p_binding) {
++			for (int i = 0; i < 9; ++i) {
++				if (native_banks[i] == p_binding) {
++					return staged[i];
++				}
++			}
++			return cage.buffers[p_binding];
++		};
++		const auto native_set = [&](int p_pipe, const int *p_bindings, int p_count) {
++			Vector<RD::Uniform> uniforms;
++			for (int i = 0; i < p_count; ++i) {
++				const int b = p_bindings[i];
++				uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, b, private_binding(b)));
++			}
++			return track(rd->uniform_set_create(uniforms, shaders[p_pipe], 0));
++		};
++		const int prepare_bindings[] = { BUFFER_POINTS, BUFFER_BONES, BUFFER_SHAPES, BUFFER_MOTIONS, BUFFER_PULLS, BUFFER_WALLS, BUFFER_LASTS, BUFFER_TURN, BUFFER_POINT_MUSCLES, BUFFER_MUSCLES };
++		const int show_bindings[] = { BUFFER_MOTIONS, BUFFER_SHOWN, BUFFER_TURN };
++		const RID prepare_set = native_set(PIPE_PREPARE, prepare_bindings, 10);
++		const RID show_set = native_set(PIPE_SHOW, show_bindings, 3);
++		const RID point_shader = make_shader(point_source, "Conforming private frame solver");
++		const RID commit_shader = make_shader(commit_source, "Conforming private frame commit");
++		if (!prepare_set.is_valid() || !show_set.is_valid() || !point_shader.is_valid() || !commit_shader.is_valid()) {
++			break;
++		}
++		const RID point_pipeline = track(rd->compute_pipeline_create(point_shader));
++		const RID commit_pipeline = track(rd->compute_pipeline_create(commit_shader));
++		if (!point_pipeline.is_valid() || !commit_pipeline.is_valid() || !rd->compute_pipeline_is_valid(point_pipeline) || !rd->compute_pipeline_is_valid(commit_pipeline)) {
++			break;
++		}
++		// Exact std430 bit representation. Keep int fields bitwise, never numerically cast.
++		struct alignas(16) FrameFixture {
++			float step[4], material[4], holder_min[4], holder_max[4];
++			uint32_t counts[4], owners[4];
++			float walls[12], structural[8];
++		};
++		static_assert(sizeof(FrameFixture) == 176);
++		struct CommitPush { uint32_t words, generation, steps, reserved; };
++		static_assert(sizeof(CommitPush) == 16);
++		const auto run_one = [&](const char *p_label, const Push &p_frame_push, int p_steps, int p_inject, RID *p_committed, Dictionary &r_row) {
++			FrameFixture f = {};
++			f.step[0] = p_frame_push.step_time; f.step[1] = p_frame_push.lag; f.step[2] = p_frame_push.drag; f.step[3] = p_frame_push.cell_size;
++			f.material[0] = 1000.0f; f.material[1] = 35000.0f; f.material[2] = 35000.0f; f.material[3] = 0.5f;
++			for (int a = 0; a < 3; ++a) {
++				f.holder_min[a] = holder_min[a];
++				f.holder_max[a] = holder_max[a];
++			}
++			f.holder_min[3] = p_frame_push.limit;
++			f.counts[0] = 8; f.counts[1] = 1; f.counts[2] = 1;
++			// Local tags only; full validated ObjectIDs are in the capture metadata.
++			f.owners[0] = 1; f.owners[1] = 2; f.owners[2] = generation;
++			for (int i = 0; i < 4; ++i) { f.walls[i] = wall[i]; }
++			for (int i = 0; i < 8; ++i) { f.structural[i] = structural[i]; }
++			const RID fixture = alloc(sizeof(FrameFixture));
++			const RID status = alloc(32);
++			const uint32_t trace_bytes = uint32_t(p_steps) * 8 * 192;
++			const RID trace = alloc(trace_bytes, 0xA5);
++			const uint32_t total_bytes = 3 * bank_bytes + 32 + trace_bytes;
++			const RID readback = alloc(total_bytes);
++			const uint32_t status_initial[8] = { 0, 0xffffffff, 0, 0, generation, uint32_t(p_steps), uint32_t(p_inject), 0 };
++			if (!fixture.is_valid() || !status.is_valid() || !trace.is_valid() || !readback.is_valid() ||
++					rd->buffer_update(fixture, 0, sizeof(f), &f) != OK ||
++					rd->buffer_update(status, 0, sizeof(status_initial), status_initial) != OK) {
++				return false;
++			}
++			const RID point_bindings[11] = { fixture, cage.buffers[BUFFER_POINTS], cage.buffers[BUFFER_POINT_CELLS], cage.buffers[BUFFER_CELL_POINTS], staged[0], staged[2], staged[1], staged[4], status, trace, staged[5] };
++			Vector<RD::Uniform> point_uniforms;
++			for (int b = 0; b < 11; ++b) {
++				point_uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, b, point_bindings[b]));
++			}
++			const RID point_set = track(rd->uniform_set_create(point_uniforms, point_shader, 0));
++			if (!point_set.is_valid() || !rd->uniform_set_is_valid(point_set)) {
++				return false;
++			}
++			RID commit_sets[9];
++			// Establish all nine set allocations and sizes before any commit dispatch.
++			for (int i = 0; i < 9; ++i) {
++				Vector<RD::Uniform> uniforms;
++				uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 0, status));
++				uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 1, staged[i]));
++				uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 2, p_committed[i]));
++				commit_sets[i] = track(rd->uniform_set_create(uniforms, commit_shader, 0));
++				if (!commit_sets[i].is_valid() || !rd->uniform_set_is_valid(commit_sets[i])) {
++					return false;
++				}
++			}
++			uint32_t off = 0;
++			for (int i = 0; i < 9; ++i) {
++				if (rd->buffer_copy(p_committed[i], readback, 0, off, sizes[i]) != OK ||
++						(i != 8 && rd->buffer_copy(p_committed[i], staged[i], 0, 0, sizes[i]) != OK)) {
++					return false;
++				}
++				off += sizes[i];
++			}
++			// BONES is a full replacement, not a partial update after a copy.
++			if (rd->buffer_update(staged[8], 0, p_bones.size(), p_bones.ptr()) != OK) {
++				return false;
++			}
++			// Actual engine PREPARE, CELLS and SHOW; custom solver substitutes
++			// POINTS only in this private test cage. No synchronous substep reads.
++			RD::ComputeListID list = rd->compute_list_begin();
++			const auto native_run = [&](int p_pipe, RID p_set, uint32_t p_count) {
++				rd->compute_list_bind_compute_pipeline(list, pipelines[p_pipe]);
++				rd->compute_list_bind_uniform_set(list, p_set, 0);
++				rd->compute_list_set_push_constant(list, &p_frame_push, sizeof(Push));
++				rd->compute_list_dispatch_threads(list, p_count, 1, 1);
++				rd->compute_list_add_barrier(list);
++			};
++			native_run(PIPE_PREPARE, prepare_set, 8);
++			for (int i = 0; i < p_steps; ++i) {
++				native_run(PIPE_CELLS, sets[PIPE_CELLS], 1);
++				rd->compute_list_bind_compute_pipeline(list, point_pipeline);
++				rd->compute_list_bind_uniform_set(list, point_set, 0);
++				rd->compute_list_dispatch(list, 1, 1, 1);
++				rd->compute_list_add_barrier(list);
++			}
++			native_run(PIPE_SHOW, show_set, 8);
++			for (int i = 0; i < 9; ++i) {
++				const CommitPush cp = { sizes[i] / 4, generation, uint32_t(p_steps), 0 };
++				rd->compute_list_bind_compute_pipeline(list, commit_pipeline);
++				rd->compute_list_bind_uniform_set(list, commit_sets[i], 0);
++				rd->compute_list_set_push_constant(list, &cp, sizeof(cp));
++				rd->compute_list_dispatch_threads(list, cp.words, 1, 1);
++				rd->compute_list_add_barrier(list);
++			}
++			rd->compute_list_end();
++			for (int i = 0; i < 9; ++i) {
++				if (rd->buffer_copy(staged[i], readback, 0, off, sizes[i]) != OK ||
++						rd->buffer_copy(p_committed[i], readback, 0, off + bank_bytes, sizes[i]) != OK) {
++					return false;
++				}
++				off += sizes[i];
++			}
++			off += bank_bytes;
++			if (rd->buffer_copy(status, readback, 0, off, 32) != OK ||
++					rd->buffer_copy(trace, readback, 0, off + 32, trace_bytes) != OK) {
++				return false;
++			}
++			const Vector<uint8_t> bytes = rd->buffer_get_data(readback);
++			if (bytes.size() != int(total_bytes)) {
++				return false;
++			}
++			Dictionary before, scratch, after;
++			off = 0;
++			for (int i = 0; i < 9; ++i) {
++				before[keys[i]] = bytes.slice(off, off + sizes[i]);
++				scratch[keys[i]] = bytes.slice(off + bank_bytes, off + bank_bytes + sizes[i]);
++				after[keys[i]] = bytes.slice(off + 2 * bank_bytes, off + 2 * bank_bytes + sizes[i]);
++				off += sizes[i];
++			}
++			r_row["label"] = p_label;
++			r_row["steps"] = p_steps;
++			r_row["inject_after"] = p_inject;
++			r_row["push_hex"] = as_bytes(&p_frame_push, 1);
++			r_row["fixture_hex"] = as_bytes(&f, 1);
++			r_row["status_hex"] = bytes.slice(3 * bank_bytes, 3 * bank_bytes + 32);
++			r_row["trace_hex"] = bytes.slice(3 * bank_bytes + 32, total_bytes);
++			r_row["before"] = before;
++			r_row["scratch"] = scratch;
++			r_row["after"] = after;
++			r_row["native_prepare_dispatches"] = 1;
++			r_row["native_cells_dispatches"] = p_steps;
++			r_row["native_solver_dispatches"] = p_steps;
++			r_row["native_show_dispatches"] = 1;
++			r_row["conditional_commit_dispatches"] = 9;
++			return true;
++		};
++		Array frames;
++		Dictionary row;
++		if (!run_one("inward_contact", startup, restart_steps, -1, committed, row)) { break; }
++		frames.push_back(row);
++		result["frames"] = frames;
++		// Clone the exact accepted-prefix *GPU* committed state before trying
++		// a rejected frame. The independent sibling never sees the failure.
++		bool copied = true;
++		for (int i = 0; i < 9; ++i) {
++			copied = copied && rd->buffer_copy(committed[i], sibling[i], 0, 0, sizes[i]) == OK;
++		}
++		if (!copied) { break; }
++		row = Dictionary();
++		if (!run_one("late_injected", normal, normal_steps, 2, committed, row)) { break; }
++		frames.push_back(row);
++		result["frames"] = frames;
++		row = Dictionary();
++		if (!run_one("retry", normal, normal_steps, -1, committed, row)) { break; }
++		frames.push_back(row);
++		result["frames"] = frames;
++		row = Dictionary();
++		if (!run_one("sibling_replay", normal, normal_steps, -1, sibling, row)) { break; }
++		frames.push_back(row);
++		result["frames"] = frames;
++		// This says the four actual frames were captured, not that they passed
++		// acceptance. Independent raw auditor must enforce status and bytes.
++		result["ok"] = true;
++		result.erase("reason");
++	} while (false);
++	for (int i = owned.size() - 1; i >= 0; --i) {
++		rd->free_rid(owned[i]);
++	}
++	free_all();
++	return result;
++}
+--- /dev/null
++++ b/mathdot/checks/soft-flesh/reference/stage2b-native-frame/fixture/frame.gd
+@@ -0,0 +1,240 @@
++extends SceneTree
++
++const H := 1.0 / 32.0
++var checks := 0
++var failures: Array[String] = []
++
++func check(ok: bool, reason: String) -> void:
++	checks += 1
++	if not ok:
++		failures.append(reason)
++
++func fixture(point_source: String, commit_source: String) -> Dictionary:
++	var world := Node3D.new()
++	root.add_child(world)
++	var skeleton := Skeleton3D.new()
++	skeleton.name = "Skeleton"
++	world.add_child(skeleton)
++	skeleton.add_bone("NeutralSoft")
++	skeleton.set_bone_rest(0, Transform3D.IDENTITY)
++	var pose := Quaternion(0, 0, 1, 0)
++	skeleton.set_bone_pose_rotation(0, pose)
++	var vertices := PackedVector3Array()
++	var joints := PackedInt32Array()
++	var weights := PackedFloat32Array()
++	var triangles := PackedInt32Array()
++	for k in range(8):
++		vertices.push_back(Vector3(1 if k & 4 else 0, 1 if k & 2 else 0, 1 if k & 1 else 0) * H)
++		joints.append_array(PackedInt32Array([0, 0, 0, 0]))
++		weights.append_array(PackedFloat32Array([1, 0, 0, 0]))
++	for axis in range(3):
++		for side in range(2):
++			var face: Array[int] = []
++			for k in range(8):
++				if int((k & (4 >> axis)) != 0) == side:
++					face.push_back(k)
++			for tri: Array in [[face[0], face[1], face[3]], [face[0], face[3], face[2]]]:
++				var normal := (vertices[tri[1]] - vertices[tri[0]]).cross(vertices[tri[2]] - vertices[tri[0]])
++				if normal[axis] * (1.0 if side else -1.0) > 0:
++					var swap: int = tri[1]
++					tri[1] = tri[2]
++					tri[2] = swap
++				triangles.append_array(PackedInt32Array(tri))
++	var arrays := []
++	arrays.resize(Mesh.ARRAY_MAX)
++	arrays[Mesh.ARRAY_VERTEX] = vertices
++	arrays[Mesh.ARRAY_BONES] = joints
++	arrays[Mesh.ARRAY_WEIGHTS] = weights
++	arrays[Mesh.ARRAY_INDEX] = triangles
++	var resource := ArrayMesh.new()
++	resource.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
++	var mesh := MeshInstance3D.new()
++	mesh.name = "Soft"
++	mesh.mesh = resource
++	var skin := Skin.new()
++	skin.add_bind(0, Transform3D.IDENTITY)
++	mesh.skin = skin
++	world.add_child(mesh)
++	mesh.skeleton = mesh.get_path_to(skeleton)
++	var rigid := StaticBody3D.new()
++	rigid.name = "Holder"
++	world.add_child(rigid)
++	rigid.transform = Transform3D(Basis(pose), Vector3.ZERO)
++	var shape := CollisionShape3D.new()
++	shape.name = "Box"
++	var box := BoxShape3D.new()
++	box.size = Vector3(.25, .25, .125)
++	shape.shape = box
++	shape.position = Vector3(0, 0, -.0625)
++	rigid.add_child(shape)
++	var wall_body := StaticBody3D.new()
++	wall_body.name = "StaticWall"
++	world.add_child(wall_body)
++	wall_body.transform = Transform3D(Basis(pose), Vector3.ZERO)
++	var wall := CollisionShape3D.new()
++	wall.name = "Plane"
++	var boundary := WorldBoundaryShape3D.new()
++	boundary.plane = Plane(Vector3(0, -1, 0), -(H + H/32.0))
++	wall.shape = boundary
++	wall_body.add_child(wall)
++	var flesh: Node = ClassDB.instantiate("MathdotFlesh3D")
++	flesh.set("active", false)
++	flesh.set("body_fat", 0.25)
++	world.add_child(flesh)
++	flesh.set("skeleton", flesh.get_path_to(skeleton))
++	await process_frame
++	await process_frame
++	var started: Dictionary = flesh.call("_test_start_conforming_frame", flesh.get_path_to(mesh), flesh.get_path_to(shape), flesh.get_path_to(wall), point_source, commit_source)
++	check(bool(started.get("accepted", false)), "Scene refused: " + str(started))
++	if not bool(started.get("accepted", false)):
++		world.queue_free()
++		return started
++	var capture: Dictionary = {}
++	for _i in range(600):
++		await process_frame
++		capture = flesh.call("_test_get_conforming_capture")
++		if bool(capture.get("done", false)):
++			break
++	check(bool(capture.get("ok", false)), "Native GPU capture unavailable: " + str(capture.get("reason", "")))
++	# Independently record the actual scene objects from the script side before
++	# destruction. Decimal strings preserve every ObjectID bit in JSON.
++	capture["scene_soft_owner"] = str(mesh.get_instance_id())
++	capture["scene_holder_owner"] = str(shape.get_instance_id())
++	capture["scene_flesh_node"] = str(flesh.get_instance_id())
++	capture["scene_wall_owner"] = str(wall.get_instance_id())
++	world.queue_free()
++	await process_frame
++	return capture
++
++func validate_frames(capture: Dictionary) -> void:
++	if not bool(capture.get("ok", false)) or not bool(capture.get("done", false)):
++		check(false, "No completed native private frame capture")
++		return
++	var frames: Array = capture.get("frames", [])
++	check(frames.size() == 4, "Expected four actual frame captures")
++	if frames.size() != 4:
++		return
++	var labels := ["inward_contact", "late_injected", "retry", "sibling_replay"]
++	var nonzero_inward_jv := 0
++	for k in range(4):
++		var row: Dictionary = frames[k]
++		var status: PackedByteArray = row.get("status_hex", PackedByteArray())
++		var trace: PackedByteArray = row.get("trace_hex", PackedByteArray())
++		var steps: int = int(row.get("steps", 0))
++		var wanted := 10 if k == 1 else 0
++		check(row.get("label", "") == labels[k] and steps >= 3 and steps <= 128, "Frame identity and schedule")
++		check(row.get("native_prepare_dispatches", 0) == 1 and row.get("native_cells_dispatches", 0) == steps and row.get("native_solver_dispatches", 0) == steps and row.get("native_show_dispatches", 0) == 1 and row.get("conditional_commit_dispatches", 0) == 9, "Actual native dispatch counts")
++		check(status.size() == 32 and trace.size() == steps * 8 * 192, "Status/trace exact bytes")
++		if status.size() != 32 or trace.size() != steps * 8 * 192:
++			continue
++		var completed: int = int(status.decode_u32(12))
++		check(status.decode_u32(0) == wanted and completed == (2 if k == 1 else steps), "Actual status and completed count")
++		if completed < 0 or completed > steps:
++			continue
++		if k == 1:
++			check(row.before == row.after and row.before != row.scratch, "Late refusal must preserve all committed bytes with changed scratch")
++			for b in range(completed * 8 * 192, trace.size()):
++				if trace[b] != 0xa5:
++					check(false, "Late refusal changed untouched trace suffix")
++					break
++		else:
++			check(row.scratch == row.after, "Accepted candidate did not commit all banks")
++		for t in range(completed):
++			for i in range(8):
++				var off := (t*8+i)*192
++				var jv_y := trace.decode_float(off+148)
++				var pre_y := trace.decode_float(off+164)
++				var y := trace.decode_float(off+84)
++				var v_y := trace.decode_float(off+100)
++				var rest_y: float = H if i & 2 else 0.0
++				if jv_y < 0.0 and pre_y > 0.0 and v_y == 0.0 and y == H+H/32.0-rest_y:
++					nonzero_inward_jv += 1
++	check(frames[1].before == frames[2].before and frames[2].before == frames[3].before, "Sibling/retry common accepted prefix")
++	check(frames[2].after == frames[3].after and frames[2].trace_hex == frames[3].trace_hex and frames[2].status_hex == frames[3].status_hex, "Exact retry/no-failure sibling replay")
++	check(nonzero_inward_jv > 0, "Actual inward contact with nonzero physical Jv not exercised")
++
++func encode(value: Variant, key: String = "") -> Variant:
++	if key in ["soft_owner", "holder_owner", "flesh_node", "wall_owner"]:
++		return str(value)
++	if value is PackedByteArray:
++		return value.hex_encode()
++	if value is PackedInt64Array:
++		var ids: Array[String] = []
++		for id: int in value:
++			ids.append(str(id))
++		return ids
++	if value is PackedFloat32Array or value is PackedInt32Array:
++		return Array(value)
++	if value is Vector3:
++		return [value.x, value.y, value.z]
++	if value is Dictionary:
++		var result := {}
++		for k: String in value:
++			result[k] = encode(value[k], k)
++		return result
++	if value is Array:
++		var result: Array = []
++		for v: Variant in value:
++			result.append(encode(v))
++		return result
++	return value
++
++func _initialize() -> void:
++	call_deferred("run")
++
++func run() -> void:
++	var engine := Engine.get_version_info()
++	var expected_sha := ""
++	var out_path := ""
++	var point_path := ""
++	var commit_path := ""
++	for arg in OS.get_cmdline_user_args():
++		if arg.begins_with("--expected-engine-sha="):
++			expected_sha = arg.trim_prefix("--expected-engine-sha=")
++		elif arg.begins_with("--out="):
++			out_path = arg.trim_prefix("--out=")
++		elif arg.begins_with("--point-shader="):
++			point_path = arg.trim_prefix("--point-shader=")
++		elif arg.begins_with("--commit-shader="):
++			commit_path = arg.trim_prefix("--commit-shader=")
++	var driver := RenderingServer.get_current_rendering_driver_name()
++	var renderer := RenderingServer.get_current_rendering_method()
++	var display := DisplayServer.get_name()
++	if expected_sha.length() != 40 or str(engine.get("hash", "")) != expected_sha or str(engine.get("build", "")) != "custom_build" or driver != "vulkan" or renderer != "forward_plus" or display.to_lower() == "headless" or out_path.is_empty() or FileAccess.file_exists(out_path):
++		printerr("REFUSED: exact custom Mathdot commit, real Vulkan Forward+, display and fresh --out required")
++		quit(2)
++		return
++	if not ClassDB.class_exists("MathdotFlesh3D") or not ClassDB.class_has_method("MathdotFlesh3D", "_test_start_conforming_frame"):
++		printerr("REFUSED: candidate tests=yes frame wrapper required")
++		quit(2)
++		return
++	if not FileAccess.file_exists(point_path) or not FileAccess.file_exists(commit_path) or FileAccess.get_sha256(point_path) != "0586064b21308ef26de830e0e80f74e0ab8639f697b36d04d4666cbaddb7fe06" or FileAccess.get_sha256(commit_path) != "00a8fe2ea4c73b9f99db5f336ef3717692622c23a1ba597e0408402e7f092ab5":
++		printerr("REFUSED: exact pinned shader source paths required")
++		quit(2)
++		return
++	var capture := await fixture(FileAccess.get_file_as_string(point_path), FileAccess.get_file_as_string(commit_path))
++	validate_frames(capture)
++	var output: Dictionary = encode(capture)
++	output["mode"] = "actual_native_vulkan_frame_transaction"
++	output["engine"] = engine
++	output["driver"] = driver
++	output["renderer"] = renderer
++	output["display"] = display
++	output["checks"] = checks
++	output["failures"] = failures
++	output["passed"] = failures.is_empty()
++	var file := FileAccess.open(out_path, FileAccess.WRITE)
++	if file == null:
++		printerr("REFUSED: could not create actual frame JSON")
++		quit(2)
++		return
++	var written := file.store_string(JSON.stringify(output))
++	file.flush()
++	var write_ok := written and file.get_error() == OK
++	file.close()
++	if not write_ok:
++		printerr("REFUSED: could not write actual frame JSON")
++		quit(2)
++		return
++	print(JSON.stringify({"checks": checks, "failures": failures}))
++	quit(0 if failures.is_empty() else 1)
+--- /dev/null
++++ b/mathdot/checks/soft-flesh/reference/stage2b-native-frame/fixture/project.godot
+@@ -0,0 +1,8 @@
++config_version=5
++
++[application]
++config/name="Stage2B native conforming input capture"
++
++[rendering]
++renderer/rendering_method="forward_plus"
++renderer/rendering_method.mobile="mobile"

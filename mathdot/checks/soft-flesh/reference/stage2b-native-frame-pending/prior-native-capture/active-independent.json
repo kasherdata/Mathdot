@@ -1,0 +1,42 @@
+{
+  "device_name": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "dispatches": 51,
+  "exact_contact_coordinates": 10,
+  "fixture_sha256": "22b83fccc5bee9ba0ae632e55af96e87923e35860479759c108a1be82b7a4acb",
+  "global_nonlattice_axis_certificates": {
+    "28": [
+      [
+        0,
+        true,
+        "13421773/268435456"
+      ]
+    ],
+    "47": [
+      [
+        0,
+        false,
+        "-13180181/268435456"
+      ]
+    ],
+    "48": [
+      [
+        0,
+        false,
+        "-3875249/1073741824"
+      ]
+    ]
+  },
+  "max_errors": {
+    "position": 9.818903762975895e-11,
+    "reaction": 6.51925802230835e-09,
+    "upper_position": 8.99173673886422e-11,
+    "upper_velocity": 1.0108060610747316e-08,
+    "velocity": 1.3154590736141891e-08
+  },
+  "mode": "actual_vulkan_independent_raw_audit",
+  "passed": true,
+  "shader_sha256": "1a282d831baef584187d0e178ef681fa65352a3b651374dfffae815219cf5d1a",
+  "verified_accept": 34,
+  "verified_cpu_active_cases": 5,
+  "verified_refuse": 17
+}
