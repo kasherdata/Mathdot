@@ -1,0 +1,110 @@
+{
+  "scope": "independent actual evolved standalone GMRES candidate; not linked production",
+  "result": "PASS",
+  "packet_sha256": "6589b8ffd5f9d695d18dd5015dfd861c25a628871d9df615b422fd070bc5466e",
+  "max_ref_errors": [
+    4.491068741818703e-10,
+    3.05588352720491e-09,
+    4.487924458983106e-10
+  ],
+  "max_dense_errors": [
+    4.4910681237702914e-10,
+    3.0558744277445665e-09,
+    4.4879239691499744e-10
+  ],
+  "max_linear_relative": 9.35840308637505e-09,
+  "max_residual_N": 1.3160537225114044e-06,
+  "max_work_closure_J": 9.497641377300542e-20,
+  "sampled_geometry": {
+    "states": 241,
+    "tets": 370176,
+    "pairs": 31526656,
+    "exact_pairs": 763127,
+    "controls": {
+      "controls": 14,
+      "all_pass": true
+    }
+  },
+  "full_audit_sha256": "9f3357c59112c2b22626c03b058fa77204232df7c76821261e70a5842cadff7c",
+  "paired": {
+    "scope": "frozen complete standalone solver steps, 9 alternating paired repeats x12 actual control states; not engine or real time; shared cloud, brief concurrent unrelated analysis",
+    "dense_ms": {
+      "median": 476.99110199999996,
+      "p95": 821.5327691499994,
+      "max": 1129.044711,
+      "min": 237.406423
+    },
+    "gmres_ms": {
+      "median": 29.2978205,
+      "p95": 52.56457519999993,
+      "max": 127.814906,
+      "min": 21.963363
+    },
+    "paired_ratio": {
+      "median": 15.959566645697361,
+      "p95": 23.056995027730586,
+      "max": 28.156915470456337,
+      "min": 2.7261697238974616
+    },
+    "ratio_of_medians": 16.280770851196934,
+    "speed_reduction": 0.9385778468882214
+  },
+  "ordinary_superlu_frozen": {
+    "csr_csc_ms": {
+      "min": 0.293793999958325,
+      "median": 0.5685979999725532,
+      "maximum": 24.249229999952604
+    },
+    "factor_ms": {
+      "min": 9.108974000014314,
+      "median": 14.102303499981872,
+      "maximum": 50.824093000017
+    },
+    "solve_ms": {
+      "min": 0.33708900002693554,
+      "median": 0.47256300001663476,
+      "maximum": 5.020245000025625
+    },
+    "actual_relative": {
+      "min": 1.0361479811468084e-14,
+      "median": 1.5068359520715918e-14,
+      "maximum": 2.7046292475345816e-14
+    },
+    "max_delta_diff": {
+      "min": 1.6940658945086007e-20,
+      "median": 3.63207727782644e-18,
+      "maximum": 7.806255641895632e-18
+    },
+    "nnz_factors": {
+      "min": 247386.0,
+      "median": 247389.0,
+      "maximum": 247390.0
+    }
+  },
+  "nonsym_original_dense_actions": {
+    "gmres": "DENSE_NONSYM_ACTION_PASS n=10 maxrel=9.9449888324443236e-09",
+    "superlu": "DENSE_NONSYM_ACTION_PASS n=10 maxrel=8.3266726846886741e-15"
+  },
+  "frozen_original_dense_actions": {
+    "gmres": "FROZEN_DIRECTION_PASS steps=120 maxq=4.6956466492886761e-12 maxv=5.6347759791464114e-10 maxmid=2.3478233246443381e-12 maxres=1.3160537244558929e-06 maxlin=9.3582384836230068e-09",
+    "superlu": "FROZEN_DIRECTION_PASS steps=120 maxq=1.3877787807814457e-17 maxv=1.6653345369377348e-15 maxmid=1.3877787807814457e-17 maxres=1.3160658246992737e-06 maxlin=2.7046292475345816e-14"
+  },
+  "inputs_sha256": {
+    "tangent120.values.bin": "72d26a96c6bf10a8496cabee48c7ddeb30e010704fbe75f43c7765ef4bdac4dc",
+    "tangent120.rhs.bin": "319901bc6a1b82b4d520fa7353621a492ec25e399723ff98141d65878108c2c2",
+    "tangent120.dense.bin": "bb434365db493c8f8eabe5da2532d6757bfcb32cfa113a1884490b3ced44df0d",
+    "tangent120.index.bin": "15538b308d6d8d9a8dab52d404e6423501f6aefcf935606040cccf7aecc7e79c"
+  },
+  "candidate_source_sha256": {
+    "export_nonsymmetric_controls.cpp": "ace3d8c5c27a9d61a2e98ef4983a02d86d0f59988c389059a1c1645e409e2456",
+    "export_exact_tangents.cpp": "37dbca0655516c9d95c333a0776bf2f81ab770f37f5452d45e9c1265720b3edd",
+    "test_restart_controls.cpp": "fd7b94f09c77cdd344ba280b314ccd2242543a0cd92786b31639fbe97bca053b",
+    "evolve_gmres.cpp": "1e3987b576e1470d5452e56b453ba76916694a464bdb0ac0fd0897837e2e1e4e",
+    "check_nonsymmetric_directions.cpp": "77f78eb44dc52a3f8b6da038c630a449034128deffb551bde0ff74c455c3a46a",
+    "check_frozen_directions.cpp": "8003f0584d2ee7baa036325a275a3d1248a9c0486faeb82696ce24a275eb5383",
+    "paired_full_step.cpp": "2e53ca78c88f482aaf20e7791f16aad8f9fe91ff809edd4ab1247592b2559997",
+    "test_gmres64_ilu0.cpp": "ecf942dd54df6bf98d4ab6610e1dbbc03ea1be735dd2e0485adf9aa4d8652fe4",
+    "test_actual_gmres.cpp": "db9e544719808c4fa82531fce492cc0a9947d0b0140809547ed2cb35eaa561dc"
+  },
+  "candidate_header_sha256": "065207e504de19983c61661b79d502408cb540a48635b5fea545274732ff74b1"
+}
