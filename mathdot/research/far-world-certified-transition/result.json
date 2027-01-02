@@ -1,0 +1,214 @@
+{
+  "scope": "calculated analytical correspondence bound; no mesh simplification, actual render or visibility guarantee",
+  "cases": 12000,
+  "cases_with_visible_sample": 12000,
+  "samples_per_case": 216,
+  "perspective_bound_sampled_violations": 0,
+  "threshold_comparison": {
+    "0.5": {
+      "center_distance": {
+        "admitted": 5270,
+        "sampled_threshold_violations": 695,
+        "max_observed_px_among_admitted": 3.396395987894555
+      },
+      "nearest_box_distance": {
+        "admitted": 5048,
+        "sampled_threshold_violations": 475,
+        "max_observed_px_among_admitted": 1.0751971951372958
+      },
+      "nearest_view_depth": {
+        "admitted": 4858,
+        "sampled_threshold_violations": 287,
+        "max_observed_px_among_admitted": 0.7070176880222406
+      },
+      "perspective_correspondence_bound": {
+        "admitted": 4536,
+        "sampled_threshold_violations": 0,
+        "max_observed_px_among_admitted": 0.49939853339250523
+      },
+      "sampled_oracle": {
+        "admitted": 4575
+      }
+    },
+    "1.0": {
+      "center_distance": {
+        "admitted": 6571,
+        "sampled_threshold_violations": 675,
+        "max_observed_px_among_admitted": 4.6753008101128914
+      },
+      "nearest_box_distance": {
+        "admitted": 6330,
+        "sampled_threshold_violations": 446,
+        "max_observed_px_among_admitted": 2.0144853602977917
+      },
+      "nearest_view_depth": {
+        "admitted": 6158,
+        "sampled_threshold_violations": 283,
+        "max_observed_px_among_admitted": 1.4132681046886881
+      },
+      "perspective_correspondence_bound": {
+        "admitted": 5825,
+        "sampled_threshold_violations": 0,
+        "max_observed_px_among_admitted": 0.9993941389665362
+      },
+      "sampled_oracle": {
+        "admitted": 5896
+      }
+    },
+    "2.0": {
+      "center_distance": {
+        "admitted": 7933,
+        "sampled_threshold_violations": 727,
+        "max_observed_px_among_admitted": 8.925830231303497
+      },
+      "nearest_box_distance": {
+        "admitted": 7676,
+        "sampled_threshold_violations": 484,
+        "max_observed_px_among_admitted": 3.993088629686483
+      },
+      "nearest_view_depth": {
+        "admitted": 7502,
+        "sampled_threshold_violations": 318,
+        "max_observed_px_among_admitted": 2.947877429742824
+      },
+      "perspective_correspondence_bound": {
+        "admitted": 7129,
+        "sampled_threshold_violations": 0,
+        "max_observed_px_among_admitted": 1.9967872345670272
+      },
+      "sampled_oracle": {
+        "admitted": 7206
+      }
+    }
+  },
+  "illustrative_city_triangle_budget": [
+    {
+      "near_house_triangles": 2000,
+      "proxy_house_triangles": 40,
+      "50_near_triangles": 100000,
+      "3000_proxy_triangles": 120000,
+      "proxy_with_100_house_overlap_triangles": 320000,
+      "far_within_triangle_proxy": false,
+      "overlap_within_triangle_proxy": false
+    },
+    {
+      "near_house_triangles": 2000,
+      "proxy_house_triangles": 80,
+      "50_near_triangles": 100000,
+      "3000_proxy_triangles": 240000,
+      "proxy_with_100_house_overlap_triangles": 440000,
+      "far_within_triangle_proxy": false,
+      "overlap_within_triangle_proxy": false
+    },
+    {
+      "near_house_triangles": 2000,
+      "proxy_house_triangles": 120,
+      "50_near_triangles": 100000,
+      "3000_proxy_triangles": 360000,
+      "proxy_with_100_house_overlap_triangles": 560000,
+      "far_within_triangle_proxy": false,
+      "overlap_within_triangle_proxy": false
+    },
+    {
+      "near_house_triangles": 2000,
+      "proxy_house_triangles": 200,
+      "50_near_triangles": 100000,
+      "3000_proxy_triangles": 600000,
+      "proxy_with_100_house_overlap_triangles": 800000,
+      "far_within_triangle_proxy": false,
+      "overlap_within_triangle_proxy": false
+    },
+    {
+      "near_house_triangles": 8000,
+      "proxy_house_triangles": 40,
+      "50_near_triangles": 400000,
+      "3000_proxy_triangles": 120000,
+      "proxy_with_100_house_overlap_triangles": 920000,
+      "far_within_triangle_proxy": true,
+      "overlap_within_triangle_proxy": false
+    },
+    {
+      "near_house_triangles": 8000,
+      "proxy_house_triangles": 80,
+      "50_near_triangles": 400000,
+      "3000_proxy_triangles": 240000,
+      "proxy_with_100_house_overlap_triangles": 1040000,
+      "far_within_triangle_proxy": true,
+      "overlap_within_triangle_proxy": false
+    },
+    {
+      "near_house_triangles": 8000,
+      "proxy_house_triangles": 120,
+      "50_near_triangles": 400000,
+      "3000_proxy_triangles": 360000,
+      "proxy_with_100_house_overlap_triangles": 1160000,
+      "far_within_triangle_proxy": true,
+      "overlap_within_triangle_proxy": false
+    },
+    {
+      "near_house_triangles": 8000,
+      "proxy_house_triangles": 200,
+      "50_near_triangles": 400000,
+      "3000_proxy_triangles": 600000,
+      "proxy_with_100_house_overlap_triangles": 1400000,
+      "far_within_triangle_proxy": false,
+      "overlap_within_triangle_proxy": false
+    },
+    {
+      "near_house_triangles": 12000,
+      "proxy_house_triangles": 40,
+      "50_near_triangles": 600000,
+      "3000_proxy_triangles": 120000,
+      "proxy_with_100_house_overlap_triangles": 1320000,
+      "far_within_triangle_proxy": true,
+      "overlap_within_triangle_proxy": false
+    },
+    {
+      "near_house_triangles": 12000,
+      "proxy_house_triangles": 80,
+      "50_near_triangles": 600000,
+      "3000_proxy_triangles": 240000,
+      "proxy_with_100_house_overlap_triangles": 1440000,
+      "far_within_triangle_proxy": true,
+      "overlap_within_triangle_proxy": false
+    },
+    {
+      "near_house_triangles": 12000,
+      "proxy_house_triangles": 120,
+      "50_near_triangles": 600000,
+      "3000_proxy_triangles": 360000,
+      "proxy_with_100_house_overlap_triangles": 1560000,
+      "far_within_triangle_proxy": true,
+      "overlap_within_triangle_proxy": false
+    },
+    {
+      "near_house_triangles": 12000,
+      "proxy_house_triangles": 200,
+      "50_near_triangles": 600000,
+      "3000_proxy_triangles": 600000,
+      "proxy_with_100_house_overlap_triangles": 1800000,
+      "far_within_triangle_proxy": true,
+      "overlap_within_triangle_proxy": false
+    }
+  ],
+  "illustrative_atlas_payload": [
+    {
+      "atlas_side": 512,
+      "one_BC7_full_mip_chain_bytes": 349552,
+      "30_clusters_single_map_bytes": 10486560,
+      "30_clusters_three_maps_bytes": 31459680
+    },
+    {
+      "atlas_side": 1024,
+      "one_BC7_full_mip_chain_bytes": 1398128,
+      "30_clusters_single_map_bytes": 41943840,
+      "30_clusters_three_maps_bytes": 125831520
+    },
+    {
+      "atlas_side": 2048,
+      "one_BC7_full_mip_chain_bytes": 5592432,
+      "30_clusters_single_map_bytes": 167772960,
+      "30_clusters_three_maps_bytes": 503318880
+    }
+  ]
+}
