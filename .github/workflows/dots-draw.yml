@@ -1,8 +1,10 @@
-name: Dots native outfit stages 1 and 2A
+name: Dots native outfit stage 2B bounded fitting
 on:
   push:
     branches:
       - 'review/dots-build-outfit-fitting'
+    paths:
+      - '.github/workflows/dots-draw.yml'
 permissions:
   contents: read
 concurrency:
@@ -43,6 +45,12 @@ jobs:
           set -euo pipefail
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic modules/mathdot_outfit_fitting/tests/test_stage2_core.cpp -o "$RUNNER_TEMP/outfit-stage2-core"
           "$RUNNER_TEMP/outfit-stage2-core" 2>&1 | tee artifacts/outfit-stage2-core.log
+      - name: Stage 2B independent bounded offset and pose core
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic modules/mathdot_outfit_fitting/tests/test_stage2b_core.cpp -o "$RUNNER_TEMP/outfit-stage2b-core"
+          "$RUNNER_TEMP/outfit-stage2b-core" 2>&1 | tee artifacts/outfit-stage2b-core.log
+          grep -q 'OUTFIT_STAGE2B_CORE checks=45 failures=0' artifacts/outfit-stage2b-core.log
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/dots-ccache
@@ -70,6 +78,11 @@ jobs:
           set -euo pipefail
           "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_stage2_rest.gd 2>&1 | tee artifacts/outfit-stage2-rest-native.log
           grep -q "OUTFIT_STAGE2_REST_NATIVE checks=20 failures=0" artifacts/outfit-stage2-rest-native.log
+      - name: Linked native bounded layer adjustment and rigid plate controls
+        run: |
+          set -euo pipefail
+          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_stage2_layers.gd 2>&1 | tee artifacts/outfit-stage2b-layers-native.log
+          grep -Eq 'OUTFIT_STAGE2_LAYER_NATIVE checks=[0-9]+ failures=0' artifacts/outfit-stage2b-layers-native.log
       - name: Actual native Forward+ pictures and skin translation check
         run: |
           set -euo pipefail
@@ -86,7 +99,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-outfit-stages-1-2a-evidence
+          name: dots-outfit-stage2b-bounded-evidence
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn
+

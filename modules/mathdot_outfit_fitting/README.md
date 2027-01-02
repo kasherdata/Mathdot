@@ -39,3 +39,6 @@ Independent audit identified missing 8-active target input despite eight-slot ou
 
 ## True eight-active native acceptance — January 1, 2027
 [Run 53131068892](https://github.com/kasherdata/Mathdot/actions/runs/53131068892), exact 2b895bd40a149499911a95239d335156f736cdb1, all steps successful. Artifact18400007928 SHA256 `ebbfdc2ba70402cdc91df3d2a4f360a0a2bc9740b4dd2c0c713f0bdcf4c0a803` independently verified, all five actual 960×540 buffers decoded and inspected. Original native7920/0, true eight input594/0, max weight error .00001281499863, actual Forward+ llvmpipe Vulkan1.4.318 with 626/0 checks and 26 CPU-baked renderer-owned skeleton positions max6.00685e−8m (not GPU readback or hardware speed). Fitted rigid details remain visible; primitive garment not realistic clothing acceptance. See [STAGE2A.md](STAGE2A.md) and [original body pose baseline](fixtures/README.md). New native Stage2A report-only acceptance remains pending; no arbitrary wardrobe, clipping repair or mask claim.
+
+## Stage 2B source candidate
+See [STAGE2B.md](STAGE2B.md) for bounded target-only fitting and sampled CPU LBS pose geometry diagnostics. Standalone core validated; linked native and actual Forward+ work remain pending, not complete.

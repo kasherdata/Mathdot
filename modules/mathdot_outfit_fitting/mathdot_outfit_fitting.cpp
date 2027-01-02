@@ -76,12 +76,18 @@ bool read_mapping(const Variant &v,size_t size,std::vector<of::Correspondence> &
 
 void MathdotOutfitFitting::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("fit","source_body","target_body","garment","recipe"), &MathdotOutfitFitting::fit);
+	ClassDB::bind_method(D_METHOD("fit_layered","source_body","target_body","layers","qa_recipe","proposal"), &MathdotOutfitFitting::fit_layered);
 }
 
 Dictionary MathdotOutfitFitting::fit(const Ref<ArrayMesh> &p_source_body,const Ref<ArrayMesh> &p_target_body,const Ref<ArrayMesh> &p_garment,const Dictionary &p_recipe) const {
+	return fit_with_offset(p_source_body,p_target_body,p_garment,p_recipe,0);
+}
+
+Dictionary MathdotOutfitFitting::fit_with_offset(const Ref<ArrayMesh> &p_source_body,const Ref<ArrayMesh> &p_target_body,const Ref<ArrayMesh> &p_garment,const Dictionary &p_recipe,double p_target_offset) const {
 	if (!mesh_supported(p_source_body,1) || !mesh_supported(p_target_body,1) || !mesh_supported(p_garment,int(of::MAX_SURFACES))) { return fail("Stage 1 requires indexed 3D triangle ArrayMesh, a one-surface same-topology body, no LODs or blend shapes"); }
 	if (p_recipe.get("surface_maps",Variant()).get_type()!=Variant::ARRAY || p_recipe.get("rigid_groups",Variant()).get_type()!=Variant::ARRAY || p_recipe.get("target_bind_map",Variant()).get_type()!=Variant::PACKED_INT32_ARRAY) { return fail("missing/malformed surface_maps, rigid_groups, or target_bind_map"); }
 	of::Options options;
+	options.target_offset_addition = p_target_offset;
 	if (!read_int(p_recipe.get("destination_bind_count",Variant()),options.destination_bind_count) || !read_int(p_recipe.get("max_influences",4),options.max_influences) || !read_real(p_recipe.get("max_dropped_mass",.02),options.max_dropped_mass) || !read_real(p_recipe.get("source_match_tolerance",.0001),options.source_match_tolerance) || !read_real(p_recipe.get("max_rigid_radius",.5),options.max_rigid_radius)) { return fail("malformed recipe options"); }
 	PackedInt32Array bind_map=p_recipe["target_bind_map"];
 	if (bind_map.size()>65536 || bind_map.is_empty()) { return fail("invalid bind map size"); }

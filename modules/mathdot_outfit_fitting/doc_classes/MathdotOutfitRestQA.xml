@@ -17,5 +17,14 @@
 				Returns a diagnostic dictionary including [code]ok[/code], [code]reason[/code], clearance and topology counters, and up to 32 face-pair issues. The recipe must include [code]body_face_regions[/code]. Each layer supplies a mesh and optional explicit canonical vertex IDs; ordered multiple layers require matched per-face chart metadata. All positions must be in the same local rest frame. Does not repair, skin, or mask garments.
 			</description>
 		</method>
+		<method name="audit_pose_geometry" qualifiers="const">
+			<return type="Dictionary" />
+			<param index="0" name="body" type="ArrayMesh" />
+			<param index="1" name="layers" type="Array" />
+			<param index="2" name="recipe" type="Dictionary" />
+			<description>
+				Checks unmasked, explicitly evaluated indexed body and garment geometry for body validity, clearance, self/inter-layer contacts, and exterior components. Does not accept rest charts or certify layer order in sampled poses. A success is limited to these represented geometry checks; it is not a skinning, repair or animation method.
+			</description>
+		</method>
 	</methods>
 </class>

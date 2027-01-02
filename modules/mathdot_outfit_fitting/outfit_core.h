@@ -55,6 +55,8 @@ struct Options {
 	double max_dropped_mass = .02;
 	double source_match_tolerance = .0001;
 	double max_rigid_radius = .5;
+	// Private Stage2B target-only proposal. Source anchor remains unchanged.
+	double target_offset_addition = 0;
 };
 struct FittedSurface {
 	std::vector<V3> positions, normals;
@@ -87,7 +89,7 @@ inline bool make_frame(const std::vector<V3> &v, Tri t, Frame &f) {
 	return f.x.finite() && f.y.finite() && f.z.finite();
 }
 inline bool valid_options(const Options &o) {
-	if ((o.max_influences != 4 && o.max_influences != 8) || o.destination_bind_count < 1 || o.destination_bind_count > 65536 || o.target_bind_map.empty() || o.target_bind_map.size() > 65536 || !std::isfinite(o.max_dropped_mass) || o.max_dropped_mass < 0 || o.max_dropped_mass > .1 || !std::isfinite(o.source_match_tolerance) || o.source_match_tolerance < 1e-7 || o.source_match_tolerance > .001 || !std::isfinite(o.max_rigid_radius) || o.max_rigid_radius <= 0 || o.max_rigid_radius > 2) { return false; }
+	if ((o.max_influences != 4 && o.max_influences != 8) || o.destination_bind_count < 1 || o.destination_bind_count > 65536 || o.target_bind_map.empty() || o.target_bind_map.size() > 65536 || !std::isfinite(o.max_dropped_mass) || o.max_dropped_mass < 0 || o.max_dropped_mass > .1 || !std::isfinite(o.source_match_tolerance) || o.source_match_tolerance < 1e-7 || o.source_match_tolerance > .001 || !std::isfinite(o.max_rigid_radius) || o.max_rigid_radius <= 0 || o.max_rigid_radius > 2 || !std::isfinite(o.target_offset_addition) || o.target_offset_addition < 0 || o.target_offset_addition > .1) { return false; }
 	std::vector<bool> seen(o.destination_bind_count, false);
 	for (int i : o.target_bind_map) {
 		if (i < 0 || i >= o.destination_bind_count || seen[i]) { return false; }
@@ -172,6 +174,10 @@ inline Result fit(const Body &s, const Body &t, const std::vector<Surface> &garm
 		if (g.body_bind < 0 || size_t(g.body_bind) >= o.target_bind_map.size() || !valid_anchor(g.anchor, s, t, f.source, f.target, b)) { return failure("invalid rigid anchor or bind"); }
 		f.source_anchor = anchor_position(s, g.anchor, f.source, b);
 		f.target_anchor = anchor_position(t, g.anchor, f.target, b);
+		if (o.target_offset_addition > 0) {
+			if (g.anchor.offset + o.target_offset_addition > .75) { return failure("rigid target offset exceeds bound"); }
+			f.target_anchor = f.target_anchor + f.target.z * o.target_offset_addition;
+		}
 		f.bone = o.target_bind_map[g.body_bind];
 		gf.push_back(f);
 	}
@@ -203,6 +209,10 @@ inline Result fit(const Body &s, const Body &t, const std::vector<Surface> &garm
 				if (!valid_anchor(c.anchor, s, t, fs, ft, b)) { return failure("invalid/inverted/collapsed flexible anchor or region"); }
 				if ((g.positions[vi] - anchor_position(s,c.anchor,fs,b)).norm() > o.source_match_tolerance) { return failure("source garment lies outside authored anchor tolerance"); }
 				d.positions[vi] = anchor_position(t,c.anchor,ft,b);
+				if (o.target_offset_addition > 0) {
+					if (c.anchor.offset + o.target_offset_addition > .75) { return failure("flexible target offset exceeds bound"); }
+					d.positions[vi] = d.positions[vi] + ft.z * o.target_offset_addition;
+				}
 				double lost = 0;
 				if (!interpolate_weights(t.faces[c.anchor.face], b, target_weights, o, d.weights[vi], lost)) { return failure("target skin influence truncation exceeds budget"); }
 				out.max_dropped_mass = std::max(out.max_dropped_mass,lost);

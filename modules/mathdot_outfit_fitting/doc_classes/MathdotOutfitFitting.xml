@@ -4,7 +4,7 @@
 		Offline same-topology outfit fitting using explicit body correspondence.
 	</brief_description>
 	<description>
-		Fits a copy of an indexed garment to a same-topology target body in a shared rest-space coordinate frame. Flexible vertices use barycentric correspondence and a physical outward offset. Explicit rigid groups use a proper local-frame rotation, not body scaling. Skin weights are transferred to an explicitly mapped destination bind namespace. Returns an ordinary [ArrayMesh] without altering input resources. This bounded first stage does not repair collisions, hide body surfaces, create LODs, infer correspondences, or validate animated clearance; unsupported LODs and blend shapes refuse.
+		Fits a copy of an indexed garment to a same-topology target body in a shared rest-space coordinate frame. Flexible vertices use barycentric correspondence and a physical outward offset. Explicit rigid groups use a proper local-frame rotation, not body scaling. Skin weights are transferred to an explicitly mapped destination bind namespace. Returns an ordinary [ArrayMesh] without altering input resources. The [method fit_layered] authoring method additionally tries bounded target-only offsets and checks represented rest and supplied sampled pose geometry. It does not hide body surfaces, create LODs, infer correspondences, or certify animation between sampled poses; unsupported LODs and blend shapes refuse.
 	</description>
 	<methods>
 		<method name="fit" qualifiers="const">
@@ -15,6 +15,17 @@
 			<param index="3" name="recipe" type="Dictionary" />
 			<description>
 				Returns [code]ok[/code], a fitted [code]mesh[/code], vertex and rigid-member counts, and maximum dropped influence mass on success; [code]reason[/code] without a mesh on refusal. See module README for the explicit correspondence recipe. Fitting is synchronous authoring work on the calling thread, not a runtime cloth solver.
+			</description>
+		</method>
+		<method name="fit_layered" qualifiers="const">
+			<return type="Dictionary" />
+			<param index="0" name="source_body" type="ArrayMesh" />
+			<param index="1" name="target_body" type="ArrayMesh" />
+			<param index="2" name="layers" type="Array" />
+			<param index="3" name="qa_recipe" type="Dictionary" />
+			<param index="4" name="proposal" type="Dictionary" />
+			<description>
+				Tries deterministic bounded outward offsets on one to eight explicitly mapped garments, ordered inner to outer. Multiple layers require identical per-face flexible chart correspondence. Explicit rigid details are supported only in a single garment. The original fit source anchors remain unchanged. Every accepted candidate passes unmasked rest clearance QA. Optional rigid destination-bind transforms check decoded native CPU linear-blend skinned geometry in sampled poses; they do not certify continuous collision or posed layer order. Returns new [code]meshes[/code] and [code]offset_additions[/code], rest and pose reports on success; no mesh on any refusal. See STAGE2B.md for the bounded recipe.
 			</description>
 		</method>
 	</methods>
