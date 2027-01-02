@@ -1,0 +1,328 @@
+{
+  "scope": "calculated orthographic roof proxy + source buffer capacities, no GPU or actual scene test",
+  "objects": 1000000,
+  "kinds": 50,
+  "world_m": 250,
+  "frame_results": [
+    {
+      "camera": [
+        70,
+        70
+      ],
+      "reference_visible": 59616,
+      "reference_in_frustum": 76800,
+      "indirect_nonempty_kind_lod_buckets": 150,
+      "reference_triangle_instances": 1690356,
+      "ordinary_tiles": {
+        "4": {
+          "submitted_instances": 79616,
+          "extra_submitted_vs_reference": 20000,
+          "nonempty_tile_kind_buckets": 15550,
+          "triangle_instances": 2596864
+        },
+        "8": {
+          "submitted_instances": 93184,
+          "extra_submitted_vs_reference": 33568,
+          "nonempty_tile_kind_buckets": 4550,
+          "triangle_instances": 3477504
+        },
+        "16": {
+          "submitted_instances": 122880,
+          "extra_submitted_vs_reference": 63264,
+          "nonempty_tile_kind_buckets": 1500,
+          "triangle_instances": 6504448
+        },
+        "32": {
+          "submitted_instances": 196608,
+          "extra_submitted_vs_reference": 136992,
+          "nonempty_tile_kind_buckets": 600,
+          "triangle_instances": 11272192
+        }
+      },
+      "camera_only_cull_offscreen_shadow_endpoint_counterexamples": 3600
+    },
+    {
+      "camera": [
+        90,
+        85
+      ],
+      "reference_visible": 47584,
+      "reference_in_frustum": 76800,
+      "indirect_nonempty_kind_lod_buckets": 150,
+      "reference_triangle_instances": 1474972,
+      "ordinary_tiles": {
+        "4": {
+          "submitted_instances": 64256,
+          "extra_submitted_vs_reference": 16672,
+          "nonempty_tile_kind_buckets": 12550,
+          "triangle_instances": 2364416
+        },
+        "8": {
+          "submitted_instances": 82944,
+          "extra_submitted_vs_reference": 35360,
+          "nonempty_tile_kind_buckets": 4050,
+          "triangle_instances": 3264512
+        },
+        "16": {
+          "submitted_instances": 118784,
+          "extra_submitted_vs_reference": 71200,
+          "nonempty_tile_kind_buckets": 1450,
+          "triangle_instances": 6111232
+        },
+        "32": {
+          "submitted_instances": 196608,
+          "extra_submitted_vs_reference": 149024,
+          "nonempty_tile_kind_buckets": 600,
+          "triangle_instances": 10813440
+        }
+      },
+      "camera_only_cull_offscreen_shadow_endpoint_counterexamples": 3600
+    },
+    {
+      "camera": [
+        110,
+        100
+      ],
+      "reference_visible": 46896,
+      "reference_in_frustum": 76800,
+      "indirect_nonempty_kind_lod_buckets": 150,
+      "reference_triangle_instances": 1252156,
+      "ordinary_tiles": {
+        "4": {
+          "submitted_instances": 62208,
+          "extra_submitted_vs_reference": 15312,
+          "nonempty_tile_kind_buckets": 12150,
+          "triangle_instances": 2023424
+        },
+        "8": {
+          "submitted_instances": 82944,
+          "extra_submitted_vs_reference": 36048,
+          "nonempty_tile_kind_buckets": 4050,
+          "triangle_instances": 2990080
+        },
+        "16": {
+          "submitted_instances": 118784,
+          "extra_submitted_vs_reference": 71888,
+          "nonempty_tile_kind_buckets": 1450,
+          "triangle_instances": 5341184
+        },
+        "32": {
+          "submitted_instances": 147456,
+          "extra_submitted_vs_reference": 100560,
+          "nonempty_tile_kind_buckets": 450,
+          "triangle_instances": 8912896
+        }
+      },
+      "camera_only_cull_offscreen_shadow_endpoint_counterexamples": 2340
+    },
+    {
+      "camera": [
+        130,
+        115
+      ],
+      "reference_visible": 55584,
+      "reference_in_frustum": 76800,
+      "indirect_nonempty_kind_lod_buckets": 150,
+      "reference_triangle_instances": 1775892,
+      "ordinary_tiles": {
+        "4": {
+          "submitted_instances": 68096,
+          "extra_submitted_vs_reference": 12512,
+          "nonempty_tile_kind_buckets": 13300,
+          "triangle_instances": 2499584
+        },
+        "8": {
+          "submitted_instances": 87040,
+          "extra_submitted_vs_reference": 31456,
+          "nonempty_tile_kind_buckets": 4250,
+          "triangle_instances": 3284992
+        },
+        "16": {
+          "submitted_instances": 114688,
+          "extra_submitted_vs_reference": 59104,
+          "nonempty_tile_kind_buckets": 1400,
+          "triangle_instances": 5062656
+        },
+        "32": {
+          "submitted_instances": 196608,
+          "extra_submitted_vs_reference": 141024,
+          "nonempty_tile_kind_buckets": 600,
+          "triangle_instances": 10354688
+        }
+      },
+      "camera_only_cull_offscreen_shadow_endpoint_counterexamples": 3240
+    },
+    {
+      "camera": [
+        150,
+        130
+      ],
+      "reference_visible": 56416,
+      "reference_in_frustum": 76800,
+      "indirect_nonempty_kind_lod_buckets": 150,
+      "reference_triangle_instances": 2399664,
+      "ordinary_tiles": {
+        "4": {
+          "submitted_instances": 70400,
+          "extra_submitted_vs_reference": 13984,
+          "nonempty_tile_kind_buckets": 13750,
+          "triangle_instances": 3023872
+        },
+        "8": {
+          "submitted_instances": 81920,
+          "extra_submitted_vs_reference": 25504,
+          "nonempty_tile_kind_buckets": 4000,
+          "triangle_instances": 3809280
+        },
+        "16": {
+          "submitted_instances": 110592,
+          "extra_submitted_vs_reference": 54176,
+          "nonempty_tile_kind_buckets": 1350,
+          "triangle_instances": 5455872
+        },
+        "32": {
+          "submitted_instances": 147456,
+          "extra_submitted_vs_reference": 91040,
+          "nonempty_tile_kind_buckets": 450,
+          "triangle_instances": 9764864
+        }
+      },
+      "camera_only_cull_offscreen_shadow_endpoint_counterexamples": 2340
+    },
+    {
+      "camera": [
+        170,
+        145
+      ],
+      "reference_visible": 58368,
+      "reference_in_frustum": 76800,
+      "indirect_nonempty_kind_lod_buckets": 150,
+      "reference_triangle_instances": 1537672,
+      "ordinary_tiles": {
+        "4": {
+          "submitted_instances": 69888,
+          "extra_submitted_vs_reference": 11520,
+          "nonempty_tile_kind_buckets": 13650,
+          "triangle_instances": 2198528
+        },
+        "8": {
+          "submitted_instances": 77824,
+          "extra_submitted_vs_reference": 19456,
+          "nonempty_tile_kind_buckets": 3800,
+          "triangle_instances": 3149824
+        },
+        "16": {
+          "submitted_instances": 90112,
+          "extra_submitted_vs_reference": 31744,
+          "nonempty_tile_kind_buckets": 1100,
+          "triangle_instances": 4554752
+        },
+        "32": {
+          "submitted_instances": 147456,
+          "extra_submitted_vs_reference": 89088,
+          "nonempty_tile_kind_buckets": 450,
+          "triangle_instances": 8519680
+        }
+      },
+      "camera_only_cull_offscreen_shadow_endpoint_counterexamples": 2984
+    },
+    {
+      "camera": [
+        190,
+        160
+      ],
+      "reference_visible": 55296,
+      "reference_in_frustum": 76800,
+      "indirect_nonempty_kind_lod_buckets": 150,
+      "reference_triangle_instances": 1744128,
+      "ordinary_tiles": {
+        "4": {
+          "submitted_instances": 68096,
+          "extra_submitted_vs_reference": 12800,
+          "nonempty_tile_kind_buckets": 13300,
+          "triangle_instances": 2347008
+        },
+        "8": {
+          "submitted_instances": 77824,
+          "extra_submitted_vs_reference": 22528,
+          "nonempty_tile_kind_buckets": 3800,
+          "triangle_instances": 3178496
+        },
+        "16": {
+          "submitted_instances": 90112,
+          "extra_submitted_vs_reference": 34816,
+          "nonempty_tile_kind_buckets": 1100,
+          "triangle_instances": 3997696
+        },
+        "32": {
+          "submitted_instances": 124928,
+          "extra_submitted_vs_reference": 69632,
+          "nonempty_tile_kind_buckets": 400,
+          "triangle_instances": 8577024
+        }
+      },
+      "camera_only_cull_offscreen_shadow_endpoint_counterexamples": 3600
+    },
+    {
+      "camera": [
+        205,
+        175
+      ],
+      "reference_visible": 62976,
+      "reference_in_frustum": 76800,
+      "indirect_nonempty_kind_lod_buckets": 150,
+      "reference_triangle_instances": 2529652,
+      "ordinary_tiles": {
+        "4": {
+          "submitted_instances": 72192,
+          "extra_submitted_vs_reference": 9216,
+          "nonempty_tile_kind_buckets": 14100,
+          "triangle_instances": 3154944
+        },
+        "8": {
+          "submitted_instances": 77824,
+          "extra_submitted_vs_reference": 14848,
+          "nonempty_tile_kind_buckets": 3800,
+          "triangle_instances": 3788800
+        },
+        "16": {
+          "submitted_instances": 83968,
+          "extra_submitted_vs_reference": 20992,
+          "nonempty_tile_kind_buckets": 1100,
+          "triangle_instances": 4808704
+        },
+        "32": {
+          "submitted_instances": 138240,
+          "extra_submitted_vs_reference": 75264,
+          "nonempty_tile_kind_buckets": 450,
+          "triangle_instances": 8151040
+        }
+      },
+      "camera_only_cull_offscreen_shadow_endpoint_counterexamples": 1440
+    }
+  ],
+  "memory": {
+    "12": {
+      "source_transform_payload_bytes": 48000000,
+      "three_indirect_lod_output_capacities_bytes": 144000000,
+      "source_plus_three_outputs_bytes": 192000000,
+      "source_plus_double_buffered_outputs_bytes": 336000000
+    },
+    "16": {
+      "source_transform_payload_bytes": 64000000,
+      "three_indirect_lod_output_capacities_bytes": 192000000,
+      "source_plus_three_outputs_bytes": 256000000,
+      "source_plus_double_buffered_outputs_bytes": 448000000
+    },
+    "20": {
+      "source_transform_payload_bytes": 80000000,
+      "three_indirect_lod_output_capacities_bytes": 240000000,
+      "source_plus_three_outputs_bytes": 320000000,
+      "source_plus_double_buffered_outputs_bytes": 560000000
+    }
+  },
+  "one_surface_commands_bytes_per_150_lod_kind_buckets": 3000,
+  "three_surface_commands_bytes_per_150_lod_kind_buckets": 9000,
+  "rt_shadow_control_height_m": 1,
+  "sun_elevation_deg": 15
+}
