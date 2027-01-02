@@ -1,0 +1,292 @@
+{
+  "status": "HOLD for rest fit; licensed source geometry acquired and topology measured",
+  "source_catalog": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html",
+  "download": "https://files.makehumancommunity.org/asset_packs/shirts01/shirts01_cc0.zip",
+  "archive_bytes": 24479483,
+  "archive_sha256": "a5a723b0e84a109bb190fcfeac7f1de4138d875da3e30fe5b3340eac9f38bcd3",
+  "asset_archive_path": "clothes/elvs_crude_t-shirt_male/crude_male_shirt.obj",
+  "geometry_only_blob": "84830997ab3d9656f5cbb061951f2f6de347df2d",
+  "asset_metadata": {
+    "manifest_sha256": "fc1bdab84824c7f36e1482f8f40d381cdeda49315003caba50a40d06b8ed2998",
+    "asset_mhclo_sha256": "64dd3e6e2fbba39cc792854e0ae3e2c4829a37fa4e4b690f463c2956476294da",
+    "original_obj_sha256": "3389b981a826396213cce2e69f40b3d9eca6cdfadcfcbee2774acb1dfb322fa7",
+    "manifest_record": [
+      {
+        "author": "Elvaerwyn",
+        "category": "Shirt/T-shirt/Sweater",
+        "changed": "2018-03-09",
+        "created": "2018-03-09",
+        "description": "A version of the Crude T-shirt for female models by Joel Palmius for Male Makehuman models. Basic Template included. Do as you wish with it.",
+        "license": "CC0",
+        "original_author": "",
+        "original_source": "",
+        "source": "http://www.makehumancommunity.org/node/1416",
+        "thumbnail": "elvs_crude_t-shirt_male.png",
+        "type": "clothes"
+      }
+    ],
+    "metadata_header": [
+      "# Exported from MakeClothes (TM)",
+      "# author Makehuman edited by Elvaerwyn",
+      "# license CC0",
+      "# homepage http://www.makehuman.org/",
+      "uuid db442f65-9ce9-4ae1-8af8-1c257e80ed7a",
+      "basemesh hm08",
+      "",
+      "name crude_male_shirt",
+      "obj_file crude_male_shirt.obj"
+    ],
+    "obj_header": [
+      "# Exported from MakeClothes (TM)",
+      "# author Makehuman edited by Elvaerwyn",
+      "# license CC0",
+      "# homepage http://www.makehuman.org/"
+    ]
+  },
+  "topology": {
+    "vertices": 1095,
+    "polygons": 1034,
+    "polygon_sizes": {
+      "4": 1034
+    },
+    "edges": 2131,
+    "connected_components": [
+      1095
+    ],
+    "loops_or_boundary_components": [
+      28,
+      46,
+      26,
+      26
+    ],
+    "boundary_degree_bad": 0,
+    "nonmanifold_edges": 0,
+    "same_orientation_edges": 0,
+    "euler": -2,
+    "source_bbox_min": [
+      -2.8197,
+      1.4314,
+      -0.9473
+    ],
+    "source_bbox_max": [
+      2.819,
+      6.6992,
+      1.5486
+    ],
+    "groups": {},
+    "boundary_components_details": [
+      {
+        "ids": [
+          75,
+          117,
+          116,
+          115,
+          113,
+          114,
+          118,
+          740,
+          649,
+          645,
+          644,
+          646,
+          647,
+          648,
+          606,
+          608,
+          610,
+          612,
+          614,
+          686,
+          687,
+          746,
+          156,
+          155,
+          83,
+          81,
+          79,
+          77
+        ],
+        "bbox_min": [
+          -1.1399,
+          5.7434,
+          -0.602
+        ],
+        "bbox_max": [
+          1.1384,
+          6.6992,
+          1.0958
+        ],
+        "mean": [
+          -0.0007892857142856988,
+          6.179832142857143,
+          0.3749714285714286
+        ]
+      },
+      {
+        "ids": [
+          390,
+          388,
+          389,
+          387,
+          386,
+          385,
+          384,
+          383,
+          381,
+          382,
+          380,
+          379,
+          391,
+          963,
+          953,
+          941,
+          942,
+          944,
+          943,
+          945,
+          946,
+          947,
+          948,
+          949,
+          951,
+          950,
+          952,
+          954,
+          955,
+          956,
+          957,
+          958,
+          959,
+          960,
+          961,
+          962,
+          964,
+          400,
+          399,
+          398,
+          397,
+          396,
+          395,
+          394,
+          393,
+          392
+        ],
+        "bbox_min": [
+          -1.6056,
+          1.4314,
+          -0.9473
+        ],
+        "bbox_max": [
+          1.6056,
+          1.5536,
+          1.3983
+        ],
+        "mean": [
+          -0.000667391304347825,
+          1.4790152173913047,
+          0.29099347826086946
+        ]
+      },
+      {
+        "ids": [
+          509,
+          505,
+          506,
+          507,
+          508,
+          512,
+          513,
+          514,
+          515,
+          516,
+          517,
+          518,
+          519,
+          520,
+          530,
+          529,
+          528,
+          527,
+          526,
+          525,
+          524,
+          523,
+          522,
+          521,
+          511,
+          510
+        ],
+        "bbox_min": [
+          -2.8197,
+          4.5743,
+          -0.3727
+        ],
+        "bbox_max": [
+          -2.2363,
+          5.4583,
+          0.736
+        ],
+        "mean": [
+          -2.4698769230769226,
+          4.9561,
+          0.18739999999999998
+        ]
+      },
+      {
+        "ids": [
+          1073,
+          1069,
+          1070,
+          1071,
+          1072,
+          1076,
+          1077,
+          1078,
+          1079,
+          1080,
+          1081,
+          1082,
+          1083,
+          1084,
+          1094,
+          1093,
+          1092,
+          1091,
+          1090,
+          1089,
+          1088,
+          1087,
+          1086,
+          1085,
+          1075,
+          1074
+        ],
+        "bbox_min": [
+          2.2389,
+          4.5743,
+          -0.3727
+        ],
+        "bbox_max": [
+          2.819,
+          5.4643,
+          0.736
+        ],
+        "mean": [
+          2.470453846153847,
+          4.957376923076922,
+          0.18655384615384613
+        ]
+      }
+    ],
+    "geometry_only": true
+  },
+  "extraction_source": "import sys,zipfile,io,hashlib,json,collections,numpy as np\nraw=sys.stdin.buffer.read();assert hashlib.sha256(raw).hexdigest()==\"a5a723b0e84a109bb190fcfeac7f1de4138d875da3e30fe5b3340eac9f38bcd3\"\nz=zipfile.ZipFile(io.BytesIO(raw));base=\"clothes/elvs_crude_t-shirt_male/\";m=z.read(base+\"elvs_crude_t-shirt_male.mhclo\");obj=z.read(base+\"crude_male_shirt.obj\");manifest=z.read(\"packs/shirts01.json\")\nassert hashlib.sha256(obj).hexdigest()==\"3389b981a826396213cce2e69f40b3d9eca6cdfadcfcbee2774acb1dfb322fa7\"\nassert m.decode().splitlines()[2]==\"# license CC0\" and obj.decode().splitlines()[2]==\"# license CC0\"\nv=[];f=[];groups=collections.Counter()\nfor line in obj.decode().splitlines():\n p=line.split()\n if not p:continue\n if p[0]==\"v\":v.append(list(map(float,p[1:4])))\n elif p[0]==\"f\":f.append([int(x.split(\"/\")[0])-1 for x in p[1:]])\n elif p[0] in (\"g\",\"o\"):groups[\" \".join(p)]+=1\nA=np.array(v);assert np.isfinite(A).all()\nedges=collections.defaultdict(list);adj=collections.defaultdict(set)\nfor face in f:\n assert len(set(face))==len(face) and all(0<=i<len(v) for i in face)\n for a,b in zip(face,face[1:]+face[:1]):edges[tuple(sorted((a,b)))].append((a,b));adj[a].add(b);adj[b].add(a)\nboundary=collections.defaultdict(list)\nfor (a,b),z in edges.items():\n if len(z)==1:boundary[a].append(b);boundary[b].append(a)\ndef components(g):\n seen=set();comps=[]\n for i in g:\n  if i in seen:continue\n  stack=[i];c=[]\n  while stack:\n   j=stack.pop()\n   if j in seen:continue\n   seen.add(j);c.append(j);stack.extend(g[j])\n  comps.append(c)\n return comps\ncs=components(adj);bs=components(boundary)\nreport={\"vertices\":len(v),\"polygons\":len(f),\"polygon_sizes\":dict(collections.Counter(map(len,f))),\"edges\":len(edges),\"connected_components\":[len(c) for c in cs],\"loops_or_boundary_components\":[len(c) for c in bs],\"boundary_degree_bad\":sum(len(x)!=2 for x in boundary.values()),\"nonmanifold_edges\":sum(len(x)>2 for x in edges.values()),\"same_orientation_edges\":sum(len(x)==2 and x[0]!=x[1][::-1] for x in edges.values()),\"euler\":len(v)-len(edges)+len(f),\"source_bbox_min\":A.min(0).tolist(),\"source_bbox_max\":A.max(0).tolist(),\"groups\":dict(groups),\"boundary_components_details\":[{\"ids\":b,\"bbox_min\":A[b].min(0).tolist(),\"bbox_max\":A[b].max(0).tolist(),\"mean\":A[b].mean(0).tolist()} for b in bs],\"geometry_only\":True}\nprint(json.dumps({\"report\":report,\"geometry\":{\"source\":\"https://files.makehumancommunity.org/asset_packs/shirts01/shirts01_cc0.zip\",\"asset\":\"elvs_crude_t-shirt_male/crude_male_shirt.obj\",\"license\":\"CC0\",\"author\":\"Makehuman edited by Elvaerwyn\",\"original_obj_sha256\":hashlib.sha256(obj).hexdigest(),\"vertices\":v,\"polygons\":f}}))\n",
+  "scope": "Exact same archive succeeded via ordinary authorized HTTPS. Both asset OBJ and .mhclo header explicitly mark CC0; maintainer catalogue and pack manifest explicitly identify the same asset. No conflicts in retrieved metadata; no body, rig, material or texture included. Geometry-only JSON stores original decimal positions and original quad connectivity.",
+  "rest_fit": "One fixed similarity alignment planned: map source hem loop centroid y to .94m, collar centroid y to 1.455m, x/z centered by mean of those two loop centroids; triangulate each quad first diagonal deterministically. Independently test source and aligned self and unchanged A_base body intersections with previous exact auditor blob7be740b7e31abae3d433a65148a6f0061520c031; 5mm clearance/exterior native QA later. Attempt to launch exact scan failed BEFORE process creation, exec-server transport disconnected and environment offline. No geometric fit result available, no retries or alternative download. All 250 historical rows remain unchanged.",
+  "ordinary_references": [
+    "https://docs.blender.org/manual/en/4.5/physics/cloth/settings/shape.html",
+    "https://docs.blender.org/manual/en/5.3/physics/cloth/settings/collisions.html",
+    "https://docs.blender.org/manual/en/4.5/modeling/modifiers/modify/data_transfer.html",
+    "https://docs.blender.org/manual/en/5.4/modeling/modifiers/deform/mesh_deform.html"
+  ]
+}
