@@ -1,0 +1,59 @@
+{
+  "mode": "native_curved_cpu_standalone_not_engine",
+  "passed": true,
+  "nodes": 405,
+  "tets": 1536,
+  "replayed_frames": 7,
+  "rest_volume_m3": 0.000564953982993307,
+  "max_gradient_error_N": 8.0027147696159e-15,
+  "max_HVP_relative_error": 1.0067083165573915e-15,
+  "max_fd_gradient_relative_error": 1.481471393943324e-10,
+  "max_fd_HVP_relative_error": 3.028226596826546e-10,
+  "max_raw_residual_N": 2.6660046712964625e-06,
+  "max_J_error": 4.440892098500626e-16,
+  "max_volume_ratio_error": 6.439293542825908e-15,
+  "one_step_position_error_m": 2.773253333805635e-13,
+  "one_step_velocity_error_m_s": 1.663952000283381e-11,
+  "one_step_residual_N": 1.597872433548031e-06,
+  "one_step_min_J": 0.9902145884650154,
+  "one_step_volume_ratio": 0.9999816979351992,
+  "newton_iterations": 2,
+  "pcg_iterations": 250,
+  "max_linear_residual_N": 1.3835969192238903e-10,
+  "line_search_backtracks": 0,
+  "fixture_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "trace_sha256": "9eccfaf24b7373db3e032468b3c85d86c06ac8e25f97a33c03136f5e7ad9083e",
+  "control_frames": [
+    [
+      "nh_lean",
+      1
+    ],
+    [
+      "nh_lean",
+      3
+    ],
+    [
+      "nh_lean",
+      30
+    ],
+    [
+      "nh_lean",
+      120
+    ],
+    [
+      "nh_inverted",
+      1
+    ],
+    [
+      "nh_inverted",
+      30
+    ],
+    [
+      "nh_inverted",
+      120
+    ]
+  ],
+  "control_max_residual_N": 2.6660046729895526e-06,
+  "packet_bytes": 443188,
+  "packet_sha256": "29e922aca246fc59374ead22280d4f8fbd8025299c4eae488f80951994bd1794"
+}
