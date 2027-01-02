@@ -1,0 +1,17 @@
+2027-01-02T12:47:50.6950482Z Traceback (most recent call last):
+2027-01-02T12:47:50.6951491Z   File "/home/runner/work/Mathdot/Mathdot/mathdot/checks/soft-flesh/reference/actual-moving-holder-four-rate/midpoint-candidate/native-linked-firststep/audit_linked_midpoint.py", line 193, in <module>
+2027-01-02T12:47:50.6952289Z     if __name__=="__main__":main()
+2027-01-02T12:47:50.6952516Z                             ^^^^^^
+2027-01-02T12:47:50.6953269Z   File "/home/runner/work/Mathdot/Mathdot/mathdot/checks/soft-flesh/reference/actual-moving-holder-four-rate/midpoint-candidate/native-linked-firststep/audit_linked_midpoint.py", line 172, in main
+2027-01-02T12:47:50.6954157Z     if a.linked_dir:j,holder,metadata_sha=check_linked(a.linked_dir,fixture,seed,q,v,m,x,v0)
+2027-01-02T12:47:50.6954584Z                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2027-01-02T12:47:50.6955540Z   File "/home/runner/work/Mathdot/Mathdot/mathdot/checks/soft-flesh/reference/actual-moving-holder-four-rate/midpoint-candidate/native-linked-firststep/audit_linked_midpoint.py", line 143, in check_linked
+2027-01-02T12:47:50.6956486Z     h1=check_holder(j["primary_holder"]);h2=check_holder(j["sibling_holder"]);need(h1==h2,"same holder geometry")
+2027-01-02T12:47:50.6956911Z        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2027-01-02T12:47:50.6957658Z   File "/home/runner/work/Mathdot/Mathdot/mathdot/checks/soft-flesh/reference/actual-moving-holder-four-rate/midpoint-candidate/native-linked-firststep/audit_linked_midpoint.py", line 112, in check_holder
+2027-01-02T12:47:50.6958660Z     need(all(type(h[k]) is int and h[k]>0 for k in ("shape_node_id","body_node_id","shape_resource_id","body_rid","shape_rid")),"actual holder identity")
+2027-01-02T12:47:50.6960045Z   File "/home/runner/work/Mathdot/Mathdot/mathdot/checks/soft-flesh/reference/actual-moving-holder-four-rate/midpoint-candidate/native-linked-firststep/audit_linked_midpoint.py", line 19, in need
+2027-01-02T12:47:50.6960768Z     if not bool(x): raise ValueError(msg)
+2027-01-02T12:47:50.6961001Z                     ^^^^^^^^^^^^^^^^^^^^^
+2027-01-02T12:47:50.6961230Z ValueError: actual holder identity
+2027-01-02T12:47:50.7117850Z ##[error]Process completed with exit code 1.
