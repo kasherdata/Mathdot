@@ -14,13 +14,104 @@ struct Vertex{V p,n,c;double wind,id=0;V anchor{};};
 struct Tri{std::array<Vertex,3> a;int lod;bool leaf;};
 struct Tree{std::vector<Tri> tris;double h=1,radius=1,nominal_h=1;V center;int shoots=0;};
 enum Kind{OAK,CYPRESS,PALM,OLIVE,PINE,DEAD,BUSH};
+// The optional planar oak root repair records the ordinary first trunk band
+// before editing it. All RNG draws and all original tree metadata remain exact.
+// Only the recorded 28 triangles may be replaced. Root tubes are not welded.
+struct RootBand{
+ size_t begin=0;std::array<Vertex,14> lo{},hi{};double radius=0;V next_center{};
+ std::vector<V> root_dirs;bool valid=false;
+};
+inline bool root_same(V a,V b){return a.x==b.x&&a.y==b.y&&a.z==b.z;}
+inline bool root_same(const Vertex&a,const Vertex&b){return root_same(a.p,b.p)&&root_same(a.n,b.n)&&root_same(a.c,b.c)&&a.wind==b.wind&&a.id==b.id&&root_same(a.anchor,b.anchor);}
+inline bool root_finite(V p){return std::isfinite(p.x)&&std::isfinite(p.y)&&std::isfinite(p.z);}
+inline double root_turn(V a,V b){return a.x*b.z-a.z*b.x;}
+inline bool root_ground_simple(const std::array<Vertex,14>&lo,const std::array<Vertex,14>&hi,double r){
+ // Ordered plane-section polygon from the actual two triangles in each sector.
+ std::array<V,28> points{};
+ for(size_t i=0;i<14;i++){
+  if(!(lo[i].p.y<0&&hi[i].p.y>0))return false;
+  V a=lo[i].p;for(int j=0;j<2;j++){V b=hi[(i+size_t(j))%14].p;double t=-a.y/(b.y-a.y);if(!(t>0&&t<1))return false;points[2*i+j]=a+(b-a)*t;}
+ }
+ // Strictly clockwise angular order around the origin implies a simple
+ // star-shaped section. Also check segment lengths and winding sum.
+ double sum=0;for(size_t i=0;i<points.size();i++){V a=points[i],b=points[(i+1)%points.size()];double c=root_turn(a,b),d=a.x*b.x+a.z*b.z;
+  if(!root_finite(a)||len(b-a)<=1e-9*r||c>= -1e-10*r*r)return false;
+  sum+=std::atan2(c,d);}
+ return std::abs(sum+2*PI)<1e-8;
+}
+inline bool root_ring_clockwise(const std::array<Vertex,14>&ring,double r){
+ double sum=0;for(size_t i=0;i<14;i++){V a=ring[i].p,b=ring[(i+1)%14].p;double c=root_turn(a,b);if(!root_finite(a)||c>=-1e-10*r*r)return false;sum+=std::atan2(c,a.x*b.x+a.z*b.z);}
+ return std::abs(sum+2*PI)<1e-8;
+}
+inline bool replace_root_band(Tree&tree,const RootBand&band,int mode){
+ if(mode==0)return true;
+ if(!band.valid||band.begin+28>tree.tris.size()||band.radius<=0||band.root_dirs.size()<6||band.root_dirs.size()>9||mode<1||mode>2)return false;
+ const double r=band.radius;
+ // Confirm exact original triangles and all attributes, before staging any change.
+ for(size_t i=0;i<14;i++){size_t j=(i+1)%14;const auto&t=tree.tris[band.begin+2*i];const auto&u=tree.tris[band.begin+2*i+1];
+  if(t.leaf||u.leaf||t.lod!=2||u.lod!=2||!root_same(t.a[0],band.lo[i])||!root_same(t.a[1],band.hi[j])||!root_same(t.a[2],band.lo[j])||
+     !root_same(u.a[0],band.lo[i])||!root_same(u.a[1],band.hi[i])||!root_same(u.a[2],band.hi[j]))return false;
+ }
+ std::vector<std::array<Vertex,14>> rings;double hi0=-1e100,lo1=1e100;
+ for(size_t i=0;i<14;i++){hi0=std::max(hi0,band.lo[i].p.y);lo1=std::min(lo1,band.hi[i].p.y);}
+ if(!(std::isfinite(r)&&std::isfinite(hi0)&&std::isfinite(lo1)&&lo1>0))return false;
+ if(mode==1){
+  auto buried=band.lo;for(auto&v:buried)v.p.y-=hi0+.05*r; // no added triangles
+  rings.push_back(buried);
+ }else{
+  if(!(band.next_center.y>0&&lo1>.45*r))return false;
+  V u=unit(V{band.lo[0].p.x,0,band.lo[0].p.z}),v=cross(V{0,1,0},u);
+  if(std::abs(u.y)>1e-10||len(v)<.99)return false;
+  for(double y:{-.10*r,.06*r,.45*r}){
+   bool upper=y>.1*r;double s=upper?y/band.next_center.y:0;
+   std::array<Vertex,14> ring{};
+   for(int i=0;i<14;i++){
+    double theta=2*PI*i/14;V d=u*cos(theta)+v*sin(theta);double bump=0;
+    for(V root:band.root_dirs)bump=std::max(bump,std::pow(std::max(0.0,dot(d,root)),12.0));
+    double ridge=1+.075*sin(theta*3+.6)+.045*sin(theta*5+1.4);
+    double rr=r*ridge*(upper?(.96+.05*bump):(1.14+.22*bump));
+    ring[i]=band.lo[i];
+    ring[i].p={s*band.next_center.x+d.x*rr,y,s*band.next_center.z+d.z*rr};
+    ring[i].wind=band.lo[i].wind+(band.hi[i].wind-band.lo[i].wind)*clamp(std::max(y,0.0)/band.next_center.y,0,1);
+   }
+   rings.push_back(ring);
+  }
+ }
+ rings.push_back(band.hi); // unchanged shared upper ring including normals/colour/wind
+ if(!root_ground_simple(rings[0],rings[1],r))return false;
+ for(size_t k=0;k<rings.size();k++){
+  if(!root_ring_clockwise(rings[k],r))return false;
+  for(auto&v:rings[k])if(!root_finite(v.p)||len(v.p-tree.center)>=tree.radius)return false;
+  if(k){double prev_hi=-1e100,this_lo=1e100;for(size_t i=0;i<14;i++){prev_hi=std::max(prev_hi,rings[k-1][i].p.y);this_lo=std::min(this_lo,rings[k][i].p.y);}if(!(prev_hi<this_lo))return false;}
+ }
+ // Positive outward radial dot at EVERY face vertex; with clockwise rings
+ // and disjoint height spans this guards folds in the isolated trunk band.
+ // It does not certify the union/intersections of the independent root tubes.
+ std::vector<std::array<V,14>> normals(rings.size());struct Face{std::array<std::array<size_t,2>,3> corners;};std::vector<Face> faces;
+ auto face=[&](std::array<size_t,2>a,std::array<size_t,2>b,std::array<size_t,2>c){
+  V p=rings[a[0]][a[1]].p,q=rings[b[0]][b[1]].p,s=rings[c[0]][c[1]].p;
+  V normal=cross(s-p,q-p);double area=len(normal);if(!(area>1e-10&&root_finite(normal)))return false;
+  for(V point:{p,q,s})if(!(dot(normal,V{point.x,0,point.z})>1e-10*area*r))return false;
+  for(auto id:{a,b,c})normals[id[0]][id[1]]=normals[id[0]][id[1]]+normal;
+  faces.push_back({{a,b,c}});return true;
+ };
+ for(size_t k=0;k+1<rings.size();k++)for(size_t i=0;i<14;i++){
+  size_t j=(i+1)%14;if(!face({k,i},{k+1,j},{k,j})||!face({k,i},{k+1,i},{k+1,j}))return false;
+ }
+ // Only new lower rings get updated normals; preserve ring1 exact.
+ for(size_t k=0;k+1<rings.size();k++)for(size_t i=0;i<14;i++){if(len(normals[k][i])<=1e-10)return false;rings[k][i].n=unit(normals[k][i]);}
+ std::vector<Tri> staged;staged.reserve(faces.size());
+ for(const auto&f:faces){Tri t;t.lod=2;t.leaf=false;for(size_t i=0;i<3;i++){auto id=f.corners[i];t.a[i]=rings[id[0]][id[1]];}staged.push_back(t);}
+ const size_t expected=mode==1?28:84;if(staged.size()!=expected)return false;
+ auto first=tree.tris.begin()+band.begin;first=tree.tris.erase(first,first+28);tree.tris.insert(first,staged.begin(),staged.end());return true;
+}
 struct Builder{
  RNG rng;Tree tree;int kind;double h;
- V bark,green;
+ V bark,green;int root_base=0;RootBand root_band{};
  void tri(Vertex a,Vertex b,Vertex c,int lod,bool leaf){if(len(cross(b.p-a.p,c.p-a.p))>1e-10)tree.tris.push_back({{a,b,c},lod,leaf});}
  V radial(double a){return{cos(a),0,sin(a)};}
  Vertex vert(V p,V n,V col,double w){return{p,n,col,w,0,{}};}
- void chain(const std::vector<V>&points,const std::vector<double>&radii,int sides,int lod,double w0,double w1){
+ void chain(const std::vector<V>&points,const std::vector<double>&radii,int sides,int lod,double w0,double w1,RootBand*record=nullptr){
   std::vector<std::vector<Vertex>> rings(points.size());
   V previous{};
   for(size_t k=0;k<points.size();k++){
@@ -35,6 +126,7 @@ struct Builder{
     rings[k].push_back(vert(points[k]+n*(radii[k]*ridge),n,bark*shade,w));
    }
   }
+  if(record&&sides==14&&points.size()>=2&&radii.size()==points.size()){record->begin=tree.tris.size();record->radius=radii[0];record->next_center=points[1];std::copy_n(rings[0].begin(),14,record->lo.begin());std::copy_n(rings[1].begin(),14,record->hi.begin());record->valid=true;}
   for(size_t k=0;k+1<points.size();k++)for(int i=0;i<sides;i++){
    int j=(i+1)%sides;auto A=rings[k][i],B=rings[k][j],C=rings[k+1][j],D=rings[k+1][i];
    tri(A,C,B,lod,false);tri(A,D,C,lod,false);
@@ -72,7 +164,7 @@ struct Builder{
     }
    }
  }
- void roots(double radius){int n=6+(rng.next()%4); for(int i=0;i<n;i++){double a=(i+rng.range(-.24,.24))*2*PI/n;V d=radial(a);V b=d*(radius*rng.range(1.2,1.65))+V{0,radius*.08,0};V c=d*(radius*rng.range(2.5,3.65))+V{0,-radius*.25,0};chain({{0,radius*.48,0},b,c},{radius*.38,radius*.19,radius*.025},7,2,0,0);}}
+ void roots(double radius){int n=6+(rng.next()%4); for(int i=0;i<n;i++){double a=(i+rng.range(-.24,.24))*2*PI/n;V d=radial(a);if(root_base>0)root_band.root_dirs.push_back(d);V b=d*(radius*rng.range(1.2,1.65))+V{0,radius*.08,0};V c=d*(radius*rng.range(2.5,3.65))+V{0,-radius*.25,0};chain({{0,radius*.48,0},b,c},{radius*.38,radius*.19,radius*.025},7,2,0,0);}}
  void secondary(V a,V d,double length,double radius,int depth){d=unit(d);V b=a+d*length*.53;V tip=b+unit(d+V{0,rng.range(.02,.33),0})*length*.47;
   chain({a,b,tip},{radius,radius*.62,radius*.10},6,2,.45,.95);
   if(depth>0){for(int j=0;j<3;j++){double t=.35+.25*j;V at=t<.5?a+(b-a)*(2*t):b+(tip-b)*(2*t-1);V side=radial(rng.range(0,2*PI));V nd=unit(d*.48+side*.7+V{0,.35,0});secondary(at,nd,length*rng.range(.36,.52),radius*.38,depth-1);}}
@@ -91,7 +183,7 @@ struct Builder{
    }
  }
  Tree run(){tree.nominal_h=h;double shape=rng.range(.84,1.20);double radius=h*shape*(kind==PALM?.026:kind==CYPRESS?.024:kind==BUSH?.024:kind==OLIVE?.065:.046);roots(radius);V drift=radial(rng.range(0,2*PI));std::array<V,11> trunk{};std::vector<double> trunk_radii{radius};double trunk_h=h*(kind==PALM?.85:kind==CYPRESS?.96:kind==PINE?.96:kind==DEAD?.94:kind==BUSH?.52:kind==OAK?.68:kind==OLIVE?.65:.78);
-   for(int i=1;i<=10;i++){double t=i/10.0;trunk[i]=V{0,trunk_h*t*(.96+.04*shape),0}+drift*h*(kind==OLIVE?.20:kind==PALM?.12:kind==OAK?.075:.045)*sin(t*2.2)+radial(rng.range(0,2*PI))*(h*.018*t*rng.u());trunk_radii.push_back(radius*(1-.93*t));}chain(std::vector<V>(trunk.begin(),trunk.end()),trunk_radii,14,2,0,.30);
+   for(int i=1;i<=10;i++){double t=i/10.0;trunk[i]=V{0,trunk_h*t*(.96+.04*shape),0}+drift*h*(kind==OLIVE?.20:kind==PALM?.12:kind==OAK?.075:.045)*sin(t*2.2)+radial(rng.range(0,2*PI))*(h*.018*t*rng.u());trunk_radii.push_back(radius*(1-.93*t));}chain(std::vector<V>(trunk.begin(),trunk.end()),trunk_radii,14,2,0,.30,root_base>0?&root_band:nullptr);
    if(kind==PALM)palm(trunk[10]);else{
     int count=kind==CYPRESS?27:kind==PINE?24:kind==BUSH?15:kind==OAK?14:kind==OLIVE?13:12;
     double turn=rng.range(0,2*PI);
@@ -106,7 +198,7 @@ struct Builder{
     if(kind!=DEAD)spray(trunk[10],{0,1,0},h*(kind==CYPRESS?.05:.09),70);
    }
    V lo{1e9,1e9,1e9},hi{-1e9,-1e9,-1e9};for(auto&t:tree.tris)for(auto&v:t.a){lo.x=std::min(lo.x,v.p.x);lo.y=std::min(lo.y,v.p.y);lo.z=std::min(lo.z,v.p.z);hi.x=std::max(hi.x,v.p.x);hi.y=std::max(hi.y,v.p.y);hi.z=std::max(hi.z,v.p.z);}
-   tree.center=(lo+hi)*.5;tree.h=hi.y-lo.y;tree.radius=.01;for(auto&t:tree.tris)for(auto&v:t.a)tree.radius=std::max(tree.radius,len(v.p-tree.center));tree.radius*=1.035;return std::move(tree);
+   tree.center=(lo+hi)*.5;tree.h=hi.y-lo.y;tree.radius=.01;for(auto&t:tree.tris)for(auto&v:t.a)tree.radius=std::max(tree.radius,len(v.p-tree.center));tree.radius*=1.035;if(root_base>0&&!replace_root_band(tree,root_band,root_base))return{};return std::move(tree);
  }
 };
 // Opt-in ordinary pine fascicle proxy. Replace exactly four contiguous
@@ -149,7 +241,7 @@ inline bool narrow_pine_fascicles(Tree &tree) {
  }
  return true;
 }
-inline Tree generate(int kind,uint64_t seed,double height){if(kind<0||kind>6||!std::isfinite(height)||height<.5||height>30)return{};Builder b{{seed},Tree{},kind,height,{},{}};const V bark[]={{.28,.17,.097},{.24,.13,.08},{.39,.29,.19},{.37,.32,.23},{.33,.16,.09},{.36,.29,.23},{.28,.23,.13}};const V green[]={{.10,.22,.040},{.055,.14,.045},{.13,.30,.035},{.19,.27,.15},{.075,.17,.065},{0,0,0},{.14,.30,.055}};b.bark=bark[kind];b.green=green[kind];return b.run();}
+inline Tree generate(int kind,uint64_t seed,double height,int root_base=0){if(kind<0||kind>6||!std::isfinite(height)||height<.5||height>30||root_base<0||root_base>2||(root_base>0&&kind!=OAK))return{};Builder b{{seed},Tree{},kind,height,{},{},root_base,{}};const V bark[]={{.28,.17,.097},{.24,.13,.08},{.39,.29,.19},{.37,.32,.23},{.33,.16,.09},{.36,.29,.23},{.28,.23,.13}};const V green[]={{.10,.22,.040},{.055,.14,.045},{.13,.30,.035},{.19,.27,.15},{.075,.17,.065},{0,0,0},{.14,.30,.055}};b.bark=bark[kind];b.green=green[kind];return b.run();}
 struct Atlas{int tile=0,width=0,height=0;std::vector<uint8_t> rgba,normal;};
 inline uint8_t quant(double x){return uint8_t(std::round(clamp(x,0,1)*255));}
 inline double srgb(double x){x=clamp(x,0,1);return x<=.0031308?12.92*x:1.055*pow(x,1/2.4)-.055;}
