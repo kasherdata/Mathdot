@@ -1,0 +1,21 @@
+{
+  "scope": "calculated scalar periodic crease, no native or visual result",
+  "finite_difference": [
+    {
+      "spacing_radians": 0.1,
+      "max_error": 0.0010605025637648853,
+      "attained_error": 0.0010605025637643317
+    },
+    {
+      "spacing_radians": 0.5,
+      "max_error": 0.026196217860755745,
+      "attained_error": 0.026196217860755655
+    },
+    {
+      "spacing_radians": 1.0,
+      "max_error": 0.10092270556525378,
+      "attained_error": 0.10092270556525385
+    }
+  ],
+  "ordinary_analytic_or_derivative_kernel_error_in_exact_arithmetic": 0.0
+}

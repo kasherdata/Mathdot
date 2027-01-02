@@ -1,0 +1,172 @@
+{
+  "scope": "calculated rank-3 authored linear response only; no geometry render, timing or proof validation",
+  "seed": 123909013,
+  "cases": 240,
+  "targetsPerCase": 12,
+  "triplesPerCase": 220,
+  "weightedCoefficientChecks": 8640,
+  "weightedCoefficientMax": 1.0000000000000004,
+  "violations": 0,
+  "all": {
+    "cases": 240,
+    "unweighted": {
+      "mean": 8.266844414263637,
+      "p95": 21.96923681095986,
+      "worst": 68.96911055331852,
+      "above3": 195
+    },
+    "weighted": {
+      "mean": 1.4906370256486154,
+      "p95": 2.178910988339815,
+      "worst": 2.617022176903986,
+      "above3": 0
+    },
+    "weightedQR": {
+      "mean": 1.5723404285558142,
+      "p95": 2.5771755068852373,
+      "worst": 3.6031595411131425,
+      "above3": 4
+    },
+    "minimax": {
+      "mean": 1.473079554704021,
+      "p95": 2.1015585162465777,
+      "worst": 2.617022176903986,
+      "above3": 0
+    },
+    "weighted_better_than_unweighted": 227,
+    "minimax_better_than_weighted": 31,
+    "weightedQR_better_than_weighted": 3
+  },
+  "regimes": {
+    "isotropic": {
+      "cases": 80,
+      "unweighted": {
+        "mean": 5.445369990807417,
+        "p95": 11.900954399956685,
+        "worst": 17.786012685263174,
+        "above3": 61
+      },
+      "weighted": {
+        "mean": 1.488096771596968,
+        "p95": 2.2071017219528897,
+        "worst": 2.2825379992172747,
+        "above3": 0
+      },
+      "weightedQR": {
+        "mean": 1.5488677076126067,
+        "p95": 2.2568304542991555,
+        "worst": 3.6031595411131425,
+        "above3": 1
+      },
+      "minimax": {
+        "mean": 1.473983873381181,
+        "p95": 2.042302271773118,
+        "worst": 2.1972055181865353,
+        "above3": 0
+      },
+      "weighted_better_than_unweighted": 75,
+      "minimax_better_than_weighted": 12,
+      "weightedQR_better_than_weighted": 2
+    },
+    "near-planar(.001)": {
+      "cases": 80,
+      "unweighted": {
+        "mean": 5.567692281742409,
+        "p95": 10.932345426375313,
+        "worst": 16.02450372207835,
+        "above3": 62
+      },
+      "weighted": {
+        "mean": 1.4872417035684706,
+        "p95": 2.176573102681386,
+        "worst": 2.449067825461929,
+        "above3": 0
+      },
+      "weightedQR": {
+        "mean": 1.6199310755327905,
+        "p95": 2.8247881347530157,
+        "worst": 3.1390245260063407,
+        "above3": 3
+      },
+      "minimax": {
+        "mean": 1.47345826120274,
+        "p95": 2.08388360275787,
+        "worst": 2.449067825461929,
+        "above3": 0
+      },
+      "weighted_better_than_unweighted": 74,
+      "minimax_better_than_weighted": 8,
+      "weightedQR_better_than_weighted": 0
+    },
+    "clustered-weighted": {
+      "cases": 80,
+      "unweighted": {
+        "mean": 13.787470970241094,
+        "p95": 38.824253626178944,
+        "worst": 68.96911055331852,
+        "above3": 72
+      },
+      "weighted": {
+        "mean": 1.4965726017804069,
+        "p95": 2.144233290116986,
+        "worst": 2.617022176903986,
+        "above3": 0
+      },
+      "weightedQR": {
+        "mean": 1.5482225025220424,
+        "p95": 2.474006381485355,
+        "worst": 2.695116809756869,
+        "above3": 0
+      },
+      "minimax": {
+        "mean": 1.4717965295281403,
+        "p95": 2.121076412474205,
+        "worst": 2.617022176903986,
+        "above3": 0
+      },
+      "weighted_better_than_unweighted": 78,
+      "minimax_better_than_weighted": 11,
+      "weightedQR_better_than_weighted": 1
+    }
+  },
+  "nonlinearCounterexample": {
+    "anchors": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "anchorWeights": [
+      2,
+      2,
+      2
+    ],
+    "target": [
+      1,
+      1,
+      0
+    ],
+    "targetWeight": 1,
+    "response": "f(a)=a.x*a.y",
+    "anchorValues": [
+      0,
+      0,
+      0
+    ],
+    "weightedMaxvolBasisObjective": 8,
+    "otherBasisMax": 4,
+    "prediction": 0,
+    "trueResponse": 1
+  }
+}
