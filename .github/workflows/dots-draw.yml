@@ -1,4 +1,4 @@
-name: Dots native outfit fixed surface transport
+name: Dots native outfit continuous normal transport
 on:
   push:
     branches:
@@ -53,6 +53,7 @@ jobs:
           sha256sum -c artifacts/fixture.sha256
           test "$(git hash-object "$D/demo/test_mannequin_shirt_prerequisite.gd")" = 0355cae62358cb31fccd4e14100d5e592f737c5a
           test "$(git hash-object "$D/demo/test_mannequin_fixed_surface_transport.gd")" = 502d1a9e98992622118582705f10aceca6df7082
+          test "$(git hash-object "$D/demo/test_mannequin_continuous_normal_transport.gd")" = 24b9098f3fedd0eb42d2913a9b9e6c777a2ac2d6
           F="$D/fixtures/frozen_body_inputs"
           test "$(git hash-object "$F/A_base_diffused8.json.xz")" = 5697601a8e503f0b7a457e06b9c32ea532ea8db1
           test "$(git hash-object "$F/B_tall_lean_diffused8.json.xz")" = e4adbee639b9d532202e62051e3721df9fd09c1b
@@ -164,10 +165,46 @@ jobs:
           assert b['transport_both_clear_of_50_shirt_poses']<=min(b['transport_native_clear_of_50_shirt_poses'],b['transport_frozen_clear_of_50_shirt_poses'])
           print('TRANSPORT_FULL_DENOMINATOR_NOT_FINAL', b['transport_case_status'])
           PY
+      - name: Actual continuous normal transport with exact historical bypass
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/frozen-inputs.sha256
+          export XDG_DATA_HOME="$RUNNER_TEMP/smooth-data" XDG_CACHE_HOME="$RUNNER_TEMP/smooth-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/smooth-config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+          test ! -e "$PWD/artifacts/smooth-prerequisite.json"
+          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_mannequin_continuous_normal_transport.gd -- --fixtures="$OUTFIT_FROZEN" --output="$PWD/artifacts/smooth-prerequisite.json" --expected-engine-sha="$GITHUB_SHA" 2>&1 | tee artifacts/smooth-prerequisite.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/smooth-prerequisite.log
+          H=modules/mathdot_outfit_fitting/fixtures/native_surface_transport_evidence/transport-prerequisite.json.gz
+          test "$(git hash-object "$H")" = 531c123cac0dd08b9366d25ce5a4a4e1ffcd3ec8
+          python - artifacts/transport-prerequisite.json artifacts/smooth-prerequisite.json "$GITHUB_SHA" "$H" <<'PY'
+          import gzip,json,sys
+          historical=json.load(gzip.open(sys.argv[4],"rt"))
+          a,b=[json.load(open(x)) for x in sys.argv[1:3]]
+          assert b['mode']=='native_headless_mannequin_continuous_normal_transport_NOT_FINAL' and b['engine_commit']==sys.argv[3]
+          assert b['inputs_unchanged'] and not b['failures'] and b['planned_views']==12000 and b['accepted_views']==0
+          assert not b['finite_view_gate_passed'] and not b['universal_view_claim']
+          for k in ('input_body_sha256','input_exact_body_audit_sha256','topology','case_status','selected_face_sha256','transport_anchor_ids_sha256','transport_case_status','transport_native_clear_of_50_shirt_poses','transport_frozen_clear_of_50_shirt_poses','transport_both_clear_of_50_shirt_poses'):
+              assert historical[k]==a[k]==b[k],k
+          assert [b[k] for k in ('smooth_native_exact_bypass_count','smooth_frozen_exact_bypass_count','smooth_both_exact_bypass_count','smooth_native_attempts','smooth_frozen_attempts')]==[24,30,24,15,12]
+          old={(r['body'],r['outfit'],r['pose']):r for r in a['cases']}
+          new={(r['body'],r['outfit'],r['pose']):r for r in b['cases']}
+          exact={(r['body'],r['outfit'],r['pose']):r for r in historical['cases']}
+          assert len(old)==len(new)==len(exact)==250 and old.keys()==new.keys()==exact.keys()
+          for k,r in new.items():
+              for metric in ('status','transport_status'):
+                  assert r[metric]==old[k][metric]==exact[k][metric], (k,metric)
+              assert r['mask_enabled'] is False
+              assert r['smooth_status'] in ('blocked_body','blocked_fit','blocked_unmasked_geometry','blocked_lod')
+              if k[1]!='linen_shirt': assert r['smooth_status'] in ('blocked_body','blocked_fit')
+          assert sum(b['smooth_case_status'].values())==250 and b['smooth_case_status']['blocked_body']>=40
+          assert b['smooth_both_clear_of_50']<=min(b['smooth_native_clear_of_50'],b['smooth_frozen_clear_of_50'])
+          print('SMOOTH_FULL_DENOMINATOR_NOT_FINAL',b['smooth_case_status'])
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-outfit-mannequin-fixed-surface-transport
+          name: dots-outfit-mannequin-continuous-normal-transport
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn
