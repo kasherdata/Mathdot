@@ -1,0 +1,530 @@
+{
+  "scope": "actual native capture integrity and descriptive display RGB deltas; no quality, speed or physical light claim",
+  "engine": "c80dfba01dceb58d8ba1db4177cb8bce3cc8c71d",
+  "passed_integrity": true,
+  "ordinary_controls": 4,
+  "existing_effect_images": 48,
+  "light_only_controls": 4,
+  "comparisons": [
+    {
+      "view": "gameplay14m",
+      "lighting": "low_sun",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 0.523735853909465,
+      "p95_rgb_codes": 0.0,
+      "pixels_max_channel_gt_5_fraction": 0.029448302469135802
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "low_sun",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 1.5987911522633744,
+      "p95_rgb_codes": 1.0,
+      "pixels_max_channel_gt_5_fraction": 0.043103780864197534
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "low_sun",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 1.960133744855967,
+      "p95_rgb_codes": 1.0,
+      "pixels_max_channel_gt_5_fraction": 0.04488233024691358
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "low_sun",
+      "spell": "ice_bloom",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 0.6702469135802469,
+      "p95_rgb_codes": 0.0,
+      "pixels_max_channel_gt_5_fraction": 0.03017361111111111
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "low_sun",
+      "spell": "ice_bloom",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 1.9873083847736626,
+      "p95_rgb_codes": 1.0,
+      "pixels_max_channel_gt_5_fraction": 0.043958333333333335
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "low_sun",
+      "spell": "ice_bloom",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 2.4682536008230453,
+      "p95_rgb_codes": 2.0,
+      "pixels_max_channel_gt_5_fraction": 0.04576967592592593
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "low_sun",
+      "spell": "holy_light",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 0.9375327932098766,
+      "p95_rgb_codes": 1.0,
+      "pixels_max_channel_gt_5_fraction": 0.031969521604938274
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "low_sun",
+      "spell": "holy_light",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 2.578003472222222,
+      "p95_rgb_codes": 2.0,
+      "pixels_max_channel_gt_5_fraction": 0.04545138888888889
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "low_sun",
+      "spell": "holy_light",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 3.02417566872428,
+      "p95_rgb_codes": 3.0,
+      "pixels_max_channel_gt_5_fraction": 0.04697337962962963
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "low_sun",
+      "spell": "shockwave",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 0.6697260802469136,
+      "p95_rgb_codes": 0.0,
+      "pixels_max_channel_gt_5_fraction": 0.030268132716049383
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "low_sun",
+      "spell": "shockwave",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 1.8186355452674896,
+      "p95_rgb_codes": 1.0,
+      "pixels_max_channel_gt_5_fraction": 0.04330246913580247
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "low_sun",
+      "spell": "shockwave",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 2.0528568672839507,
+      "p95_rgb_codes": 1.0,
+      "pixels_max_channel_gt_5_fraction": 0.044635416666666664
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "night",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 0.5703099279835391,
+      "p95_rgb_codes": 0.0,
+      "pixels_max_channel_gt_5_fraction": 0.029693287037037035
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "night",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 1.7297543724279836,
+      "p95_rgb_codes": 1.0,
+      "pixels_max_channel_gt_5_fraction": 0.04353009259259259
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "night",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 2.1137827932098765,
+      "p95_rgb_codes": 1.0,
+      "pixels_max_channel_gt_5_fraction": 0.04524691358024691
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "night",
+      "spell": "ice_bloom",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 0.765849408436214,
+      "p95_rgb_codes": 0.0,
+      "pixels_max_channel_gt_5_fraction": 0.031358024691358025
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "night",
+      "spell": "ice_bloom",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 2.2586188271604937,
+      "p95_rgb_codes": 2.0,
+      "pixels_max_channel_gt_5_fraction": 0.04510030864197531
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "night",
+      "spell": "ice_bloom",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 2.770247556584362,
+      "p95_rgb_codes": 2.0,
+      "pixels_max_channel_gt_5_fraction": 0.04685956790123457
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "night",
+      "spell": "holy_light",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 1.1278356481481482,
+      "p95_rgb_codes": 1.0,
+      "pixels_max_channel_gt_5_fraction": 0.03521797839506173
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "night",
+      "spell": "holy_light",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 3.0401543209876545,
+      "p95_rgb_codes": 3.0,
+      "pixels_max_channel_gt_5_fraction": 0.04810570987654321
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "night",
+      "spell": "holy_light",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 3.545954218106996,
+      "p95_rgb_codes": 4.0,
+      "pixels_max_channel_gt_5_fraction": 0.04943865740740741
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "night",
+      "spell": "shockwave",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 0.765068158436214,
+      "p95_rgb_codes": 0.0,
+      "pixels_max_channel_gt_5_fraction": 0.031086033950617285
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "night",
+      "spell": "shockwave",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 2.0795177469135804,
+      "p95_rgb_codes": 2.0,
+      "pixels_max_channel_gt_5_fraction": 0.04416280864197531
+    },
+    {
+      "view": "gameplay14m",
+      "lighting": "night",
+      "spell": "shockwave",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 2.344940200617284,
+      "p95_rgb_codes": 2.0,
+      "pixels_max_channel_gt_5_fraction": 0.0454224537037037
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "low_sun",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 10.143795010288066,
+      "p95_rgb_codes": 52.0,
+      "pixels_max_channel_gt_5_fraction": 0.44233217592592594
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "low_sun",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 30.166923225308643,
+      "p95_rgb_codes": 147.0,
+      "pixels_max_channel_gt_5_fraction": 0.5370158179012345
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "low_sun",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 36.84988425925926,
+      "p95_rgb_codes": 171.0,
+      "pixels_max_channel_gt_5_fraction": 0.5518672839506172
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "low_sun",
+      "spell": "ice_bloom",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 13.14926440329218,
+      "p95_rgb_codes": 63.0,
+      "pixels_max_channel_gt_5_fraction": 0.4536882716049383
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "low_sun",
+      "spell": "ice_bloom",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 36.71590856481482,
+      "p95_rgb_codes": 163.0,
+      "pixels_max_channel_gt_5_fraction": 0.5388445216049382
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "low_sun",
+      "spell": "ice_bloom",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 45.99796875,
+      "p95_rgb_codes": 201.0,
+      "pixels_max_channel_gt_5_fraction": 0.55109375
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "low_sun",
+      "spell": "holy_light",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 18.381026877572015,
+      "p95_rgb_codes": 79.0,
+      "pixels_max_channel_gt_5_fraction": 0.47466242283950616
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "low_sun",
+      "spell": "holy_light",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 46.74664030349794,
+      "p95_rgb_codes": 177.0,
+      "pixels_max_channel_gt_5_fraction": 0.5485108024691357
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "low_sun",
+      "spell": "holy_light",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 54.77966885288066,
+      "p95_rgb_codes": 200.0,
+      "pixels_max_channel_gt_5_fraction": 0.5586168981481482
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "low_sun",
+      "spell": "shockwave",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 13.252249228395062,
+      "p95_rgb_codes": 62.0,
+      "pixels_max_channel_gt_5_fraction": 0.45352623456790125
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "low_sun",
+      "spell": "shockwave",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 34.56299447016461,
+      "p95_rgb_codes": 158.0,
+      "pixels_max_channel_gt_5_fraction": 0.5372125771604939
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "low_sun",
+      "spell": "shockwave",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 40.06508101851852,
+      "p95_rgb_codes": 186.0,
+      "pixels_max_channel_gt_5_fraction": 0.5473572530864198
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 11.119177597736625,
+      "p95_rgb_codes": 56.0,
+      "pixels_max_channel_gt_5_fraction": 0.4432445987654321
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 32.682752700617286,
+      "p95_rgb_codes": 154.0,
+      "pixels_max_channel_gt_5_fraction": 0.5376215277777778
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 39.94764660493827,
+      "p95_rgb_codes": 178.0,
+      "pixels_max_channel_gt_5_fraction": 0.5526909722222222
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "arcane_orb_fire_slot",
+      "phase": "hit",
+      "mode": "native_light_only_vs_no_spell",
+      "mean_rgb_codes": 31.576864711934157,
+      "p95_rgb_codes": 149.0,
+      "pixels_max_channel_gt_5_fraction": 0.5393402777777778
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "ice_bloom",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 14.94162294238683,
+      "p95_rgb_codes": 69.0,
+      "pixels_max_channel_gt_5_fraction": 0.46036072530864197
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "ice_bloom",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 41.49614197530864,
+      "p95_rgb_codes": 174.0,
+      "pixels_max_channel_gt_5_fraction": 0.543636188271605
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "ice_bloom",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 51.62701131687243,
+      "p95_rgb_codes": 210.0,
+      "pixels_max_channel_gt_5_fraction": 0.5555304783950618
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "ice_bloom",
+      "phase": "hit",
+      "mode": "native_light_only_vs_no_spell",
+      "mean_rgb_codes": 43.44086548353909,
+      "p95_rgb_codes": 174.0,
+      "pixels_max_channel_gt_5_fraction": 0.5506288580246913
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "holy_light",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 21.619054783950617,
+      "p95_rgb_codes": 92.0,
+      "pixels_max_channel_gt_5_fraction": 0.4880787037037037
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "holy_light",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 53.83772698045267,
+      "p95_rgb_codes": 189.0,
+      "pixels_max_channel_gt_5_fraction": 0.559880401234568
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "holy_light",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 62.708634259259256,
+      "p95_rgb_codes": 211.0,
+      "pixels_max_channel_gt_5_fraction": 0.5682407407407407
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "holy_light",
+      "phase": "hit",
+      "mode": "native_light_only_vs_no_spell",
+      "mean_rgb_codes": 55.64089184670782,
+      "p95_rgb_codes": 191.0,
+      "pixels_max_channel_gt_5_fraction": 0.5640702160493827
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "shockwave",
+      "phase": "gather",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 15.049909979423868,
+      "p95_rgb_codes": 69.0,
+      "pixels_max_channel_gt_5_fraction": 0.45796489197530865
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "shockwave",
+      "phase": "release",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 39.264025848765435,
+      "p95_rgb_codes": 169.0,
+      "pixels_max_channel_gt_5_fraction": 0.5408429783950617
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "shockwave",
+      "phase": "hit",
+      "mode": "existing_effect_vs_no_spell",
+      "mean_rgb_codes": 45.64347672325103,
+      "p95_rgb_codes": 203.0,
+      "pixels_max_channel_gt_5_fraction": 0.5503125
+    },
+    {
+      "view": "close3p2m",
+      "lighting": "night",
+      "spell": "shockwave",
+      "phase": "hit",
+      "mode": "native_light_only_vs_no_spell",
+      "mean_rgb_codes": 39.78751350308642,
+      "p95_rgb_codes": 163.0,
+      "pixels_max_channel_gt_5_fraction": 0.5436226851851852
+    }
+  ]
+}
