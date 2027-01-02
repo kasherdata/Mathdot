@@ -719,3 +719,6 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [projective-stripe-visible-followup](projective-stripe-visible-followup/README.md)
 - No new source IDs; calculated 86,701 moving projected pixel-frames; ordinary exact corner shortcut strictly beats proposed guard, REJECT.
+
+## 2027-01-02 — [sun-shadows-receiver-demand](sun-shadows-receiver-demand/README.md)
+- Sixth work-order paper stage only. Measured CPU analytic 1920×1080 receiver-page demand vs ordinary stable 4k/8k PSSM: 5 mm wide under-resolves 71.1% at 124.76 MiB dual pages; 1.25 mm still 40.2% at 171.82 MiB; 14 m proxy 1.25 mm all footprints met at 46.39/92.79 MiB single/dual. HOLD demand-all; compare tuned PSSM/SDSM and conservative coverage refinement first. No engine/GPU test, and shared hooks require owner and Cloud Claude agreement.
