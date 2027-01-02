@@ -1,0 +1,83 @@
+{
+  "scope": "24 synthetic matrices, 2 ranks, 4 starts, 512 Euclidean multiplicative updates; not global NMF optimum or hardware",
+  "groups": [
+    {
+      "group": 0,
+      "rank": 2,
+      "direct_display_rms": 2.9344382033900045,
+      "nmf_display_rms": 2.934508537699787,
+      "wins": 1,
+      "all_starts_win": 9,
+      "direct_neg": 0,
+      "nmf_neg": 0,
+      "checked_loss_increases": 0,
+      "worst_relative_display_rms_change": 0.00010173400618840311,
+      "raw_svd_loss_contradictions": 0
+    },
+    {
+      "group": 0,
+      "rank": 3,
+      "direct_display_rms": 3.63293896816722e-14,
+      "nmf_display_rms": 0.6043777654214141,
+      "wins": 0,
+      "all_starts_win": 0,
+      "direct_neg": 0,
+      "nmf_neg": 0,
+      "checked_loss_increases": 0,
+      "worst_relative_display_rms_change": 52017889922525.91,
+      "raw_svd_loss_contradictions": 0
+    },
+    {
+      "group": 1,
+      "rank": 2,
+      "direct_display_rms": 24.33303377804382,
+      "nmf_display_rms": 23.721951776487337,
+      "wins": 8,
+      "all_starts_win": 32,
+      "direct_neg": 244,
+      "nmf_neg": 0,
+      "checked_loss_increases": 0,
+      "worst_relative_display_rms_change": -2.9821500824311897e-10,
+      "raw_svd_loss_contradictions": 0
+    },
+    {
+      "group": 1,
+      "rank": 3,
+      "direct_display_rms": 24.112051315929236,
+      "nmf_display_rms": 22.90817830084275,
+      "wins": 8,
+      "all_starts_win": 32,
+      "direct_neg": 393,
+      "nmf_neg": 0,
+      "checked_loss_increases": 0,
+      "worst_relative_display_rms_change": -0.01164738792697051,
+      "raw_svd_loss_contradictions": 0
+    },
+    {
+      "group": 2,
+      "rank": 2,
+      "direct_display_rms": 10.778741979914265,
+      "nmf_display_rms": 10.669997299950998,
+      "wins": 3,
+      "all_starts_win": 7,
+      "direct_neg": 11,
+      "nmf_neg": 0,
+      "checked_loss_increases": 0,
+      "worst_relative_display_rms_change": 4.0977523908747315e-05,
+      "raw_svd_loss_contradictions": 0
+    },
+    {
+      "group": 2,
+      "rank": 3,
+      "direct_display_rms": 9.684993480114121,
+      "nmf_display_rms": 9.560915059320736,
+      "wins": 6,
+      "all_starts_win": 18,
+      "direct_neg": 11,
+      "nmf_neg": 0,
+      "checked_loss_increases": 0,
+      "worst_relative_display_rms_change": 0.0718374575100369,
+      "raw_svd_loss_contradictions": 0
+    }
+  ]
+}
