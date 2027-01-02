@@ -1,0 +1,139 @@
+name: Dots native four-spell harbor baseline
+on:
+  push:
+    branches:
+      - 'review/dots-build-spells'
+    paths:
+      - '.github/workflows/dots-draw.yml'
+permissions:
+  contents: read
+concurrency:
+  group: dots-spells-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  spell-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CCACHE_MAXSIZE: 3G
+      GALLIVM_PERF: no_aos_sampling
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install actual build and software Vulkan tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld ccache time pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools libx11-dev libxcursor-dev libxinerama-dev libxrandr-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
+          python3 -m venv "$RUNNER_TEMP/dots-venv"
+          "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard Pillow numpy
+          echo "$RUNNER_TEMP/dots-venv/bin" >> "$GITHUB_PATH"
+          echo "/usr/lib/ccache" >> "$GITHUB_PATH"
+          echo "CCACHE_DIR=$RUNNER_TEMP/dots-ccache" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/dots-ccache" artifacts
+      - name: Pin existing spell adapter and new baseline fixture
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          S=modules/mathdot_spells/demo
+          test "$(git hash-object "$S/spell_fx.gd")" = 2cfc38646fac3ebde079dfb8b11ac358c9fe3fb7
+          test "$(git hash-object "$S/timing_reference.gd")" = 7770caceff16c9bc1d93f60f03ff0da68aceb092
+          test "$(git hash-object "$S/mesh_builder.gd")" = 4c625c2715edc6d00e9cd443f35753565f5d7842
+          test "$(git hash-object "$S/geometry.gdshader")" = 28fe5bb7288d16e83fb28dd1bcb903fbb1c64b83
+          test "$(git hash-object "$S/shock.gdshader")" = 80feaacebdef33fb9bed1c383bd54c141d123f55
+          test "$(git hash-object "$S/shield.gdshader")" = 66dbb21c33d431b729ad35ae1d49aeb0a4a7ec08
+          test "$(git hash-object "$S/test_spells.gd")" = 5c9aaf72c156571611a9468ddb92826bf3610a01
+          test "$(git hash-object "$S/harbor_baseline/spell_harbor_baseline.gd")" = 21c59091966dd65fd029609b5f9ed21517260c80
+          test "$(git hash-object "$S/harbor_baseline/spell_harbor_baseline.tscn")" = 5a6586da41e0df83c566074966c41b0640030cd6
+          test "$(git hash-object "$S/harbor_baseline/audit_spell_baseline.py")" = 20c14a6bf4dc27cc408a92900129e6a47917a5b8
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/dots-ccache
+          key: dots-ccache-ubuntu24-scu-${{ github.sha }}
+          restore-keys: dots-ccache-ubuntu24-scu-
+      - name: Build exact linked Mathdot editor
+        run: |
+          set -euo pipefail
+          scons platform=linuxbsd target=editor tests=yes scu_build=all debug_symbols=no linker=lld -j2 2>&1 | tee artifacts/build.log
+          ENGINE="$(find bin -maxdepth 1 -type f -executable -name 'godot.linuxbsd.editor*' -print -quit)"
+          test -x "$ENGINE"
+          echo "DOTS_ENGINE=$PWD/$ENGINE" >> "$GITHUB_ENV"
+          sha256sum "$ENGINE" > artifacts/engine-binary.sha256
+          "$ENGINE" --headless --version | tee artifacts/version.txt
+      - name: Existing native spell tests
+        run: |
+          set -euo pipefail
+          "$DOTS_ENGINE" --headless --path modules/mathdot_spells/demo -s res://test_spells.gd 2>&1 | tee artifacts/spell-native-tests.log
+          grep -Eq 'SPELL_TEST checks=[1-9][0-9]* failures=0' artifacts/spell-native-tests.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/spell-native-tests.log
+      - name: Stage exact previously approved licensed harbor and original assets
+        run: |
+          set -euo pipefail
+          HARBOR=4d58af5774a239c756c0e2ca284e6532b8c1e5fd
+          git fetch --no-tags --depth=1 origin "$HARBOR"
+          test "$(git rev-parse FETCH_HEAD)" = "$HARBOR"
+          stage="$(mktemp -d "$RUNNER_TEMP/dots-spell-harbor.XXXXXX")"
+          git archive FETCH_HEAD modules/mathdot_dots_showcase/demo modules/mathdot_masonry/demo/addons/mathdot_masonry/masonry_architecture.gd modules/mathdot_masonry/demo/addons/mathdot_masonry/masonry_baker.gd | tar -x -C "$stage"
+          D="$stage/modules/mathdot_dots_showcase/demo"
+          M="$stage/modules/mathdot_masonry/demo/addons/mathdot_masonry"
+          S=modules/mathdot_spells/demo
+          test "$(git hash-object "$D/showcase.gd")" = 9511bd6c4118f280c003a2968bb6e4c30f1d92f9
+          test "$(git hash-object "$D/showcase.tscn")" = 1385f01ec12fb4a682f0dd8ad1629e0e2e58b591
+          test "$(git hash-object "$D/project.godot")" = 1109ce698376e4c7bd3f10d0f4584f04258860e3
+          test "$(git hash-object "$D/polyhaven_assets.json")" = b2ad418fca00d197f0437fa45064863593034505
+          test "$(git hash-object "$D/fetch_public_assets.py")" = edc66edb7356754ca4e8e43ab27158202baced21
+          test "$(git hash-object "$D/fetch_rocketbox.py")" = c33af3c6ad38224c3094f41965479c4311676721
+          test "$(git hash-object "$D/convert_avatar.py")" = 569c300d97dfe1042cfe05326b8d08dec55e6463
+          test "$(git hash-object "$M/masonry_architecture.gd")" = 3d43255ba61b65a7a6cfacdc4e2a66b79abc1289
+          test "$(git hash-object "$M/masonry_baker.gd")" = 1e9c6ed5d48abfdbf4bdd6d091a504d59d492cf3
+          mkdir -p "$D/addons/mathdot_masonry" "$D/spell_baseline"
+          cp "$M/"{masonry_architecture,masonry_baker}.gd "$D/addons/mathdot_masonry/"
+          cp "$S/"{spell_fx.gd,timing_reference.gd,mesh_builder.gd,geometry.gdshader,shock.gdshader,shield.gdshader} "$D/spell_baseline/"
+          cp "$S/harbor_baseline/"{spell_harbor_baseline.gd,spell_harbor_baseline.tscn} "$D/"
+          echo "HARBOR_DEMO=$D" >> "$GITHUB_ENV"
+          archive="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
+          curl --fail --location --max-time 240 --output "$archive" https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
+          echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  $archive" | sha256sum -c -
+          tar -xf "$archive" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/blender-4.3.2-linux-x64:$PATH"
+          blender --version | sed -n '1,5p' | tee artifacts/showcase-blender-version.log
+          blender -b --python-exit-code 1 --python-expr 'import numpy as np; print("BLENDER_NUMPY", np.__version__)' 2>&1 | tee artifacts/showcase-blender-dependency.log
+          python "$D/fetch_public_assets.py" 2>&1 | tee artifacts/showcase-assets.log
+          cp "$D/rocketbox_source/source_manifest.json" artifacts/showcase-avatar-source.json
+      - name: Native spell harbor preflight
+        run: |
+          set -euo pipefail
+          "$DOTS_ENGINE" --headless --path "$HARBOR_DEMO" res://spell_harbor_baseline.tscn -- --spell-check 2>&1 | tee artifacts/spell-harbor-check.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/spell-harbor-check.log
+      - name: Actual Forward+ ordinary and unchanged four-effect baseline
+        timeout-minutes: 55
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/engine-binary.sha256
+          export DOTS_ARTIFACT_DIR="$PWD/artifacts/spell-baseline"
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-spell-xdg"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          icd=''
+          for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
+            if [ -r "$f" ]; then icd="$f"; break; fi
+          done
+          test -n "$icd"
+          cp "$icd" artifacts/software-icd.json
+          export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
+          unset VK_ADD_DRIVER_FILES
+          xvfb-run -a -s "-screen 0 960x540x24 -nolisten tcp" timeout 3000 "$DOTS_ENGINE" --path "$HARBOR_DEMO" res://spell_harbor_baseline.tscn --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --spell-capture 2>&1 | tee artifacts/spell-harbor-render.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/spell-harbor-render.log
+          test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 56
+          python modules/mathdot_spells/demo/harbor_baseline/audit_spell_baseline.py "$DOTS_ARTIFACT_DIR" --engine-sha "$GITHUB_SHA" --output artifacts/spell-baseline-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dots-native-four-spell-baseline
+          path: artifacts/
+          retention-days: 10
+          if-no-files-found: warn
+
