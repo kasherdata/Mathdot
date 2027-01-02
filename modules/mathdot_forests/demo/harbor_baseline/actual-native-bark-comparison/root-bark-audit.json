@@ -1,0 +1,256 @@
+{
+  "scope": "root hash and numeric paired pixel audit, no perceptual or GPU claim",
+  "engine": "64cd57cc6dc34846f964a400be7b9a1ace3a9937",
+  "artifact": 18454295956,
+  "archive_sha256": "952ee8acb5794f064bb82d3a0bf98540f41a2c13771916428f573f06101b81df",
+  "image_count": 40,
+  "prior_exact_controls": 20,
+  "groups": {
+    "hero14m_noon": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.18038194444444444,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 9719
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.18912101337448559,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 9895
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.023673482510288064,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 985
+      }
+    },
+    "hero14m_low_sun": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.16646154835390947,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 8541
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.20455825617283951,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 9529
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.0717065329218107,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 3346
+      }
+    },
+    "street14m_noon": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.16908500514403293,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 8492
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.1786889146090535,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 8575
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.024454732510288065,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 978
+      }
+    },
+    "street14m_low_sun": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.15234310699588477,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 7935
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.1813033693415638,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 8602
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.059227752057613166,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 2869
+      }
+    },
+    "oak_root3p2m_noon": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.6887956532921811,
+        "p95_rgb_codes": 6.0,
+        "changed_pixels_gt5": 33863
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.6937480709876543,
+        "p95_rgb_codes": 6.0,
+        "changed_pixels_gt5": 34006
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.029916409465020576,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 846
+      },
+      "fixed_oak_interior_roi": {
+        "ordinary_geometry": {
+          "mean_luma": 43.18457142857143,
+          "highpass_rms_codes": 1.819629806191069,
+          "median_horizontal_luma_gradient": 1.0
+        },
+        "colour_only": {
+          "mean_luma": 46.142857142857146,
+          "highpass_rms_codes": 2.1704353189358603,
+          "median_horizontal_luma_gradient": 1.0
+        },
+        "bark_relief": {
+          "mean_luma": 46.10971428571428,
+          "highpass_rms_codes": 2.327354495423596,
+          "median_horizontal_luma_gradient": 1.0
+        }
+      }
+    },
+    "oak_root3p2m_low_sun": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.9663188014403292,
+        "p95_rgb_codes": 8.0,
+        "changed_pixels_gt5": 52290
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 1.1661953446502058,
+        "p95_rgb_codes": 9.0,
+        "changed_pixels_gt5": 53574
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.4615946502057613,
+        "p95_rgb_codes": 2.0,
+        "changed_pixels_gt5": 22701
+      },
+      "fixed_oak_interior_roi": {
+        "ordinary_geometry": {
+          "mean_luma": 69.53180952380953,
+          "highpass_rms_codes": 0.7467473327353559,
+          "median_horizontal_luma_gradient": 1.0
+        },
+        "colour_only": {
+          "mean_luma": 72.87161904761905,
+          "highpass_rms_codes": 1.6702505327361112,
+          "median_horizontal_luma_gradient": 2.0
+        },
+        "bark_relief": {
+          "mean_luma": 73.19409523809524,
+          "highpass_rms_codes": 4.56073055089804,
+          "median_horizontal_luma_gradient": 3.0
+        }
+      }
+    },
+    "pine_crown3p2m_noon": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.517750128600823,
+        "p95_rgb_codes": 5.0,
+        "changed_pixels_gt5": 27990
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.5287635030864197,
+        "p95_rgb_codes": 5.0,
+        "changed_pixels_gt5": 28033
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.036305298353909464,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 1242
+      }
+    },
+    "pine_crown3p2m_low_sun": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.5433320473251029,
+        "p95_rgb_codes": 4.0,
+        "changed_pixels_gt5": 28504
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.630803755144033,
+        "p95_rgb_codes": 4.0,
+        "changed_pixels_gt5": 29783
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.21287422839506173,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 10920
+      }
+    },
+    "distant_hero14m_noon": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.0,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 0
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.0,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 0
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.0,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 0
+      }
+    },
+    "distant_hero14m_low_sun": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.0,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 0
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.0,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 0
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.0,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 0
+      }
+    }
+  },
+  "source_image_sha256": {
+    "hero14m_noon_no_tree_control.png": "74107f6a3874f22816d3281e856b601d76b7fa5019cd54134530c9f452cb6651",
+    "hero14m_noon_ordinary_geometry.png": "201bf8814215b48b6c3f2f3172c8bb79c9ce85c7704a7858775bb25ecc7a5f34",
+    "hero14m_noon_colour_only.png": "ae5fc3199fdd90344d6567189b5fac20fd23418d71e2393a6d1e664ef542d8f0",
+    "hero14m_noon_bark_relief.png": "89c994fb654e9331cf096600d1bdc568e4504606e87bd45b19833c1771553cb0",
+    "hero14m_low_sun_no_tree_control.png": "52085991c29314d9ba59e9f2f2006b0d3d07fcc3797f88baf72f872b607b3d4e",
+    "hero14m_low_sun_ordinary_geometry.png": "8deb0de703a95d4c5eea0274e27fd185961bb6d92f295a6d57052a31e05b01ea",
+    "hero14m_low_sun_colour_only.png": "34675a489289ec130bff78f3932cd0736555e4511bc037ad07284d63a2537e1b",
+    "hero14m_low_sun_bark_relief.png": "620ed6cb5e182e2f3c2f57a53fb52a1b6f712a6b1d74b25f61a988e8b20026d0",
+    "street14m_noon_no_tree_control.png": "4241e6efa4bcfa48b21936afa1029d70a42d5f3f0f0e2a071877935e60192438",
+    "street14m_noon_ordinary_geometry.png": "1124af8dc53b85163704e7bbc70ac29a6c8d530d3f6a5e770abc1964615ca59c",
+    "street14m_noon_colour_only.png": "f88587b57a31fbcebacb02919bfac1b989d4d49fcf6f7dc1360023c5994b2276",
+    "street14m_noon_bark_relief.png": "07f89ddf1014e753c0a5d9b2083f1b9e99c85814a7cc98e8b79ac89cd76b0ba9",
+    "street14m_low_sun_no_tree_control.png": "2dc638d4ac038b4cb0432cb102fcc882adadc9cff4691f66dedb5669a49d9623",
+    "street14m_low_sun_ordinary_geometry.png": "7171edb960d23910e56129290337e3b831d0e1ef79459d99b57ffcd0af69d3ed",
+    "street14m_low_sun_colour_only.png": "4ff174f87ea1e878d2543e3986daa0e38b5787d928f43acb7f8ea4ca88777ba0",
+    "street14m_low_sun_bark_relief.png": "c69e2c60670e74288deb5c524cdc0767b802da85fcb86f1c8e3fd1e8f31349a9",
+    "oak_root3p2m_noon_no_tree_control.png": "765477b934157013a732bc4f441c03f1670b3215a75751ae24c8708ecbc74db3",
+    "oak_root3p2m_noon_ordinary_geometry.png": "5fb726aaecd012ac38ac210e6807f89036ce651d482ac62c0cd4634caacc66c1",
+    "oak_root3p2m_noon_colour_only.png": "c55f7a2107c88e0184314db1729f46053e815dc141049fafb8c5b9f4b00b935d",
+    "oak_root3p2m_noon_bark_relief.png": "50c5bc3d84e1aa89e31f100f7a33134b815f120f25b4ee5aec065a98d7679dca",
+    "oak_root3p2m_low_sun_no_tree_control.png": "135d6f918460b0db296a6c12b53394a5d50b98741e17fb4f3d458cb8378d8e22",
+    "oak_root3p2m_low_sun_ordinary_geometry.png": "4e0ec0968c2468580cf4c27002081b3f16459a5c35d097f1528714ecb4799bd0",
+    "oak_root3p2m_low_sun_colour_only.png": "71ca4cdd7a3973d5066b3594c9c30fe8cb6bb5da6f2798b512c8d41ca06ceb61",
+    "oak_root3p2m_low_sun_bark_relief.png": "c66c715e910342fb1a8904365303e61f27e909b2448a39dd121df7c8486fdbd0",
+    "pine_crown3p2m_noon_no_tree_control.png": "68a5606974d42e4a822d1c3a37b4cd22f2ad0b115d95bfa4ecf6ce6b21a75d73",
+    "pine_crown3p2m_noon_ordinary_geometry.png": "b7d0292b56e06dfa5c67a937a0c0fabe732c9ea255aa30913a8231294364b932",
+    "pine_crown3p2m_noon_colour_only.png": "7695937d5cc496e5c3c72f183120bed8276e239106f7d9e62e02eb373a46d3cc",
+    "pine_crown3p2m_noon_bark_relief.png": "0781b8128e12789ac62fd0895f35457457c13b7577862455c09b0722426ef20f",
+    "pine_crown3p2m_low_sun_no_tree_control.png": "140c91c81fcfee69ae1307fa0fe1a405609a0999ed6e3895882adf0b3384c723",
+    "pine_crown3p2m_low_sun_ordinary_geometry.png": "f3b254c6971cd77ad0ef276fd821a093ad7125b55a0c057265cd2288e4d5bbde",
+    "pine_crown3p2m_low_sun_colour_only.png": "3b19ef6a8de9c865cfa7610f705b25576aa17fe767d61b2e2f45e608a673ed48",
+    "pine_crown3p2m_low_sun_bark_relief.png": "866a8f7c4033d57c730ada318820e91863efd3797023a639856877e185a4cde9",
+    "distant_hero14m_noon_no_tree_control.png": "65fccb0c84d357ed1b099fee6441d2b4097f9e69db2369056f2806b8c0ee0bce",
+    "distant_hero14m_noon_ordinary_geometry.png": "ba9e78572f8bea45e753549846d742b29348b3b0c713a4da0b7fcc4a6bc736ec",
+    "distant_hero14m_noon_colour_only.png": "ba9e78572f8bea45e753549846d742b29348b3b0c713a4da0b7fcc4a6bc736ec",
+    "distant_hero14m_noon_bark_relief.png": "ba9e78572f8bea45e753549846d742b29348b3b0c713a4da0b7fcc4a6bc736ec",
+    "distant_hero14m_low_sun_no_tree_control.png": "c2beddb033358ce9f0c686694501534b181aca9bd9de320bb1de99eae4ca516d",
+    "distant_hero14m_low_sun_ordinary_geometry.png": "8484377e889751e8c7e51366a355cbdde5290f1346cd9b7ab99597a386b0501a",
+    "distant_hero14m_low_sun_colour_only.png": "8484377e889751e8c7e51366a355cbdde5290f1346cd9b7ab99597a386b0501a",
+    "distant_hero14m_low_sun_bark_relief.png": "8484377e889751e8c7e51366a355cbdde5290f1346cd9b7ab99597a386b0501a"
+  }
+}

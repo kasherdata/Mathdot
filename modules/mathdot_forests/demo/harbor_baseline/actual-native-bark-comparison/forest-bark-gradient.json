@@ -1,0 +1,19 @@
+{
+  "scope": "source-only tangent projection arithmetic, not a shader or quality render",
+  "f64": {
+    "accepted": 11000,
+    "refused": 1000,
+    "max_gradient_component_error": 1.887379141862766e-15,
+    "min_cos_between_original_and_perturbed": 0.761939317759459
+  },
+  "f32": {
+    "accepted": 11000,
+    "refused": 1000,
+    "max_gradient_component_error": 1.030329272788677e-06,
+    "min_cos_between_original_and_perturbed": 0.7619391679763794
+  },
+  "footprint_monotonic": true,
+  "max_relief_slope": 0.85,
+  "footprint_accept_full_le": 0.2,
+  "footprint_zero_ge": 0.8
+}

@@ -1,0 +1,212 @@
+{
+  "scope": "actual native matched images; strict archived default pixel parity, colour vs relief descriptive not quality/performance",
+  "engine": "64cd57cc6dc34846f964a400be7b9a1ace3a9937",
+  "prior_manifest_sha256": "31b05a037055d82f5c39d8abaf08cc6dc9e759e00eb6c49cefd8972a7088fb9f",
+  "legacy_and_control_exact_images": 20,
+  "groups": {
+    "hero14m_noon": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.18038194444444444,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 9719
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.18912101337448559,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 9895
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.023673482510288064,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 985
+      }
+    },
+    "hero14m_low_sun": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.16646154835390947,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 8541
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.20455825617283951,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 9529
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.0717065329218107,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 3346
+      }
+    },
+    "street14m_noon": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.16908500514403293,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 8492
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.1786889146090535,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 8575
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.024454732510288065,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 978
+      }
+    },
+    "street14m_low_sun": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.15234310699588477,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 7935
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.1813033693415638,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 8602
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.059227752057613166,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 2869
+      }
+    },
+    "oak_root3p2m_noon": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.6887956532921811,
+        "p95_rgb_codes": 6.0,
+        "changed_pixels_gt5": 33863
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.6937480709876543,
+        "p95_rgb_codes": 6.0,
+        "changed_pixels_gt5": 34006
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.029916409465020576,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 846
+      },
+      "fixed_oak_interior_roi": {
+        "ordinary_geometry": {
+          "mean_luma": 43.18457142857143,
+          "highpass_rms_codes": 1.819629806191069,
+          "median_horizontal_luma_gradient": 1.0
+        },
+        "colour_only": {
+          "mean_luma": 46.142857142857146,
+          "highpass_rms_codes": 2.1704353189358603,
+          "median_horizontal_luma_gradient": 1.0
+        },
+        "bark_relief": {
+          "mean_luma": 46.10971428571428,
+          "highpass_rms_codes": 2.327354495423596,
+          "median_horizontal_luma_gradient": 1.0
+        }
+      }
+    },
+    "oak_root3p2m_low_sun": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.9663188014403292,
+        "p95_rgb_codes": 8.0,
+        "changed_pixels_gt5": 52290
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 1.1661953446502058,
+        "p95_rgb_codes": 9.0,
+        "changed_pixels_gt5": 53574
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.4615946502057613,
+        "p95_rgb_codes": 2.0,
+        "changed_pixels_gt5": 22701
+      },
+      "fixed_oak_interior_roi": {
+        "ordinary_geometry": {
+          "mean_luma": 69.53180952380953,
+          "highpass_rms_codes": 0.7467473327353559,
+          "median_horizontal_luma_gradient": 1.0
+        },
+        "colour_only": {
+          "mean_luma": 72.87161904761905,
+          "highpass_rms_codes": 1.6702505327361112,
+          "median_horizontal_luma_gradient": 2.0
+        },
+        "bark_relief": {
+          "mean_luma": 73.19409523809524,
+          "highpass_rms_codes": 4.56073055089804,
+          "median_horizontal_luma_gradient": 3.0
+        }
+      }
+    },
+    "pine_crown3p2m_noon": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.517750128600823,
+        "p95_rgb_codes": 5.0,
+        "changed_pixels_gt5": 27990
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.5287635030864197,
+        "p95_rgb_codes": 5.0,
+        "changed_pixels_gt5": 28033
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.036305298353909464,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 1242
+      }
+    },
+    "pine_crown3p2m_low_sun": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.5433320473251029,
+        "p95_rgb_codes": 4.0,
+        "changed_pixels_gt5": 28504
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.630803755144033,
+        "p95_rgb_codes": 4.0,
+        "changed_pixels_gt5": 29783
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.21287422839506173,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 10920
+      }
+    },
+    "distant_hero14m_noon": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.0,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 0
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.0,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 0
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.0,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 0
+      }
+    },
+    "distant_hero14m_low_sun": {
+      "legacy_vs_colour": {
+        "mean_rgb_codes": 0.0,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 0
+      },
+      "legacy_vs_relief": {
+        "mean_rgb_codes": 0.0,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 0
+      },
+      "colour_vs_relief": {
+        "mean_rgb_codes": 0.0,
+        "p95_rgb_codes": 0.0,
+        "changed_pixels_gt5": 0
+      }
+    }
+  }
+}
