@@ -1,0 +1,141 @@
+{
+  "device_name": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "engine_sha": "7f5ccba5028f1b622b123921e6e1ef754dc0ae0a",
+  "frames": [
+    {
+      "code": 0,
+      "completed": 120,
+      "label": "inward_contact",
+      "late_scratch_metrics": null,
+      "max_errors": {
+        "force_error_N": 6.540276304475151e-07,
+        "pos_error_m": 3.029307369187273e-10,
+        "pos_impulse_error_Ns": 7.493225355302109e-10,
+        "pre_vel_error_m_s": 8.417222557843829e-09,
+        "wrong_clip_gap_m": 1.1742690796260388e-06,
+        "wrong_local_gap_m": 3.3440080316241537e-07
+      },
+      "steps": 120,
+      "totals": {
+        "actual_nonzero_inward_crossings": 6,
+        "asymmetric_shared_contact": 1,
+        "contact_velocity_axes": 6,
+        "free_velocity_axes": 5394,
+        "hard_normal_axes": 1080,
+        "nonzero_unchanged_tangents": 9,
+        "unchanged_tangents": 9,
+        "wrong_clip_witness": 1,
+        "wrong_local_witness": 1
+      }
+    },
+    {
+      "code": 10,
+      "completed": 2,
+      "label": "late_injected",
+      "late_scratch_metrics": {
+        "displacement_m": 0.0003648074839930372,
+        "velocity_change_m_s": 0.0849029508526276
+      },
+      "max_errors": {
+        "force_error_N": 5.790620573320471e-07,
+        "pos_error_m": 1.553501893097886e-10,
+        "pos_impulse_error_Ns": 6.3519571640509e-10,
+        "pre_vel_error_m_s": 3.6785786083903815e-09,
+        "wrong_clip_gap_m": 0.0,
+        "wrong_local_gap_m": 0.0
+      },
+      "steps": 6,
+      "totals": {
+        "actual_nonzero_inward_crossings": 0,
+        "asymmetric_shared_contact": 0,
+        "contact_velocity_axes": 0,
+        "free_velocity_axes": 90,
+        "hard_normal_axes": 18,
+        "nonzero_unchanged_tangents": 0,
+        "unchanged_tangents": 0,
+        "wrong_clip_witness": 0,
+        "wrong_local_witness": 0
+      }
+    },
+    {
+      "code": 0,
+      "completed": 6,
+      "label": "retry",
+      "late_scratch_metrics": null,
+      "max_errors": {
+        "force_error_N": 5.790620573320471e-07,
+        "pos_error_m": 1.791994929181695e-10,
+        "pos_impulse_error_Ns": 8.272739114625008e-10,
+        "pre_vel_error_m_s": 2.5262662226022137e-08,
+        "wrong_clip_gap_m": 0.0,
+        "wrong_local_gap_m": 0.0
+      },
+      "steps": 6,
+      "totals": {
+        "actual_nonzero_inward_crossings": 0,
+        "asymmetric_shared_contact": 0,
+        "contact_velocity_axes": 0,
+        "free_velocity_axes": 270,
+        "hard_normal_axes": 54,
+        "nonzero_unchanged_tangents": 0,
+        "unchanged_tangents": 0,
+        "wrong_clip_witness": 0,
+        "wrong_local_witness": 0
+      }
+    },
+    {
+      "code": 0,
+      "completed": 6,
+      "label": "sibling_replay",
+      "late_scratch_metrics": null,
+      "max_errors": {
+        "force_error_N": 5.790620573320471e-07,
+        "pos_error_m": 1.791994929181695e-10,
+        "pos_impulse_error_Ns": 8.272739114625008e-10,
+        "pre_vel_error_m_s": 2.5262662226022137e-08,
+        "wrong_clip_gap_m": 0.0,
+        "wrong_local_gap_m": 0.0
+      },
+      "steps": 6,
+      "totals": {
+        "actual_nonzero_inward_crossings": 0,
+        "asymmetric_shared_contact": 0,
+        "contact_velocity_axes": 0,
+        "free_velocity_axes": 270,
+        "hard_normal_axes": 54,
+        "nonzero_unchanged_tangents": 0,
+        "unchanged_tangents": 0,
+        "wrong_clip_witness": 0,
+        "wrong_local_witness": 0
+      }
+    }
+  ],
+  "max_errors": {
+    "force_error_N": 6.540276304475151e-07,
+    "pos_error_m": 3.029307369187273e-10,
+    "pos_impulse_error_Ns": 8.272739114625008e-10,
+    "pre_vel_error_m_s": 2.5262662226022137e-08,
+    "wrong_clip_gap_m": 1.1742690796260388e-06,
+    "wrong_local_gap_m": 3.3440080316241537e-07
+  },
+  "mode": "actual_native_four_cell_independent_raw_audit",
+  "native_solver_source_git_blob": "a69008a8d8fabe31da3b4d727815bc01bffca359",
+  "passed": true,
+  "scope": "Actual generated four-cell degree-four shared global compliance staged frame, static axis plane, physical diagonal M projection only; not native production skin link, curved-pad acceptance, fidelity or GPU performance.",
+  "totals_including_sibling": {
+    "actual_nonzero_inward_crossings": 6,
+    "asymmetric_shared_contact": 1,
+    "contact_velocity_axes": 6,
+    "free_velocity_axes": 6024,
+    "hard_normal_axes": 1206,
+    "nonzero_unchanged_tangents": 9,
+    "unchanged_tangents": 9,
+    "wrong_clip_witness": 1,
+    "wrong_local_witness": 1
+  },
+  "verified_commits": 3,
+  "verified_exact_retry_sibling": true,
+  "verified_frames": 4,
+  "verified_late_gpu_refusals": 1,
+  "verified_steps": 134
+}
