@@ -1,0 +1,109 @@
+{
+  "mode": "independent_side_pair_raw_cpu_KKT_not_native",
+  "raw_trace_sha256": "1c40767b5aaf6480426c6cc6c06dba570e74a4e09a26bd0de6453446fc9751b9",
+  "mesh_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "solver_source_sha256": "d847506e691fc8c95a821746e290aedccea9535fcc5c02a00a58c2bebaecdf13",
+  "anchor": 8.0,
+  "plate_thickness_m": 0.02,
+  "completed": 252,
+  "requested_steps": 252,
+  "solver_completed": true,
+  "reason": null,
+  "max_KKT_residual_N": 2.9519786572694605e-06,
+  "max_report_residual_error_N": 2.6645352591003757e-15,
+  "max_reaction_error_N": 7.105427357601002e-15,
+  "max_exact_projected_area_error_m2": 8.673617379884035e-19,
+  "max_extent_error_m": 0.0,
+  "max_outer_force_N": 31.43976877993512,
+  "max_medial_force_N": 2.841003857575537,
+  "max_holder_floor_force_N": 0.0,
+  "max_outer_loaded_nodes": 22,
+  "max_medial_loaded_nodes": 24,
+  "min_J": 0.7917255546404296,
+  "max_volume_error": 0.018644807935646157,
+  "min_plate_margin_y_m": 0.04931908800455223,
+  "min_plate_margin_top_m": 0.042026168100227704,
+  "min_noncap_z_m": 0.00937742842887593,
+  "max_per_axis_cap_slide_m": 0.06759999761581421,
+  "max_outer_projected_area_m2": 0.00497917580122868,
+  "max_medial_projected_area_m2": 0.002710460978336648,
+  "positive_medial_area_frames": 121,
+  "tail_metrics": {
+    "all_tet_edges": {
+      "edges": 2196,
+      "worst5_count": 110,
+      "max_p95": 1.5006406725380874,
+      "max_worst5_mean": 2.007123906404992,
+      "max_ratio": 3.1083545104267425,
+      "max_edges_ge_1p4": 163,
+      "max_ratio_step": 172,
+      "p95_below_1p4": false,
+      "worst5_mean_below_1p4": false,
+      "every_worst5_edge_below_1p4": false
+    },
+    "all_boundary_edges": {
+      "edges": 768,
+      "worst5_count": 39,
+      "max_p95": 1.4647838451567279,
+      "max_worst5_mean": 2.181448564657137,
+      "max_ratio": 3.1083545104267425,
+      "max_edges_ge_1p4": 44,
+      "max_ratio_step": 172,
+      "p95_below_1p4": false,
+      "worst5_mean_below_1p4": false,
+      "every_worst5_edge_below_1p4": false
+    },
+    "visible_dome_edges": {
+      "edges": 592,
+      "worst5_count": 30,
+      "max_p95": 1.5003565339857885,
+      "max_worst5_mean": 2.4068702131686215,
+      "max_ratio": 3.1083545104267425,
+      "max_edges_ge_1p4": 44,
+      "max_ratio_step": 172,
+      "p95_below_1p4": false,
+      "worst5_mean_below_1p4": false,
+      "every_worst5_edge_below_1p4": false
+    },
+    "cap_edges": {
+      "edges": 208,
+      "worst5_count": 11,
+      "max_p95": 1.2051710459872225,
+      "max_worst5_mean": 1.227575186803258,
+      "max_ratio": 1.25488683522772,
+      "max_edges_ge_1p4": 0,
+      "max_ratio_step": 117,
+      "p95_below_1p4": true,
+      "worst5_mean_below_1p4": true,
+      "every_worst5_edge_below_1p4": true
+    }
+  },
+  "safeguarded_direction_diagnostics": [
+    {
+      "step": 82,
+      "events": 4,
+      "max_shift": 0.01,
+      "reason": "no unregularized feasible descent"
+    },
+    {
+      "step": 189,
+      "events": 25,
+      "max_shift": 0.001,
+      "reason": "no unregularized feasible descent"
+    }
+  ],
+  "final": {
+    "displacement_m": 0.00012225564295538998,
+    "speed_m_s": 0.0024182404521853555,
+    "outer_force_N": 0.0,
+    "medial_force_N": 0.0,
+    "holder_floor_force_N": 0.0,
+    "cap_slide_m": 2.9457644696584406e-05
+  },
+  "limits": [
+    "Mirror symmetric frictionless CPU reference; left reflection not independently solved/native ownership",
+    "All sampled states exact halfspace/area only; separate exact embedded-boundary audit required before uniqueness/physical area",
+    "No continuous contact, finite edge escape, thickness-sensitive collision, visible fold or settled-motion acceptance inferred",
+    "Strict tail gate requires every edge in worst 5% below 1.4; report p95 and mean separately"
+  ]
+}
