@@ -1,0 +1,52 @@
+{
+  "mode": "represented_geometry_only",
+  "controls": {
+    "controls": 14,
+    "all_pass": true
+  },
+  "frames": [
+    {
+      "label": "initial",
+      "tets": 1536,
+      "boundary_faces": 512,
+      "pruned": 127644,
+      "exact_pairs": 3172,
+      "adjacent_exact_pairs": 3056,
+      "exact_positive_tets": true,
+      "exact_volume_closed": true,
+      "embedded_boundary": true,
+      "global_pl_injective_by_Lipman_Theorem1": true
+    },
+    {
+      "label": "native_endpoint1",
+      "tets": 1536,
+      "boundary_faces": 512,
+      "pruned": 127640,
+      "exact_pairs": 3176,
+      "adjacent_exact_pairs": 3056,
+      "exact_positive_tets": true,
+      "exact_volume_closed": true,
+      "embedded_boundary": true,
+      "global_pl_injective_by_Lipman_Theorem1": true
+    },
+    {
+      "label": "native_midpoint1",
+      "tets": 1536,
+      "boundary_faces": 512,
+      "pruned": 127644,
+      "exact_pairs": 3172,
+      "adjacent_exact_pairs": 3056,
+      "exact_positive_tets": true,
+      "exact_volume_closed": true,
+      "embedded_boundary": true,
+      "global_pl_injective_by_Lipman_Theorem1": true
+    }
+  ],
+  "limits": [
+    "Only sampled frame states, no continuous swept collision or physics validity",
+    "Solver input and output fixture hashes must match expected provenance, no tuning/no shape modification; holder bounds and cap tangential slide independently audited by wrapper",
+    "Global PL injectivity by orientation-preserving nondegenerate map of original compact manifold with bijective boundary (Lipman Theorem 1, https://epubs.siam.org/doi/10.1137/130939754)"
+  ],
+  "base_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "frames_sha256": "ef8dba1de7903ce0b7a3957e673ced1b400ad297b8aef5e29cd71fc67a0a97b5"
+}
