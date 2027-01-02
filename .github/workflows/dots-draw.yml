@@ -1,4 +1,4 @@
-name: Dots native outfit continuous normal transport
+name: Dots native outfit ordinary Blender comparison
 on:
   push:
     branches:
@@ -54,6 +54,17 @@ jobs:
           test "$(git hash-object "$D/demo/test_mannequin_shirt_prerequisite.gd")" = 0355cae62358cb31fccd4e14100d5e592f737c5a
           test "$(git hash-object "$D/demo/test_mannequin_fixed_surface_transport.gd")" = 502d1a9e98992622118582705f10aceca6df7082
           test "$(git hash-object "$D/demo/test_mannequin_continuous_normal_transport.gd")" = 24b9098f3fedd0eb42d2913a9b9e6c777a2ac2d6
+          test "$(git hash-object "$D/demo/test_mannequin_exact_pose_export.gd")" = 443f71f6f3fcf4c54a92b7b9d46b957ed3e76ffe
+          test "$(git hash-object "$D/fixtures/ordinary_blender_pose_candidates.py")" = 5d5c5ee7ec970cfdf0deaab548eabcd0d40fb94e
+          test "$(git hash-object "$D/demo/test_mannequin_ordinary_blender_qa.gd")" = 44a027ac4c14c38b92e70ed5b85e02f9c5c9c4a1
+          printf '%s  %s\n' ba0c18d3f4116eb81122c13cffbb422719d6a24dee7965de100fc7d23fdcd585 "$D/demo/test_mannequin_exact_pose_export.gd" 5f1f7719ede4425bcbd6674010e6029da9cf2dedec466e04562b4aa8023e5732 "$D/fixtures/ordinary_blender_pose_candidates.py" 3bd538a22391f3acf24941c59ca3c91c80347c91ff6de708a6a5152a942e2f46 "$D/demo/test_mannequin_ordinary_blender_qa.gd" > artifacts/ordinary-source.sha256
+          sha256sum -c artifacts/ordinary-source.sha256
+          python3 - "$D/fixtures/ordinary_blender_pose_candidates.py" <<'PY'
+          import ast,sys
+          ast.parse(open(sys.argv[1],encoding='utf-8').read())
+          PY
+          H="$D/fixtures/native_smooth_transport_evidence/smooth-prerequisite.json.gz"
+          test "$(git hash-object "$H")" = ab6795495e3c85f608cd99cc39d755fe018c03c1
           F="$D/fixtures/frozen_body_inputs"
           test "$(git hash-object "$F/A_base_diffused8.json.xz")" = 5697601a8e503f0b7a457e06b9c32ea532ea8db1
           test "$(git hash-object "$F/B_tall_lean_diffused8.json.xz")" = e4adbee639b9d532202e62051e3721df9fd09c1b
@@ -68,6 +79,24 @@ jobs:
           printf '%s  %s\n' 422a098df09e9219782488a20e641bcd61511db3ec300f96ccd0a93a1aa3618a "$OUT/A_base_diffused8.json" 60729ffff7dd21717015e48b21b6165a9f1148f52e783cc395f633152abe65ad "$OUT/B_tall_lean_diffused8.json" 9b6ce0ab8588080531bcd73d0805a524fa96bed7b5b58bc5fe4dbcbc5899d777 "$OUT/C_short_broad_diffused8.json" 4b7736ad18455615c5405366420dfb8bbe63f84f14b0b12c1625e56df3149420 "$OUT/D_upper_broad_diffused8.json" 330f23e320cc52b67f3742f1d1cadf2a0cb44fc6a347f8f5ded8107b989579f0 "$OUT/E_fuller_mid_diffused8.json" 6f38ffd20940e6c75b3daecaf8af51f16abcdacdf34adce9c2d8d1d1c2b2ee5d "$OUT/exact_diffused.json" > artifacts/frozen-inputs.sha256
           sha256sum -c artifacts/frozen-inputs.sha256
           echo "OUTFIT_FROZEN=$OUT" >> "$GITHUB_ENV"
+      - name: Obtain checksum-pinned official Blender 4.3.2
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          # Official release checksum independently retrieved from:
+          # https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256
+          # No mirror, alternative version, credentials or retry on HTTP denial.
+          ARCH="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --max-time 300 --max-filesize 368852356 --output "$ARCH" https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
+          test "$(stat -c %s "$ARCH")" -eq 368852356
+          printf '%s  %s\n' 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6 "$ARCH" > artifacts/blender-release.sha256
+          sha256sum -c artifacts/blender-release.sha256
+          tar -xJf "$ARCH" -C "$RUNNER_TEMP"
+          BLENDER="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
+          test -x "$BLENDER"
+          "$BLENDER" --version | tee artifacts/blender-version.txt
+          grep -Fx 'Blender 4.3.2' artifacts/blender-version.txt
+          echo "DOTS_BLENDER=$BLENDER" >> "$GITHUB_ENV"
       - name: Frozen bounded fitting standalone regression
         run: |
           set -euo pipefail
@@ -165,7 +194,7 @@ jobs:
           assert b['transport_both_clear_of_50_shirt_poses']<=min(b['transport_native_clear_of_50_shirt_poses'],b['transport_frozen_clear_of_50_shirt_poses'])
           print('TRANSPORT_FULL_DENOMINATOR_NOT_FINAL', b['transport_case_status'])
           PY
-      - name: Actual continuous normal transport with exact historical bypass
+      - name: Replay continuous normal transport and export exact packed poses
         timeout-minutes: 45
         run: |
           set -euo pipefail
@@ -173,7 +202,11 @@ jobs:
           export XDG_DATA_HOME="$RUNNER_TEMP/smooth-data" XDG_CACHE_HOME="$RUNNER_TEMP/smooth-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/smooth-config"
           mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
           test ! -e "$PWD/artifacts/smooth-prerequisite.json"
-          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_mannequin_continuous_normal_transport.gd -- --fixtures="$OUTFIT_FROZEN" --output="$PWD/artifacts/smooth-prerequisite.json" --expected-engine-sha="$GITHUB_SHA" 2>&1 | tee artifacts/smooth-prerequisite.log
+          test ! -e "$PWD/artifacts/pose-export.json"
+          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_mannequin_exact_pose_export.gd -- --fixtures="$OUTFIT_FROZEN" --output="$PWD/artifacts/smooth-prerequisite.json" --pose-export="$PWD/artifacts/pose-export.json" --expected-engine-sha="$GITHUB_SHA" 2>&1 | tee artifacts/smooth-prerequisite.log
+          grep -q 'OUTFIT_EXACT_POSE_EXPORT_NOT_FINAL' artifacts/smooth-prerequisite.log
+          test -s artifacts/pose-export.json
+          test "$(stat -c %s artifacts/pose-export.json)" -le $((16*1024*1024))
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/smooth-prerequisite.log
           H=modules/mathdot_outfit_fitting/fixtures/native_surface_transport_evidence/transport-prerequisite.json.gz
           test "$(git hash-object "$H")" = 531c123cac0dd08b9366d25ce5a4a4e1ffcd3ec8
@@ -201,10 +234,99 @@ jobs:
           assert b['smooth_both_clear_of_50']<=min(b['smooth_native_clear_of_50'],b['smooth_frozen_clear_of_50'])
           print('SMOOTH_FULL_DENOMINATOR_NOT_FINAL',b['smooth_case_status'])
           PY
+      - name: Exact archived smooth success and matrix replay
+        run: |
+          set -euo pipefail
+          H=modules/mathdot_outfit_fitting/fixtures/native_smooth_transport_evidence/smooth-prerequisite.json.gz
+          python3 - "$H" artifacts/smooth-prerequisite.json artifacts/pose-export.json "$GITHUB_SHA" <<'PY'
+          import gzip,hashlib,json,sys
+          archived=json.load(gzip.open(sys.argv[1],"rt"))
+          current=json.load(open(sys.argv[2]))
+          exchange=json.load(open(sys.argv[3]))
+          assert current['engine_commit']==exchange['engine_commit']==sys.argv[4]
+          assert exchange['historical_report_sha256']==hashlib.sha256(open(sys.argv[2],'rb').read()).hexdigest()
+          assert exchange['schema']=='mathdot_exact_native_mannequin_pose_export_v1'
+          for metric in ('case_status','transport_case_status','smooth_case_status','smooth_native_clear_of_50','smooth_frozen_clear_of_50','smooth_both_clear_of_50','smooth_native_attempts','smooth_frozen_attempts','smooth_withheld_native_clear_of_10','smooth_withheld_frozen_clear_of_10'):
+              assert current[metric]==archived[metric],metric
+          assert [current[k] for k in ('smooth_native_clear_of_50','smooth_frozen_clear_of_50','smooth_both_clear_of_50','smooth_withheld_native_clear_of_10','smooth_withheld_frozen_clear_of_10')]==[24,42,24,0,5]
+          key=lambda r:(r['body'],r['pose'],r['outfit'])
+          a={key(r):r for r in archived['cases']}
+          b={key(r):r for r in current['cases']}
+          m={key(r):r for r in exchange['matrix']}
+          assert len(a)==len(b)==len(m)==250 and a.keys()==b.keys()==m.keys()
+          for k in a:
+              for field in ('status','transport_status','smooth_status','mask_enabled','withheld','ordinary_baseline'):
+                  assert a[k][field]==b[k][field]==m[k][field],(k,field)
+              assert not m[k]['mask_enabled']
+          for body in exchange['bodies']:
+              for p in body['poses']:
+                  if not p['frozen_valid']: continue
+                  old=a[(body['name'],p['pose'],'linen_shirt')]['smooth_audits']
+                  for kind,field in (('native','native_lbs_body_same_surface_smooth'),('frozen','frozen_dqs_body_same_surface_smooth')):
+                      assert p['prior_'+kind+'_clear']==old[field]['ok']
+                      if old[field]['ok']:
+                          assert p['prior_'+kind+'_vertex_sha256']==old[field]['geometry']['posed_vertex_sha256']
+          assert len(exchange['bodies'])==5 and exchange['accepted_views']==0
+          print('EXACT_ARCHIVED_SMOOTH_BYPASS_NOT_FINAL rows=250 native=24 frozen=42')
+          PY
+          sha256sum artifacts/smooth-prerequisite.json artifacts/pose-export.json > artifacts/exact-pose-exchange.sha256
+      - name: Strict ordinary Blender candidate geometry only
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/exact-pose-exchange.sha256
+          test ! -e "$PWD/artifacts/blender-candidates.json"
+          export XDG_DATA_HOME="$RUNNER_TEMP/blender-data" XDG_CACHE_HOME="$RUNNER_TEMP/blender-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/blender-config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+          python3 modules/mathdot_outfit_fitting/fixtures/ordinary_blender_pose_candidates.py --blender "$DOTS_BLENDER" --input "$PWD/artifacts/pose-export.json" --output "$PWD/artifacts/blender-candidates.json" 2>&1 | tee artifacts/blender-candidates.log
+          test -s artifacts/blender-candidates.json
+          test "$(stat -c %s artifacts/blender-candidates.json)" -le $((16*1024*1024))
+          python3 - artifacts/pose-export.json artifacts/blender-candidates.json <<'PY'
+          import hashlib,json,sys
+          e=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2]))
+          assert b['schema']=='mathdot_ordinary_blender_pose_candidates_v1'
+          assert b['export_sha256']==hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest()
+          assert b['matrix']==e['matrix'] and len(b['matrix'])==250 and b['accepted_views']==0
+          assert len(b['bodies'])==5 and all(x['blender_version']=='4.3.2' and len(x['poses'])==10 for x in b['bodies'])
+          for x in b['bodies']:
+              if x['bind_warning_invalid_polygons']:
+                  assert not x['strict_bind']['ok']
+                  for p in x['poses']:
+                      for group in p['methods'].values():
+                          assert all(group[m]['state']=='refused' for m in ('surface_deform','surface_deform_smooth_shrink') if m in group)
+              print('STRICT_BLENDER_BIND',x['name'],x['strict_bind'])
+          PY
+          sha256sum -c artifacts/exact-pose-exchange.sha256
+          sha256sum artifacts/blender-candidates.json > artifacts/blender-candidates.sha256
+      - name: Independent exact linked Mathdot body and garment QA
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/exact-pose-exchange.sha256
+          sha256sum -c artifacts/blender-candidates.sha256
+          export XDG_DATA_HOME="$RUNNER_TEMP/blender-qa-data" XDG_CACHE_HOME="$RUNNER_TEMP/blender-qa-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/blender-qa-config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+          test ! -e "$PWD/artifacts/blender-linked-qa.json"
+          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_mannequin_ordinary_blender_qa.gd -- --export="$PWD/artifacts/pose-export.json" --candidates="$PWD/artifacts/blender-candidates.json" --historical-report="$PWD/artifacts/smooth-prerequisite.json" --output="$PWD/artifacts/blender-linked-qa.json" --expected-engine-sha="$GITHUB_SHA" 2>&1 | tee artifacts/blender-linked-qa.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/blender-linked-qa.log
+          grep -q 'OUTFIT_ORDINARY_BLENDER_LINKED_QA_NOT_FINAL rows=250' artifacts/blender-linked-qa.log
+          python3 - artifacts/blender-linked-qa.json "$GITHUB_SHA" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert d['schema']=='mathdot_ordinary_blender_linked_qa_NOT_FINAL' and d['engine_commit']==sys.argv[2]
+          assert not d['finite_view_gate_passed'] and d['accepted_views']==0 and not d['failures']
+          assert d['native_valid']==39 and d['frozen_valid']==42 and d['prior_successes_bypassed']=={'native':24,'frozen':42}
+          rows=d['cases']; assert len(rows)==250 and len({(r['body'],r['pose'],r['outfit']) for r in rows})==250
+          assert all(not r['mask_enabled'] for r in rows) and sum(d['case_status'].values())==250
+          assert d['case_status']['blocked_body']==43 and d['case_status']['blocked_fit']==168 and d['both_clear_of_50']==24+d['native_recovered']
+          print('ORDINARY_BLENDER_GLOBAL_QA_NOT_FINAL',d['case_status'],d['method_counts'])
+          PY
+          sha256sum -c artifacts/exact-pose-exchange.sha256
+          sha256sum -c artifacts/blender-candidates.sha256
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-outfit-mannequin-continuous-normal-transport
+          name: dots-outfit-mannequin-ordinary-blender
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn
