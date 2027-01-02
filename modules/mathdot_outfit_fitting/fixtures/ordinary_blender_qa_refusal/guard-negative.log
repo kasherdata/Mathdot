@@ -1,0 +1,19 @@
+bad_archive_hash: PASS rc=2 expected=exchange provenance mismatch
+bad_status_count: PASS rc=2 expected=historic smooth acceptance prereq not reproduced
+fractional_count: PASS rc=2 expected=historic smooth acceptance prereq not reproduced
+string_count: PASS rc=2 expected=historic smooth acceptance prereq not reproduced
+extra_status: PASS rc=2 expected=historic smooth acceptance prereq not reproduced
+missing_status: PASS rc=2 expected=historic smooth acceptance prereq not reproduced
+bool_count: PASS rc=2 expected=historic smooth acceptance prereq not reproduced
+string_accepted: PASS rc=2 expected=historical 250 denominator
+bad_modifier: PASS rc=2 expected=ordinary modifier policy drift
+bad_matrix_only: PASS rc=2 expected=historical 250 denominator
+bad_history_row: PASS rc=2 expected=matrix differs from history
+bad_body_packet_length: PASS rc=2 expected=packed byte length/hash
+bad_topology_number: PASS rc=2 expected=rest topology counts
+bad_pose_identity: PASS rc=2 expected=pose/held identity
+bad_candidate_body_hash: PASS rc=2 expected=untrusted Blender binding or body packet
+bad_bypass_hash: PASS rc=2 expected=existing successful mesh digest missing
+invalid_pose_candidate: PASS rc=2 expected=frozen-invalid body received candidate
+bad_candidate_bytes: PASS rc=2 expected=packed byte length/hash
+NEGATIVE_GUARDS_PASS=18; report not written; native collision QA intentionally absent

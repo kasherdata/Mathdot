@@ -56,8 +56,8 @@ jobs:
           test "$(git hash-object "$D/demo/test_mannequin_continuous_normal_transport.gd")" = 24b9098f3fedd0eb42d2913a9b9e6c777a2ac2d6
           test "$(git hash-object "$D/demo/test_mannequin_exact_pose_export.gd")" = 443f71f6f3fcf4c54a92b7b9d46b957ed3e76ffe
           test "$(git hash-object "$D/fixtures/ordinary_blender_pose_candidates.py")" = 5d5c5ee7ec970cfdf0deaab548eabcd0d40fb94e
-          test "$(git hash-object "$D/demo/test_mannequin_ordinary_blender_qa.gd")" = 44a027ac4c14c38b92e70ed5b85e02f9c5c9c4a1
-          printf '%s  %s\n' ba0c18d3f4116eb81122c13cffbb422719d6a24dee7965de100fc7d23fdcd585 "$D/demo/test_mannequin_exact_pose_export.gd" 5f1f7719ede4425bcbd6674010e6029da9cf2dedec466e04562b4aa8023e5732 "$D/fixtures/ordinary_blender_pose_candidates.py" 3bd538a22391f3acf24941c59ca3c91c80347c91ff6de708a6a5152a942e2f46 "$D/demo/test_mannequin_ordinary_blender_qa.gd" > artifacts/ordinary-source.sha256
+          test "$(git hash-object "$D/demo/test_mannequin_ordinary_blender_qa.gd")" = bbd7dacd17c72531eecaa1130ef606cba61251b2
+          printf '%s  %s\n' ba0c18d3f4116eb81122c13cffbb422719d6a24dee7965de100fc7d23fdcd585 "$D/demo/test_mannequin_exact_pose_export.gd" 5f1f7719ede4425bcbd6674010e6029da9cf2dedec466e04562b4aa8023e5732 "$D/fixtures/ordinary_blender_pose_candidates.py" 39a757c053a405a3e533293300ce1edf39dc9472d384853706e4ca293aa9f2bf "$D/demo/test_mannequin_ordinary_blender_qa.gd" > artifacts/ordinary-source.sha256
           sha256sum -c artifacts/ordinary-source.sha256
           python3 - "$D/fixtures/ordinary_blender_pose_candidates.py" <<'PY'
           import ast,sys

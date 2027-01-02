@@ -30,9 +30,32 @@ func digest(raw:PackedByteArray)->String:
 	h.start(HashingContext.HASH_SHA256)
 	h.update(raw)
 	return h.finish().hex_encode()
+# JSON.parse_string stores numeric tokens as FLOAT Variants even when the
+# JSON number is an integer. Dictionary deep equality is type-sensitive,
+# unlike scalar numeric equality. Accept only exact, finite integer values;
+# never coerce strings, booleans or fractional counts through int().
+func exact_int(value:Variant,wanted:int)->bool:
+	if typeof(value)==TYPE_INT:return value==wanted
+	if typeof(value)!=TYPE_FLOAT:return false
+	var number:float=value
+	return is_finite(number) and number==float(wanted)
+
+func exact_number(value:Variant,wanted:float)->bool:
+	if typeof(value)!=TYPE_INT and typeof(value)!=TYPE_FLOAT:return false
+	var number:float=float(value)
+	return is_finite(number) and number==wanted
+
+func exact_count_dictionary(value:Variant,wanted:Dictionary)->bool:
+	if typeof(value)!=TYPE_DICTIONARY:return false
+	var actual:Dictionary=value
+	if actual.size()!=wanted.size():return false
+	for key:Variant in wanted:
+		if not actual.has(key) or not exact_int(actual[key],wanted[key]):return false
+	return true
+
 func unpack(packet:Dictionary,n:int)->PackedByteArray:
 	var b:=Marshalls.base64_to_raw(str(packet.get("base64","")))
-	if not ck(n>=0 and n<=CAP and b.size()==n and packet.get("bytes",-1)==n and digest(b)==str(packet.get("sha256","")),"packed byte length/hash"):return PackedByteArray()
+	if not ck(n>=0 and n<=CAP and b.size()==n and exact_int(packet.get("bytes",-1),n) and digest(b)==str(packet.get("sha256","")),"packed byte length/hash"):return PackedByteArray()
 	return b
 func decode_vertices(packet:Dictionary,n:int)->PackedVector3Array:
 	var b:=unpack(packet,n*12)
@@ -107,10 +130,10 @@ func run()->void:
 	var h:=read_json(hfile,64*1024*1024)
 	if x.is_empty() or c.is_empty() or h.is_empty():quit(2);return
 	if not ck(x.get("schema")=="mathdot_exact_native_mannequin_pose_export_v1" and c.get("schema")=="mathdot_ordinary_blender_pose_candidates_v1" and x.get("engine_commit")==expected and c.get("engine_commit")==expected and h.get("engine_commit")==expected and c.get("export_sha256")==FileAccess.get_sha256(xfile) and x.get("historical_report_sha256")==FileAccess.get_sha256(hfile) and c.get("historical_report_sha256")==x.get("historical_report_sha256"),"exchange provenance mismatch"):quit(2);return
-	if not ck(x.get("accepted_views")==0 and c.get("accepted_views")==0 and h.get("accepted_views")==0 and not h.get("finite_view_gate_passed",true) and x.get("matrix",[]).size()==250 and c.get("matrix")==x.get("matrix") and h.get("cases",[]).size()==250 and x.get("bodies",[]).size()==5 and c.get("bodies",[]).size()==5,"historical 250 denominator"):quit(2);return
+	if not ck(exact_int(x.get("accepted_views"),0) and exact_int(c.get("accepted_views"),0) and exact_int(h.get("accepted_views"),0) and not h.get("finite_view_gate_passed",true) and x.get("matrix",[]).size()==250 and c.get("matrix")==x.get("matrix") and h.get("cases",[]).size()==250 and x.get("bodies",[]).size()==5 and c.get("bodies",[]).size()==5,"historical 250 denominator"):quit(2);return
 	var settings:Dictionary=c.get("settings",{})
-	if not ck(settings.get("smooth_factor")==.25 and settings.get("smooth_iterations")==2 and settings.get("shrinkwrap_method")=="NEAREST_SURFACEPOINT" and settings.get("shrinkwrap_mode")=="OUTSIDE_SURFACE" and settings.get("shrinkwrap_offset_m")==.008 and settings.get("rest_parity_m")==.000002,"ordinary modifier policy drift"):quit(2);return
-	if not ck(h.get("smooth_native_clear_of_50")==24 and h.get("smooth_frozen_clear_of_50")==42 and h.get("smooth_both_clear_of_50")==24 and h.get("smooth_withheld_frozen_clear_of_10")==5 and h.get("smooth_case_status")=={"blocked_body":43,"blocked_fit":168,"blocked_lod":24,"blocked_unmasked_geometry":15},"historic smooth acceptance prereq not reproduced"):quit(2);return
+	if not ck(exact_number(settings.get("smooth_factor"),.25) and exact_int(settings.get("smooth_iterations"),2) and settings.get("shrinkwrap_method")=="NEAREST_SURFACEPOINT" and settings.get("shrinkwrap_mode")=="OUTSIDE_SURFACE" and exact_number(settings.get("shrinkwrap_offset_m"),.008) and exact_number(settings.get("rest_parity_m"),.000002),"ordinary modifier policy drift"):quit(2);return
+	if not ck(exact_int(h.get("smooth_native_clear_of_50"),24) and exact_int(h.get("smooth_frozen_clear_of_50"),42) and exact_int(h.get("smooth_both_clear_of_50"),24) and exact_int(h.get("smooth_withheld_frozen_clear_of_10"),5) and exact_count_dictionary(h.get("smooth_case_status"),{"blocked_body":43,"blocked_fit":168,"blocked_lod":24,"blocked_unmasked_geometry":15}),"historic smooth acceptance prereq not reproduced"):quit(2);return
 	var history_by_key:Dictionary={}
 	for r:Dictionary in h.cases:
 		var key:String=r.body+"/"+r.pose+"/"+r.outfit
@@ -146,7 +169,7 @@ func run()->void:
 		if not ck(cb.get("poses",[]).size()==10 and b.get("poses",[]).size()==10,"pose count"):quit(2);return
 		var rb:Dictionary=b.rest_body
 		var rg:Dictionary=b.rest_shirt
-		if not ck(rb.vertices==3618 and rb.triangles==7232 and rg.vertices==604 and rg.triangles==1117,"rest topology counts"):quit(2);return
+		if not ck(exact_int(rb.vertices,3618) and exact_int(rb.triangles,7232) and exact_int(rg.vertices,604) and exact_int(rg.triangles,1117),"rest topology counts"):quit(2);return
 		var restv:=decode_vertices(rg.xyz_f32le,604)
 		var body_ix:=decode_indices(rb.tri_i32le,7232,3618)
 		var shirt_ix:=decode_indices(rg.tri_i32le,1117,604)
@@ -204,7 +227,7 @@ func run()->void:
 					if gm==null:quit(2);return
 					var receipt:Dictionary=qa.call("audit_pose_geometry",bm,[{"mesh":gm}],q)
 					var good:bool=receipt.get("ok",false)
-					if good and not ck(receipt.get("body_closed",false) and receipt.get("exterior_checked",false) and receipt.get("exterior_components",0)==1 and not receipt.get("budget_exhausted",true) and receipt.get("contact_pairs",-1)==0 and receipt.get("close_pairs",-1)==0 and receipt.get("unknown_pairs",-1)==0,"candidate clear without independent global evidence"):quit(2);return
+					if good and not ck(receipt.get("body_closed",false) and receipt.get("exterior_checked",false) and exact_int(receipt.get("exterior_components",0),1) and not receipt.get("budget_exhausted",true) and exact_int(receipt.get("contact_pairs",-1),0) and exact_int(receipt.get("close_pairs",-1),0) and exact_int(receipt.get("unknown_pairs",-1),0),"candidate clear without independent global evidence"):quit(2);return
 					method_counts[stat_key].audited+=1
 					if good:
 						method_counts[stat_key].clear+=1

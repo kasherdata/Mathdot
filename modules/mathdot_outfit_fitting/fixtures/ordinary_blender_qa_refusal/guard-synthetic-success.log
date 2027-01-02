@@ -1,0 +1,8 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STOCK_SYNTHETIC_SUCCESS_GATE_ONLY rows=250 native_valid=39 frozen_valid=42 native_bypass=24 frozen_bypass=42 native_recovered=15 both_clear=39 method_counts={ "native/surface_deform": { "rows": 39, "refused": 7, "audited": 32, "clear": 32 }, "native/surface_deform_smooth_shrink": { "rows": 39, "refused": 7, "audited": 32, "clear": 32 }, "native/bounded_lbs_smooth_shrink": { "rows": 39, "refused": 0, "audited": 39, "clear": 39 }, "frozen/surface_deform": { "rows": 42, "refused": 8, "audited": 34, "clear": 34 }, "frozen/surface_deform_smooth_shrink": { "rows": 42, "refused": 8, "audited": 34, "clear": 34 } } checks=1116212
+bad_receipt_contact: PASS rc=2
+bad_receipt_fraction: PASS rc=2
+bad_receipt_bool: PASS rc=2
+bad_receipt_exterior: PASS rc=2
+bad_receipt_budget: PASS rc=2
