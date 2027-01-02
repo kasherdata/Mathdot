@@ -1,0 +1,4350 @@
+{
+	"checks": 276,
+	"display": "X11",
+	"driver": "vulkan",
+	"engine": {
+		"build": "custom_build",
+		"hash": "c549ee450eddca69e2ecdb4f9a2e0327bb1e27b9",
+		"hex": 264192,
+		"major": 4,
+		"minor": 8,
+		"patch": 0,
+		"status": "stable",
+		"string": "4.8-stable (custom_build)",
+		"timestamp": 1798859374
+	},
+	"native": true,
+	"records": [
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"filename": "ordinary_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "ordinary_no_spell",
+			"sha256": "f3eb78135910d56f8903968feca1da5e331aa77fc996ecb6fd43f7a6d7241dd4",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.2,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 0.61412239074707,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Fire orb",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_gather_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "9742cfa80a1d0cf3797ed824108d1f904c63802d86c5e12e95774fd885eafb0a",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.46,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 2.35680866241455,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Fire orb",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_release_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "1ae60621095039cf7092edf2aaddd7caf88339e9d9266ca918eba8a7df19fe6c",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 2.73760581016541,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Fire orb",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_hit_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "8b55be981f2acf8432d0df4621c0d78d9bb9cbe31b4a85427564a54c377770cf",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.2,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 0.612207055091858,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Ice bloom",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_gather_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "56ae2bf62abcd480cdcc506c50cf628112098dcbe9a18d0e095cd7b06663da6e",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.46,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 2.43498969078064,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Ice bloom",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_release_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "4e471609e16ea3ac55e0fc3c483c2cb8bf6a2b5b5c52c472908858fc50a8150a",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.63,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 2.911776304245,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Ice bloom",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_hit_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "1ae12756903ae035e47a68cfa207ba585afddeab12cde959a696e479915ac083",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.2,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 0.620158731937408,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Holy light",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_gather_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "3ea9a809004b178d7cde5ee9e307df6c0cf7b79dc8df2f6c6df662703e9785ec",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.46,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 2.43577814102173,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Holy light",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_release_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "3f4a56318113edb8638d41f6668ea682cbeff309dec5e108a0658b77cfcef033",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 2.94211316108704,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Holy light",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_hit_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "b557a9ffb7b7d6f6f22f6805d75b5c83d87dcbde36c58ec0625eeef4323d25cb",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.2,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 0.63003933429718,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Shockwave",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_gather_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "a93659b081a022e12dc1dc78c633da5766d39a31c7fa0d18c54bf41d725805a2",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.46,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 2.28545689582825,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Shockwave",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_release_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "1f5b85e699669d0ebec228c2459033be42f73039db479700ea7494847d7e02dd",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 2.61982369422913,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Shockwave",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_hit_gameplay14m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "81e59ba712fd06adf636c0ddbda2267c4b4141f9a2ef3ca7e6253a5b749f234b",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"filename": "ordinary_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "ordinary_no_spell",
+			"sha256": "2dd14ca2afc6df7f042442f1f4263e6531032c5c6f64cfbc863c9741c5a89fd1",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.2,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 0.61412239074707,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Fire orb",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_gather_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "81a37012199ac9016289601cc4337b3aa1b1cdb17f3fe5fe6d5c8d065d30d9a7",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.46,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 2.35680866241455,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Fire orb",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_release_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "8c28e03823717f9705676cb50aba931c1f18151e5b8557fc484f15467f2c7b9e",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 2.73760581016541,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Fire orb",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_hit_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "2cfa81d406da2c78207706457080939cc44aac87314dd82cd73535f435d10eee",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.2,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 0.612207055091858,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Ice bloom",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_gather_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "aa7f80031ac936c2505ee40384676480303edf9589c82c1e2eee33307a7094a0",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.46,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 2.43498969078064,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Ice bloom",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_release_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "973e09dc7331ec26ed1747147e999f8ba8933ffffaf7b9043b9ad93b6b5975b0",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.63,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 2.911776304245,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Ice bloom",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_hit_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "893223bd41f1a03c03006d4c7130eb46d009d648cbd881ee19ce01d88c711b5b",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.2,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 0.620158731937408,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Holy light",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_gather_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "743259c56502e3bc6c06ea438432fa750a54a027dcfca84d5f62e50339fbbdd6",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.46,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 2.43577814102173,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Holy light",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_release_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "07ea75a7e1b07e3614c55fbc60e8a3ca779c2c60e8b6e6e4d4d28db8649ef502",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 2.94211316108704,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Holy light",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_hit_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "1f7389a763f1e13d8e9650ff29da227d1bf48a6f658c10caf5e5db9534f9af3d",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.2,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 0.63003933429718,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Shockwave",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_gather_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "8c13b2426d0c9cf89a3e16217c04e05d0ce1b4d63180425ef8a800dddb3f22a5",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.46,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 2.28545689582825,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Shockwave",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_release_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "02d07477544fff50aeaac914a7b9808f2810d197212883c540ec43b166c1e9fc",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 2.61982369422913,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Shockwave",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_hit_close3p2m_low_sun.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "low_sun",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "792020fc121f10ad33e820dcc6b252777f5155c28de59e96995e5a6089bfa19f",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"filename": "ordinary_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "night",
+			"mode": "ordinary_no_spell",
+			"sha256": "77dda81caa83e9d6dd21366a5a7b740de82887004770c1588c8d7a6a59e7048f",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.2,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 0.61412239074707,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Fire orb",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_gather_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "a15642b8ddbce88a6c9eecc6421e0fe862add436ffaaf3bbbcfd99dcf10dbae8",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.46,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 2.35680866241455,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Fire orb",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_release_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "e051fb0b5fa398b8fca96e0f5bcd197a3b410bc023ee539bdbc383c1d024a54d",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 2.73760581016541,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Fire orb",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_hit_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "814a32f6c378fb519bed16a62a1c50167071e8abda4802de5033d4ed80a4c2fa",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.2,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 0.612207055091858,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Ice bloom",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_gather_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "1a03548965dea05e688fb0b9f6e43dd006cd970753be3acca339365c698faca9",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.46,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 2.43498969078064,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Ice bloom",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_release_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "8897edfb61d836e71327c4d948aa3c6ce2f8209a3392a9dd375cd83ddb43d478",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.63,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 2.911776304245,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Ice bloom",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_hit_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "ff86f07ded3a2bc2bb28c6c9b466f6d277d7ac9a5453bd1c716f782c8dd6b14e",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.2,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 0.620158731937408,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Holy light",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_gather_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "c034144851deccf26113922b1dabf8f32c9d62f0addd80b03cb76f58fb29a53c",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.46,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 2.43577814102173,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Holy light",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_release_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "78ee60dc57143341747c0d0d6bf72d2f9fa9cbe04e316f11fef323106c0e88ce",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 2.94211316108704,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Holy light",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_hit_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "fe9e1ac8f15afa81c2ce6ee8cdb89e9636d9787c4848b2cf02d0b30e416d754e",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.2,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 0.63003933429718,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Shockwave",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_gather_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "113ad50e8d56494a71c2968d4f9e99ba5d42a52d2c3ab21c16d7a08e16c494eb",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.46,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 2.28545689582825,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Shockwave",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_release_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "bd1a972dca7d41ab83d67b8b6a0d1b6bb0633f2c10cdc708ce582edc965d7e54",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				2.17975544929504,
+				4.1409740447998,
+				14.4268245697021
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 2.61982369422913,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Shockwave",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_hit_gameplay14m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "2a77c34b1635c66ce8771346d9d938b9128251526b3e81cc62539f4e4419bcb9",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "gameplay14m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"filename": "ordinary_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "night",
+			"mode": "ordinary_no_spell",
+			"sha256": "6447607bef1c18a36e9ace6e933dffd1e7c2843670ee1485e3b9037e740d83a8",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.2,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 0.61412239074707,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Fire orb",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_gather_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "2bd0c9bec160908ec5fa07b5e74e03b340588cc6d8cff2c3b5a8a691db2fc39c",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.46,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 2.35680866241455,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Fire orb",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_release_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "94966fc4d004e338a3d892f3a74abeeb8ba42421507332d056c4cac6f0e18b4a",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 2.73760581016541,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Fire orb",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_hit_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "4728ba2f1969b633a2f2f7486d00a9cdeaabb23de52cc0d7e26c5aa359bd3777",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": false,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 6,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 3,
+				"legacy_hidden_body_triangles": 1320,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.360000014305115,
+					0.0799999982118607
+				],
+				"light_energy": 2.73760581016541,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Fire orb",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 20,
+				"shadows": false
+			},
+			"filename": "arcane_orb_fire_slot_light_only_hit_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "arcane_orb_fire_slot",
+			"lighting": "night",
+			"mode": "native_light_only",
+			"phase_name": "hit",
+			"sha256": "3f59973afccb182bfb970efb55c22b2ae457746ee84243fcf0a3e4b9ddc18f84",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.2,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 0.612207055091858,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Ice bloom",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_gather_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "de464ffbd4e589736ad724373be3881195dbf4253e3af1706fa13ba0a035755e",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.46,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 2.43498969078064,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Ice bloom",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_release_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "fda504dbc4d0d11aad6e01f6f851be2831bbddfbae7ad19a00db27c8110e0164",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.63,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 2.911776304245,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Ice bloom",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_hit_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "4c5e34e41e308e05ca65fa5853b8a363016af6a24afef95748b1cd423237dff1",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": false,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 11,
+				"elapsed": 0.63,
+				"kind": 8,
+				"legacy_hidden_body_triangles": 1656,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					0.550000011920929,
+					0.899999976158142,
+					1.0
+				],
+				"light_energy": 2.911776304245,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Ice bloom",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 25,
+				"shadows": false
+			},
+			"filename": "ice_bloom_light_only_hit_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "ice_bloom",
+			"lighting": "night",
+			"mode": "native_light_only",
+			"phase_name": "hit",
+			"sha256": "43b250a92bd296c1aa73bfbcc29624a6aa4782fa2c5b0be952562b4eac1899fa",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.2,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 0.620158731937408,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Holy light",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_gather_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "383ecd63c090811b6d174423d8ab52f679a568c5ed5b557b3d6a72dcc1abae67",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.46,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 2.43577814102173,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Holy light",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_release_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "57139b16718db9cd2e0a7d9ed8d90c414b9550d619657dbad2b7c9bcd9efc076",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 2.94211316108704,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Holy light",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_hit_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "09db25a2757521050afdc8e6e11eae3858d81df78c2368a435131e5aa9a57dcd",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": false,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 1
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 10,
+				"legacy_hidden_body_triangles": 2370,
+				"legacy_hidden_overlay_triangles": 0,
+				"light_color": [
+					1.0,
+					0.870000004768372,
+					0.540000021457672
+				],
+				"light_energy": 2.94211316108704,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Holy light",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 27,
+				"shadows": false
+			},
+			"filename": "holy_light_light_only_hit_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "holy_light",
+			"lighting": "night",
+			"mode": "native_light_only",
+			"phase_name": "hit",
+			"sha256": "e95cff32d04ea5c8845dd0781e9c327fae1e7422ecd6c0c973963b585c6c40c8",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.303206997084548,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.2,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 0.63003933429718,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 0,
+				"preset_name": "Shockwave",
+				"progress": 0.571428571428572,
+				"quality": 2,
+				"scale": 0.441399416909621,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_gather_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "gather",
+			"sha256": "4c60aa16acae13eb9208ef4775b9526ce26f412265d8fbcc416557f836112ad4",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.787375,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.46,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 2.28545689582825,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 1,
+				"preset_name": "Shockwave",
+				"progress": 0.55,
+				"quality": 2,
+				"scale": 0.8511625,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_release_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "release",
+			"sha256": "8d0c80cc1c1d52fd9e38b6fa7f345bc3829e2f367ea69f82814f7eb071fa6af6",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": true,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 2.61982369422913,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Shockwave",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_hit_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "night",
+			"mode": "repaired_effect",
+			"phase_name": "hit",
+			"sha256": "9db0e6d2650bbd4ffab106e291a575911200122f101e75bafd2b01aa6e665b54",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		},
+		{
+			"camera_fov": 50.0,
+			"camera_position": [
+				0.729658365249634,
+				1.44793701171875,
+				4.06898880004883
+			],
+			"camera_target": [
+				0.300000011920929,
+				0.649999976158142,
+				1.0
+			],
+			"effect": {
+				"alpha": 0.91,
+				"authored_visible": false,
+				"batches": [
+					{
+						"instances": 28,
+						"nonzero_alpha": 28
+					},
+					{
+						"instances": 16,
+						"nonzero_alpha": 16
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 0
+					},
+					{
+						"instances": 2,
+						"nonzero_alpha": 2
+					}
+				],
+				"body_visible": false,
+				"crystal_instances": 0,
+				"elapsed": 0.63,
+				"kind": 0,
+				"legacy_hidden_body_triangles": 1152,
+				"legacy_hidden_overlay_triangles": 168,
+				"light_color": [
+					0.550000011920929,
+					0.860000014305115,
+					1.0
+				],
+				"light_energy": 2.61982369422913,
+				"light_position": [
+					1.14999997615814,
+					0.75,
+					1.0
+				],
+				"light_radius": 3.79999995231628,
+				"light_visible": true,
+				"native_class": "MathdotSpellFX3D",
+				"overlay_visible": false,
+				"phase": 2,
+				"preset_name": "Shockwave",
+				"progress": 0.5,
+				"quality": 2,
+				"scale": 1.1,
+				"seed": 17,
+				"shadows": false
+			},
+			"filename": "shockwave_light_only_hit_close3p2m_night.png",
+			"glow_enabled": true,
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"label": "shockwave",
+			"lighting": "night",
+			"mode": "native_light_only",
+			"phase_name": "hit",
+			"sha256": "e32a21252194a39431e9190c9a9be2f8bd9d7cb84d1505c0cae61f52e41c456a",
+			"spell_origin": [
+				1.14999997615814,
+				0.0,
+				1.0
+			],
+			"view": "close3p2m"
+		}
+	],
+	"renderer": "forward_plus",
+	"scope": "opt-in repaired SpellFX3D first four; fire is warm distinct authored replacement for old blue arcane slot",
+	"source": "actual forward_plus Vulkan displayed viewport; software GPU times not benchmarked"
+}
