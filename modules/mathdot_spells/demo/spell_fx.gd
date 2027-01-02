@@ -1,5 +1,6 @@
 extends Node3D
 ## Optional authored presets. Native timing/light class is required unless reference explicitly enabled.
+const AuthoredFour=preload("spell_authored_four.gd")
 const Reference=preload("timing_reference.gd")
 const Builder=preload("mesh_builder.gd")
 const GeometryShader=preload("geometry.gdshader")
@@ -13,6 +14,10 @@ static var cache:Dictionary={}
 @export_range(.1,25) var light_radius:=3.8
 @export_range(.01,20) var light_energy:=3.0
 @export var cast_shadows:=false
+## Opt-in four-effect visual repair; other eight retain the existing preset.
+@export var authored_four:=false
+var authored:Node3D
+var authored_seed:int
 @export var allow_reference:=false
 @export var target_along_positive_z:=false
 var last_error:=""
@@ -24,6 +29,9 @@ var overlay_material:ShaderMaterial
 var active:=false
 var impact_direction:=Vector3.FORWARD
 func _ready():set_process(false)
+
+func active_tint()->Color:
+	return Color(1.0,.36,.08) if authored_four and kind==3 else (Color(1.0,.87,.54) if authored_four and kind==10 else TINTS[kind])
 
 func prepare()->bool:
 	if timing!=null:
@@ -38,7 +46,7 @@ func prepare()->bool:
 	else:
 		last_error="Native MathdotSpellFX3D required";return false
 	add_child(timing)
-	timing.manual=true;timing.quality=quality;timing.tint=TINTS[kind]
+	timing.manual=true;timing.quality=quality;timing.tint=active_tint()
 	if not timing.prepare_light():last_error="Unable to preallocate light";return false
 	timing.light_radius=light_radius;timing.light_energy=light_energy;timing.shadows=cast_shadows
 	var key:=Vector2i(kind,quality)
@@ -60,6 +68,8 @@ func prepare()->bool:
 		overlay_material=ShaderMaterial.new();overlay_material.shader=ShockShader if kind==0 else ShieldShader
 		overlay_material.set_shader_parameter("tint",TINTS[kind]);overlay.material_override=overlay_material
 		overlay.hide()
+	if authored_four and kind in [0,3,8,10]:
+		authored=AuthoredFour.new();add_child(authored);authored.build(kind,quality)
 	return true
 
 func start_spell(p_seed:=0,gather:=.35,release:=.2,hit:=.16,fade:=.75,manual_mode:=false)->bool:
@@ -69,7 +79,11 @@ func start_spell(p_seed:=0,gather:=.35,release:=.2,hit:=.16,fade:=.75,manual_mod
 	active=true
 	var light:OmniLight3D=timing.get_spell_light()
 	light.position=Vector3.UP*.75
-	body.show();if overlay:overlay.show()
+	authored_seed=p_seed
+	if authored:
+		authored.show()
+	else:
+		body.show();if overlay:overlay.show()
 	set_process(not manual_mode)
 	_update_visual()
 	return true
@@ -84,6 +98,7 @@ func stop_spell():
 	active=false;set_process(false)
 	if body:body.hide()
 	if overlay:overlay.hide()
+	if authored:authored.hide()
 func advance_seconds(dt:float)->bool:
 	if not active:return false
 	if not timing.advance_seconds(dt):return false
@@ -98,6 +113,9 @@ func _update_visual():
 	var elapsed:float=timing.get_elapsed()
 	var alpha:float=timing.get_alpha()
 	var energy:float=timing.get_current_energy()/light_energy
+	if authored:
+		authored.update_visual(p,u,elapsed,alpha,authored_seed)
+		return
 	body.scale=Vector3.ONE*s
 	if kind in [3,5,6]:
 		body.rotation.y=elapsed*.8+(PI if target_along_positive_z else 0.0)
