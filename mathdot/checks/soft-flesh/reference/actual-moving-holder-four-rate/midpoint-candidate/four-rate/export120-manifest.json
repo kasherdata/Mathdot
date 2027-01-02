@@ -1,0 +1,81 @@
+{
+  "scope": "exact raw provenance and represented endpoint/midpoint no-contact checks; sampled geometry auditor still required",
+  "fixture_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "summary_sha256": "4e530ddcb400316880e81854ca05d56c662fb1930f88f6a7b1075b8ef8880409",
+  "rates": [
+    {
+      "method": "be",
+      "committed": 1440,
+      "endpoint_samples": 1441,
+      "midpoint_samples": 0,
+      "numerical_completed": true,
+      "failure": null
+    },
+    {
+      "method": "midpoint",
+      "committed": 1440,
+      "endpoint_samples": 1441,
+      "midpoint_samples": 1440,
+      "numerical_completed": true,
+      "failure": null
+    }
+  ],
+  "chunks": [
+    {
+      "method": "be",
+      "kind": "endpoint",
+      "first": 0,
+      "last": 999,
+      "count": 1000,
+      "frames": "be_endpoint_0000_0999.json",
+      "sha256": "1217d5595980a07862a1eb9c462d49b6ba12ca75521d5038bfab646d8c4ebc58"
+    },
+    {
+      "method": "be",
+      "kind": "endpoint",
+      "first": 1000,
+      "last": 1440,
+      "count": 441,
+      "frames": "be_endpoint_1000_1440.json",
+      "sha256": "eac208844553167ff71562e5146008e295362ad698d4e5e857cda3559c997e6c"
+    },
+    {
+      "method": "midpoint",
+      "kind": "endpoint",
+      "first": 0,
+      "last": 999,
+      "count": 1000,
+      "frames": "midpoint_endpoint_0000_0999.json",
+      "sha256": "ae9c5a8d9206793193a97e2dee5c98c3a01c19e1a16cee7b24fbad7090c8c252"
+    },
+    {
+      "method": "midpoint",
+      "kind": "endpoint",
+      "first": 1000,
+      "last": 1440,
+      "count": 441,
+      "frames": "midpoint_endpoint_1000_1440.json",
+      "sha256": "73b96a5961bfd7146c08ac26ca645ef4482f6dfe0840fa194ff1ce368f4d5e21"
+    },
+    {
+      "method": "midpoint",
+      "kind": "midpoint",
+      "first": 0,
+      "last": 999,
+      "count": 1000,
+      "frames": "midpoint_midpoint_0000_0999.json",
+      "sha256": "db56921567d61ec17a4b022dc8b1898e59d52080713539413f67b3ad91ad28fa"
+    },
+    {
+      "method": "midpoint",
+      "kind": "midpoint",
+      "first": 1000,
+      "last": 1439,
+      "count": 440,
+      "frames": "midpoint_midpoint_1000_1439.json",
+      "sha256": "4821f66753f09751ff24cbf911cf720a8d42cf9141a2998cac0f1ce5bea4e7b9"
+    }
+  ],
+  "total_samples": 4322,
+  "no_native_or_swept_claim": true
+}

@@ -1,0 +1,180 @@
+{
+  "scope": "all committed same-state endpoints and true midpoint sampled states only, no swept/native/physical acceptance",
+  "result": "PASS",
+  "manifests": [
+    {
+      "rate": 20,
+      "sha256": "8c1ca8e4dd5932572b250f4f4d6ab3b19a4ca671ce4888931aafd45197ce4846"
+    },
+    {
+      "rate": 30,
+      "sha256": "76bc91da2bd0ead6b53f2e64c2f272765d227924649a30d1293973dce7bc4f01"
+    },
+    {
+      "rate": 60,
+      "sha256": "a4e32fcdafad61660fc37a6454bef86f42a037385dbe5e44eb80275b53808535"
+    },
+    {
+      "rate": 120,
+      "sha256": "cba127309be3673bd77a97d158885b40dcdd3a18579cf5c850ef06fb81dc1b50"
+    }
+  ],
+  "chunks": [
+    {
+      "hz": 20,
+      "method": "be",
+      "kind": "endpoint",
+      "count": 241,
+      "audit_sha256": "afc4474fdf15c5951e3e03d0999e532d0cb75d11054d44ea9172a3c587dca396",
+      "tets": 370176,
+      "pairs": 31526656,
+      "exact_pairs": 765710
+    },
+    {
+      "hz": 20,
+      "method": "midpoint",
+      "kind": "endpoint",
+      "count": 241,
+      "audit_sha256": "0c65d9220c7feac9ef5f133eaf8bb1713f474e89f7210a327f6bde0115bbe7b0",
+      "tets": 370176,
+      "pairs": 31526656,
+      "exact_pairs": 764670
+    },
+    {
+      "hz": 20,
+      "method": "midpoint",
+      "kind": "midpoint",
+      "count": 240,
+      "audit_sha256": "ebd0be105320989257424b6225f4b660908e97dd4d72968446ca32acb76e845f",
+      "tets": 368640,
+      "pairs": 31395840,
+      "exact_pairs": 761046
+    },
+    {
+      "hz": 30,
+      "method": "be",
+      "kind": "endpoint",
+      "count": 361,
+      "audit_sha256": "9857a4d7bc8280663108ec74e137c6133ce58b6e39fd98158c371bd2b6c2cc82",
+      "tets": 554496,
+      "pairs": 47224576,
+      "exact_pairs": 1147446
+    },
+    {
+      "hz": 30,
+      "method": "midpoint",
+      "kind": "endpoint",
+      "count": 361,
+      "audit_sha256": "ea11d763577a8ab28c34f68bf4a8fba11f34559fa865499d14dbf753c9f3243d",
+      "tets": 554496,
+      "pairs": 47224576,
+      "exact_pairs": 1145786
+    },
+    {
+      "hz": 30,
+      "method": "midpoint",
+      "kind": "midpoint",
+      "count": 360,
+      "audit_sha256": "6f33def978864c01d066905c1234bbf4bd7c7172f20b63e71f68a938a638edcf",
+      "tets": 552960,
+      "pairs": 47093760,
+      "exact_pairs": 1142098
+    },
+    {
+      "hz": 60,
+      "method": "be",
+      "kind": "endpoint",
+      "count": 721,
+      "audit_sha256": "3851071d46100eef8b65a3c1beb6b24609a8238053543df7f818efb38f1e0ff6",
+      "tets": 1107456,
+      "pairs": 94318336,
+      "exact_pairs": 2290275
+    },
+    {
+      "hz": 60,
+      "method": "midpoint",
+      "kind": "endpoint",
+      "count": 721,
+      "audit_sha256": "ecda1597f1e00d4db4da89a2a2db0806e0660ad9052663628eb59b4dd5c42725",
+      "tets": 1107456,
+      "pairs": 94318336,
+      "exact_pairs": 2290353
+    },
+    {
+      "hz": 60,
+      "method": "midpoint",
+      "kind": "midpoint",
+      "count": 720,
+      "audit_sha256": "b58b71f7330bcce10596159c707ddb69e4bbaa81de0f65ec838ac43b8ea3dd6c",
+      "tets": 1105920,
+      "pairs": 94187520,
+      "exact_pairs": 2286716
+    },
+    {
+      "hz": 120,
+      "method": "be",
+      "kind": "endpoint",
+      "count": 1000,
+      "audit_sha256": "3029e87858288f83132b052b3eaaa756969b7922b0bfcda5f7aec541c95e0801",
+      "tets": 1536000,
+      "pairs": 130816000,
+      "exact_pairs": 3174905
+    },
+    {
+      "hz": 120,
+      "method": "be",
+      "kind": "endpoint",
+      "count": 441,
+      "audit_sha256": "1b651e741a938f5134ad2a4d32cbba327c3a526536d422b5dd5a13323ea7ae7a",
+      "tets": 677376,
+      "pairs": 57689856,
+      "exact_pairs": 1401578
+    },
+    {
+      "hz": 120,
+      "method": "midpoint",
+      "kind": "endpoint",
+      "count": 1000,
+      "audit_sha256": "1d5152b0865817645d02a64ee7d182709b13d7ee2e0c1ca2ae0b9ab791f257cb",
+      "tets": 1536000,
+      "pairs": 130816000,
+      "exact_pairs": 3173565
+    },
+    {
+      "hz": 120,
+      "method": "midpoint",
+      "kind": "endpoint",
+      "count": 441,
+      "audit_sha256": "f60ede3cbae1a0df8156fa788acc846c8c8da560fd17e3bcc115b0f53d9d0e08",
+      "tets": 677376,
+      "pairs": 57689856,
+      "exact_pairs": 1398982
+    },
+    {
+      "hz": 120,
+      "method": "midpoint",
+      "kind": "midpoint",
+      "count": 1000,
+      "audit_sha256": "27fe29b268e29f9834be7d1749fa496b5954c4d468ade3ba91d90e849ca4d1ed",
+      "tets": 1536000,
+      "pairs": 130816000,
+      "exact_pairs": 3173091
+    },
+    {
+      "hz": 120,
+      "method": "midpoint",
+      "kind": "midpoint",
+      "count": 440,
+      "audit_sha256": "407d30b18b073a0f398bcaaa4b5784ab2eda4258e3b42132f8181b138d815f74",
+      "tets": 675840,
+      "pairs": 57559040,
+      "exact_pairs": 1395536
+    }
+  ],
+  "totals": {
+    "count": 8288,
+    "tets": 12730368,
+    "pairs": 1084203008,
+    "exact_pairs": 26311757
+  }
+}

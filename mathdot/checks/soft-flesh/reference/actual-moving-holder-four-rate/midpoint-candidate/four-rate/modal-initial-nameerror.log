@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/6ad32e86360f/soft-holder-pilot-1030/midpoint-candidate/modal_diagnostic.py", line 73, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/workspace/scratch/6ad32e86360f/soft-holder-pilot-1030/midpoint-candidate/modal_diagnostic.py", line 52, in main
+    r=json.loads((d/rec["report"]).read_bytes());tp=d/rec["trace"];need(sha(tp)==rec["trace_sha256"],"raw trace pin")
+                                                                        ^^^
+NameError: name 'sha' is not defined
