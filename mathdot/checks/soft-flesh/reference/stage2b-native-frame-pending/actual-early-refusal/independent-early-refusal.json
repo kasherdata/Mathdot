@@ -1,0 +1,106 @@
+{
+  "scope": "actual early INVALID2 only; no accepted point step, no late rollback or actual inward physical impulse",
+  "artifact_raw_sha256": "a5da1fc40fe5515d3b37591dcdd971cb0d46c441ac113a927fcd1d7c581db2f4",
+  "row_count": 4,
+  "rows": [
+    {
+      "label": "inward_contact",
+      "status": [
+        2,
+        4294967295,
+        0,
+        0,
+        1,
+        120,
+        4294967295,
+        0
+      ],
+      "trace_bytes": 184320,
+      "trace_all_A5": true,
+      "committed_all_banks_unchanged": true,
+      "changed_scratch_banks": [
+        "bones",
+        "forces",
+        "lasts",
+        "motion",
+        "pulls",
+        "turn"
+      ]
+    },
+    {
+      "label": "late_injected",
+      "status": [
+        2,
+        4294967295,
+        0,
+        0,
+        1,
+        6,
+        2,
+        0
+      ],
+      "trace_bytes": 9216,
+      "trace_all_A5": true,
+      "committed_all_banks_unchanged": true,
+      "changed_scratch_banks": [
+        "bones",
+        "forces",
+        "lasts",
+        "motion",
+        "pulls",
+        "turn"
+      ]
+    },
+    {
+      "label": "retry",
+      "status": [
+        2,
+        4294967295,
+        0,
+        0,
+        1,
+        6,
+        4294967295,
+        0
+      ],
+      "trace_bytes": 9216,
+      "trace_all_A5": true,
+      "committed_all_banks_unchanged": true,
+      "changed_scratch_banks": [
+        "bones",
+        "forces",
+        "lasts",
+        "motion",
+        "pulls",
+        "turn"
+      ]
+    },
+    {
+      "label": "sibling_replay",
+      "status": [
+        2,
+        4294967295,
+        0,
+        0,
+        1,
+        6,
+        4294967295,
+        0
+      ],
+      "trace_bytes": 9216,
+      "trace_all_A5": true,
+      "committed_all_banks_unchanged": true,
+      "changed_scratch_banks": [
+        "bones",
+        "forces",
+        "lasts",
+        "motion",
+        "pulls",
+        "turn"
+      ]
+    }
+  ],
+  "total_trace_bytes": 211968,
+  "all_committed_unchanged": true,
+  "gpu_actual_accepted_steps": 0
+}
