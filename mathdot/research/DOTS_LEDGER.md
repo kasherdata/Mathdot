@@ -722,3 +722,6 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-02 — [sun-shadows-receiver-demand](sun-shadows-receiver-demand/README.md)
 - Sixth work-order paper stage only. Measured CPU analytic 1920×1080 receiver-page demand vs ordinary stable 4k/8k PSSM: 5 mm wide under-resolves 71.1% at 124.76 MiB dual pages; 1.25 mm still 40.2% at 171.82 MiB; 14 m proxy 1.25 mm all footprints met at 46.39/92.79 MiB single/dual. HOLD demand-all; compare tuned PSSM/SDSM and conservative coverage refinement first. No engine/GPU test, and shared hooks require owner and Cloud Claude agreement.
+
+## 2027-01-02 — [lens-ordinary-flare-visibility](lens-ordinary-flare-visibility/README.md)
+- Measured 23,232 CPU analytic disk/stripe cases; ordinary ideal64 RMS .0128 visibility/.71 ghost-display-code proxy, nearest single depth at .5px radius RMS .275/14.7 codes regardless64→256 samples. Ordinary 1x fractional query radius8 .0217/1.10 and radius16 .0108/.61; .5px refuses484. HOLD novel flare/DoF; ordinary resolved coverage/axial eye focus, honest tiny-source refusal, CompositorEffect post-transparent is before native DoF. No native image/performance or shared renderer changes.
