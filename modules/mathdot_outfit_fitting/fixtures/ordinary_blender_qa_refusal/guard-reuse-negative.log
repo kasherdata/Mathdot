@@ -1,0 +1,14 @@
+new_geometry_packet: PASS rc=2 expected=current linked geometry or matrix differs
+new_anchor_packet: PASS rc=2 expected=current linked geometry or matrix differs
+new_matrix: PASS rc=2 expected=current linked geometry or matrix differs
+new_prior_digest: PASS rc=2 expected=current linked geometry or matrix differs
+new_history_prior_digest: PASS rc=2 expected=prior successful geometry digest/status did not reproduce
+new_history_status: PASS rc=2 expected=matrix differs from history
+new_history_input_digest: PASS rc=2 expected=current/prior source input digests disagree
+old_candidate_origin: PASS rc=2 expected=prior artifact origin chain mismatch
+old_candidate_export_link: PASS rc=2 expected=prior artifact origin chain mismatch
+new_export_report_link: PASS rc=2 expected=exchange provenance mismatch
+new_history_commit: PASS rc=2 expected=exchange provenance mismatch
+wrong_prior_file: PASS rc=2 expected=prior authorized artifact SHA mismatch
+same_old_as_current: PASS rc=2 expected=current linked export/report must be independently regenerated
+REUSE_NEGATIVES_PASS=13; synthetic current metadata only; no native QA or production report

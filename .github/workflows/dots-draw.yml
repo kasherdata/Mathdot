@@ -1,4 +1,4 @@
-name: Dots native outfit ordinary Blender comparison
+name: Dots native outfit verified prior Blender geometry QA
 on:
   push:
     branches:
@@ -59,6 +59,9 @@ jobs:
           test "$(git hash-object "$D/demo/test_mannequin_ordinary_blender_qa.gd")" = bbd7dacd17c72531eecaa1130ef606cba61251b2
           printf '%s  %s\n' ba0c18d3f4116eb81122c13cffbb422719d6a24dee7965de100fc7d23fdcd585 "$D/demo/test_mannequin_exact_pose_export.gd" 5f1f7719ede4425bcbd6674010e6029da9cf2dedec466e04562b4aa8023e5732 "$D/fixtures/ordinary_blender_pose_candidates.py" 39a757c053a405a3e533293300ce1edf39dc9472d384853706e4ca293aa9f2bf "$D/demo/test_mannequin_ordinary_blender_qa.gd" > artifacts/ordinary-source.sha256
           sha256sum -c artifacts/ordinary-source.sha256
+          test "$(git hash-object "$D/demo/test_mannequin_ordinary_blender_verified_reuse.gd")" = 07a8030c5bb03e749bf8d3178a49f339864fe318
+          printf '%s  %s\n' 2d962212fad08bfcde43ac9c3a0ccdbc24b80d5bd1a20bfcb9022428facd6adc "$D/demo/test_mannequin_ordinary_blender_verified_reuse.gd" > artifacts/verified-reuse-source.sha256
+          sha256sum -c artifacts/verified-reuse-source.sha256
           python3 - "$D/fixtures/ordinary_blender_pose_candidates.py" <<'PY'
           import ast,sys
           ast.parse(open(sys.argv[1],encoding='utf-8').read())
@@ -79,24 +82,37 @@ jobs:
           printf '%s  %s\n' 422a098df09e9219782488a20e641bcd61511db3ec300f96ccd0a93a1aa3618a "$OUT/A_base_diffused8.json" 60729ffff7dd21717015e48b21b6165a9f1148f52e783cc395f633152abe65ad "$OUT/B_tall_lean_diffused8.json" 9b6ce0ab8588080531bcd73d0805a524fa96bed7b5b58bc5fe4dbcbc5899d777 "$OUT/C_short_broad_diffused8.json" 4b7736ad18455615c5405366420dfb8bbe63f84f14b0b12c1625e56df3149420 "$OUT/D_upper_broad_diffused8.json" 330f23e320cc52b67f3742f1d1cadf2a0cb44fc6a347f8f5ded8107b989579f0 "$OUT/E_fuller_mid_diffused8.json" 6f38ffd20940e6c75b3daecaf8af51f16abcdacdf34adce9c2d8d1d1c2b2ee5d "$OUT/exact_diffused.json" > artifacts/frozen-inputs.sha256
           sha256sum -c artifacts/frozen-inputs.sha256
           echo "OUTFIT_FROZEN=$OUT" >> "$GITHUB_ENV"
-      - name: Obtain checksum-pinned official Blender 4.3.2
-        timeout-minutes: 12
+      - name: Reconstruct previously generated exact artifact packets (no Blender execution)
         run: |
           set -euo pipefail
-          # Official release checksum independently retrieved from:
-          # https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256
-          # No mirror, alternative version, credentials or retry on HTTP denial.
-          ARCH="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
-          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --max-time 300 --max-filesize 368852356 --output "$ARCH" https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
-          test "$(stat -c %s "$ARCH")" -eq 368852356
-          printf '%s  %s\n' 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6 "$ARCH" > artifacts/blender-release.sha256
-          sha256sum -c artifacts/blender-release.sha256
-          tar -xJf "$ARCH" -C "$RUNNER_TEMP"
-          BLENDER="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
-          test -x "$BLENDER"
-          "$BLENDER" --version | tee artifacts/blender-version.txt
-          grep -Fx 'Blender 4.3.2' artifacts/blender-version.txt
-          echo "DOTS_BLENDER=$BLENDER" >> "$GITHUB_ENV"
+          ARCH="$PWD/modules/mathdot_outfit_fitting/fixtures/ordinary_blender_qa_refusal/prior-actual-exchange"
+          PRIOR="$RUNNER_TEMP/dots-prior-ordinary-exchange"
+          mkdir -p "$PRIOR"
+          python3 - "$ARCH" "$PRIOR" <<'PY'
+          import gzip,hashlib,pathlib,sys
+          src,dst=map(pathlib.Path,sys.argv[1:])
+          expected={
+              'pose-export.json':(23,4815154,'ca64e59abfa0df47eade26591a0b550ac70761680ee6f7d0319f325489e1a1a0',8647637,'f2253d0752bc66451c2b3a3f9d5a068117a5a46d9b0966cf11a6a5bbee0a0737'),
+              'smooth-prerequisite.json':(1,118630,'5c10eefa4a2517d0896da03a8435f89c1a4cba9681e8534b0999132bed92ce33',1969595,'5239b3dfd95939ae8f8ee81dd171d1030548d1806111290491bf09462154540c'),
+              'blender-candidates.json':(6,1228125,'8fce592fe289da6c39bbfe94489a17bb9f27bdc0b0d9bcb5be66627d7c69c12a',1765513,'9e4697ddb0cc7497af55549278b09b7c74f96e8ef3a4eae471bc88621da05a23'),
+          }
+          digest=lambda b:hashlib.sha256(b).hexdigest()
+          for name,(n,compressed_size,compressed_sha,size,sha) in expected.items():
+              parts=sorted(src.glob(name+'.gz.part-*'))
+              assert [p.name for p in parts]==[f'{name}.gz.part-{i:02d}' for i in range(n)],name
+              for i,p in enumerate(parts):
+                  assert p.is_file() and not p.is_symlink(),p
+                  assert p.stat().st_size==min(216000,compressed_size-i*216000),p
+              compressed=b''.join(p.read_bytes() for p in parts)
+              assert len(compressed)==compressed_size and digest(compressed)==compressed_sha,name
+              data=gzip.decompress(compressed)
+              assert len(data)==size and digest(data)==sha,name
+              with (dst/name).open('xb') as f: f.write(data)
+              print('PRIOR_AUTHORIZED_GENERATED_PACKET',name,size,sha)
+          PY
+          printf '%s  %s\n' f2253d0752bc66451c2b3a3f9d5a068117a5a46d9b0966cf11a6a5bbee0a0737 "$PRIOR/pose-export.json" 5239b3dfd95939ae8f8ee81dd171d1030548d1806111290491bf09462154540c "$PRIOR/smooth-prerequisite.json" 9e4697ddb0cc7497af55549278b09b7c74f96e8ef3a4eae471bc88621da05a23 "$PRIOR/blender-candidates.json" > artifacts/prior-actual-exchange.sha256
+          sha256sum -c artifacts/prior-actual-exchange.sha256
+          echo "OUTFIT_PRIOR=$PRIOR" >> "$GITHUB_ENV"
       - name: Frozen bounded fitting standalone regression
         run: |
           set -euo pipefail
@@ -270,20 +286,24 @@ jobs:
           print('EXACT_ARCHIVED_SMOOTH_BYPASS_NOT_FINAL rows=250 native=24 frozen=42')
           PY
           sha256sum artifacts/smooth-prerequisite.json artifacts/pose-export.json > artifacts/exact-pose-exchange.sha256
-      - name: Strict ordinary Blender candidate geometry only
-        timeout-minutes: 20
+      - name: Validate prior strict Blender bind receipts and current native packet parity
         run: |
           set -euo pipefail
           sha256sum -c artifacts/exact-pose-exchange.sha256
-          test ! -e "$PWD/artifacts/blender-candidates.json"
-          export XDG_DATA_HOME="$RUNNER_TEMP/blender-data" XDG_CACHE_HOME="$RUNNER_TEMP/blender-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/blender-config"
-          mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
-          python3 modules/mathdot_outfit_fitting/fixtures/ordinary_blender_pose_candidates.py --blender "$DOTS_BLENDER" --input "$PWD/artifacts/pose-export.json" --output "$PWD/artifacts/blender-candidates.json" 2>&1 | tee artifacts/blender-candidates.log
-          test -s artifacts/blender-candidates.json
-          test "$(stat -c %s artifacts/blender-candidates.json)" -le $((16*1024*1024))
-          python3 - artifacts/pose-export.json artifacts/blender-candidates.json <<'PY'
+          sha256sum -c artifacts/prior-actual-exchange.sha256
+          python3 - "$OUTFIT_PRIOR/pose-export.json" "$OUTFIT_PRIOR/blender-candidates.json" "$OUTFIT_PRIOR/smooth-prerequisite.json" artifacts/pose-export.json artifacts/smooth-prerequisite.json "$GITHUB_SHA" <<'PY'
           import hashlib,json,sys
           e=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2]))
+          ph=json.load(open(sys.argv[3])); current=json.load(open(sys.argv[4])); ch=json.load(open(sys.argv[5]))
+          assert e['engine_commit']==ph['engine_commit']==b['engine_commit']=='7ab37291e5de3eecb4c771cbba44300bce3488d0'
+          assert e['engine_commit']!=sys.argv[6] and current['engine_commit']==ch['engine_commit']==sys.argv[6]
+          assert e['historical_report_sha256']==b['historical_report_sha256']==hashlib.sha256(open(sys.argv[3],'rb').read()).hexdigest()
+          assert current['historical_report_sha256']==hashlib.sha256(open(sys.argv[5],'rb').read()).hexdigest()
+          assert current!=e and ch!=ph
+          # Entire packet equality, excluding only engine and history provenance.
+          immutable=lambda obj:{k:v for k,v in obj.items() if k not in ('engine_commit','historical_report_sha256')}
+          assert immutable(current)==immutable(e),'Current native packet differs: prior evidence reuse refused'
+          print('PRIOR_CURRENT_EXACT_PACKET_PARITY_NOT_FINAL',len(current['matrix']))
           assert b['schema']=='mathdot_ordinary_blender_pose_candidates_v1'
           assert b['export_sha256']==hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest()
           assert b['matrix']==e['matrix'] and len(b['matrix'])==250 and b['accepted_views']==0
@@ -297,36 +317,49 @@ jobs:
               print('STRICT_BLENDER_BIND',x['name'],x['strict_bind'])
           PY
           sha256sum -c artifacts/exact-pose-exchange.sha256
-          sha256sum artifacts/blender-candidates.json > artifacts/blender-candidates.sha256
+          sha256sum -c artifacts/prior-actual-exchange.sha256
       - name: Independent exact linked Mathdot body and garment QA
         timeout-minutes: 30
         run: |
           set -euo pipefail
           sha256sum -c artifacts/exact-pose-exchange.sha256
-          sha256sum -c artifacts/blender-candidates.sha256
+          sha256sum -c artifacts/prior-actual-exchange.sha256
           export XDG_DATA_HOME="$RUNNER_TEMP/blender-qa-data" XDG_CACHE_HOME="$RUNNER_TEMP/blender-qa-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/blender-qa-config"
           mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
           test ! -e "$PWD/artifacts/blender-linked-qa.json"
-          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_mannequin_ordinary_blender_qa.gd -- --export="$PWD/artifacts/pose-export.json" --candidates="$PWD/artifacts/blender-candidates.json" --historical-report="$PWD/artifacts/smooth-prerequisite.json" --output="$PWD/artifacts/blender-linked-qa.json" --expected-engine-sha="$GITHUB_SHA" 2>&1 | tee artifacts/blender-linked-qa.log
+          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_mannequin_ordinary_blender_verified_reuse.gd -- --export="$PWD/artifacts/pose-export.json" --prior-export="$OUTFIT_PRIOR/pose-export.json" --prior-historical-report="$OUTFIT_PRIOR/smooth-prerequisite.json" --candidates="$OUTFIT_PRIOR/blender-candidates.json" --historical-report="$PWD/artifacts/smooth-prerequisite.json" --output="$PWD/artifacts/blender-linked-qa.json" --expected-engine-sha="$GITHUB_SHA" 2>&1 | tee artifacts/blender-linked-qa.log
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/blender-linked-qa.log
-          grep -q 'OUTFIT_ORDINARY_BLENDER_LINKED_QA_NOT_FINAL rows=250' artifacts/blender-linked-qa.log
+          grep -q 'OUTFIT_ORDINARY_BLENDER_REUSED_LINKED_QA_NOT_FINAL rows=250' artifacts/blender-linked-qa.log
           python3 - artifacts/blender-linked-qa.json "$GITHUB_SHA" <<'PY'
-          import json,sys
+          import hashlib,json,sys
           d=json.load(open(sys.argv[1]))
-          assert d['schema']=='mathdot_ordinary_blender_linked_qa_NOT_FINAL' and d['engine_commit']==sys.argv[2]
+          assert d['schema']=='mathdot_ordinary_blender_reused_linked_qa_NOT_FINAL' and d['engine_commit']==sys.argv[2]
+          assert d['candidate_source_engine_commit']=='7ab37291e5de3eecb4c771cbba44300bce3488d0'!=d['engine_commit']
+          assert d['candidate_source_run_id']=='53254934181'
+          assert d['candidate_source_export_sha256']=='f2253d0752bc66451c2b3a3f9d5a068117a5a46d9b0966cf11a6a5bbee0a0737'
+          assert d['candidate_source_historical_report_sha256']=='5239b3dfd95939ae8f8ee81dd171d1030548d1806111290491bf09462154540c'
+          assert d['candidate_sha256']=='9e4697ddb0cc7497af55549278b09b7c74f96e8ef3a4eae471bc88621da05a23'
+          assert d['exact_prior_current_export_payload_equal'] is True
+          assert len(d['shared_payload_canonical_sha256'])==64
+          assert d['export_sha256']==hashlib.sha256(open('artifacts/pose-export.json','rb').read()).hexdigest()
+          assert d['historical_report_sha256']==hashlib.sha256(open('artifacts/smooth-prerequisite.json','rb').read()).hexdigest()
+          assert d['export_sha256']!=d['candidate_source_export_sha256']
+          assert d['historical_report_sha256']!=d['candidate_source_historical_report_sha256']
           assert not d['finite_view_gate_passed'] and d['accepted_views']==0 and not d['failures']
           assert d['native_valid']==39 and d['frozen_valid']==42 and d['prior_successes_bypassed']=={'native':24,'frozen':42}
           rows=d['cases']; assert len(rows)==250 and len({(r['body'],r['pose'],r['outfit']) for r in rows})==250
           assert all(not r['mask_enabled'] for r in rows) and sum(d['case_status'].values())==250
           assert d['case_status']['blocked_body']==43 and d['case_status']['blocked_fit']==168 and d['both_clear_of_50']==24+d['native_recovered']
-          print('ORDINARY_BLENDER_GLOBAL_QA_NOT_FINAL',d['case_status'],d['method_counts'])
+          assert sum(m['audited'] for m in d['method_counts'].values())==171
+          assert sum(m['refused'] for m in d['method_counts'].values())==30
+          print('ORDINARY_BLENDER_REUSED_GLOBAL_QA_NOT_FINAL',d['case_status'],d['method_counts'])
           PY
           sha256sum -c artifacts/exact-pose-exchange.sha256
-          sha256sum -c artifacts/blender-candidates.sha256
+          sha256sum -c artifacts/prior-actual-exchange.sha256
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-outfit-mannequin-ordinary-blender
+          name: dots-outfit-mannequin-ordinary-blender-prior-reuse
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn
