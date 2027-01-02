@@ -770,3 +770,6 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-02 — [anthropic-formal-math-layered-stochastic-coverage](anthropic-formal-math-layered-stochastic-coverage/README.md)
 - +12 Anthropic distinct source bodies, 494 selected lines, total152/6480; calculated 4096 synthetic stacks × 4/8/16 samples. Ordinary independently stratified subsets beat cheap cyclic layers at N16 on all 3072 multilayer cases (4-layer RMS .03187 vs .05219; contrasting 6-layer .06458 vs .11068). 64 exact-model enumeration checks max variance error1.06e−15. REJECT general cyclic shortcut; no engine/GPU/visible claim; transparency remains Cloud Claude’s scope.
+
+## 2027-01-02 — [grh-schur-translation-projector-counterexample](grh-schur-translation-projector-counterexample/README.md)
+- +8 source paths absent from 408 directly matched identities (416/495 directly accounted; older declared454+8=462 remains unreconciled). Calculated exact periodic projector correlation counterexample: two equal-norm retained harmonics at π/2 have 0 and −1/2 autocorrelation, common-kernel shortcut gives −1/4 both. REJECT direct transfer: stronger source hypothesis is absent, ordinary per-signal correlation is correct. No graphics/engine result.
