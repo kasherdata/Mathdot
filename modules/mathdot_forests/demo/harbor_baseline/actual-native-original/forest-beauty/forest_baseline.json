@@ -1,0 +1,7935 @@
+{
+	"checks": 106,
+	"dimensions": [
+		960,
+		540
+	],
+	"display": "X11",
+	"driver": "vulkan",
+	"engine": {
+		"build": "custom_build",
+		"hash": "6c47009b3484a814f5884baa89cabd26749310e7",
+		"hex": 264192,
+		"major": 4,
+		"minor": 8,
+		"patch": 0,
+		"status": "stable",
+		"string": "4.8-stable (custom_build)",
+		"timestamp": 1798870406
+	},
+	"identities": {
+		"0": {
+			"atlas": [
+				768,
+				288
+			],
+			"local_aabb": [
+				[
+					-3.99036145210266,
+					-0.0976046025753021,
+					-2.9493350982666
+				],
+				[
+					8.12303161621094,
+					5.8332347869873,
+					6.83420467376709
+				]
+			],
+			"local_shader_center": [
+				0.119862176477909,
+				2.8019745349884,
+				0.467751413583755
+			],
+			"nominal_height": 7.0,
+			"old_picture_geometry": [
+				{
+					"arrays_sha256": "24daee243ea8f4427ac6509963f49ae6f4f5a47b8643d55ad669ec082d46fe4f",
+					"indices": 97440,
+					"lods_sha256": "3c88bf13b58cba9ca7fe10c55db47931f52b52975cf1e9eaa0c9b0ec29c7c6be",
+					"vertices": 30856
+				},
+				{
+					"arrays_sha256": "6ab1b133de82675f3aaeb5fa853e238f1d25517cf10997135a671630de032a7d",
+					"indices": 376992,
+					"lods_sha256": "06dcf65c51b91674a666a4403a4a2b1a8c6cdcd63190ff947793e69a0942d277",
+					"vertices": 251091
+				}
+			],
+			"ordinary_geometry": [
+				{
+					"arrays_sha256": "24daee243ea8f4427ac6509963f49ae6f4f5a47b8643d55ad669ec082d46fe4f",
+					"indices": 97440,
+					"lods_sha256": "3c88bf13b58cba9ca7fe10c55db47931f52b52975cf1e9eaa0c9b0ec29c7c6be",
+					"vertices": 30856
+				},
+				{
+					"arrays_sha256": "6ab1b133de82675f3aaeb5fa853e238f1d25517cf10997135a671630de032a7d",
+					"indices": 376992,
+					"lods_sha256": "06dcf65c51b91674a666a4403a4a2b1a8c6cdcd63190ff947793e69a0942d277",
+					"vertices": 251091
+				}
+			],
+			"seed": 1234,
+			"species": "oak",
+			"tile": 96
+		},
+		"2": {
+			"atlas": [
+				768,
+				288
+			],
+			"local_aabb": [
+				[
+					-3.15598821640015,
+					-0.0562620759010315,
+					-1.99272239208221
+				],
+				[
+					5.04262351989746,
+					7.60212326049805,
+					5.26479339599609
+				]
+			],
+			"local_shader_center": [
+				-0.63467663526535,
+				3.68823623657227,
+				0.639674305915833
+			],
+			"nominal_height": 7.0,
+			"old_picture_geometry": [
+				{
+					"arrays_sha256": "204b5ccb0020d36e6a79af31d536a17c70c9ef28ef4e5dea49490464ae77a1c5",
+					"indices": 13224,
+					"lods_sha256": "3c88bf13b58cba9ca7fe10c55db47931f52b52975cf1e9eaa0c9b0ec29c7c6be",
+					"vertices": 4240
+				},
+				{
+					"arrays_sha256": "1c7a1a5b05cef38b82e8b735cd06649976cae56bae48b7de087147c208c5b671",
+					"indices": 9072,
+					"lods_sha256": "afcfbea9be8afca54f8349f21c3069c1cf318a89f9e140737e7a84b1190c00ab",
+					"vertices": 6480
+				}
+			],
+			"ordinary_geometry": [
+				{
+					"arrays_sha256": "204b5ccb0020d36e6a79af31d536a17c70c9ef28ef4e5dea49490464ae77a1c5",
+					"indices": 13224,
+					"lods_sha256": "3c88bf13b58cba9ca7fe10c55db47931f52b52975cf1e9eaa0c9b0ec29c7c6be",
+					"vertices": 4240
+				},
+				{
+					"arrays_sha256": "1c7a1a5b05cef38b82e8b735cd06649976cae56bae48b7de087147c208c5b671",
+					"indices": 9072,
+					"lods_sha256": "afcfbea9be8afca54f8349f21c3069c1cf318a89f9e140737e7a84b1190c00ab",
+					"vertices": 6480
+				}
+			],
+			"seed": 1234,
+			"species": "palm",
+			"tile": 96
+		},
+		"4": {
+			"atlas": [
+				768,
+				288
+			],
+			"local_aabb": [
+				[
+					-3.33376955986023,
+					-0.111548118293285,
+					-2.65563011169434
+				],
+				[
+					6.53226613998413,
+					8.30597686767578,
+					5.03497314453125
+				]
+			],
+			"local_shader_center": [
+				-0.0920180529356003,
+				4.04144048690796,
+				-0.115998066961765
+			],
+			"nominal_height": 8.0,
+			"old_picture_geometry": [
+				{
+					"arrays_sha256": "b95161e88f15019f4a5c12e49b9a51a94ce342d6c9b22f6d86bc248057dcb752",
+					"indices": 138192,
+					"lods_sha256": "3c88bf13b58cba9ca7fe10c55db47931f52b52975cf1e9eaa0c9b0ec29c7c6be",
+					"vertices": 43400
+				},
+				{
+					"arrays_sha256": "9c6aeb8e81847c2ece18dbea5f18f723cf50f6119c9b80aff8ae65c4d2c88ece",
+					"indices": 248808,
+					"lods_sha256": "3ba1192aa1264f0b9470206645db02bc13872e0e4df960e13f0bd550cd2d140f",
+					"vertices": 184935
+				}
+			],
+			"ordinary_geometry": [
+				{
+					"arrays_sha256": "b95161e88f15019f4a5c12e49b9a51a94ce342d6c9b22f6d86bc248057dcb752",
+					"indices": 138192,
+					"lods_sha256": "3c88bf13b58cba9ca7fe10c55db47931f52b52975cf1e9eaa0c9b0ec29c7c6be",
+					"vertices": 43400
+				},
+				{
+					"arrays_sha256": "9c6aeb8e81847c2ece18dbea5f18f723cf50f6119c9b80aff8ae65c4d2c88ece",
+					"indices": 248808,
+					"lods_sha256": "3ba1192aa1264f0b9470206645db02bc13872e0e4df960e13f0bd550cd2d140f",
+					"vertices": 184935
+				}
+			],
+			"seed": 1234,
+			"species": "pine",
+			"tile": 96
+		},
+		"5": {
+			"atlas": [
+				768,
+				288
+			],
+			"local_aabb": [
+				[
+					-1.6085456609726,
+					-0.0836610868573189,
+					-1.04856538772583
+				],
+				[
+					3.50523614883423,
+					6.14385366439819,
+					2.66321659088135
+				]
+			],
+			"local_shader_center": [
+				0.144072413444519,
+				2.98826575279236,
+				0.283042848110199
+			],
+			"nominal_height": 6.0,
+			"old_picture_geometry": [
+				{
+					"arrays_sha256": "174e86b21a5d8c71801f66ebdac106c6b4e038c51138fc78966e5b5145facc19",
+					"indices": 5952,
+					"lods_sha256": "3c88bf13b58cba9ca7fe10c55db47931f52b52975cf1e9eaa0c9b0ec29c7c6be",
+					"vertices": 1432
+				}
+			],
+			"ordinary_geometry": [
+				{
+					"arrays_sha256": "174e86b21a5d8c71801f66ebdac106c6b4e038c51138fc78966e5b5145facc19",
+					"indices": 5952,
+					"lods_sha256": "3c88bf13b58cba9ca7fe10c55db47931f52b52975cf1e9eaa0c9b0ec29c7c6be",
+					"vertices": 1432
+				}
+			],
+			"seed": 1234,
+			"species": "dead",
+			"tile": 96
+		},
+		"6": {
+			"atlas": [
+				768,
+				288
+			],
+			"local_aabb": [
+				[
+					-0.936635553836823,
+					-0.0145497545599937,
+					-0.798317909240723
+				],
+				[
+					1.94767546653748,
+					1.19403851032257,
+					1.67120373249054
+				]
+			],
+			"local_shader_center": [
+				0.0538706108927727,
+				0.582469522953033,
+				0.0412577874958515
+			],
+			"nominal_height": 2.0,
+			"old_picture_geometry": [
+				{
+					"arrays_sha256": "5791d6d6bfefecb36c8773fc2b0bc76157e5f37ce7f6421596efce07a9b6ed36",
+					"indices": 104280,
+					"lods_sha256": "3c88bf13b58cba9ca7fe10c55db47931f52b52975cf1e9eaa0c9b0ec29c7c6be",
+					"vertices": 33032
+				},
+				{
+					"arrays_sha256": "82cf7e1fba84c84a8276b0b7f80e25e01b17fe5e29bc44effeed9dc16aaf40d7",
+					"indices": 403800,
+					"lods_sha256": "f3149573a06a5070c7233e7da255ab24efdd5d785dfd4aedc898c65d4637af14",
+					"vertices": 268947
+				}
+			],
+			"ordinary_geometry": [
+				{
+					"arrays_sha256": "5791d6d6bfefecb36c8773fc2b0bc76157e5f37ce7f6421596efce07a9b6ed36",
+					"indices": 104280,
+					"lods_sha256": "3c88bf13b58cba9ca7fe10c55db47931f52b52975cf1e9eaa0c9b0ec29c7c6be",
+					"vertices": 33032
+				},
+				{
+					"arrays_sha256": "82cf7e1fba84c84a8276b0b7f80e25e01b17fe5e29bc44effeed9dc16aaf40d7",
+					"indices": 403800,
+					"lods_sha256": "f3149573a06a5070c7233e7da255ab24efdd5d785dfd4aedc898c65d4637af14",
+					"vertices": 268947
+				}
+			],
+			"seed": 1234,
+			"species": "bush",
+			"tile": 96
+		}
+	},
+	"native": true,
+	"pass": "beauty",
+	"records": [
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					6.19059181213379,
+					8.58888053894043,
+					10.5863161087036
+				],
+				[
+					0.824041962623596,
+					0.0,
+					-0.566528797149658
+				],
+				[
+					-0.315187513828278,
+					0.830949008464813,
+					-0.458454608917236
+				],
+				[
+					0.470756560564041,
+					0.556348621845245,
+					0.684736847877502
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				6.19059181213379,
+				8.58888053894043,
+				10.5863161087036
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": false,
+			"filename": "hero14m_noon_no_tree_control.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "no_tree_control",
+			"sha256": "74107f6a3874f22816d3281e856b601d76b7fa5019cd54134530c9f452cb6651",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-0.400000005960464,
+				0.800000011920929,
+				1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.5489263534546,
+					"camera_local_direction": [
+						0.840619444847107,
+						0.372174024581909,
+						0.393504023551941
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-154.387832641602,
+							5.01921224594116
+						],
+						[
+							403.598388671875,
+							435.274688720703
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 8.13110542297363,
+					"camera_local_direction": [
+						-0.0882278680801392,
+						0.559264659881592,
+						0.824280858039856
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							499.704040527344,
+							-82.1419982910156
+						],
+						[
+							3193.35791015625,
+							921.439086914062
+						]
+					],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.2730484008789,
+					"camera_local_direction": [
+						0.856429696083069,
+						0.492004364728928,
+						0.156397134065628
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-52.3765182495117,
+							265.711181640625
+						],
+						[
+							95.3616180419922,
+							379.015167236328
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "hero14m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					6.19059181213379,
+					8.58888053894043,
+					10.5863161087036
+				],
+				[
+					0.824041962623596,
+					0.0,
+					-0.566528797149658
+				],
+				[
+					-0.315187513828278,
+					0.830949008464813,
+					-0.458454608917236
+				],
+				[
+					0.470756560564041,
+					0.556348621845245,
+					0.684736847877502
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				6.19059181213379,
+				8.58888053894043,
+				10.5863161087036
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": false,
+			"filename": "hero14m_noon_ordinary_geometry.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "ordinary_geometry",
+			"sha256": "201bf8814215b48b6c3f2f3172c8bb79c9ce85c7704a7858775bb25ecc7a5f34",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-0.400000005960464,
+				0.800000011920929,
+				1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.5489263534546,
+					"camera_local_direction": [
+						0.840619444847107,
+						0.372174024581909,
+						0.393504023551941
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-154.387832641602,
+							5.01921224594116
+						],
+						[
+							403.598388671875,
+							435.274688720703
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 8.13110542297363,
+					"camera_local_direction": [
+						-0.0882278680801392,
+						0.559264659881592,
+						0.824280858039856
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							499.704040527344,
+							-82.1419982910156
+						],
+						[
+							3193.35791015625,
+							921.439086914062
+						]
+					],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.2730484008789,
+					"camera_local_direction": [
+						0.856429696083069,
+						0.492004364728928,
+						0.156397134065628
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-52.3765182495117,
+							265.711181640625
+						],
+						[
+							95.3616180419922,
+							379.015167236328
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "hero14m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					6.19059181213379,
+					8.58888053894043,
+					10.5863161087036
+				],
+				[
+					0.824041962623596,
+					0.0,
+					-0.566528797149658
+				],
+				[
+					-0.315187513828278,
+					0.830949008464813,
+					-0.458454608917236
+				],
+				[
+					0.470756560564041,
+					0.556348621845245,
+					0.684736847877502
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				6.19059181213379,
+				8.58888053894043,
+				10.5863161087036
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": false,
+			"filename": "hero14m_noon_old_picture.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "old_picture",
+			"sha256": "201bf8814215b48b6c3f2f3172c8bb79c9ce85c7704a7858775bb25ecc7a5f34",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-0.400000005960464,
+				0.800000011920929,
+				1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.5489263534546,
+					"camera_local_direction": [
+						0.840619444847107,
+						0.372174024581909,
+						0.393504023551941
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": true,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-154.387832641602,
+							5.01921224594116
+						],
+						[
+							403.598388671875,
+							435.274688720703
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 8.13110542297363,
+					"camera_local_direction": [
+						-0.0882278680801392,
+						0.559264659881592,
+						0.824280858039856
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": true,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							499.704040527344,
+							-82.1419982910156
+						],
+						[
+							3193.35791015625,
+							921.439086914062
+						]
+					],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.2730484008789,
+					"camera_local_direction": [
+						0.856429696083069,
+						0.492004364728928,
+						0.156397134065628
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": true,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-52.3765182495117,
+							265.711181640625
+						],
+						[
+							95.3616180419922,
+							379.015167236328
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "hero14m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					6.19059181213379,
+					8.58888053894043,
+					10.5863161087036
+				],
+				[
+					0.824041962623596,
+					0.0,
+					-0.566528797149658
+				],
+				[
+					-0.315187513828278,
+					0.830949008464813,
+					-0.458454608917236
+				],
+				[
+					0.470756560564041,
+					0.556348621845245,
+					0.684736847877502
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				6.19059181213379,
+				8.58888053894043,
+				10.5863161087036
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": false,
+			"filename": "hero14m_low_sun_no_tree_control.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "no_tree_control",
+			"sha256": "52085991c29314d9ba59e9f2f2006b0d3d07fcc3797f88baf72f872b607b3d4e",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-0.400000005960464,
+				0.800000011920929,
+				1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.5489263534546,
+					"camera_local_direction": [
+						0.840619444847107,
+						0.372174024581909,
+						0.393504023551941
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-154.387832641602,
+							5.01921224594116
+						],
+						[
+							403.598388671875,
+							435.274688720703
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 8.13110542297363,
+					"camera_local_direction": [
+						-0.0882278680801392,
+						0.559264659881592,
+						0.824280858039856
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							499.704040527344,
+							-82.1419982910156
+						],
+						[
+							3193.35791015625,
+							921.439086914062
+						]
+					],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.2730484008789,
+					"camera_local_direction": [
+						0.856429696083069,
+						0.492004364728928,
+						0.156397134065628
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-52.3765182495117,
+							265.711181640625
+						],
+						[
+							95.3616180419922,
+							379.015167236328
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "hero14m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					6.19059181213379,
+					8.58888053894043,
+					10.5863161087036
+				],
+				[
+					0.824041962623596,
+					0.0,
+					-0.566528797149658
+				],
+				[
+					-0.315187513828278,
+					0.830949008464813,
+					-0.458454608917236
+				],
+				[
+					0.470756560564041,
+					0.556348621845245,
+					0.684736847877502
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				6.19059181213379,
+				8.58888053894043,
+				10.5863161087036
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": false,
+			"filename": "hero14m_low_sun_ordinary_geometry.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "ordinary_geometry",
+			"sha256": "8deb0de703a95d4c5eea0274e27fd185961bb6d92f295a6d57052a31e05b01ea",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-0.400000005960464,
+				0.800000011920929,
+				1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.5489263534546,
+					"camera_local_direction": [
+						0.840619444847107,
+						0.372174024581909,
+						0.393504023551941
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-154.387832641602,
+							5.01921224594116
+						],
+						[
+							403.598388671875,
+							435.274688720703
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 8.13110542297363,
+					"camera_local_direction": [
+						-0.0882278680801392,
+						0.559264659881592,
+						0.824280858039856
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							499.704040527344,
+							-82.1419982910156
+						],
+						[
+							3193.35791015625,
+							921.439086914062
+						]
+					],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.2730484008789,
+					"camera_local_direction": [
+						0.856429696083069,
+						0.492004364728928,
+						0.156397134065628
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-52.3765182495117,
+							265.711181640625
+						],
+						[
+							95.3616180419922,
+							379.015167236328
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "hero14m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					6.19059181213379,
+					8.58888053894043,
+					10.5863161087036
+				],
+				[
+					0.824041962623596,
+					0.0,
+					-0.566528797149658
+				],
+				[
+					-0.315187513828278,
+					0.830949008464813,
+					-0.458454608917236
+				],
+				[
+					0.470756560564041,
+					0.556348621845245,
+					0.684736847877502
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				6.19059181213379,
+				8.58888053894043,
+				10.5863161087036
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": false,
+			"filename": "hero14m_low_sun_old_picture.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "old_picture",
+			"sha256": "8deb0de703a95d4c5eea0274e27fd185961bb6d92f295a6d57052a31e05b01ea",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-0.400000005960464,
+				0.800000011920929,
+				1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.5489263534546,
+					"camera_local_direction": [
+						0.840619444847107,
+						0.372174024581909,
+						0.393504023551941
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": true,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-154.387832641602,
+							5.01921224594116
+						],
+						[
+							403.598388671875,
+							435.274688720703
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 8.13110542297363,
+					"camera_local_direction": [
+						-0.0882278680801392,
+						0.559264659881592,
+						0.824280858039856
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": true,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							499.704040527344,
+							-82.1419982910156
+						],
+						[
+							3193.35791015625,
+							921.439086914062
+						]
+					],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.2730484008789,
+					"camera_local_direction": [
+						0.856429696083069,
+						0.492004364728928,
+						0.156397134065628
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": true,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-52.3765182495117,
+							265.711181640625
+						],
+						[
+							95.3616180419922,
+							379.015167236328
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "hero14m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					6.59059190750122,
+					8.58888053894043,
+					8.58631610870361
+				],
+				[
+					0.824041962623596,
+					0.0,
+					-0.566528797149658
+				],
+				[
+					-0.315187513828278,
+					0.830949008464813,
+					-0.458454608917236
+				],
+				[
+					0.470756560564041,
+					0.556348621845245,
+					0.684736847877502
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				6.59059190750122,
+				8.58888053894043,
+				8.58631610870361
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": false,
+			"filename": "street14m_noon_no_tree_control.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "no_tree_control",
+			"sha256": "4241e6efa4bcfa48b21936afa1029d70a42d5f3f0f0e2a071877935e60192438",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				0.0,
+				0.800000011920929,
+				-1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.2286376953125,
+					"camera_local_direction": [
+						0.884565591812134,
+						0.380001574754715,
+						0.27044865489006
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-308.701904296875,
+							14.6652193069458
+						],
+						[
+							338.720977783203,
+							502.156127929688
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 6.54917621612549,
+					"camera_local_direction": [
+						-0.048462588340044,
+						0.694352984428406,
+						0.718000888824463
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.4298896789551,
+					"camera_local_direction": [
+						0.872599959373474,
+						0.487307578325272,
+						0.0331747978925705
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-184.832489013672,
+							302.5703125
+						],
+						[
+							-12.7762985229492,
+							432.893676757812
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "street14m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					6.59059190750122,
+					8.58888053894043,
+					8.58631610870361
+				],
+				[
+					0.824041962623596,
+					0.0,
+					-0.566528797149658
+				],
+				[
+					-0.315187513828278,
+					0.830949008464813,
+					-0.458454608917236
+				],
+				[
+					0.470756560564041,
+					0.556348621845245,
+					0.684736847877502
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				6.59059190750122,
+				8.58888053894043,
+				8.58631610870361
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": false,
+			"filename": "street14m_noon_ordinary_geometry.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "ordinary_geometry",
+			"sha256": "1124af8dc53b85163704e7bbc70ac29a6c8d530d3f6a5e770abc1964615ca59c",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				0.0,
+				0.800000011920929,
+				-1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.2286376953125,
+					"camera_local_direction": [
+						0.884565591812134,
+						0.380001574754715,
+						0.27044865489006
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-308.701904296875,
+							14.6652193069458
+						],
+						[
+							338.720977783203,
+							502.156127929688
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 6.54917621612549,
+					"camera_local_direction": [
+						-0.048462588340044,
+						0.694352984428406,
+						0.718000888824463
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.4298896789551,
+					"camera_local_direction": [
+						0.872599959373474,
+						0.487307578325272,
+						0.0331747978925705
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-184.832489013672,
+							302.5703125
+						],
+						[
+							-12.7762985229492,
+							432.893676757812
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "street14m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					6.59059190750122,
+					8.58888053894043,
+					8.58631610870361
+				],
+				[
+					0.824041962623596,
+					0.0,
+					-0.566528797149658
+				],
+				[
+					-0.315187513828278,
+					0.830949008464813,
+					-0.458454608917236
+				],
+				[
+					0.470756560564041,
+					0.556348621845245,
+					0.684736847877502
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				6.59059190750122,
+				8.58888053894043,
+				8.58631610870361
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": false,
+			"filename": "street14m_noon_old_picture.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "old_picture",
+			"sha256": "1124af8dc53b85163704e7bbc70ac29a6c8d530d3f6a5e770abc1964615ca59c",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				0.0,
+				0.800000011920929,
+				-1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.2286376953125,
+					"camera_local_direction": [
+						0.884565591812134,
+						0.380001574754715,
+						0.27044865489006
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": true,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-308.701904296875,
+							14.6652193069458
+						],
+						[
+							338.720977783203,
+							502.156127929688
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 6.54917621612549,
+					"camera_local_direction": [
+						-0.048462588340044,
+						0.694352984428406,
+						0.718000888824463
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": true,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.4298896789551,
+					"camera_local_direction": [
+						0.872599959373474,
+						0.487307578325272,
+						0.0331747978925705
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": true,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-184.832489013672,
+							302.5703125
+						],
+						[
+							-12.7762985229492,
+							432.893676757812
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "street14m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					6.59059190750122,
+					8.58888053894043,
+					8.58631610870361
+				],
+				[
+					0.824041962623596,
+					0.0,
+					-0.566528797149658
+				],
+				[
+					-0.315187513828278,
+					0.830949008464813,
+					-0.458454608917236
+				],
+				[
+					0.470756560564041,
+					0.556348621845245,
+					0.684736847877502
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				6.59059190750122,
+				8.58888053894043,
+				8.58631610870361
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": false,
+			"filename": "street14m_low_sun_no_tree_control.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "no_tree_control",
+			"sha256": "2dc638d4ac038b4cb0432cb102fcc882adadc9cff4691f66dedb5669a49d9623",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				0.0,
+				0.800000011920929,
+				-1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.2286376953125,
+					"camera_local_direction": [
+						0.884565591812134,
+						0.380001574754715,
+						0.27044865489006
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-308.701904296875,
+							14.6652193069458
+						],
+						[
+							338.720977783203,
+							502.156127929688
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 6.54917621612549,
+					"camera_local_direction": [
+						-0.048462588340044,
+						0.694352984428406,
+						0.718000888824463
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.4298896789551,
+					"camera_local_direction": [
+						0.872599959373474,
+						0.487307578325272,
+						0.0331747978925705
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-184.832489013672,
+							302.5703125
+						],
+						[
+							-12.7762985229492,
+							432.893676757812
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "street14m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					6.59059190750122,
+					8.58888053894043,
+					8.58631610870361
+				],
+				[
+					0.824041962623596,
+					0.0,
+					-0.566528797149658
+				],
+				[
+					-0.315187513828278,
+					0.830949008464813,
+					-0.458454608917236
+				],
+				[
+					0.470756560564041,
+					0.556348621845245,
+					0.684736847877502
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				6.59059190750122,
+				8.58888053894043,
+				8.58631610870361
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": false,
+			"filename": "street14m_low_sun_ordinary_geometry.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "ordinary_geometry",
+			"sha256": "7171edb960d23910e56129290337e3b831d0e1ef79459d99b57ffcd0af69d3ed",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				0.0,
+				0.800000011920929,
+				-1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.2286376953125,
+					"camera_local_direction": [
+						0.884565591812134,
+						0.380001574754715,
+						0.27044865489006
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-308.701904296875,
+							14.6652193069458
+						],
+						[
+							338.720977783203,
+							502.156127929688
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 6.54917621612549,
+					"camera_local_direction": [
+						-0.048462588340044,
+						0.694352984428406,
+						0.718000888824463
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.4298896789551,
+					"camera_local_direction": [
+						0.872599959373474,
+						0.487307578325272,
+						0.0331747978925705
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-184.832489013672,
+							302.5703125
+						],
+						[
+							-12.7762985229492,
+							432.893676757812
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "street14m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					6.59059190750122,
+					8.58888053894043,
+					8.58631610870361
+				],
+				[
+					0.824041962623596,
+					0.0,
+					-0.566528797149658
+				],
+				[
+					-0.315187513828278,
+					0.830949008464813,
+					-0.458454608917236
+				],
+				[
+					0.470756560564041,
+					0.556348621845245,
+					0.684736847877502
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				6.59059190750122,
+				8.58888053894043,
+				8.58631610870361
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": false,
+			"filename": "street14m_low_sun_old_picture.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "old_picture",
+			"sha256": "7171edb960d23910e56129290337e3b831d0e1ef79459d99b57ffcd0af69d3ed",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				0.0,
+				0.800000011920929,
+				-1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.2286376953125,
+					"camera_local_direction": [
+						0.884565591812134,
+						0.380001574754715,
+						0.27044865489006
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": true,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-308.701904296875,
+							14.6652193069458
+						],
+						[
+							338.720977783203,
+							502.156127929688
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 6.54917621612549,
+					"camera_local_direction": [
+						-0.048462588340044,
+						0.694352984428406,
+						0.718000888824463
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": true,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.4298896789551,
+					"camera_local_direction": [
+						0.872599959373474,
+						0.487307578325272,
+						0.0331747978925705
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": true,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-184.832489013672,
+							302.5703125
+						],
+						[
+							-12.7762985229492,
+							432.893676757812
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "street14m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					-5.6362190246582,
+					1.66979956626892,
+					6.72756195068359
+				],
+				[
+					0.894427239894867,
+					0.0,
+					-0.447213619947433
+				],
+				[
+					-0.135533586144447,
+					0.952970743179321,
+					-0.271067172288895
+				],
+				[
+					0.426181465387344,
+					0.303062319755554,
+					0.852362930774689
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				-5.6362190246582,
+				1.66979956626892,
+				6.72756195068359
+			],
+			"distance_to_target": 3.2,
+			"extended_ground": false,
+			"filename": "oak_root3p2m_noon_no_tree_control.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "no_tree_control",
+			"sha256": "765477b934157013a732bc4f441c03f1670b3215a75751ae24c8708ecbc74db3",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-7.0,
+				0.699999988079071,
+				4.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 2.81707262992859,
+					"camera_local_direction": [
+						0.441564351320267,
+						-0.401897728443146,
+						0.802184045314789
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 13.0792770385742,
+					"camera_local_direction": [
+						-0.959089756011963,
+						-0.181328132748604,
+						0.217409566044807
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 2.7128963470459,
+					"camera_local_direction": [
+						0.777733623981476,
+						0.400800496339798,
+						-0.484241098165512
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "oak_root3p2m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					-5.6362190246582,
+					1.66979956626892,
+					6.72756195068359
+				],
+				[
+					0.894427239894867,
+					0.0,
+					-0.447213619947433
+				],
+				[
+					-0.135533586144447,
+					0.952970743179321,
+					-0.271067172288895
+				],
+				[
+					0.426181465387344,
+					0.303062319755554,
+					0.852362930774689
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				-5.6362190246582,
+				1.66979956626892,
+				6.72756195068359
+			],
+			"distance_to_target": 3.2,
+			"extended_ground": false,
+			"filename": "oak_root3p2m_noon_ordinary_geometry.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "ordinary_geometry",
+			"sha256": "5fb726aaecd012ac38ac210e6807f89036ce651d482ac62c0cd4634caacc66c1",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-7.0,
+				0.699999988079071,
+				4.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 2.81707262992859,
+					"camera_local_direction": [
+						0.441564351320267,
+						-0.401897728443146,
+						0.802184045314789
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 13.0792770385742,
+					"camera_local_direction": [
+						-0.959089756011963,
+						-0.181328132748604,
+						0.217409566044807
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 2.7128963470459,
+					"camera_local_direction": [
+						0.777733623981476,
+						0.400800496339798,
+						-0.484241098165512
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "oak_root3p2m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					-5.6362190246582,
+					1.66979956626892,
+					6.72756195068359
+				],
+				[
+					0.894427239894867,
+					0.0,
+					-0.447213619947433
+				],
+				[
+					-0.135533586144447,
+					0.952970743179321,
+					-0.271067172288895
+				],
+				[
+					0.426181465387344,
+					0.303062319755554,
+					0.852362930774689
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				-5.6362190246582,
+				1.66979956626892,
+				6.72756195068359
+			],
+			"distance_to_target": 3.2,
+			"extended_ground": false,
+			"filename": "oak_root3p2m_noon_old_picture.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "old_picture",
+			"sha256": "5fb726aaecd012ac38ac210e6807f89036ce651d482ac62c0cd4634caacc66c1",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-7.0,
+				0.699999988079071,
+				4.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 2.81707262992859,
+					"camera_local_direction": [
+						0.441564351320267,
+						-0.401897728443146,
+						0.802184045314789
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": true,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 13.0792770385742,
+					"camera_local_direction": [
+						-0.959089756011963,
+						-0.181328132748604,
+						0.217409566044807
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": true,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 2.7128963470459,
+					"camera_local_direction": [
+						0.777733623981476,
+						0.400800496339798,
+						-0.484241098165512
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": true,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "oak_root3p2m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					-5.6362190246582,
+					1.66979956626892,
+					6.72756195068359
+				],
+				[
+					0.894427239894867,
+					0.0,
+					-0.447213619947433
+				],
+				[
+					-0.135533586144447,
+					0.952970743179321,
+					-0.271067172288895
+				],
+				[
+					0.426181465387344,
+					0.303062319755554,
+					0.852362930774689
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				-5.6362190246582,
+				1.66979956626892,
+				6.72756195068359
+			],
+			"distance_to_target": 3.2,
+			"extended_ground": false,
+			"filename": "oak_root3p2m_low_sun_no_tree_control.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "no_tree_control",
+			"sha256": "135d6f918460b0db296a6c12b53394a5d50b98741e17fb4f3d458cb8378d8e22",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-7.0,
+				0.699999988079071,
+				4.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 2.81707262992859,
+					"camera_local_direction": [
+						0.441564351320267,
+						-0.401897728443146,
+						0.802184045314789
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 13.0792770385742,
+					"camera_local_direction": [
+						-0.959089756011963,
+						-0.181328132748604,
+						0.217409566044807
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 2.7128963470459,
+					"camera_local_direction": [
+						0.777733623981476,
+						0.400800496339798,
+						-0.484241098165512
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "oak_root3p2m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					-5.6362190246582,
+					1.66979956626892,
+					6.72756195068359
+				],
+				[
+					0.894427239894867,
+					0.0,
+					-0.447213619947433
+				],
+				[
+					-0.135533586144447,
+					0.952970743179321,
+					-0.271067172288895
+				],
+				[
+					0.426181465387344,
+					0.303062319755554,
+					0.852362930774689
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				-5.6362190246582,
+				1.66979956626892,
+				6.72756195068359
+			],
+			"distance_to_target": 3.2,
+			"extended_ground": false,
+			"filename": "oak_root3p2m_low_sun_ordinary_geometry.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "ordinary_geometry",
+			"sha256": "4e0ec0968c2468580cf4c27002081b3f16459a5c35d097f1528714ecb4799bd0",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-7.0,
+				0.699999988079071,
+				4.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 2.81707262992859,
+					"camera_local_direction": [
+						0.441564351320267,
+						-0.401897728443146,
+						0.802184045314789
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 13.0792770385742,
+					"camera_local_direction": [
+						-0.959089756011963,
+						-0.181328132748604,
+						0.217409566044807
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 2.7128963470459,
+					"camera_local_direction": [
+						0.777733623981476,
+						0.400800496339798,
+						-0.484241098165512
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "oak_root3p2m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					-5.6362190246582,
+					1.66979956626892,
+					6.72756195068359
+				],
+				[
+					0.894427239894867,
+					0.0,
+					-0.447213619947433
+				],
+				[
+					-0.135533586144447,
+					0.952970743179321,
+					-0.271067172288895
+				],
+				[
+					0.426181465387344,
+					0.303062319755554,
+					0.852362930774689
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				-5.6362190246582,
+				1.66979956626892,
+				6.72756195068359
+			],
+			"distance_to_target": 3.2,
+			"extended_ground": false,
+			"filename": "oak_root3p2m_low_sun_old_picture.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "old_picture",
+			"sha256": "4e0ec0968c2468580cf4c27002081b3f16459a5c35d097f1528714ecb4799bd0",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-7.0,
+				0.699999988079071,
+				4.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 2.81707262992859,
+					"camera_local_direction": [
+						0.441564351320267,
+						-0.401897728443146,
+						0.802184045314789
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": true,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 13.0792770385742,
+					"camera_local_direction": [
+						-0.959089756011963,
+						-0.181328132748604,
+						0.217409566044807
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": true,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 2.7128963470459,
+					"camera_local_direction": [
+						0.777733623981476,
+						0.400800496339798,
+						-0.484241098165512
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": true,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "oak_root3p2m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					8.29010200500488,
+					5.50703048706055,
+					6.90272998809814
+				],
+				[
+					0.913811564445496,
+					0.0,
+					-0.40613842010498
+				],
+				[
+					-0.0491212531924248,
+					0.992658972740173,
+					-0.110522836446762
+				],
+				[
+					0.403156936168671,
+					0.120947077870369,
+					0.90710324048996
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				8.29010200500488,
+				5.50703048706055,
+				6.90272998809814
+			],
+			"distance_to_target": 3.2,
+			"extended_ground": false,
+			"filename": "pine_crown3p2m_noon_no_tree_control.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "no_tree_control",
+			"sha256": "68a5606974d42e4a822d1c3a37b4cd22f2ad0b115d95bfa4ecf6ce6b21a75d73",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				7.0,
+				5.11999988555908,
+				4.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.6007261276245,
+					"camera_local_direction": [
+						0.972406029701233,
+						0.173392966389656,
+						0.156081110239029
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-1233.71569824219,
+							162.201705932617
+						],
+						[
+							48.1852340698242,
+							962.358642578125
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 3.62917733192444,
+					"camera_local_direction": [
+						0.380835622549057,
+						0.403835326433182,
+						0.831794023513794
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.8139305114746,
+					"camera_local_direction": [
+						0.953746795654297,
+						0.292885780334473,
+						-0.0677133649587631
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-1273.052734375,
+							554.147094726562
+						],
+						[
+							-762.894409179688,
+							848.804138183594
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "pine_crown3p2m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					8.29010200500488,
+					5.50703048706055,
+					6.90272998809814
+				],
+				[
+					0.913811564445496,
+					0.0,
+					-0.40613842010498
+				],
+				[
+					-0.0491212531924248,
+					0.992658972740173,
+					-0.110522836446762
+				],
+				[
+					0.403156936168671,
+					0.120947077870369,
+					0.90710324048996
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				8.29010200500488,
+				5.50703048706055,
+				6.90272998809814
+			],
+			"distance_to_target": 3.2,
+			"extended_ground": false,
+			"filename": "pine_crown3p2m_noon_ordinary_geometry.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "ordinary_geometry",
+			"sha256": "b7d0292b56e06dfa5c67a937a0c0fabe732c9ea255aa30913a8231294364b932",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				7.0,
+				5.11999988555908,
+				4.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.6007261276245,
+					"camera_local_direction": [
+						0.972406029701233,
+						0.173392966389656,
+						0.156081110239029
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-1233.71569824219,
+							162.201705932617
+						],
+						[
+							48.1852340698242,
+							962.358642578125
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 3.62917733192444,
+					"camera_local_direction": [
+						0.380835622549057,
+						0.403835326433182,
+						0.831794023513794
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.8139305114746,
+					"camera_local_direction": [
+						0.953746795654297,
+						0.292885780334473,
+						-0.0677133649587631
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-1273.052734375,
+							554.147094726562
+						],
+						[
+							-762.894409179688,
+							848.804138183594
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "pine_crown3p2m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					8.29010200500488,
+					5.50703048706055,
+					6.90272998809814
+				],
+				[
+					0.913811564445496,
+					0.0,
+					-0.40613842010498
+				],
+				[
+					-0.0491212531924248,
+					0.992658972740173,
+					-0.110522836446762
+				],
+				[
+					0.403156936168671,
+					0.120947077870369,
+					0.90710324048996
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				8.29010200500488,
+				5.50703048706055,
+				6.90272998809814
+			],
+			"distance_to_target": 3.2,
+			"extended_ground": false,
+			"filename": "pine_crown3p2m_noon_old_picture.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "old_picture",
+			"sha256": "b7d0292b56e06dfa5c67a937a0c0fabe732c9ea255aa30913a8231294364b932",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				7.0,
+				5.11999988555908,
+				4.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.6007261276245,
+					"camera_local_direction": [
+						0.972406029701233,
+						0.173392966389656,
+						0.156081110239029
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": true,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-1233.71569824219,
+							162.201705932617
+						],
+						[
+							48.1852340698242,
+							962.358642578125
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 3.62917733192444,
+					"camera_local_direction": [
+						0.380835622549057,
+						0.403835326433182,
+						0.831794023513794
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": true,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.8139305114746,
+					"camera_local_direction": [
+						0.953746795654297,
+						0.292885780334473,
+						-0.0677133649587631
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": true,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-1273.052734375,
+							554.147094726562
+						],
+						[
+							-762.894409179688,
+							848.804138183594
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "pine_crown3p2m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					8.29010200500488,
+					5.50703048706055,
+					6.90272998809814
+				],
+				[
+					0.913811564445496,
+					0.0,
+					-0.40613842010498
+				],
+				[
+					-0.0491212531924248,
+					0.992658972740173,
+					-0.110522836446762
+				],
+				[
+					0.403156936168671,
+					0.120947077870369,
+					0.90710324048996
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				8.29010200500488,
+				5.50703048706055,
+				6.90272998809814
+			],
+			"distance_to_target": 3.2,
+			"extended_ground": false,
+			"filename": "pine_crown3p2m_low_sun_no_tree_control.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "no_tree_control",
+			"sha256": "140c91c81fcfee69ae1307fa0fe1a405609a0999ed6e3895882adf0b3384c723",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				7.0,
+				5.11999988555908,
+				4.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.6007261276245,
+					"camera_local_direction": [
+						0.972406029701233,
+						0.173392966389656,
+						0.156081110239029
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-1233.71569824219,
+							162.201705932617
+						],
+						[
+							48.1852340698242,
+							962.358642578125
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 3.62917733192444,
+					"camera_local_direction": [
+						0.380835622549057,
+						0.403835326433182,
+						0.831794023513794
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.8139305114746,
+					"camera_local_direction": [
+						0.953746795654297,
+						0.292885780334473,
+						-0.0677133649587631
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-1273.052734375,
+							554.147094726562
+						],
+						[
+							-762.894409179688,
+							848.804138183594
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "pine_crown3p2m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					8.29010200500488,
+					5.50703048706055,
+					6.90272998809814
+				],
+				[
+					0.913811564445496,
+					0.0,
+					-0.40613842010498
+				],
+				[
+					-0.0491212531924248,
+					0.992658972740173,
+					-0.110522836446762
+				],
+				[
+					0.403156936168671,
+					0.120947077870369,
+					0.90710324048996
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				8.29010200500488,
+				5.50703048706055,
+				6.90272998809814
+			],
+			"distance_to_target": 3.2,
+			"extended_ground": false,
+			"filename": "pine_crown3p2m_low_sun_ordinary_geometry.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "ordinary_geometry",
+			"sha256": "f3b254c6971cd77ad0ef276fd821a093ad7125b55a0c057265cd2288e4d5bbde",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				7.0,
+				5.11999988555908,
+				4.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.6007261276245,
+					"camera_local_direction": [
+						0.972406029701233,
+						0.173392966389656,
+						0.156081110239029
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-1233.71569824219,
+							162.201705932617
+						],
+						[
+							48.1852340698242,
+							962.358642578125
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 3.62917733192444,
+					"camera_local_direction": [
+						0.380835622549057,
+						0.403835326433182,
+						0.831794023513794
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.8139305114746,
+					"camera_local_direction": [
+						0.953746795654297,
+						0.292885780334473,
+						-0.0677133649587631
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": false,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-1273.052734375,
+							554.147094726562
+						],
+						[
+							-762.894409179688,
+							848.804138183594
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "pine_crown3p2m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					8.29010200500488,
+					5.50703048706055,
+					6.90272998809814
+				],
+				[
+					0.913811564445496,
+					0.0,
+					-0.40613842010498
+				],
+				[
+					-0.0491212531924248,
+					0.992658972740173,
+					-0.110522836446762
+				],
+				[
+					0.403156936168671,
+					0.120947077870369,
+					0.90710324048996
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				8.29010200500488,
+				5.50703048706055,
+				6.90272998809814
+			],
+			"distance_to_target": 3.2,
+			"extended_ground": false,
+			"filename": "pine_crown3p2m_low_sun_old_picture.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "old_picture",
+			"sha256": "f3b254c6971cd77ad0ef276fd821a093ad7125b55a0c057265cd2288e4d5bbde",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				7.0,
+				5.11999988555908,
+				4.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 15.6007261276245,
+					"camera_local_direction": [
+						0.972406029701233,
+						0.173392966389656,
+						0.156081110239029
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-6.88013792037964,
+						2.8019745349884,
+						4.46775150299072
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": true,
+					"position": [
+						-7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-1233.71569824219,
+							162.201705932617
+						],
+						[
+							48.1852340698242,
+							962.358642578125
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 3.62917733192444,
+					"camera_local_direction": [
+						0.380835622549057,
+						0.403835326433182,
+						0.831794023513794
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						6.90798187255859,
+						4.04144048690796,
+						3.88400197029114
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": true,
+					"position": [
+						7.0,
+						0.0,
+						4.0
+					],
+					"projected_aabb_pixels": [],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							7.0,
+							0.0,
+							4.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 16.8139305114746,
+					"camera_local_direction": [
+						0.953746795654297,
+						0.292885780334473,
+						-0.0677133649587631
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-7.74612951278687,
+						0.582469522953033,
+						8.04125785827637
+					],
+					"kind": 6,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 2.0,
+					"picture_enabled": true,
+					"position": [
+						-7.80000019073486,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							-1273.052734375,
+							554.147094726562
+						],
+						[
+							-762.894409179688,
+							848.804138183594
+						]
+					],
+					"seed": 1234,
+					"species": "bush",
+					"transform": [
+						[
+							-7.80000019073486,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "pine_crown3p2m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					12.7556972503662,
+					5.58828258514404,
+					1.0
+				],
+				[
+					-0.0000000437113882867379,
+					0.0,
+					-1.0
+				],
+				[
+					-0.342020183801651,
+					0.939692616462708,
+					0.0000000149501762081172
+				],
+				[
+					0.939692616462708,
+					0.342020183801651,
+					-0.0000000410752676316406
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				12.7556972503662,
+				5.58828258514404,
+				1.0
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": true,
+			"filename": "distant_hero14m_noon_no_tree_control.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "no_tree_control",
+			"sha256": "65fccb0c84d357ed1b099fee6441d2b4097f9e69db2369056f2806b8c0ee0bce",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-0.400000005960464,
+				0.800000011920929,
+				1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 99.9999923706055,
+					"camera_local_direction": [
+						0.995963752269745,
+						0.0278630834072828,
+						0.0853224918246269
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-86.8406677246094,
+						2.8019745349884,
+						-7.53224849700928
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-86.9605331420898,
+						0.0,
+						-8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							509.797180175781,
+							58.2436904907227
+						],
+						[
+							557.074340820312,
+							97.4347229003906
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-86.9605331420898,
+							0.0,
+							-8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.000007629395,
+					"camera_local_direction": [
+						0.99981290102005,
+						0.0190004613250494,
+						0.00360325677320361
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-87.2256011962891,
+						3.68823623657227,
+						0.639674305915833
+					],
+					"kind": 2,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-86.5909271240234,
+						0.0,
+						0.0
+					],
+					"projected_aabb_pixels": [
+						[
+							465.529388427734,
+							45.9872932434082
+						],
+						[
+							499.060424804688,
+							96.4482040405273
+						]
+					],
+					"seed": 1234,
+					"species": "palm",
+					"transform": [
+						[
+							-86.5909271240234,
+							0.0,
+							0.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.0,
+					"camera_local_direction": [
+						0.997507810592651,
+						0.0154684213921428,
+						-0.0688400194048882
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-86.9950790405273,
+						4.04144048690796,
+						7.88400173187256
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						-86.9030609130859,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							419.490844726562,
+							41.3629455566406
+						],
+						[
+							454.522033691406,
+							97.1858444213867
+						]
+					],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							-86.9030609130859,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.0,
+					"camera_local_direction": [
+						0.987910389900208,
+						0.0260001681745052,
+						-0.152830421924591
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-86.0353393554688,
+						2.98826575279236,
+						16.2830429077148
+					],
+					"kind": 5,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 6.0,
+					"picture_enabled": false,
+					"position": [
+						-86.1794128417969,
+						0.0,
+						16.0
+					],
+					"projected_aabb_pixels": [
+						[
+							374.312866210938,
+							56.0605773925781
+						],
+						[
+							396.219573974609,
+							96.7839431762695
+						]
+					],
+					"seed": 1234,
+					"species": "dead",
+					"transform": [
+						[
+							-86.1794128417969,
+							0.0,
+							16.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "distant_hero14m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					12.7556972503662,
+					5.58828258514404,
+					1.0
+				],
+				[
+					-0.0000000437113882867379,
+					0.0,
+					-1.0
+				],
+				[
+					-0.342020183801651,
+					0.939692616462708,
+					0.0000000149501762081172
+				],
+				[
+					0.939692616462708,
+					0.342020183801651,
+					-0.0000000410752676316406
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				12.7556972503662,
+				5.58828258514404,
+				1.0
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": true,
+			"filename": "distant_hero14m_noon_ordinary_geometry.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "ordinary_geometry",
+			"sha256": "ba9e78572f8bea45e753549846d742b29348b3b0c713a4da0b7fcc4a6bc736ec",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-0.400000005960464,
+				0.800000011920929,
+				1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 99.9999923706055,
+					"camera_local_direction": [
+						0.995963752269745,
+						0.0278630834072828,
+						0.0853224918246269
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-86.8406677246094,
+						2.8019745349884,
+						-7.53224849700928
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-86.9605331420898,
+						0.0,
+						-8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							509.797180175781,
+							58.2436904907227
+						],
+						[
+							557.074340820312,
+							97.4347229003906
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-86.9605331420898,
+							0.0,
+							-8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.000007629395,
+					"camera_local_direction": [
+						0.99981290102005,
+						0.0190004613250494,
+						0.00360325677320361
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-87.2256011962891,
+						3.68823623657227,
+						0.639674305915833
+					],
+					"kind": 2,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-86.5909271240234,
+						0.0,
+						0.0
+					],
+					"projected_aabb_pixels": [
+						[
+							465.529388427734,
+							45.9872932434082
+						],
+						[
+							499.060424804688,
+							96.4482040405273
+						]
+					],
+					"seed": 1234,
+					"species": "palm",
+					"transform": [
+						[
+							-86.5909271240234,
+							0.0,
+							0.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.0,
+					"camera_local_direction": [
+						0.997507810592651,
+						0.0154684213921428,
+						-0.0688400194048882
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-86.9950790405273,
+						4.04144048690796,
+						7.88400173187256
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						-86.9030609130859,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							419.490844726562,
+							41.3629455566406
+						],
+						[
+							454.522033691406,
+							97.1858444213867
+						]
+					],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							-86.9030609130859,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.0,
+					"camera_local_direction": [
+						0.987910389900208,
+						0.0260001681745052,
+						-0.152830421924591
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-86.0353393554688,
+						2.98826575279236,
+						16.2830429077148
+					],
+					"kind": 5,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 6.0,
+					"picture_enabled": false,
+					"position": [
+						-86.1794128417969,
+						0.0,
+						16.0
+					],
+					"projected_aabb_pixels": [
+						[
+							374.312866210938,
+							56.0605773925781
+						],
+						[
+							396.219573974609,
+							96.7839431762695
+						]
+					],
+					"seed": 1234,
+					"species": "dead",
+					"transform": [
+						[
+							-86.1794128417969,
+							0.0,
+							16.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "distant_hero14m"
+		},
+		{
+			"ambient_energy": 0.439999997615814,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					12.7556972503662,
+					5.58828258514404,
+					1.0
+				],
+				[
+					-0.0000000437113882867379,
+					0.0,
+					-1.0
+				],
+				[
+					-0.342020183801651,
+					0.939692616462708,
+					0.0000000149501762081172
+				],
+				[
+					0.939692616462708,
+					0.342020183801651,
+					-0.0000000410752676316406
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				12.7556972503662,
+				5.58828258514404,
+				1.0
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": true,
+			"filename": "distant_hero14m_noon_old_picture.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "noon",
+			"mode": "old_picture",
+			"sha256": "92292e2f468db0abca8f5879710177f6e8755fe5ff4b4df672d0b5a50f1610f4",
+			"sun_energy": 1.10000002384186,
+			"sun_rotation": [
+				-61.0,
+				-31.9999980926514,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-0.400000005960464,
+				0.800000011920929,
+				1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 99.9999923706055,
+					"camera_local_direction": [
+						0.995963752269745,
+						0.0278630834072828,
+						0.0853224918246269
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-86.8406677246094,
+						2.8019745349884,
+						-7.53224849700928
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": true,
+					"position": [
+						-86.9605331420898,
+						0.0,
+						-8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							509.797180175781,
+							58.2436904907227
+						],
+						[
+							557.074340820312,
+							97.4347229003906
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-86.9605331420898,
+							0.0,
+							-8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.000007629395,
+					"camera_local_direction": [
+						0.99981290102005,
+						0.0190004613250494,
+						0.00360325677320361
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-87.2256011962891,
+						3.68823623657227,
+						0.639674305915833
+					],
+					"kind": 2,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": true,
+					"position": [
+						-86.5909271240234,
+						0.0,
+						0.0
+					],
+					"projected_aabb_pixels": [
+						[
+							465.529388427734,
+							45.9872932434082
+						],
+						[
+							499.060424804688,
+							96.4482040405273
+						]
+					],
+					"seed": 1234,
+					"species": "palm",
+					"transform": [
+						[
+							-86.5909271240234,
+							0.0,
+							0.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.0,
+					"camera_local_direction": [
+						0.997507810592651,
+						0.0154684213921428,
+						-0.0688400194048882
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-86.9950790405273,
+						4.04144048690796,
+						7.88400173187256
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": true,
+					"position": [
+						-86.9030609130859,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							419.490844726562,
+							41.3629455566406
+						],
+						[
+							454.522033691406,
+							97.1858444213867
+						]
+					],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							-86.9030609130859,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.0,
+					"camera_local_direction": [
+						0.987910389900208,
+						0.0260001681745052,
+						-0.152830421924591
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-86.0353393554688,
+						2.98826575279236,
+						16.2830429077148
+					],
+					"kind": 5,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 6.0,
+					"picture_enabled": true,
+					"position": [
+						-86.1794128417969,
+						0.0,
+						16.0
+					],
+					"projected_aabb_pixels": [
+						[
+							374.312866210938,
+							56.0605773925781
+						],
+						[
+							396.219573974609,
+							96.7839431762695
+						]
+					],
+					"seed": 1234,
+					"species": "dead",
+					"transform": [
+						[
+							-86.1794128417969,
+							0.0,
+							16.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "distant_hero14m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					12.7556972503662,
+					5.58828258514404,
+					1.0
+				],
+				[
+					-0.0000000437113882867379,
+					0.0,
+					-1.0
+				],
+				[
+					-0.342020183801651,
+					0.939692616462708,
+					0.0000000149501762081172
+				],
+				[
+					0.939692616462708,
+					0.342020183801651,
+					-0.0000000410752676316406
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				12.7556972503662,
+				5.58828258514404,
+				1.0
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": true,
+			"filename": "distant_hero14m_low_sun_no_tree_control.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "no_tree_control",
+			"sha256": "c2beddb033358ce9f0c686694501534b181aca9bd9de320bb1de99eae4ca516d",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-0.400000005960464,
+				0.800000011920929,
+				1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 99.9999923706055,
+					"camera_local_direction": [
+						0.995963752269745,
+						0.0278630834072828,
+						0.0853224918246269
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-86.8406677246094,
+						2.8019745349884,
+						-7.53224849700928
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-86.9605331420898,
+						0.0,
+						-8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							509.797180175781,
+							58.2436904907227
+						],
+						[
+							557.074340820312,
+							97.4347229003906
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-86.9605331420898,
+							0.0,
+							-8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.000007629395,
+					"camera_local_direction": [
+						0.99981290102005,
+						0.0190004613250494,
+						0.00360325677320361
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-87.2256011962891,
+						3.68823623657227,
+						0.639674305915833
+					],
+					"kind": 2,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-86.5909271240234,
+						0.0,
+						0.0
+					],
+					"projected_aabb_pixels": [
+						[
+							465.529388427734,
+							45.9872932434082
+						],
+						[
+							499.060424804688,
+							96.4482040405273
+						]
+					],
+					"seed": 1234,
+					"species": "palm",
+					"transform": [
+						[
+							-86.5909271240234,
+							0.0,
+							0.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.0,
+					"camera_local_direction": [
+						0.997507810592651,
+						0.0154684213921428,
+						-0.0688400194048882
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-86.9950790405273,
+						4.04144048690796,
+						7.88400173187256
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						-86.9030609130859,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							419.490844726562,
+							41.3629455566406
+						],
+						[
+							454.522033691406,
+							97.1858444213867
+						]
+					],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							-86.9030609130859,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.0,
+					"camera_local_direction": [
+						0.987910389900208,
+						0.0260001681745052,
+						-0.152830421924591
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-86.0353393554688,
+						2.98826575279236,
+						16.2830429077148
+					],
+					"kind": 5,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 6.0,
+					"picture_enabled": false,
+					"position": [
+						-86.1794128417969,
+						0.0,
+						16.0
+					],
+					"projected_aabb_pixels": [
+						[
+							374.312866210938,
+							56.0605773925781
+						],
+						[
+							396.219573974609,
+							96.7839431762695
+						]
+					],
+					"seed": 1234,
+					"species": "dead",
+					"transform": [
+						[
+							-86.1794128417969,
+							0.0,
+							16.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": false,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "distant_hero14m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					12.7556972503662,
+					5.58828258514404,
+					1.0
+				],
+				[
+					-0.0000000437113882867379,
+					0.0,
+					-1.0
+				],
+				[
+					-0.342020183801651,
+					0.939692616462708,
+					0.0000000149501762081172
+				],
+				[
+					0.939692616462708,
+					0.342020183801651,
+					-0.0000000410752676316406
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				12.7556972503662,
+				5.58828258514404,
+				1.0
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": true,
+			"filename": "distant_hero14m_low_sun_ordinary_geometry.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "ordinary_geometry",
+			"sha256": "8484377e889751e8c7e51366a355cbdde5290f1346cd9b7ab99597a386b0501a",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-0.400000005960464,
+				0.800000011920929,
+				1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 99.9999923706055,
+					"camera_local_direction": [
+						0.995963752269745,
+						0.0278630834072828,
+						0.0853224918246269
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-86.8406677246094,
+						2.8019745349884,
+						-7.53224849700928
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-86.9605331420898,
+						0.0,
+						-8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							509.797180175781,
+							58.2436904907227
+						],
+						[
+							557.074340820312,
+							97.4347229003906
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-86.9605331420898,
+							0.0,
+							-8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.000007629395,
+					"camera_local_direction": [
+						0.99981290102005,
+						0.0190004613250494,
+						0.00360325677320361
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-87.2256011962891,
+						3.68823623657227,
+						0.639674305915833
+					],
+					"kind": 2,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": false,
+					"position": [
+						-86.5909271240234,
+						0.0,
+						0.0
+					],
+					"projected_aabb_pixels": [
+						[
+							465.529388427734,
+							45.9872932434082
+						],
+						[
+							499.060424804688,
+							96.4482040405273
+						]
+					],
+					"seed": 1234,
+					"species": "palm",
+					"transform": [
+						[
+							-86.5909271240234,
+							0.0,
+							0.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.0,
+					"camera_local_direction": [
+						0.997507810592651,
+						0.0154684213921428,
+						-0.0688400194048882
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-86.9950790405273,
+						4.04144048690796,
+						7.88400173187256
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": false,
+					"position": [
+						-86.9030609130859,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							419.490844726562,
+							41.3629455566406
+						],
+						[
+							454.522033691406,
+							97.1858444213867
+						]
+					],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							-86.9030609130859,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.0,
+					"camera_local_direction": [
+						0.987910389900208,
+						0.0260001681745052,
+						-0.152830421924591
+					],
+					"card_exists": false,
+					"card_range_begin": 0.0,
+					"card_shadow_setting": -1,
+					"card_visible_node": false,
+					"center": [
+						-86.0353393554688,
+						2.98826575279236,
+						16.2830429077148
+					],
+					"kind": 5,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 6.0,
+					"picture_enabled": false,
+					"position": [
+						-86.1794128417969,
+						0.0,
+						16.0
+					],
+					"projected_aabb_pixels": [
+						[
+							374.312866210938,
+							56.0605773925781
+						],
+						[
+							396.219573974609,
+							96.7839431762695
+						]
+					],
+					"seed": 1234,
+					"species": "dead",
+					"transform": [
+						[
+							-86.1794128417969,
+							0.0,
+							16.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 0.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "distant_hero14m"
+		},
+		{
+			"ambient_energy": 0.310000002384186,
+			"background_mode": 2,
+			"camera_basis": [
+				[
+					12.7556972503662,
+					5.58828258514404,
+					1.0
+				],
+				[
+					-0.0000000437113882867379,
+					0.0,
+					-1.0
+				],
+				[
+					-0.342020183801651,
+					0.939692616462708,
+					0.0000000149501762081172
+				],
+				[
+					0.939692616462708,
+					0.342020183801651,
+					-0.0000000410752676316406
+				]
+			],
+			"camera_fov": 50.0,
+			"camera_position": [
+				12.7556972503662,
+				5.58828258514404,
+				1.0
+			],
+			"distance_to_target": 14.0,
+			"extended_ground": true,
+			"filename": "distant_hero14m_low_sun_old_picture.png",
+			"hero_position": [
+				-0.400000005960464,
+				0.0599999986588955,
+				1.0
+			],
+			"lighting": "low_sun",
+			"mode": "old_picture",
+			"sha256": "7bdb515c4310e6ab88d361aca728a2ccfcef37528b6a6e60ce2e69a67ffc6c90",
+			"sun_energy": 1.25,
+			"sun_rotation": [
+				-15.9999990463257,
+				57.9999961853027,
+				0.0
+			],
+			"sun_shadow_enabled": true,
+			"sun_shadow_max_distance": 55.0,
+			"target": [
+				-0.400000005960464,
+				0.800000011920929,
+				1.0
+			],
+			"trees": [
+				{
+					"camera_center_distance": 99.9999923706055,
+					"camera_local_direction": [
+						0.995963752269745,
+						0.0278630834072828,
+						0.0853224918246269
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-86.8406677246094,
+						2.8019745349884,
+						-7.53224849700928
+					],
+					"kind": 0,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": true,
+					"position": [
+						-86.9605331420898,
+						0.0,
+						-8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							509.797180175781,
+							58.2436904907227
+						],
+						[
+							557.074340820312,
+							97.4347229003906
+						]
+					],
+					"seed": 1234,
+					"species": "oak",
+					"transform": [
+						[
+							-86.9605331420898,
+							0.0,
+							-8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.000007629395,
+					"camera_local_direction": [
+						0.99981290102005,
+						0.0190004613250494,
+						0.00360325677320361
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-87.2256011962891,
+						3.68823623657227,
+						0.639674305915833
+					],
+					"kind": 2,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 7.0,
+					"picture_enabled": true,
+					"position": [
+						-86.5909271240234,
+						0.0,
+						0.0
+					],
+					"projected_aabb_pixels": [
+						[
+							465.529388427734,
+							45.9872932434082
+						],
+						[
+							499.060424804688,
+							96.4482040405273
+						]
+					],
+					"seed": 1234,
+					"species": "palm",
+					"transform": [
+						[
+							-86.5909271240234,
+							0.0,
+							0.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.0,
+					"camera_local_direction": [
+						0.997507810592651,
+						0.0154684213921428,
+						-0.0688400194048882
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-86.9950790405273,
+						4.04144048690796,
+						7.88400173187256
+					],
+					"kind": 4,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 8.0,
+					"picture_enabled": true,
+					"position": [
+						-86.9030609130859,
+						0.0,
+						8.0
+					],
+					"projected_aabb_pixels": [
+						[
+							419.490844726562,
+							41.3629455566406
+						],
+						[
+							454.522033691406,
+							97.1858444213867
+						]
+					],
+					"seed": 1234,
+					"species": "pine",
+					"transform": [
+						[
+							-86.9030609130859,
+							0.0,
+							8.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				},
+				{
+					"camera_center_distance": 100.0,
+					"camera_local_direction": [
+						0.987910389900208,
+						0.0260001681745052,
+						-0.152830421924591
+					],
+					"card_exists": true,
+					"card_range_begin": 90.0,
+					"card_shadow_setting": 0,
+					"card_visible_node": true,
+					"center": [
+						-86.0353393554688,
+						2.98826575279236,
+						16.2830429077148
+					],
+					"kind": 5,
+					"leaf_loss": 0.0,
+					"native_class": "MathdotForestTree3D",
+					"nominal_height": 6.0,
+					"picture_enabled": true,
+					"position": [
+						-86.1794128417969,
+						0.0,
+						16.0
+					],
+					"projected_aabb_pixels": [
+						[
+							374.312866210938,
+							56.0605773925781
+						],
+						[
+							396.219573974609,
+							96.7839431762695
+						]
+					],
+					"seed": 1234,
+					"species": "dead",
+					"transform": [
+						[
+							-86.1794128417969,
+							0.0,
+							16.0
+						],
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"tree_range_end": 110.0,
+					"visible": true,
+					"wind_strength": 0.0
+				}
+			],
+			"view": "distant_hero14m"
+		}
+	],
+	"renderer": "forward_plus",
+	"scope": "unmodified forest native module; ordinary geometry vs failed opt-in current card, no visual quality or performance claim"
+}
