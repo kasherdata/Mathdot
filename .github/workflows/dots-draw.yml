@@ -1,4 +1,4 @@
-name: Dots native matched four-spell authored repair
+name: Dots native four-spell polish and night motion
 on:
   push:
     branches:
@@ -11,9 +11,9 @@ concurrency:
   group: dots-spells-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  spell-repair:
+  spell-polish:
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 345
     env:
       CCACHE_MAXSIZE: 3G
       GALLIVM_PERF: no_aos_sampling
@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y build-essential clang lld ccache time pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools libx11-dev libxcursor-dev libxinerama-dev libxrandr-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
+          sudo apt-get install -y build-essential clang lld ccache time pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools ffmpeg libx11-dev libxcursor-dev libxinerama-dev libxrandr-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
           python3 -m venv "$RUNNER_TEMP/dots-venv"
           "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard Pillow numpy
           echo "$RUNNER_TEMP/dots-venv/bin" >> "$GITHUB_PATH"
@@ -40,9 +40,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           S=modules/mathdot_spells/demo
           test "$(git hash-object "$S/spell_fx.gd")" = 4bd85374d97b6ff237977764dff9108c90f7b4c2
-          test "$(git hash-object "$S/spell_authored_four.gd")" = 6611d5b267e815df64f5da66d3ea85c21e9c70e0
-          test "$(git hash-object "$S/spell_soft_sprite.gdshader")" = 70530adcf5fdbb317b9d4deafed1038c60bf31a2
-          test "$(git hash-object "$S/spell_ice_facets.gdshader")" = 2fe7fee6c82fcbefd2f8b5ff47684fb0f1055236
+          test "$(git hash-object "$S/spell_authored_four.gd")" = 7d7ba17c44da1284267055b07dad3ce3e6a45ff5
+          test "$(git hash-object "$S/spell_soft_sprite.gdshader")" = a5bc4f21abe805321b89383fdcf888539e1d562f
+          test "$(git hash-object "$S/spell_ice_facets.gdshader")" = aeb0af8e69a29c52c26e64ceb1064d3cd4d1d598
           test "$(git hash-object "$S/test_authored_reference.gd")" = edfff4be805fc143318b281f395705d5a57e8e00
           test "$(git hash-object "$S/harbor_baseline/spell_harbor_repair.gd")" = efcb8294fbb061f8d943f717966669d41fe144be
           test "$(git hash-object "$S/harbor_baseline/spell_harbor_repair.tscn")" = 86552660bcfade7e6f6315d2b55116ab3120598e
@@ -57,6 +57,12 @@ jobs:
           test "$(git hash-object "$S/harbor_baseline/spell_harbor_baseline.tscn")" = 5a6586da41e0df83c566074966c41b0640030cd6
           test "$(git hash-object "$S/harbor_baseline/audit_spell_baseline.py")" = 20c14a6bf4dc27cc408a92900129e6a47917a5b8
           test "$(git hash-object "$S/harbor_baseline/audit_prior_spell_images.py")" = 35ea041c1dd1b86e3c4ce243f740671d28a888be
+          test "$(git hash-object "$S/test_ice_facets.gd")" = af866c0c4695fe305bc6921990df9d80d4113117
+          test "$(git hash-object "$S/harbor_baseline/spell_harbor_motion.gd")" = 6f434ac9b4757ce9fa780194df6712f2b765eac2
+          test "$(git hash-object "$S/harbor_baseline/spell_harbor_motion.tscn")" = 279b42aca32532b61883835a7d8ec3b4faedfc8f
+          test "$(git hash-object "$S/harbor_baseline/audit_motion_pair.py")" = ceeee995d100e5ac13921dbe06685501d0914506
+          test "$(git hash-object "$S/harbor_baseline/run_motion_pairs.sh")" = eb4783e97f80d72f5bf5f2c735e44c5d51ccc454
+          test "$(git hash-object "$S/harbor_baseline/audit_first_repair_polish.py")" = a1ee63d4ea8f43d1a78a03928bee16f6165e304f
           echo "dc62288ef7a9b43a4cc6ab745bf1d1773dc823fc22e823b4aef6f597f3f735fd  $S/harbor_baseline/actual-native-results/prior-spell-baseline.json" | sha256sum -c -
       - uses: actions/cache@v4
         with:
@@ -155,7 +161,46 @@ jobs:
           test "$(git hash-object artifacts/prior-images.sha256)" = e374513a2634893977ee0c92b1eb73cc1e71e897
           test "$(git hash-object artifacts/prior-audit.json)" = b9991e9889820a2087dc7fa2eca63ebaa1084239
           python "$S/audit_prior_spell_images.py" artifacts/spell-baseline --prior-digests artifacts/prior-images.sha256 --prior-audit artifacts/prior-audit.json --prior-manifest "$S/actual-native-results/prior-spell-baseline.json" --output artifacts/prior-image-comparison.json
-      - name: Switch only isolated staged spell source to authored four
+      - name: Stage exact first authored repair from frozen prior branch
+        run: |
+          set -euo pipefail
+          S=modules/mathdot_spells/demo
+          D="$HARBOR_DEMO"
+          FIRST=c0ae69fee2eee322cceefb31240c5df3af25143b
+          git fetch --no-tags --depth=1 origin "$FIRST"
+          test "$(git rev-parse FETCH_HEAD)" = "$FIRST"
+          test "$(git rev-parse "$FIRST^{tree}")" = 9b1d7d0c03862c9f6f4bacb6037b456b3a2ebcb7
+          for f in spell_fx.gd spell_authored_four.gd spell_soft_sprite.gdshader spell_ice_facets.gdshader; do
+            git show "$FIRST:$S/$f" > "$D/spell_baseline/$f"
+          done
+          test "$(git hash-object "$D/spell_baseline/spell_fx.gd")" = 4bd85374d97b6ff237977764dff9108c90f7b4c2
+          test "$(git hash-object "$D/spell_baseline/spell_authored_four.gd")" = 6611d5b267e815df64f5da66d3ea85c21e9c70e0
+          test "$(git hash-object "$D/spell_baseline/spell_soft_sprite.gdshader")" = 70530adcf5fdbb317b9d4deafed1038c60bf31a2
+          test "$(git hash-object "$D/spell_baseline/spell_ice_facets.gdshader")" = 2fe7fee6c82fcbefd2f8b5ff47684fb0f1055236
+          cp "$S/harbor_baseline/"{spell_harbor_repair.gd,spell_harbor_repair.tscn} "$D/"
+          "$DOTS_ENGINE" --headless --path "$D" res://spell_harbor_repair.tscn -- --spell-check 2>&1 | tee artifacts/spell-first-repair-check.log
+          grep -Eq 'SPELL_HARBOR_NATIVE_CHECKS checks=[1-9][0-9]* failures=0 four_presets=true native=true no_images=true' artifacts/spell-first-repair-check.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/spell-first-repair-check.log
+      - name: Actual Forward+ exact first repair still comparison control
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/engine-binary.sha256
+          export DOTS_ARTIFACT_DIR="$PWD/artifacts/spell-first-repair"
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-spell-xdg"
+          icd=''
+          for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
+            if [ -r "$f" ]; then icd="$f"; break; fi
+          done
+          test -n "$icd"
+          cmp "$icd" artifacts/software-icd.json
+          export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
+          unset VK_ADD_DRIVER_FILES
+          xvfb-run -a -s "-screen 0 960x540x24 -nolisten tcp" timeout 2400 "$DOTS_ENGINE" --path "$HARBOR_DEMO" res://spell_harbor_repair.tscn --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --spell-capture 2>&1 | tee artifacts/spell-first-repair-render.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/spell-first-repair-render.log
+          test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 56
+          python modules/mathdot_spells/demo/harbor_baseline/audit_spell_repair.py "$DOTS_ARTIFACT_DIR" --baseline "$PWD/artifacts/spell-baseline" --engine-sha "$GITHUB_SHA" --output artifacts/spell-first-repair-audit.json
+      - name: Switch only isolated staged spell source to polished authored four
         run: |
           set -euo pipefail
           D="$HARBOR_DEMO"
@@ -166,7 +211,7 @@ jobs:
           "$DOTS_ENGINE" --headless --path "$D" res://spell_harbor_repair.tscn -- --spell-check 2>&1 | tee artifacts/spell-repair-check.log
           grep -Eq 'SPELL_HARBOR_NATIVE_CHECKS checks=[1-9][0-9]* failures=0 four_presets=true native=true no_images=true' artifacts/spell-repair-check.log
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/spell-repair-check.log
-      - name: Actual Forward+ matched repaired four
+      - name: Actual Forward+ matched polished four
         timeout-minutes: 55
         run: |
           set -euo pipefail
@@ -185,6 +230,19 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/spell-repair-render.log
           test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 56
           python modules/mathdot_spells/demo/harbor_baseline/audit_spell_repair.py "$DOTS_ARTIFACT_DIR" --baseline "$PWD/artifacts/spell-baseline" --engine-sha "$GITHUB_SHA" --output artifacts/spell-repair-audit.json
+      - name: Match archived first-repair hashes and native metadata, compare polish
+        run: |
+          set -euo pipefail
+          S=modules/mathdot_spells/demo/harbor_baseline
+          FIRST=c0ae69fee2eee322cceefb31240c5df3af25143b
+          A="$S/actual-native-repair-evidence"
+          git show "$FIRST:$A/all-images.sha256" > artifacts/prior-first-images.sha256
+          git show "$FIRST:$A/spell_repair.json" > artifacts/prior-first-manifest.json
+          git show "$FIRST:$A/spell-repair-audit.json" > artifacts/prior-first-audit.json
+          test "$(git hash-object artifacts/prior-first-images.sha256)" = 0342f55deb6d4086fbf74ef1ffb06c42cf2cb89d
+          test "$(git hash-object artifacts/prior-first-manifest.json)" = 5c74a0aa0e73c6ceb1f4a10a24c77b6edfa166d6
+          test "$(git hash-object artifacts/prior-first-audit.json)" = 7595d401fa86764ae44d267a6a2780b734dd1adc
+          python "$S/audit_first_repair_polish.py" artifacts/spell-first-repair artifacts/spell-repair --prior-digests artifacts/prior-first-images.sha256 --prior-manifest artifacts/prior-first-manifest.json --prior-audit artifacts/prior-first-audit.json --engine-sha "$GITHUB_SHA" --output artifacts/spell-first-to-polish-audit.json
       - name: Existing stock-reference and opt-in authoring smoke tests
         run: |
           set -euo pipefail
@@ -202,10 +260,19 @@ jobs:
           grep -F 'REFERENCE_AUTHORING_SMOKE_TEST 1044 frame samples; stock reference only' artifacts/spell-authored-stock-tests.log
           grep -F 'LEGACY_LIFECYCLE 240 phase samples; all12 default and other8 opt-in' artifacts/spell-authored-stock-tests.log
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/spell-authored-stock-tests.log
+          "$STOCK" --headless --path modules/mathdot_spells/demo -s res://test_ice_facets.gd 2>&1 | tee artifacts/spell-ice-facet-stock.log
+          grep -F 'FACET_CHECKS faces=96' artifacts/spell-ice-facet-stock.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/spell-ice-facet-stock.log
+      - name: Actual paired original and polished night motion, eight pairs
+        timeout-minutes: 135
+        run: |
+          set -euo pipefail
+          export DOTS_MOTION_LIGHT=night
+          bash modules/mathdot_spells/demo/harbor_baseline/run_motion_pairs.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-native-matched-four-spell-repair
+          name: dots-native-four-spell-polish-night-motion
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn
