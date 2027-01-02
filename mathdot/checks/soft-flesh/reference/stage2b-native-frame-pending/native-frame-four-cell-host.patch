@@ -1,0 +1,450 @@
+--- a/modules/mathdot/mathdot_flesh_3d.cpp
++++ b/modules/mathdot/mathdot_flesh_3d.cpp
+@@ -794,13 +794,16 @@
+ 	const bool frame_mode = !p_wall.is_empty();
+ 	const bool two_cell_frame = frame_mode && p_point_source.sha256_text() == "97983690bdc39b0f46ee2ac4fd055cbca28bce4d70e0c0ea705b8c6253dfe69d" &&
+ 			p_commit_source.sha256_text() == "8e6fc35936be3cf952610aa4d892d79ff555d4d41896f7e8c27dab002b4c0021";
+-	const int y_divisions = two_cell_frame ? 2 : 1;
+-	const uint32_t node_count = two_cell_frame ? 12 : 8;
+-	const uint32_t cell_count = two_cell_frame ? 2 : 1;
++	const bool four_cell_frame = frame_mode && p_point_source.sha256_text() == "d7a645f3c0b52c97112ea83f4ca1f4ae2c37853eb73e9183be35b15d2306f5b7" &&
++			p_commit_source.sha256_text() == "443fff12df839933fbba571cb048130a18b02bbc7910e466dd15a750aa78c5ed";
++	const int x_divisions = four_cell_frame ? 2 : 1;
++	const int y_divisions = (two_cell_frame || four_cell_frame) ? 2 : 1;
++	const uint32_t node_count = four_cell_frame ? 18 : (two_cell_frame ? 12 : 8);
++	const uint32_t cell_count = four_cell_frame ? 4 : (two_cell_frame ? 2 : 1);
+ 	CollisionShape3D *wall_node = nullptr;
+ 	Plane wall_plane;
+ 	if (frame_mode) {
+-		if (!two_cell_frame && (p_point_source.sha256_text() != "826a884f790a139f18cb60c1cc6e03d3d3209e35e1dbacddf68dea82dd4c57c3" ||
++		if (!two_cell_frame && !four_cell_frame && (p_point_source.sha256_text() != "826a884f790a139f18cb60c1cc6e03d3d3209e35e1dbacddf68dea82dd4c57c3" ||
+ 				p_commit_source.sha256_text() != "46f5040047deaf05128627d4d79b398620d6d43e64031c3ce76ac59ba2009fc0")) {
+ 			return refuse("Exact archived shader sources required.");
+ 		}
+@@ -875,7 +878,7 @@
+ 	bone.part = MathdotFleshBody::PART_BELLY;
+ 	candidate.bones.push_back(bone);
+ 	MathdotFleshBody::ConformingSlabFixture fixture;
+-	fixture.divisions = Vector3i(1, y_divisions, 1);
++	fixture.divisions = Vector3i(x_divisions, y_divisions, 1);
+ 	fixture.h = h;
+ 	fixture.mount_stiffness_per_area = mount;
+ 	fixture.soft_owner = uint64_t(mesh->get_instance_id());
+@@ -916,16 +919,33 @@
+ 			}
+ 		}
+ 	}
++	// Source mesh still has eight outer vertices / 12 triangles. These
++	// are generated conforming grid points, not additional mesh vertices.
++	const uint32_t four_sorted[18] = { 0, 4, 2, 6, 12, 14, 1, 5, 3, 7, 13, 15, 8, 10, 9, 11, 16, 17 };
++	const uint32_t four_nodes[32] = { 0, 1, 2, 3, 6, 7, 8, 9, 6, 7, 8, 9, 12, 13, 14, 15, 2, 3, 4, 5, 8, 9, 10, 11, 8, 9, 10, 11, 14, 15, 16, 17 };
++	if (four_cell_frame) {
++		for (uint32_t c = 0; c < 4; ++c) {
++			for (uint32_t k = 0; k < 8; ++k) {
++				if (candidate.cells[c].points[k] != four_sorted[four_nodes[c * 8 + k]]) {
++					return refuse("Actual four-cell shared Morton incidence mismatch.");
++				}
++			}
++		}
++	}
+ 	for (uint32_t k = 0; k < node_count; k++) {
+-		const Vector3 expected = (two_cell_frame ? Vector3(k / 6, (k / 2) % 3, k & 1) : vertices[k] / h) * h;
+-		const uint32_t adjacent = two_cell_frame && (k / 2) % 3 == 1 ? 2 : 1;
+-		const uint32_t i = two_cell_frame ? two_sorted[k] : candidate.cells[0].points[k];
++		const Vector3 expected = ((two_cell_frame || four_cell_frame) ? Vector3(k / 6, (k / 2) % 3, k & 1) : vertices[k] / h) * h;
++		const uint32_t adjacent = ((two_cell_frame || four_cell_frame) && (k / 2) % 3 == 1 ? 2 : 1) * (four_cell_frame && k / 6 == 1 ? 2 : 1);
++		const uint32_t i = four_cell_frame ? four_sorted[k] : (two_cell_frame ? two_sorted[k] : candidate.cells[0].points[k]);
+ 		if (i >= node_count || (seen & (1u << i)) || support.nodes[i].owner != fixture.soft_owner || support.nodes[i].adjacent_cells != adjacent || candidate.points[i].at != expected || ((support.nodes[i].area > 0.0f) != ((k & 1) == 0))) {
+ 			return refuse("Actual sorted native corner ownership or incidence mismatch.");
+ 		}
+ 		seen |= 1u << i;
+ 		canonical.push_back(i);
+ 		const MathdotFleshBody::Point &point = candidate.points[i];
++		if (four_cell_frame && (point.mass != adjacent * (1000.0f * h * h * h / 8.0f) ||
++				support.nodes[i].area != ((k & 1) == 0 ? adjacent * h * h / 4.0f : 0.0f))) {
++			return refuse("Four-cell exact degree/mass/support-area mismatch.");
++		}
+ 		const float inv_mass = 1.0f / MAX(point.mass, 1e-9f);
+ 		raw_structure.push_back(point.hold * 1.0f * inv_mass);
+ 		areas.push_back(support.nodes[i].area);
+@@ -981,6 +1001,12 @@
+ 	if (frame_mode) {
+ 		restart = false;
+ 		normal_push.flags = 0u;
++		// Test-only gravity release: actual native PREPARE receives zero
++		// current and reference gravity for the subsequent retry experiment.
++		if (four_cell_frame) {
++			normal_push.gravity[1] = 0.0f;
++			normal_push.rest_gravity[1] = 0.0f;
++		}
+ 		normal_steps = _get_steps(0, normal_push.frame_time, normal_push);
+ 	}
+ 	stiffest[0] = saved_stiffest;
+@@ -1021,11 +1047,20 @@
+ 			}
+ 			return as_bytes(matrix, 12);
+ 		};
+-		metadata["capture_scope"] = two_cell_frame ? "private two-cell actual PREPARE/CELLS/SHOW with certified actual static holder and wall; global shared solver and commit" : "private one-cell actual PREPARE/CELLS/SHOW with certified actual static holder and wall; staged solver and commit";
++		metadata["capture_scope"] = four_cell_frame ? "private four-cell actual PREPARE/CELLS/SHOW with certified actual static holder and wall; bounded augmented working-set solver and commit" : two_cell_frame ? "private two-cell actual PREPARE/CELLS/SHOW with certified actual static holder and wall; global shared solver and commit" : "private one-cell actual PREPARE/CELLS/SHOW with certified actual static holder and wall; staged solver and commit";
+ 		if (two_cell_frame) {
+ 			metadata["two_cell_frame"] = true;
+ 			PackedInt32Array divisions;
+ 			divisions.push_back(1);
++			divisions.push_back(2);
++			divisions.push_back(1);
++			metadata["cell_divisions"] = divisions;
++		}
++		if (four_cell_frame) {
++			metadata["four_cell_frame"] = true;
++			metadata["normal_gravity_released"] = true;
++			PackedInt32Array divisions;
++			divisions.push_back(2);
+ 			divisions.push_back(2);
+ 			divisions.push_back(1);
+ 			metadata["cell_divisions"] = divisions;
+--- a/modules/mathdot/mathdot_flesh_frame_test.inc
++++ b/modules/mathdot/mathdot_flesh_frame_test.inc
+@@ -20,16 +20,18 @@
+ 	const int normal_steps = p_fixture.get("native_normal_steps", 0);
+ 	const uint32_t generation = int64_t(p_fixture.get("generation", 0));
+ 	const bool two_cell_frame = bool(p_fixture.get("two_cell_frame", false));
+-	const uint32_t point_count = two_cell_frame ? 12 : 8;
+-	const uint32_t cell_count = two_cell_frame ? 2 : 1;
++	const bool four_cell_frame = bool(p_fixture.get("four_cell_frame", false));
++	const bool multi_cell_frame = two_cell_frame || four_cell_frame;
++	const uint32_t point_count = four_cell_frame ? 18 : (two_cell_frame ? 12 : 8);
++	const uint32_t cell_count = four_cell_frame ? 4 : (two_cell_frame ? 2 : 1);
+ 	const uint32_t point_bytes = 48 * point_count;
+ 	const uint32_t point_cells_bytes = 32 * point_count;
+ 	const uint32_t cell_points_bytes = 32 * cell_count;
+ 	const uint32_t stiffness_bytes = 4 * cell_count;
+-	const uint32_t fixture_bytes = two_cell_frame ? 192 : 176;
+-	const char *expected_point = two_cell_frame ? "97983690bdc39b0f46ee2ac4fd055cbca28bce4d70e0c0ea705b8c6253dfe69d" : "826a884f790a139f18cb60c1cc6e03d3d3209e35e1dbacddf68dea82dd4c57c3";
+-	const char *expected_commit = two_cell_frame ? "8e6fc35936be3cf952610aa4d892d79ff555d4d41896f7e8c27dab002b4c0021" : "46f5040047deaf05128627d4d79b398620d6d43e64031c3ce76ac59ba2009fc0";
+-	if (!rd || p_push.size() != sizeof(Push) || normal_bytes.size() != sizeof(Push) || p_bones.size() != 48 ||
++	const uint32_t fixture_bytes = four_cell_frame ? 224 : (two_cell_frame ? 192 : 176);
++	const char *expected_point = four_cell_frame ? "d7a645f3c0b52c97112ea83f4ca1f4ae2c37853eb73e9183be35b15d2306f5b7" : two_cell_frame ? "97983690bdc39b0f46ee2ac4fd055cbca28bce4d70e0c0ea705b8c6253dfe69d" : "826a884f790a139f18cb60c1cc6e03d3d3209e35e1dbacddf68dea82dd4c57c3";
++	const char *expected_commit = four_cell_frame ? "443fff12df839933fbba571cb048130a18b02bbc7910e466dd15a750aa78c5ed" : two_cell_frame ? "8e6fc35936be3cf952610aa4d892d79ff555d4d41896f7e8c27dab002b4c0021" : "46f5040047deaf05128627d4d79b398620d6d43e64031c3ce76ac59ba2009fc0";
++	if (!rd || (two_cell_frame && four_cell_frame) || p_push.size() != sizeof(Push) || normal_bytes.size() != sizeof(Push) || p_bones.size() != 48 ||
+ 			structural.size() != point_count || wall.size() != 4 || restart_steps != 120 || normal_steps <= 2 || normal_steps > 128 || generation == 0 ||
+ 			point_source.sha256_text() != expected_point ||
+ 			commit_source.sha256_text() != expected_commit ||
+@@ -43,7 +45,8 @@
+ 	if (startup.point_count != point_count || startup.cell_count != cell_count || startup.shape_count != 0 || startup.flags != 1u ||
+ 			normal.point_count != point_count || normal.cell_count != cell_count || normal.shape_count != 0 || normal.flags != 0u ||
+ 			startup.rub != 0.0f || normal.rub != 0.0f || startup.scale != 1.0f || normal.scale != 1.0f ||
+-			wall[0] != 0.0f || wall[1] != -1.0f || wall[2] != 0.0f || wall[3] != -((two_cell_frame ? 2.0f : 1.0f) * (1.0f / 32.0f) + 1.0f / 1024.0f)) {
++			(four_cell_frame && (!bool(p_fixture.get("normal_gravity_released", false)) || normal.gravity[1] != 0.0f || normal.rest_gravity[1] != 0.0f || startup.gravity[1] == 0.0f || startup.rest_gravity[1] == 0.0f)) ||
++			wall[0] != 0.0f || wall[1] != -1.0f || wall[2] != 0.0f || wall[3] != -((multi_cell_frame ? 2.0f : 1.0f) * (1.0f / 32.0f) + 1.0f / 1024.0f)) {
+ 		return result;
+ 	}
+ 	result["points"] = setups[CAGE_BODY].points;
+@@ -169,11 +172,11 @@
+ 		struct alignas(16) FrameFixture {
+ 			float step[4], material[4], holder_min[4], holder_max[4];
+ 			uint32_t counts[4], owners[4];
+-			float walls[12], structural[12];
++			float walls[12], structural[20];
+ 		};
+-		static_assert(sizeof(FrameFixture) == 192);
+-		// Prefix of the two-cell structure equals the original one-cell ABI;
+-		// upload/read only its 176 exact bytes for the legacy diagnostic.
++		static_assert(sizeof(FrameFixture) == 224);
++		// Prefixes of the four-cell structure equal original one/two-cell ABI;
++		// upload/read only the corresponding 176/192 exact bytes for legacy diagnostics.
+ 		static_assert(offsetof(FrameFixture, structural) == 144);
+ 		struct CommitPush { uint32_t words, generation, steps, reserved; };
+ 		static_assert(sizeof(CommitPush) == 16);
+@@ -198,20 +201,20 @@
+ 			const RID status = alloc(32);
+ 			const uint32_t trace_bytes = uint32_t(p_steps) * point_count * 192;
+ 			const RID trace = alloc(trace_bytes, 0xA5);
+-			// Two-cell-only raw per-step witness (48 forces, 2 pressures).
+-			const uint32_t cell_trace_bytes = two_cell_frame ? uint32_t(p_steps) * 200 : 0;
+-			const RID cell_trace = two_cell_frame ? alloc(cell_trace_bytes, 0xA5) : RID();
++			// Multi-cell-only raw per-step witness (24 forces+1 pressure per cell).
++			const uint32_t cell_trace_bytes = multi_cell_frame ? uint32_t(p_steps) * 100 * cell_count : 0;
++			const RID cell_trace = multi_cell_frame ? alloc(cell_trace_bytes, 0xA5) : RID();
+ 			const uint32_t total_bytes = 3 * bank_bytes + 32 + trace_bytes + cell_trace_bytes;
+ 			const RID readback = alloc(total_bytes);
+ 			const uint32_t status_initial[8] = { 0, 0xffffffff, 0, 0, generation, uint32_t(p_steps), uint32_t(p_inject), 0 };
+-			if (!fixture.is_valid() || !status.is_valid() || !trace.is_valid() || (two_cell_frame && !cell_trace.is_valid()) || !readback.is_valid() ||
++			if (!fixture.is_valid() || !status.is_valid() || !trace.is_valid() || (multi_cell_frame && !cell_trace.is_valid()) || !readback.is_valid() ||
+ 					rd->buffer_update(fixture, 0, fixture_bytes, &f) != OK ||
+ 					rd->buffer_update(status, 0, sizeof(status_initial), status_initial) != OK) {
+ 				return false;
+ 			}
+ 			const RID point_bindings[12] = { fixture, cage.buffers[BUFFER_POINTS], cage.buffers[BUFFER_POINT_CELLS], cage.buffers[BUFFER_CELL_POINTS], staged[0], staged[2], staged[1], staged[4], status, trace, staged[5], cell_trace };
+ 			const uint32_t point_sizes[12] = { fixture_bytes, point_bytes, point_cells_bytes, cell_points_bytes, sizes[0], sizes[2], sizes[1], sizes[4], 32, trace_bytes, sizes[5], cell_trace_bytes };
+-			const int binding_count = two_cell_frame ? 12 : 11;
++			const int binding_count = multi_cell_frame ? 12 : 11;
+ 			for (int b = 0; b < binding_count; ++b) {
+ 				if (exact_size(point_bindings[b]) != point_sizes[b]) {
+ 					return false;
+@@ -294,7 +297,7 @@
+ 			off += bank_bytes;
+ 			if (rd->buffer_copy(status, readback, 0, off, 32) != OK ||
+ 					rd->buffer_copy(trace, readback, 0, off + 32, trace_bytes) != OK ||
+-					(two_cell_frame && rd->buffer_copy(cell_trace, readback, 0, off + 32 + trace_bytes, cell_trace_bytes) != OK)) {
++					(multi_cell_frame && rd->buffer_copy(cell_trace, readback, 0, off + 32 + trace_bytes, cell_trace_bytes) != OK)) {
+ 				return false;
+ 			}
+ 			const Vector<uint8_t> bytes = rd->buffer_get_data(readback);
+@@ -316,7 +319,7 @@
+ 			r_row["fixture_hex"] = as_bytes(&f, 1).slice(0, fixture_bytes);
+ 			r_row["status_hex"] = bytes.slice(3 * bank_bytes, 3 * bank_bytes + 32);
+ 			r_row["trace_hex"] = bytes.slice(3 * bank_bytes + 32, 3 * bank_bytes + 32 + trace_bytes);
+-			if (two_cell_frame) {
++			if (multi_cell_frame) {
+ 				r_row["cell_trace_hex"] = bytes.slice(3 * bank_bytes + 32 + trace_bytes, total_bytes);
+ 			}
+ 			r_row["before"] = before;
+--- /dev/null
++++ b/mathdot/checks/soft-flesh/reference/stage2b-native-frame/fixture/frame_four_cell.gd
+@@ -0,0 +1,246 @@
++extends SceneTree
++
++const H := 1.0 / 32.0
++var checks := 0
++var failures: Array[String] = []
++
++func check(ok: bool, reason: String) -> void:
++	checks += 1
++	if not ok:
++		failures.append(reason)
++
++func fixture(point_source: String, commit_source: String) -> Dictionary:
++	var world := Node3D.new()
++	root.add_child(world)
++	var skeleton := Skeleton3D.new()
++	skeleton.name = "Skeleton"
++	world.add_child(skeleton)
++	skeleton.add_bone("NeutralSoft")
++	skeleton.set_bone_rest(0, Transform3D.IDENTITY)
++	var pose := Quaternion(0, 0, 1, 0)
++	skeleton.set_bone_pose_rotation(0, pose)
++	var vertices := PackedVector3Array()
++	var joints := PackedInt32Array()
++	var weights := PackedFloat32Array()
++	var triangles := PackedInt32Array()
++	for k in range(8):
++		vertices.push_back(Vector3(2 if k & 4 else 0, 2 if k & 2 else 0, 1 if k & 1 else 0) * H)
++		joints.append_array(PackedInt32Array([0, 0, 0, 0]))
++		weights.append_array(PackedFloat32Array([1, 0, 0, 0]))
++	for axis in range(3):
++		for side in range(2):
++			var face: Array[int] = []
++			for k in range(8):
++				if int((k & (4 >> axis)) != 0) == side:
++					face.push_back(k)
++			for tri: Array in [[face[0], face[1], face[3]], [face[0], face[3], face[2]]]:
++				var normal := (vertices[tri[1]] - vertices[tri[0]]).cross(vertices[tri[2]] - vertices[tri[0]])
++				if normal[axis] * (1.0 if side else -1.0) > 0:
++					var swap: int = tri[1]
++					tri[1] = tri[2]
++					tri[2] = swap
++				triangles.append_array(PackedInt32Array(tri))
++	var arrays := []
++	arrays.resize(Mesh.ARRAY_MAX)
++	arrays[Mesh.ARRAY_VERTEX] = vertices
++	arrays[Mesh.ARRAY_BONES] = joints
++	arrays[Mesh.ARRAY_WEIGHTS] = weights
++	arrays[Mesh.ARRAY_INDEX] = triangles
++	var resource := ArrayMesh.new()
++	resource.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
++	var mesh := MeshInstance3D.new()
++	mesh.name = "Soft"
++	mesh.mesh = resource
++	var skin := Skin.new()
++	skin.add_bind(0, Transform3D.IDENTITY)
++	mesh.skin = skin
++	world.add_child(mesh)
++	mesh.skeleton = mesh.get_path_to(skeleton)
++	var rigid := StaticBody3D.new()
++	rigid.name = "Holder"
++	world.add_child(rigid)
++	rigid.transform = Transform3D(Basis(pose), Vector3.ZERO)
++	var shape := CollisionShape3D.new()
++	shape.name = "Box"
++	var box := BoxShape3D.new()
++	box.size = Vector3(.25, .25, .125)
++	shape.shape = box
++	shape.position = Vector3(0, 0, -.0625)
++	rigid.add_child(shape)
++	var wall_body := StaticBody3D.new()
++	wall_body.name = "StaticWall"
++	world.add_child(wall_body)
++	wall_body.transform = Transform3D(Basis(pose), Vector3.ZERO)
++	var wall := CollisionShape3D.new()
++	wall.name = "Plane"
++	var boundary := WorldBoundaryShape3D.new()
++	boundary.plane = Plane(Vector3(0, -1, 0), -(2.0*H + H/32.0))
++	wall.shape = boundary
++	wall_body.add_child(wall)
++	var flesh: Node = ClassDB.instantiate("MathdotFlesh3D")
++	flesh.set("active", false)
++	flesh.set("body_fat", 0.25)
++	world.add_child(flesh)
++	flesh.set("skeleton", flesh.get_path_to(skeleton))
++	await process_frame
++	await process_frame
++	var started: Dictionary = flesh.call("_test_start_conforming_frame", flesh.get_path_to(mesh), flesh.get_path_to(shape), flesh.get_path_to(wall), point_source, commit_source)
++	check(bool(started.get("accepted", false)), "Scene refused: " + str(started))
++	if not bool(started.get("accepted", false)):
++		world.queue_free()
++		return started
++	var capture: Dictionary = {}
++	for _i in range(600):
++		await process_frame
++		capture = flesh.call("_test_get_conforming_capture")
++		if bool(capture.get("done", false)):
++			break
++	check(bool(capture.get("ok", false)), "Native GPU capture unavailable: " + str(capture.get("reason", "")))
++	# Independently record the actual scene objects from the script side before
++	# destruction. Decimal strings preserve every ObjectID bit in JSON.
++	capture["scene_soft_owner"] = str(mesh.get_instance_id())
++	capture["scene_holder_owner"] = str(shape.get_instance_id())
++	capture["scene_flesh_node"] = str(flesh.get_instance_id())
++	capture["scene_wall_owner"] = str(wall.get_instance_id())
++	world.queue_free()
++	await process_frame
++	return capture
++
++func validate_frames(capture: Dictionary) -> void:
++	if not bool(capture.get("ok", false)) or not bool(capture.get("done", false)):
++		check(false, "No completed native private frame capture")
++		return
++	var frames: Array = capture.get("frames", [])
++	check(frames.size() == 4, "Expected four actual frame captures")
++	if frames.size() != 4:
++		return
++	var labels := ["inward_contact", "late_injected", "retry", "sibling_replay"]
++	var nonzero_inward_jv := 0
++	for k in range(4):
++		var row: Dictionary = frames[k]
++		var status: PackedByteArray = row.get("status_hex", PackedByteArray())
++		var trace: PackedByteArray = row.get("trace_hex", PackedByteArray())
++		var cell_trace: PackedByteArray = row.get("cell_trace_hex", PackedByteArray())
++		var steps: int = int(row.get("steps", 0))
++		var wanted := 10 if k == 1 else 0
++		check(row.get("label", "") == labels[k] and steps >= 3 and steps <= 128, "Frame identity and schedule")
++		check(row.get("native_prepare_dispatches", 0) == 1 and row.get("native_cells_dispatches", 0) == steps and row.get("native_solver_dispatches", 0) == steps and row.get("native_show_dispatches", 0) == 1 and row.get("conditional_commit_dispatches", 0) == 9, "Actual native dispatch counts")
++		check(status.size() == 32 and trace.size() == steps * 18 * 192 and cell_trace.size() == steps * 400, "Status/trace exact bytes")
++		if status.size() != 32 or trace.size() != steps * 18 * 192 or cell_trace.size() != steps * 400:
++			continue
++		var completed: int = int(status.decode_u32(12))
++		check(status.decode_u32(0) == wanted and completed == (2 if k == 1 else steps), "Actual status and completed count")
++		if completed < 0 or completed > steps:
++			continue
++		if k == 1:
++			check(row.before == row.after and row.before != row.scratch, "Late refusal must preserve all committed bytes with changed scratch")
++			check(row.before.motion != row.scratch.motion, "Gravity release must alter actual private motion bank")
++			for b in range(completed * 18 * 192, trace.size()):
++				if trace[b] != 0xa5:
++					check(false, "Late refusal changed untouched trace suffix")
++					break
++			for b in range(completed * 400, cell_trace.size()):
++				if cell_trace[b] != 0xa5:
++					check(false, "Late refusal changed untouched cell trace suffix")
++					break
++		else:
++			check(row.scratch == row.after, "Accepted candidate did not commit all banks")
++		for t in range(completed):
++			for i in range(18):
++				var off := (t*18+i)*192
++				var jv_y := trace.decode_float(off+148)
++				var pre_y := trace.decode_float(off+164)
++				var y := trace.decode_float(off+84)
++				var v_y := trace.decode_float(off+100)
++				var rest_y: float = float(int(i/2.0)%3)*H
++				if jv_y < 0.0 and pre_y > 0.0 and v_y == 0.0 and y == 2.0*H+H/32.0-rest_y:
++					nonzero_inward_jv += 1
++	check(frames[1].before == frames[2].before and frames[2].before == frames[3].before, "Sibling/retry common accepted prefix")
++	check(frames[2].after == frames[3].after and frames[2].trace_hex == frames[3].trace_hex and frames[2].cell_trace_hex == frames[3].cell_trace_hex and frames[2].status_hex == frames[3].status_hex, "Exact retry/no-failure sibling replay")
++	check(nonzero_inward_jv > 0, "Actual inward contact with nonzero physical Jv not exercised")
++
++func encode(value: Variant, key: String = "") -> Variant:
++	if key in ["soft_owner", "holder_owner", "flesh_node", "wall_owner"]:
++		return str(value)
++	if value is PackedByteArray:
++		return value.hex_encode()
++	if value is PackedInt64Array:
++		var ids: Array[String] = []
++		for id: int in value:
++			ids.append(str(id))
++		return ids
++	if value is PackedFloat32Array or value is PackedInt32Array:
++		return Array(value)
++	if value is Vector3:
++		return [value.x, value.y, value.z]
++	if value is Dictionary:
++		var result := {}
++		for k: String in value:
++			result[k] = encode(value[k], k)
++		return result
++	if value is Array:
++		var result: Array = []
++		for v: Variant in value:
++			result.append(encode(v))
++		return result
++	return value
++
++func _initialize() -> void:
++	call_deferred("run")
++
++func run() -> void:
++	var engine := Engine.get_version_info()
++	var expected_sha := ""
++	var out_path := ""
++	var point_path := ""
++	var commit_path := ""
++	for arg in OS.get_cmdline_user_args():
++		if arg.begins_with("--expected-engine-sha="):
++			expected_sha = arg.trim_prefix("--expected-engine-sha=")
++		elif arg.begins_with("--out="):
++			out_path = arg.trim_prefix("--out=")
++		elif arg.begins_with("--point-shader="):
++			point_path = arg.trim_prefix("--point-shader=")
++		elif arg.begins_with("--commit-shader="):
++			commit_path = arg.trim_prefix("--commit-shader=")
++	var driver := RenderingServer.get_current_rendering_driver_name()
++	var renderer := RenderingServer.get_current_rendering_method()
++	var display := DisplayServer.get_name()
++	if expected_sha.length() != 40 or str(engine.get("hash", "")) != expected_sha or str(engine.get("build", "")) != "custom_build" or driver != "vulkan" or renderer != "forward_plus" or display.to_lower() == "headless" or out_path.is_empty() or FileAccess.file_exists(out_path):
++		printerr("REFUSED: exact custom Mathdot commit, real Vulkan Forward+, display and fresh --out required")
++		quit(2)
++		return
++	if not ClassDB.class_exists("MathdotFlesh3D") or not ClassDB.class_has_method("MathdotFlesh3D", "_test_start_conforming_frame"):
++		printerr("REFUSED: candidate tests=yes frame wrapper required")
++		quit(2)
++		return
++	if not FileAccess.file_exists(point_path) or not FileAccess.file_exists(commit_path) or FileAccess.get_sha256(point_path) != "97983690bdc39b0f46ee2ac4fd055cbca28bce4d70e0c0ea705b8c6253dfe69d" or FileAccess.get_sha256(commit_path) != "8e6fc35936be3cf952610aa4d892d79ff555d4d41896f7e8c27dab002b4c0021":
++		printerr("REFUSED: exact pinned shader source paths required")
++		quit(2)
++		return
++	var capture := await fixture(FileAccess.get_file_as_string(point_path), FileAccess.get_file_as_string(commit_path))
++	validate_frames(capture)
++	var output: Dictionary = encode(capture)
++	output["mode"] = "actual_native_vulkan_four_cell_frame_transaction"
++	output["engine"] = engine
++	output["driver"] = driver
++	output["renderer"] = renderer
++	output["display"] = display
++	output["checks"] = checks
++	output["failures"] = failures
++	output["passed"] = failures.is_empty()
++	var file := FileAccess.open(out_path, FileAccess.WRITE)
++	if file == null:
++		printerr("REFUSED: could not create actual frame JSON")
++		quit(2)
++		return
++	var written := file.store_string(JSON.stringify(output))
++	file.flush()
++	var write_ok := written and file.get_error() == OK
++	file.close()
++	if not write_ok:
++		printerr("REFUSED: could not write actual frame JSON")
++		quit(2)
++		return
++	print(JSON.stringify({"checks": checks, "failures": failures}))
++	quit(0 if failures.is_empty() else 1)
