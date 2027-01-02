@@ -1,0 +1,73 @@
+{
+  "scope": "exact raw provenance and represented endpoint/midpoint no-contact checks; sampled geometry auditor still required",
+  "fixture_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "summary_sha256": "cc363c8db41a1b7687de03fcbbc0e1ab1096a8d97387afd4f679570c83c8828f",
+  "rates": [
+    {
+      "method": "midpoint",
+      "committed": 2880,
+      "endpoint_samples": 2881,
+      "midpoint_samples": 2880,
+      "numerical_completed": true,
+      "failure": null
+    }
+  ],
+  "chunks": [
+    {
+      "method": "midpoint",
+      "kind": "endpoint",
+      "first": 0,
+      "last": 999,
+      "count": 1000,
+      "frames": "midpoint_endpoint_0000_0999.json",
+      "sha256": "6071008402c314b130354867e1e58171db2622ce5c0b9cd374cc421d74eb70cb"
+    },
+    {
+      "method": "midpoint",
+      "kind": "endpoint",
+      "first": 1000,
+      "last": 1999,
+      "count": 1000,
+      "frames": "midpoint_endpoint_1000_1999.json",
+      "sha256": "23db9f12de50df400a99016f2504eb970f1df9c77400fac962ff73823c1dd1c7"
+    },
+    {
+      "method": "midpoint",
+      "kind": "endpoint",
+      "first": 2000,
+      "last": 2880,
+      "count": 881,
+      "frames": "midpoint_endpoint_2000_2880.json",
+      "sha256": "26aed29239997ec91e8ca1ca02d7f966e48c83a54294a01588044a5125eb4d53"
+    },
+    {
+      "method": "midpoint",
+      "kind": "midpoint",
+      "first": 0,
+      "last": 999,
+      "count": 1000,
+      "frames": "midpoint_midpoint_0000_0999.json",
+      "sha256": "ecd56046dfd22763eb8aae6273e4450197472b71b6d551bfdcec27974e913698"
+    },
+    {
+      "method": "midpoint",
+      "kind": "midpoint",
+      "first": 1000,
+      "last": 1999,
+      "count": 1000,
+      "frames": "midpoint_midpoint_1000_1999.json",
+      "sha256": "504c5163387c2f976c9876aec50557444036a51b2ff1af2e1ef12de84c3d15bd"
+    },
+    {
+      "method": "midpoint",
+      "kind": "midpoint",
+      "first": 2000,
+      "last": 2879,
+      "count": 880,
+      "frames": "midpoint_midpoint_2000_2879.json",
+      "sha256": "de35409c3fb2b671f90dda102f9b9ddd04b3cce7ced3ebb44894c93514000f8c"
+    }
+  ],
+  "total_samples": 5761,
+  "no_native_or_swept_claim": true
+}

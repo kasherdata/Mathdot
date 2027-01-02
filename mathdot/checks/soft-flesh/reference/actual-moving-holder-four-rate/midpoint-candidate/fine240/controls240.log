@@ -1,0 +1,99 @@
+{
+  "scope": "TEST-ONLY one 240Hz static step and independent nonstationary work/full-tangent controls, no dynamic trajectory",
+  "source": "4aad933553f162d49358b09dbdb9353b20ab8b418b229d924cc77db4867d9270",
+  "trace": "7627f67d477d23551cd80b366891d48eb26df3ec3328ba8c95a0f35ede992dc1",
+  "q_release": "131dcc061341c2682cef108416b9f86a3382930dcf4cee2a9439dcdcef91b8b5",
+  "v_release": "06d5fdfc2b047748e371138e84867e50c04df9ac94bb068ba66050ba17357e8c",
+  "results": [
+    {
+      "rate_hz": 240,
+      "interface_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0.0,
+            "uniform_damping_N_s_m": 0.0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 4.148937053291557e-13,
+            "hessian_directional_relative_error": 5.336554115276115e-12
+          }
+        ]
+      },
+      "tests": [
+        {
+          "state": "rest",
+          "relative_tangent_errors": [
+            7.684678444827909e-10,
+            6.84553601215336e-10,
+            1.0757997295433475e-09,
+            1.2007948480783348e-09,
+            9.837648170722127e-10,
+            7.134301397666433e-10,
+            6.021664397545603e-10,
+            1.0345466180729785e-09
+          ],
+          "tangent_skew_max_N_m": 1.1368683772161603e-13,
+          "independent_work": {
+            "errors": {
+              "residual_N": 3.1696905943052387e-15,
+              "inertia_J": 0.0,
+              "cap_J": 0.0,
+              "interface_J": 0.0,
+              "material_J": 0.0,
+              "closure_J": 0.0
+            },
+            "interface_J": 0.0,
+            "material_J": 0.0,
+            "signed_NH_J": 0.0
+          }
+        },
+        {
+          "state": "actual_release",
+          "relative_tangent_errors": [
+            6.663092606568031e-10,
+            6.338762993150384e-10,
+            6.914639341070535e-10,
+            6.303125465738514e-10,
+            9.53766947822549e-10,
+            7.502249731369078e-10,
+            8.177578867941001e-10,
+            6.675124819798889e-10
+          ],
+          "tangent_skew_max_N_m": 0.010677636431618343,
+          "independent_work": {
+            "errors": {
+              "residual_N": 3.626141270932082e-15,
+              "inertia_J": 5.421010862427522e-20,
+              "cap_J": 8.470329472543003e-22,
+              "interface_J": 0.0,
+              "material_J": 2.0265925007549178e-22,
+              "closure_J": 1.0842021724855044e-19
+            },
+            "interface_J": 1.2444518192467524e-07,
+            "material_J": 6.9877905403387055e-09,
+            "signed_NH_J": -7.699026564729158e-17
+          }
+        }
+      ],
+      "zero_control": {
+        "q_sha256": "53aa788312a56fe07b929403a77e79ac0e9d851427c8d11e19bf77953358cb18",
+        "v_sha256": "df1b3bd3fe1decd819e19aaabd1c90b60c4b083dd48a7aa743681e131b9ffac9",
+        "stationarity_N": 3.1590406757407878e-15,
+        "evaluations": 1,
+        "iterations": 0,
+        "all_work_zero": true
+      }
+    }
+  ],
+  "acceptance": "HOLD trajectory and exact boundary controls"
+}
