@@ -1,0 +1,32 @@
+{
+  "actors": 10,
+  "frames": 3600,
+  "feet": 72000,
+  "ordinary_post_plant": {
+    "max_drift_mm": 34.999999999996156,
+    "rms_drift_mm": 25.433592698295755
+  },
+  "ordinary_pre_plant": {
+    "eligible": 72000,
+    "refused": 0,
+    "max_reconstruction_error_mm": 3.510833468576701e-13
+  },
+  "strict_extension_control": {
+    "eligible": 40655,
+    "refused": 31345
+  },
+  "coherence": {
+    "identical": 1.0000000000000624,
+    "independent_phase_same_rate": 0.38220617128948015,
+    "stratified_same_rate": 5.654190129502717e-16,
+    "phase_rate_varied": 0.366717736586486
+  },
+  "breathing": {
+    "naive_absolute_rate_change": 0.07978513562055645,
+    "integrated_rate_change": 0.00952330492627651,
+    "analytic_integrated_step_bound": 0.06491484497274318,
+    "sweep4096_max_naive": 1.9972779116280042,
+    "sweep4096_max_integrated": 0.06491484486629404
+  },
+  "scope": "Pure numerical 2D feet/hip geometry and phase scheduling, no mesh/animation/equilibrium/physiology/rendering."
+}
