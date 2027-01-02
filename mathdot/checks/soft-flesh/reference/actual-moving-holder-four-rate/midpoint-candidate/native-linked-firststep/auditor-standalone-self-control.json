@@ -1,0 +1,114 @@
+{
+  "scope": "STANDALONE_SELF_CONTROL_ONLY",
+  "result": "PASS",
+  "packet_sha256": "2903124d80b42fff79e31dcf983139ff4b466c0ed77b76d05fbd5d8daad61873",
+  "standalone_byte_equal": true,
+  "metadata_sha256": null,
+  "predeclared_errors": [
+    2.7755575615628914e-17,
+    3.3306690738754696e-15,
+    1.3877787807814457e-17
+  ],
+  "geometry": [
+    {
+      "volume_ratio": 1.0000000827197189,
+      "min_J": 0.9995555208491138,
+      "max_skin": 1.002972806309302,
+      "max_dome": 1.002972806309302,
+      "min_z_m": 0.009380784058616561,
+      "max_slide_m": 0.0021665131105261526
+    },
+    {
+      "volume_ratio": 1.000000240847144,
+      "min_J": 0.9994038150233537,
+      "max_skin": 1.004054500808943,
+      "max_dome": 1.004054500808943,
+      "min_z_m": 0.009380222109601218,
+      "max_slide_m": 0.002939436163491793
+    },
+    {
+      "volume_ratio": 1.000000078032131,
+      "min_J": 0.9994796677010636,
+      "max_skin": 1.0035133834322387,
+      "max_dome": 1.0035133834322387,
+      "min_z_m": 0.009380503084108888,
+      "max_slide_m": 0.002552974637008973
+    }
+  ],
+  "work": {
+    "residual_N": 1.3160658222257107e-06,
+    "kinetic_change_J": -6.971893780282849e-05,
+    "cap_change_J": 5.410986154979939e-05,
+    "NH_change_J": 3.136723822127118e-06,
+    "interface_work_J": 1.1784801014498675e-05,
+    "material_work_J": 6.875615473767121e-07,
+    "NH_remainder_J": -5.695482592798682e-13,
+    "residual_work_J": 9.561425138144746e-12,
+    "residual_work_bound_J": 4.331473095513236e-07,
+    "closure_J": 1.1044882277087419e-20,
+    "max_identity_error_J": 1.3552527156068805e-20,
+    "linear": {
+      "initial_residual_N": 0.03179085224747036,
+      "represented_newton_residual_N": 6.556509773715221e-15,
+      "relative": 2.0623888037593994e-13
+    }
+  },
+  "geometry_stat_differences_diagnostic": {},
+  "exact_geometry": {
+    "mode": "represented_geometry_only",
+    "controls": {
+      "controls": 14,
+      "all_pass": true
+    },
+    "frames": [
+      {
+        "label": "initial",
+        "tets": 1536,
+        "boundary_faces": 512,
+        "pruned": 127644,
+        "exact_pairs": 3172,
+        "adjacent_exact_pairs": 3056,
+        "exact_positive_tets": true,
+        "exact_volume_closed": true,
+        "embedded_boundary": true,
+        "global_pl_injective_by_Lipman_Theorem1": true
+      },
+      {
+        "label": "native_endpoint1",
+        "tets": 1536,
+        "boundary_faces": 512,
+        "pruned": 127640,
+        "exact_pairs": 3176,
+        "adjacent_exact_pairs": 3056,
+        "exact_positive_tets": true,
+        "exact_volume_closed": true,
+        "embedded_boundary": true,
+        "global_pl_injective_by_Lipman_Theorem1": true
+      },
+      {
+        "label": "native_midpoint1",
+        "tets": 1536,
+        "boundary_faces": 512,
+        "pruned": 127644,
+        "exact_pairs": 3172,
+        "adjacent_exact_pairs": 3056,
+        "exact_positive_tets": true,
+        "exact_volume_closed": true,
+        "embedded_boundary": true,
+        "global_pl_injective_by_Lipman_Theorem1": true
+      }
+    ],
+    "limits": [
+      "Only sampled frame states, no continuous swept collision or physics validity",
+      "Solver input and output fixture hashes must match expected provenance, no tuning/no shape modification; holder bounds and cap tangential slide independently audited by wrapper",
+      "Global PL injectivity by orientation-preserving nondegenerate map of original compact manifold with bijective boundary (Lipman Theorem 1, https://epubs.siam.org/doi/10.1137/130939754)"
+    ],
+    "base_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+    "frames_sha256": "ef8dba1de7903ce0b7a3957e673ced1b400ad297b8aef5e29cd71fc67a0a97b5"
+  },
+  "limits": [
+    "No continuous swept geometry, production, real-time, or visual acceptance.",
+    "varbin not separately decoded; compared complete bytes rollback/sibling, raw vertices and indices exact.",
+    "Single Newton update only; independent represented increment, not unrounded internal direction."
+  ]
+}

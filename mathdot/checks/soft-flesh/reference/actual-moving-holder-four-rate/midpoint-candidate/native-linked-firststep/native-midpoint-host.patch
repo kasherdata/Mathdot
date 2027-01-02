@@ -1,0 +1,89 @@
+--- a/modules/mathdot/SCsub
++++ b/modules/mathdot/SCsub
+@@ -21,4 +21,14 @@
+     core_env.AppendUnique(CXXFLAGS=["-fexceptions"])
+     core_env.add_source_files(module_obj, [core_env.File("curved_test/mathdot_curved_cpu_test_core.cpp")])
+ 
++# Separate default-off midpoint diagnostic; only its isolated TU has exceptions.
++if "MATHDOT_MIDPOINT_CPU_CAPTURE_TEST" in env_mathdot.get("cppdefines", "").split():
++    if (not env["tests"] or env_mathdot["platform"] != "linuxbsd" or env_mathdot["scu_build"] or
++            "MATHDOT_CURVED_CPU_CAPTURE_TEST" in env_mathdot.get("cppdefines", "").split()):
++        raise RuntimeError("midpoint CPU capture is an isolated Linux non-SCU test, exclusive of curved capture")
++    midpoint_env = env_mathdot.Clone()
++    midpoint_env.Replace(CXXFLAGS=[f for f in midpoint_env["CXXFLAGS"] if str(f) not in ("-fno-exceptions", "-ffp-contract=fast", "-ffp-contract=on")])
++    midpoint_env.AppendUnique(CXXFLAGS=["-fexceptions", "-ffp-contract=off"])
++    midpoint_env.add_source_files(module_obj, [midpoint_env.File("midpoint_test/midpoint_c_api.cpp")])
++
+ env.modules_sources += module_obj
+--- a/modules/mathdot/mathdot_flesh_3d.cpp
++++ b/modules/mathdot/mathdot_flesh_3d.cpp
+@@ -748,6 +748,9 @@
+ #if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_CURVED_CPU_CAPTURE_TEST)
+ #include "mathdot_flesh_curved_test.inc"
+ #endif
++#if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_MIDPOINT_CPU_CAPTURE_TEST)
++#include "mathdot_flesh_midpoint_test.inc"
++#endif
+ 
+ #ifdef MATHDOT_CONFORMING_CAPTURE_TEST
+ // This test hook is unavailable in production builds. It admits exactly the
+@@ -769,6 +772,11 @@
+ #ifdef MATHDOT_CURVED_CPU_CAPTURE_TEST
+ 	if (curved_cpu_state.owner != 0) {
+ 		return refuse("Curved CPU test owns the isolated capture.");
++	}
++#endif
++#ifdef MATHDOT_MIDPOINT_CPU_CAPTURE_TEST
++	if (midpoint_cpu_state.owner != 0) {
++		return refuse("Midpoint CPU test owns the isolated capture.");
+ 	}
+ #endif
+ 	if (active || built) {
+@@ -2411,6 +2419,9 @@
+ #if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_CURVED_CPU_CAPTURE_TEST)
+ 	if (Thread::is_main_thread() && p_active) { ERR_FAIL_COND(curved_cpu_state.owner == uint64_t(get_instance_id())); }
+ #endif
++#if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_MIDPOINT_CPU_CAPTURE_TEST)
++	if (Thread::is_main_thread() && p_active) { ERR_FAIL_COND(midpoint_cpu_state.owner == uint64_t(get_instance_id())); }
++#endif
+ 	active = p_active;
+ }
+ 
+@@ -2665,6 +2676,12 @@
+ 	ClassDB::bind_method(D_METHOD("_test_step_curved_cpu", "step", "inject_failure"), &MathdotFlesh3D::_test_step_curved_cpu, DEFVAL(false));
+ 	ClassDB::bind_method(D_METHOD("_test_get_curved_cpu_capture"), &MathdotFlesh3D::_test_get_curved_cpu_capture);
+ 	ClassDB::bind_method(D_METHOD("_test_stop_curved_cpu"), &MathdotFlesh3D::_test_stop_curved_cpu);
++#endif
++#ifdef MATHDOT_MIDPOINT_CPU_CAPTURE_TEST
++	ClassDB::bind_method(D_METHOD("_test_start_midpoint_cpu", "mesh", "holder", "fixture_json", "seed", "bounds"), &MathdotFlesh3D::_test_start_midpoint_cpu);
++	ClassDB::bind_method(D_METHOD("_test_step_midpoint_cpu", "step", "dt", "inject_failure"), &MathdotFlesh3D::_test_step_midpoint_cpu, DEFVAL(false));
++	ClassDB::bind_method(D_METHOD("_test_get_midpoint_cpu_capture"), &MathdotFlesh3D::_test_get_midpoint_cpu_capture);
++	ClassDB::bind_method(D_METHOD("_test_stop_midpoint_cpu"), &MathdotFlesh3D::_test_stop_midpoint_cpu);
+ #endif
+ #endif
+ #define BIND_PROPERTY(m_type, m_name, m_hint, m_hint_text) \
+@@ -2773,6 +2790,9 @@
+ #if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_CURVED_CPU_CAPTURE_TEST)
+ 	if (Thread::is_main_thread()) { curved_cleanup(uint64_t(get_instance_id())); }
+ #endif
++#if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_MIDPOINT_CPU_CAPTURE_TEST)
++	if (Thread::is_main_thread()) { midpoint_cleanup(uint64_t(get_instance_id())); }
++#endif
+ 	if (solver.is_valid()) {
+ 		_clear();
+ 	}
+--- a/modules/mathdot/mathdot_flesh_3d.h
++++ b/modules/mathdot/mathdot_flesh_3d.h
+@@ -298,6 +298,12 @@
+ 	Dictionary _test_get_curved_cpu_capture();
+ 	Dictionary _test_stop_curved_cpu();
+ #endif
++#if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_MIDPOINT_CPU_CAPTURE_TEST)
++	Dictionary _test_start_midpoint_cpu(const NodePath &p_mesh, const NodePath &p_holder, const String &p_fixture_json, const PackedByteArray &p_seed, const PackedByteArray &p_bounds);
++	Dictionary _test_step_midpoint_cpu(int p_step, double p_dt, bool p_inject_failure);
++	Dictionary _test_get_midpoint_cpu_capture();
++	Dictionary _test_stop_midpoint_cpu();
++#endif
+ 	int build_usec = 0;
+ 	int last_steps[MathdotFleshSolver::CAGE_MAX] = {};
+ 	uint64_t frame_usec = 0;

@@ -1,0 +1,124 @@
+{
+  "scope": "scratch-only source overlay and stock GDScript parser; not linked host, rendered, acceptance, GPU or production evidence",
+  "base_commit": "75f6c052815d73ebecb4d39dc626aa80610072ac",
+  "prior_overlay_baseline": {
+    "SCsub": {
+      "bytes": 1093,
+      "sha256": "b87754add5185f9714d1a328274c050d419a0380739bc2481bc984032fb30a37",
+      "git_blob": "729adb889b2783496eb2a9ac3ce6c8c933e937c5"
+    },
+    "mathdot_flesh_3d.cpp": {
+      "bytes": 119825,
+      "sha256": "604d477f22084f576a3e04a192205d7b05bb2e59acf5367623362cfe531f0234",
+      "git_blob": "f5fe0bc2e95b69c6f2a513391c5e602a2a91766e"
+    },
+    "mathdot_flesh_3d.h": {
+      "bytes": 17433,
+      "sha256": "3cf9fe6b0cf3b18cd1b88e63fcb52555db0123f637638cbde91da35ee2975cb0",
+      "git_blob": "84742ca3181f4e97708d3e36fde825097eec0b68"
+    },
+    "mathdot_flesh_curved_test.inc": {
+      "bytes": 20141,
+      "sha256": "32f4cb3ecb44ab98ba082720118a112850a4fab5780e1b6a35ea543374eee562",
+      "git_blob": "383268cfeeb47dc615e773861162cd35ea960811"
+    }
+  },
+  "pins": {
+    "native-midpoint-host.patch": {
+      "bytes": 4689,
+      "sha256": "038aee12327598fdbe85595af8729e8009ef2bd7b3118b3bf821eb5c7e253746",
+      "git_blob": "4b7365b1f6fe150f97f85c3450496b3a16d77290"
+    },
+    "stock-parser.log": {
+      "bytes": 71,
+      "sha256": "b869eb13ba027841af39c37bee0267042beb30fec6fe9e0bd5b86a48383cb573",
+      "git_blob": "2519d965f728cefead7132a546cfd520684e0e6e"
+    },
+    "candidate/modules/mathdot/SCsub": {
+      "bytes": 1936,
+      "sha256": "8acc76b577bf379067b606ef77b4d342e4ab562a723aee574faed1d14d2d4137",
+      "git_blob": "d410cb8f87704a058b2bad7f24c651f72bfb3d22"
+    },
+    "candidate/modules/mathdot/mathdot_flesh_3d.cpp": {
+      "bytes": 121088,
+      "sha256": "f9416f335b03ed52adb7e820892377e6cc8ee8012d21adce592d7c03ec7c8129",
+      "git_blob": "4db5b4f1809313ff77cefc542d5aab41d09145e8"
+    },
+    "candidate/modules/mathdot/mathdot_flesh_3d.h": {
+      "bytes": 17883,
+      "sha256": "bfa53a119862c0f2f7bef8ac6e6f1e49d6a2b37b91737c56c4271ec5896ade9e",
+      "git_blob": "f5eb54a269dc77cac3c8987fc7b81b62b44c3679"
+    },
+    "candidate/modules/mathdot/mathdot_flesh_midpoint_test.inc": {
+      "bytes": 19353,
+      "sha256": "5ae4084e59323b974b6e62030ecc947d4e7266199e8c09d244e20c01d39334a9",
+      "git_blob": "a1478290ff6c23206bf7c6c28ef13991c9216140"
+    },
+    "candidate/modules/mathdot/mathdot_flesh_curved_test.inc": {
+      "bytes": 20141,
+      "sha256": "32f4cb3ecb44ab98ba082720118a112850a4fab5780e1b6a35ea543374eee562",
+      "git_blob": "383268cfeeb47dc615e773861162cd35ea960811"
+    },
+    "candidate/modules/mathdot/midpoint_test/midpoint_c_api.h": {
+      "bytes": 2165,
+      "sha256": "9703715a250dba2c4acf31d3ee4ca29b9a669c4efe02b4255399c790792baabf",
+      "git_blob": "e91144e4872accbea3e09c56eef3c778ec749aae"
+    },
+    "candidate/modules/mathdot/midpoint_test/midpoint_c_api.cpp": {
+      "bytes": 6518,
+      "sha256": "539f5b790b600f63b0b4d4a2447410feb4a4be36dfcd72b9dcaaecc22a67bc04",
+      "git_blob": "cdd1fb306494c5230106daa19fd4ee3740ac6800"
+    },
+    "candidate/modules/mathdot/midpoint_test/fixture_topology.h": {
+      "bytes": 35527,
+      "sha256": "a7c767b50f02048720d56e4f7ef39f79b83cabf0f45b8274c79156b9378688c9",
+      "git_blob": "8be84d53b022790e1ef73893556fc099b4639891"
+    },
+    "candidate/modules/mathdot/midpoint_test/midpoint_firststep.cpp": {
+      "bytes": 19819,
+      "sha256": "aa4f796d863c047aa109584c2e4f881f6aef8a8d082bcc7e83bd0b7e87e16662",
+      "git_blob": "e0d46407860d7e83b666cb22fa64e98fc0e489ea"
+    },
+    "project/native_midpoint_firststep.gd": {
+      "bytes": 21044,
+      "sha256": "1cae92517f8f55cedaeba2f52e593580091c516b8ffbc5e016edbee48c81df1e",
+      "git_blob": "6c80394f4217ecafd53306f2097e5ce386b07441"
+    },
+    "project/native_midpoint_firststep.tscn": {
+      "bytes": 189,
+      "sha256": "88a41e05776fc098f26011faea74bfb7b205e8e560fdc8f1922e89baa64b6941",
+      "git_blob": "177edb1e152e89085df997e32a46bc14f1211ff8"
+    },
+    "project/project.godot": {
+      "bytes": 302,
+      "sha256": "e7a93fc4d05d389d5ba5ba3eae7a403a7ff52b1b088b68a8db250827b2122f30",
+      "git_blob": "17acb272134e0fac61830f963452efd54e586ce8"
+    },
+    "project/fixture-4.json": {
+      "bytes": 57645,
+      "sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+      "git_blob": "04e5058c484854da5000af149552f3280d15f5e3"
+    },
+    "project/neutral-input-f64le.bin": {
+      "bytes": 29160,
+      "sha256": "40b7224e236afc47de4464afef59d996d6114b9604c4466bc8eb99bc57446c80",
+      "git_blob": "ac7c7c726da06ab0fb9844aa0057241b112764fb"
+    },
+    "project/holder-bounds-f64le.bin": {
+      "bytes": 5216,
+      "sha256": "c95120154882262887e7aae772f1687577fa400b69f110f4cbbe797ad28c2b23",
+      "git_blob": "c3b54855f2d19265d9c4dfeed9f66a3189fc866f"
+    },
+    "reference-comparator/neutral-firststep60-reference-f64le.bin": {
+      "bytes": 29160,
+      "sha256": "e0d6de26574dee6c6cf4b4e7a9bfd85ea8f5389e56135dbcab342212dcb3e373",
+      "git_blob": "eea66a94636dba65406d87daf86e1407f326014a"
+    }
+  },
+  "patch_check": "git apply --check against exact prior host baseline",
+  "stock_parser": "Godot 4.8 --check-only; exit0",
+  "scons_script": "Python AST parse",
+  "native_host_compile": "not run",
+  "reference_comparator": "Absolute external read-only CLI path; never passed to host ABI, outside project",
+  "native_fixture_command": "Mathdot --path project res://native_midpoint_firststep.tscn --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- native-check <absolute-path-to-reference-comparator/neutral-firststep60-reference-f64le.bin>"
+}
