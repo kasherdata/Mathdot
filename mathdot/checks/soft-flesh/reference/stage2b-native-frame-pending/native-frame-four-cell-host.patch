@@ -418,7 +418,7 @@
 +		printerr("REFUSED: candidate tests=yes frame wrapper required")
 +		quit(2)
 +		return
-+	if not FileAccess.file_exists(point_path) or not FileAccess.file_exists(commit_path) or FileAccess.get_sha256(point_path) != "97983690bdc39b0f46ee2ac4fd055cbca28bce4d70e0c0ea705b8c6253dfe69d" or FileAccess.get_sha256(commit_path) != "8e6fc35936be3cf952610aa4d892d79ff555d4d41896f7e8c27dab002b4c0021":
++	if not FileAccess.file_exists(point_path) or not FileAccess.file_exists(commit_path) or FileAccess.get_sha256(point_path) != "d7a645f3c0b52c97112ea83f4ca1f4ae2c37853eb73e9183be35b15d2306f5b7" or FileAccess.get_sha256(commit_path) != "443fff12df839933fbba571cb048130a18b02bbc7910e466dd15a750aa78c5ed":
 +		printerr("REFUSED: exact pinned shader source paths required")
 +		quit(2)
 +		return

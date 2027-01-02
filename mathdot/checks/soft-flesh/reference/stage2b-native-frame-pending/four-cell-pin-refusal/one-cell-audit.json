@@ -1,0 +1,109 @@
+{
+  "device_name": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "engine_sha": "5e32a63551240df2638f8f84480d4e166b798446",
+  "frames": [
+    {
+      "code": 0,
+      "completed": 120,
+      "label": "inward_contact",
+      "max_errors": {
+        "force_error_N": 5.739892539671776e-07,
+        "pos_error_m": 4.765802934583729e-10,
+        "pos_impulse_error_Ns": 1.8225739614971552e-10,
+        "pre_vel_error_m_s": 7.375166505285691e-09
+      },
+      "steps": 120,
+      "totals": {
+        "actual_nonzero_inward_crossings": 4,
+        "contact_velocity_axes": 4,
+        "free_velocity_axes": 2396,
+        "hard_normal_axes": 480,
+        "nonzero_unchanged_tangents": 6,
+        "unchanged_tangents": 6
+      }
+    },
+    {
+      "code": 10,
+      "completed": 2,
+      "label": "late_injected",
+      "max_errors": {
+        "force_error_N": 1.6582675268356217e-07,
+        "pos_error_m": 3.184300527252215e-10,
+        "pos_impulse_error_Ns": 1.2081179245713e-10,
+        "pre_vel_error_m_s": 2.683075742439366e-10
+      },
+      "steps": 6,
+      "totals": {
+        "actual_nonzero_inward_crossings": 0,
+        "contact_velocity_axes": 0,
+        "free_velocity_axes": 40,
+        "hard_normal_axes": 8,
+        "nonzero_unchanged_tangents": 0,
+        "unchanged_tangents": 0
+      }
+    },
+    {
+      "code": 0,
+      "completed": 6,
+      "label": "retry",
+      "max_errors": {
+        "force_error_N": 1.6582675268356217e-07,
+        "pos_error_m": 3.184300527252215e-10,
+        "pos_impulse_error_Ns": 1.5196137924888093e-10,
+        "pre_vel_error_m_s": 2.683075742439366e-10
+      },
+      "steps": 6,
+      "totals": {
+        "actual_nonzero_inward_crossings": 0,
+        "contact_velocity_axes": 0,
+        "free_velocity_axes": 120,
+        "hard_normal_axes": 24,
+        "nonzero_unchanged_tangents": 0,
+        "unchanged_tangents": 0
+      }
+    },
+    {
+      "code": 0,
+      "completed": 6,
+      "label": "sibling_replay",
+      "max_errors": {
+        "force_error_N": 1.6582675268356217e-07,
+        "pos_error_m": 3.184300527252215e-10,
+        "pos_impulse_error_Ns": 1.5196137924888093e-10,
+        "pre_vel_error_m_s": 2.683075742439366e-10
+      },
+      "steps": 6,
+      "totals": {
+        "actual_nonzero_inward_crossings": 0,
+        "contact_velocity_axes": 0,
+        "free_velocity_axes": 120,
+        "hard_normal_axes": 24,
+        "nonzero_unchanged_tangents": 0,
+        "unchanged_tangents": 0
+      }
+    }
+  ],
+  "max_errors": {
+    "force_error_N": 5.739892539671776e-07,
+    "pos_error_m": 4.765802934583729e-10,
+    "pos_impulse_error_Ns": 1.8225739614971552e-10,
+    "pre_vel_error_m_s": 7.375166505285691e-09
+  },
+  "mode": "actual_native_frame_independent_raw_audit",
+  "native_solver_source_git_blob": "5193396a0426bfc85df346da7a5fe37756a0540f",
+  "passed": true,
+  "scope": "Actual generated one-cell staged frame, static axis plane, physical diagonal M projection only; not native production skin link, curved-pad acceptance, fidelity or GPU performance.",
+  "totals_including_sibling": {
+    "actual_nonzero_inward_crossings": 4,
+    "contact_velocity_axes": 4,
+    "free_velocity_axes": 2676,
+    "hard_normal_axes": 536,
+    "nonzero_unchanged_tangents": 6,
+    "unchanged_tangents": 6
+  },
+  "verified_commits": 3,
+  "verified_exact_retry_sibling": true,
+  "verified_frames": 4,
+  "verified_late_gpu_refusals": 1,
+  "verified_steps": 134
+}
