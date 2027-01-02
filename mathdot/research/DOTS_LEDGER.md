@@ -764,3 +764,6 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-02 — [body-life-idle-modifier-order](body-life-idle-modifier-order/README.md)
 - Sixth #14 source-first calculated ten actors60s/72k planar feet: hypothetical post-plant pelvis translation max35mm drift; ordinary pre-plant two-link reconstruction exact3.51e−13mm, near-extension43.53% refused. Ordinary phase/TimeScale and authored variations suffice for desync proxy; stratified phase coherence≈0 vs same1, phase-continuous rate switch .064915 vs naive1.997. HOLD actual varied idle clip footage/contact and shared channel ownership, no new animation/physics solver if ordinary suffices; no native/render claim.
+
+## 2027-01-02 — [offline-film-tiling-accumulation](offline-film-tiling-accumulation/README.md)
+- Sixth #15 ordinary Movie Maker/fixedFPS viewport first. Calculated scalar96×64 midpoint quadrature: static16 RMS.1322→space/time256 .004918 vs4096 reference; per-sample tone mapping RMS .09372 vs linear. Compact 5px tile halo exact; 0/2 halos1445/881 pixels differ. 8K RGBA16F payload253.125→36.125MiB largest tile (+11.22% pixels), full CPU FP32 sum506.25MiB, not full GPU memory. HOLD verified linear HDR access, state replay/global exposure/screen effects and native side-by-side film; no new shader or visual claim.

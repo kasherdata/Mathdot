@@ -1,0 +1,52 @@
+{
+  "size": [
+    96,
+    64
+  ],
+  "reference_samples_per_pixel": 4096,
+  "ordinary_single": {
+    "rms": 0.13403417735959944,
+    "max": 0.6727142508807117,
+    "pixels_different": 1324
+  },
+  "ordinary_static_16x": {
+    "rms": 0.13219966645999556,
+    "max": 0.6727142508807117,
+    "pixels_different": 1302
+  },
+  "ordinary_spatiotemporal_256": {
+    "rms": 0.00491811091399472,
+    "max": 0.05074672234756458,
+    "pixels_different": 1300
+  },
+  "nonlinear_per_sample_vs_linear_average": {
+    "rms": 0.09371828622077047,
+    "max": 0.3957291141138404,
+    "pixels_different": 1275
+  },
+  "tile_0_halo": {
+    "rms": 0.022478998074383756,
+    "max": 0.2563363316624672,
+    "pixels_different": 1445
+  },
+  "tile_2_halo": {
+    "rms": 0.0012758197967002753,
+    "max": 0.020451780246979356,
+    "pixels_different": 881
+  },
+  "tile_5_halo": {
+    "rms": 0,
+    "max": 0,
+    "pixels_different": 0
+  },
+  "memory_payload_only": {
+    "tiles": 12,
+    "full_rgba16f_MiB": 253.125,
+    "full_rgba32f_MiB": 506.25,
+    "largest_tile_rgba16f_MiB": 36.125,
+    "largest_tile_rgba32f_MiB": 72.25,
+    "tile_pixels_overhead_percent": 11.222222222222221,
+    "full_32bit_cpu_accum_MiB": 506.25
+  },
+  "scope": "Finite box spatial/time quadrature and compact 5px convolution. No actual camera projection, depth, lens refraction, tone mapping mode, HDR capture, dynamic physics, fog/shadows/screen history, renderer, real GPU or measured film."
+}
