@@ -1,0 +1,77 @@
+{
+  "mode": "cpu_sparse_candidate_not_native",
+  "synthetic": [
+    {
+      "faces": 4,
+      "nodes": 9,
+      "center_degree4": 1,
+      "augmented_nnz": 76,
+      "dense_nnz": 81,
+      "cases": 20,
+      "corrected": 20,
+      "max_iterations": 1,
+      "max_q_error_m": 9.540979117872439e-18,
+      "max_v_error_m_s": 9.43689570931383e-16,
+      "max_Kx_N": 3.122502256758253e-17
+    },
+    {
+      "faces": 9,
+      "nodes": 16,
+      "center_degree4": 4,
+      "augmented_nnz": 148,
+      "dense_nnz": 256,
+      "cases": 20,
+      "corrected": 20,
+      "max_iterations": 1,
+      "max_q_error_m": 2.949029909160572e-17,
+      "max_v_error_m_s": 4.996003610813204e-16,
+      "max_Kx_N": 6.938893903907228e-17
+    },
+    {
+      "faces": 14,
+      "nodes": 25,
+      "center_degree4": 3,
+      "augmented_nnz": 234,
+      "dense_nnz": 625,
+      "cases": 20,
+      "corrected": 20,
+      "max_iterations": 1,
+      "max_q_error_m": 6.158268339717665e-17,
+      "max_v_error_m_s": 4.40619762898109e-16,
+      "max_Kx_N": 5.551115123125783e-17
+    },
+    {
+      "faces": 64,
+      "nodes": 81,
+      "center_degree4": 49,
+      "augmented_nnz": 868,
+      "dense_nnz": 6561,
+      "cases": 20,
+      "corrected": 20,
+      "max_iterations": 1,
+      "max_q_error_m": 1.7780915628762273e-17,
+      "max_v_error_m_s": 4.440892098500626e-16,
+      "max_Kx_N": 1.1102230246251565e-16
+    },
+    {
+      "adversarial_cases": 240,
+      "additional_blockers": 73,
+      "releases": 69,
+      "max_iterations": 5,
+      "max_q_error_m": 2.2876665839444144e-17,
+      "refusals": 0
+    }
+  ],
+  "explicit_refusal_controls": 12,
+  "disjoint_pad_owner": true,
+  "alpha0_diagonal": true,
+  "replay": {
+    "raw_sha256": "db5ecc4ce6c44a507a39e6520b32eea51dbe880d95bae47a53fc98899f71c9d7",
+    "native_steps": 134,
+    "base_axis_cases": 268,
+    "corrected_axis_cases": 131,
+    "max_q_vs_native_m": 1.2611452060613815e-09,
+    "max_vpre_vs_native_m_s": 4.0082341463222376e-07,
+    "max_Jpos_vs_native_Ns": 4.2626580878555045e-10
+  }
+}
