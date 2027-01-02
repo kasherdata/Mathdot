@@ -1,0 +1,14 @@
+# Isolated native C ABI v1 one-step transaction preflight (PASS)
+Test-only, default-off integration prerequisite. No Godot host, actual linked native mesh/render, production or performance claim. Original standalone midpoint_firststep.cpp and topology header are included byte-exact through narrowly scoped entry-point rename, not modified (no old production source edits). Only a separately compiled exception-enabled TU; all externally visible C methods noexcept and catch internal exceptions. Caller pure C11. Do not enable exceptions globally. Opaque handle single-threaded, copies aligned decoded arrays, caller verifies out-of-band exact seed/bounds topology/source SHA before create, one committed step maximum. Status/revision, output bounds and ownership explicit; valid commit only allocation-free swap.
+
+Actual 3,737 pure-C checks: exact original committed bytes including caller buffer mutation, prepare scratch no committed mutation, duplicate prepare/invalid output refusal, discard/reprepare exact prepared q/v/qmid+stats, fresh sibling exact, one successful commit, second commit/refuse, exact rest static control, explicit actual internal true-merit-descent refusal on deliberately extreme finite velocity caught within wrapper while committed bytes unchanged and no commit possible. Actual q/v/true midpoint **byte-for-byte identical to prior independently exact-boundary-audited C++ first step** SHA2903124d80b42fff79e31dcf983139ff4b466c0ed77b76d05fbd5d8daad61873. Same reference empirical q max2.776e−17m,v3.331e−15m/s, midpoint1.388e−17m, residual1.3160658e−6N, max linear6.33174e−16N. Do not claim rollback of actual engine mesh: host transaction tests are next. Original core checks physical/algorithmic work internally; ABI v1 exposes actual residual/geometry not fabricated work metadata. Future host independent raw audit recomputes work.
+
+Actual isolated build commands from this working directory with sibling standalone source and neutral packet directory:
+```sh
+g++ -O2 -std=c++17 -Wall -Wextra -Werror -pedantic -ffp-contract=off -fexceptions -I ../native-standalone-preflight -c midpoint_c_api.cpp -o midpoint_c_api.o
+cc -O2 -std=c11 -Wall -Wextra -Werror -pedantic -c test_midpoint_c_api.c -o test_midpoint_c_api.o
+g++ midpoint_c_api.o test_midpoint_c_api.o -o test_midpoint_c_api
+S=../native-seed
+./test_midpoint_c_api "$S/neutral-input-f64le.bin" "$S/neutral-firststep60-reference-f64le.bin" "$S/holder-bounds-f64le.bin" ../native-standalone-preflight/actual-firststep.bin
+```
+Header SHA9703715a250dba2c4acf31d3ee4ca29b9a669c4efe02b4255399c790792baabf, implementation539f5b790b600f63b0b4d4a2447410feb4a4be36dfcd72b9dcaaecc22a67bc04, C caller9f917a4d27dc6fd8442af1a957025e60245c69061e0029630c9ff8f3be624566, exact final log5c3064678877bca35696365a943cce2517da120be5f05b8a2cb2d288dbf28c03. No default or engine shared source change.
