@@ -1,0 +1,29 @@
+{
+  "scope": "official Godot actual displayed CPU FEM playback; no native Mathdot solver, interpolation or real-time FPS",
+  "manifests_sha256": {
+    "nh_lean": "dc340f0ef75dd86df03594f323b97666ef011518cc99fa79015f00f72775b352",
+    "linear_lean": "cd381da232dd162466dece173880776f6541399f465e4320ca0edd61430fd69b",
+    "nh_inverted": "f53a5e7715c13b949432498976398b9b53caeabfdd505cd8e987bf2865550628",
+    "linear_inverted": "53b9af59577d71cbf4dd3d4de0d7db58490bb7ad67e38e3d6e9bd8a2d2484d3f"
+  },
+  "films": {
+    "lean": {
+      "sha256": "22df2a9a38d51119b5d9ed008261744cd6ab3b54fb29e3d220ac18c446df5998",
+      "probe": {
+        "width": 1920,
+        "height": 540,
+        "avg_frame_rate": "60/1",
+        "nb_read_frames": "120"
+      }
+    },
+    "inverted": {
+      "sha256": "0992736213f2267de8e22ff6b3a2f6315e601c614d712fa3c66211d8d485c9ed",
+      "probe": {
+        "width": 1920,
+        "height": 540,
+        "avg_frame_rate": "60/1",
+        "nb_read_frames": "120"
+      }
+    }
+  }
+}

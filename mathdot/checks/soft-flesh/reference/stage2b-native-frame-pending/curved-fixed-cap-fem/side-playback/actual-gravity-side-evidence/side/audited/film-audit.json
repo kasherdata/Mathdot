@@ -1,0 +1,27 @@
+{
+  "scope": "actual official stock viewport CPU FEM mirrored replay only; neither engine physics nor measured speed, no interpolation",
+  "source_manifest_sha256": {
+    "strong": "77efc09222846b5b59cf9765aa08ea6332e477c0d4b01d65f1439a80fe47adba",
+    "weak": "efcef091aad74c283b4290d0648c848573e07ef749507f01a4190e7b7a21b84d"
+  },
+  "films": {
+    "matched_strong_left_weak_right": {
+      "probe": {
+        "width": 1920,
+        "height": 540,
+        "avg_frame_rate": "60/1",
+        "nb_read_frames": "252"
+      },
+      "sha256": "838e9f1cea35206216d668f9f13c9c8f11c8e12ff524bd738ac8cd03efb8a8c2"
+    },
+    "weak_full_16s": {
+      "probe": {
+        "width": 960,
+        "height": 540,
+        "avg_frame_rate": "60/1",
+        "nb_read_frames": "960"
+      },
+      "sha256": "26eb4948498a26a070d22cd41996fb6eb56815b62121b856bffb2e05012fb362"
+    }
+  }
+}

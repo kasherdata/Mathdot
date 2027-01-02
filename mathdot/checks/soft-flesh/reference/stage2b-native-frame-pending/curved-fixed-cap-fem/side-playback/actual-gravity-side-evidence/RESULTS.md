@@ -1,0 +1,9 @@
+# Actual Godot gravity and side CPU FEM playback — all six cases rendered
+
+[Run 53256188502](https://github.com/kasherdata/Mathdot/actions/runs/53256188502) on bece7e60dbf39b73a90896322953158dbb167ff1 succeeded; artifact18448807142 size2,927,338B SHA256 `63c1ca9d11299ddea84a03181cd9f3dc9c35262280b51c039edf4cacaf29daa5`, root ZIP CRC and SHA verified. All six cases completed. Actual official stock Godot 4.8 software Vulkan Forward+, 1692 distinct actual 960x540 captures with exact source frame indices, selected captures independently SHA verified against full raw manifests. Four films delivered to owner in chat.
+
+- 90° true tangential gravity (not 75°), nonlinear vs linear, 120 frames2s 1920x54060Hz SHA22df2a9a38d51119b5d9ed008261744cd6ab3b54fb29e3d220ac18c446df5998; inverted pair same format SHA0992736213f2267de8e22ff6b3a2f6315e601c614d712fa3c66211d8d485c9ed.
+- Mirrored side strong left/weak right matched252 frames4.2s 1920x54060Hz SHA838e9f1cea35206216d668f9f13c9c8f11c8e12ff524bd738ac8cd03efb8a8c2; weak full960 frames16s960x54060Hz SHA26eb4948498a26a070d22cd41996fb6eb56815b62121b856bffb2e05012fb362. All independently ffprobe verified exact counts, no interpolation. One right solved and left reflected; alternative 1.10R per-axis not earlier .50R.
+- Root inspected actual peak frames: strong visible distorted crease, weak smoother overall but coarse facets and pronounced low-resolution normals; both need surface quality improvement and weak slow damped response. Actual gravity render also visibly low-poly. **Not live Mathdot-native solver, GPU speed, or full work-order visual/physical acceptance.** No simulated behavior inferred from images beyond recorded states.
+
+Actual image selections and raw manifests included here for evidence; movies delivered to owner separately. 

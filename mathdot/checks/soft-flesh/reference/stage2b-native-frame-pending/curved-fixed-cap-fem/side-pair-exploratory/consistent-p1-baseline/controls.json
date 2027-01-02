@@ -1,0 +1,50 @@
+{
+  "anchor": 0.2,
+  "controls": {
+    "cap_matrix": "consistent_P1",
+    "row_sum_max_error_m2": 2.710505431213761e-20,
+    "relative_eig_min": 0.25000000000000006,
+    "relative_eig_max": 0.9999999999999987,
+    "uniform_stiffness_N_m": 28.383732859031234,
+    "expected_uniform_stiffness_N_m": 28.383732859031234,
+    "derivative_controls": [
+      {
+        "tau_s": 0.0,
+        "uniform_damping_N_s_m": 0.0,
+        "energy_directional_error": 1.0091054511093822e-13,
+        "hessian_directional_relative_error": 1.3277087762553208e-12
+      },
+      {
+        "tau_s": 0.012,
+        "uniform_damping_N_s_m": 0.3406047943083748,
+        "energy_directional_error": 2.302282171330605e-13,
+        "hessian_directional_relative_error": 2.1951329642888595e-12
+      }
+    ]
+  }
+}
+{
+  "anchor": 8.0,
+  "controls": {
+    "cap_matrix": "consistent_P1",
+    "row_sum_max_error_m2": 2.710505431213761e-20,
+    "relative_eig_min": 0.25000000000000006,
+    "relative_eig_max": 0.9999999999999987,
+    "uniform_stiffness_N_m": 1135.3493143612493,
+    "expected_uniform_stiffness_N_m": 1135.3493143612493,
+    "derivative_controls": [
+      {
+        "tau_s": 0.0,
+        "uniform_damping_N_s_m": 0.0,
+        "energy_directional_error": 2.417146344191323e-13,
+        "hessian_directional_relative_error": 2.677307763446212e-11
+      },
+      {
+        "tau_s": 0.012,
+        "uniform_damping_N_s_m": 13.624191772334992,
+        "energy_directional_error": 5.486930354514641e-13,
+        "hessian_directional_relative_error": 3.6999704518444295e-11
+      }
+    ]
+  }
+}
