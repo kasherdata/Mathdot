@@ -1,0 +1,63 @@
+{
+  "scope": "all committed sampled states only; no swept/native/physics acceptance",
+  "source_manifest_sha256": "a0e1b4729dc1785146b4c40126f746ae5d4b93dea7bff335857008bb0aa066b6",
+  "result": "PASS",
+  "chunks": [
+    {
+      "rate": 20,
+      "first": 0,
+      "last": 260,
+      "count": 261,
+      "audit_sha256": "ab198b51936dcb9cbb802679d80227c9157ee7ca658732f3b7e680f84eb3012d",
+      "tets": 400896,
+      "pairs": 34142976,
+      "exact_pairs": 829835
+    },
+    {
+      "rate": 30,
+      "first": 0,
+      "last": 390,
+      "count": 391,
+      "audit_sha256": "099f94a64fe042333718b976c92c7c1abb6b712b964694b85e967d75a20d61ef",
+      "tets": 600576,
+      "pairs": 51149056,
+      "exact_pairs": 1241778
+    },
+    {
+      "rate": 60,
+      "first": 0,
+      "last": 780,
+      "count": 781,
+      "audit_sha256": "80f1a72b64c3111d4c49c5a9841276307d04d1688c74dd01661d38d1910ff9cc",
+      "tets": 1199616,
+      "pairs": 102167296,
+      "exact_pairs": 2482152
+    },
+    {
+      "rate": 120,
+      "first": 0,
+      "last": 999,
+      "count": 1000,
+      "audit_sha256": "94487ad4773f52940d8234aa139b569958843b651d571446bfd5fa47754624fb",
+      "tets": 1536000,
+      "pairs": 130816000,
+      "exact_pairs": 3175287
+    },
+    {
+      "rate": 120,
+      "first": 1000,
+      "last": 1560,
+      "count": 561,
+      "audit_sha256": "015923c84b138c08e77f436612d5421fb2139f8ee020d9d2b92b8161c201044f",
+      "tets": 861696,
+      "pairs": 73387776,
+      "exact_pairs": 1782487
+    }
+  ],
+  "totals": {
+    "count": 2994,
+    "tets": 4598784,
+    "pairs": 391663104,
+    "exact_pairs": 9511539
+  }
+}

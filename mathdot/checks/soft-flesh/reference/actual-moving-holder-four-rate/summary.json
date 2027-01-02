@@ -1,0 +1,364 @@
+{
+  "scope": "DRAFT test-only N4 free-holder moving support (contact-free), ordinary BE.\nPredeclared plan blob 4963197a00b41532e1a47b46a8f7b0e831149583.\nActual material/Ka source unchanged. Not production, native, side-press/hanging,\nswept contact, real tissue calibration, or visual acceptance. No automatic retry.\nCLI: python free_holder.py side.py reference.py fixture-4.json NEW_OUTPUT_DIR\n      --mode zero-control | --mode pilot | --mode full\nPilot = one complete 60 Hz trajectory, full = all four fixed rates, both\nrequire explicit operator approval. Zero-control = one exact static step per rate.\nIndependent exact boundary audit is mandatory before geometric acceptance.\n",
+  "plan_blob": "4963197a00b41532e1a47b46a8f7b0e831149583",
+  "mode": "full",
+  "current_source_SHA256": "b8230c31a4d4c476adf3abf04156b3cd8c1e2355523c99618b1e0a9fc12a4ff0",
+  "source_pins": {
+    "side": "98d1c016074088e0b453a4c1388fbba346ed11ce0f2d04f08069a49f82cc09d7",
+    "reference": "ed59bace8d546bf7d01460773da7b39c8a7ddf591ccd931cce320dc27c408580",
+    "fixture": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf"
+  },
+  "frozen": {
+    "radius_m": 0.065,
+    "anchor": 0.2,
+    "interface_tau_s": 0.012,
+    "mu_Pa": 700,
+    "bulk_Pa": 35000,
+    "rho_kg_m3": 1000,
+    "eta_Pa_s": 8.4,
+    "drive_amplitude_m": 0.006500000000000001,
+    "drive_release_s": 1,
+    "fixed_observation_end_s": 13
+  },
+  "report_files": [
+    {
+      "report": "20hz.json",
+      "report_sha256": "144a4f18581fbb67f5b647b2af7093f1b7395896c251948eca8cec2ffa6abd17",
+      "trace": "20hz.npz",
+      "trace_sha256": "cb1e606be438f2da07003de1040f514a5a1ca5d5ff65e344e62aa2daebdc0c3d"
+    },
+    {
+      "report": "30hz.json",
+      "report_sha256": "d6ab2ed233f30812e6033ca17ecfa12160228a7c4848f615ba3c961feba62da1",
+      "trace": "30hz.npz",
+      "trace_sha256": "a529768da9f91a6c9f4daee7d171d4e61b3fd4a908282dae5151ea5271370b2f"
+    },
+    {
+      "report": "60hz.json",
+      "report_sha256": "a2883c589482b12f748f4ca5a9a9d3c0eb54fd4ec4f9dd4770a9321a21e6ab46",
+      "trace": "60hz.npz",
+      "trace_sha256": "0474cba72d78a1e3c63926b46418c5f75551c0ba2dcc15313cd18b042701649b"
+    },
+    {
+      "report": "120hz.json",
+      "report_sha256": "0b01fb61757c7c14c75b71357c77329f88b00587efc250999c619a7c73293053",
+      "trace": "120hz.npz",
+      "trace_sha256": "7627f67d477d23551cd80b366891d48eb26df3ec3328ba8c95a0f35ede992dc1"
+    }
+  ],
+  "cases": [
+    {
+      "rate_hz": 20,
+      "zero_control": false,
+      "completed": 260,
+      "expected": 260,
+      "numerical_completed": true,
+      "status": "NUMERICAL_ONLY_PENDING_EXACT_BOUNDARY_AUDIT",
+      "failure": null,
+      "settling_after_release_s": 2.5,
+      "settling_status": "measured",
+      "physical_acceptance_claim": false,
+      "real_time_claim": false,
+      "native_claim": false,
+      "elapsed_cpu_s": 24.252630658000044,
+      "interface_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0.0,
+            "uniform_damping_N_s_m": 0.0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 1.4401620087450828e-13,
+            "hessian_directional_relative_error": 1.419689019122039e-12
+          }
+        ]
+      },
+      "signed_work_sums_J": {
+        "stored_change_J": 1.2798675595739084e-09,
+        "interface_physical_work_J": 0.00013577255795681683,
+        "material_nominal_work_J": 7.795578049240404e-06,
+        "cap_endpoint_remainder_J": 0.00028285949574336844,
+        "NH_endpoint_remainder_J": 1.6549583335061407e-05,
+        "inertia_endpoint_remainder_J": 0.00033800233618439695,
+        "material_signed_remainder_J": -2.919356066302352e-13,
+        "holder_actuator_work_J": 0.0007809808254576364,
+        "residual_work_J": 5.386871504414845e-12,
+        "closure_J": 7.332104094251207e-20
+      },
+      "max_residual_N": 2.9391716207744157e-06,
+      "min_J": 0.9992001108098306,
+      "max_volume_error": 1.7224354587064283e-07,
+      "max_skin_edge": 1.0056698584733115,
+      "max_dome_edge": 1.0056698584733115,
+      "max_principal_stretch": 1.006146054197774,
+      "max_signed_material_remainder_J": 6.23874999051569e-12,
+      "terminal_displacement_m": 1.0453514301270958e-05,
+      "terminal_speed_m_s": 0.0,
+      "max_identity_closure_J": 6.151170388588245e-20,
+      "terminal_COM_relative_rest_m": [
+        9.759820924394061e-06,
+        6.866773250929785e-19,
+        -4.290109933968722e-13
+      ],
+      "global_closure_recomputed_J": 5.45341437045458e-24,
+      "global_closure_budget_J": 2.6e-08
+    },
+    {
+      "rate_hz": 30,
+      "zero_control": false,
+      "completed": 390,
+      "expected": 390,
+      "numerical_completed": true,
+      "status": "NUMERICAL_ONLY_PENDING_EXACT_BOUNDARY_AUDIT",
+      "failure": null,
+      "settling_after_release_s": 3.3666666666666663,
+      "settling_status": "measured",
+      "physical_acceptance_claim": false,
+      "real_time_claim": false,
+      "native_claim": false,
+      "elapsed_cpu_s": 33.95198246299992,
+      "interface_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0.0,
+            "uniform_damping_N_s_m": 0.0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 1.3168811744193598e-13,
+            "hessian_directional_relative_error": 2.0886833929090187e-12
+          }
+        ]
+      },
+      "signed_work_sums_J": {
+        "stored_change_J": 8.856934897683027e-10,
+        "interface_physical_work_J": 0.0002111661049295437,
+        "material_nominal_work_J": 1.216352272991666e-05,
+        "cap_endpoint_remainder_J": 0.00029328625684658846,
+        "NH_endpoint_remainder_J": 1.7213172110225614e-05,
+        "inertia_endpoint_remainder_J": 0.00033607002090573233,
+        "material_signed_remainder_J": -4.830332549019303e-13,
+        "holder_actuator_work_J": 0.0008698999698891422,
+        "residual_work_J": -7.156678986372303e-12,
+        "closure_J": 9.204484439058244e-20
+      },
+      "max_residual_N": 2.7630633210624527e-06,
+      "min_J": 0.9990695226193884,
+      "max_volume_error": 1.8133418078214447e-07,
+      "max_skin_edge": 1.0065786151843938,
+      "max_dome_edge": 1.0065786151843938,
+      "max_principal_stretch": 1.0071442206716859,
+      "max_signed_material_remainder_J": 6.058193609298513e-12,
+      "terminal_displacement_m": 8.696153331231797e-06,
+      "terminal_speed_m_s": 0.0,
+      "max_identity_closure_J": 9.651978716418347e-20,
+      "terminal_COM_relative_rest_m": [
+        8.1189748715994e-06,
+        1.196437784768989e-18,
+        -3.022339323255352e-13
+      ],
+      "global_closure_recomputed_J": -1.7384913095163803e-20,
+      "global_closure_budget_J": 3.9e-08
+    },
+    {
+      "rate_hz": 60,
+      "zero_control": false,
+      "completed": 780,
+      "expected": 780,
+      "numerical_completed": true,
+      "status": "NUMERICAL_ONLY_PENDING_EXACT_BOUNDARY_AUDIT",
+      "failure": null,
+      "settling_after_release_s": 5.566666666666666,
+      "settling_status": "measured",
+      "physical_acceptance_claim": false,
+      "real_time_claim": false,
+      "native_claim": false,
+      "elapsed_cpu_s": 85.63532410599998,
+      "interface_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0.0,
+            "uniform_damping_N_s_m": 0.0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 2.302282171330605e-13,
+            "hessian_directional_relative_error": 2.1951329642888595e-12
+          }
+        ]
+      },
+      "signed_work_sums_J": {
+        "stored_change_J": 1.0960280363629052e-09,
+        "interface_physical_work_J": 0.0003825816594469731,
+        "material_nominal_work_J": 2.2075992998115888e-05,
+        "cap_endpoint_remainder_J": 0.0002656817079492869,
+        "NH_endpoint_remainder_J": 1.5618648788197782e-05,
+        "inertia_endpoint_remainder_J": 0.00029326888291784177,
+        "material_signed_remainder_J": -1.4649417726142668e-12,
+        "holder_actuator_work_J": 0.00097922800866929,
+        "residual_work_J": -2.2005780318586542e-11,
+        "closure_J": 2.467956386525751e-19
+      },
+      "max_residual_N": 2.9412918687238064e-06,
+      "min_J": 0.9988308351068547,
+      "max_volume_error": 2.1609594558213985e-07,
+      "max_skin_edge": 1.0082927673691227,
+      "max_dome_edge": 1.0082927673691227,
+      "max_principal_stretch": 1.0089998034391776,
+      "max_signed_material_remainder_J": 3.706421506430394e-12,
+      "terminal_displacement_m": 9.674228977831192e-06,
+      "terminal_speed_m_s": 0.0,
+      "max_identity_closure_J": 1.4572133911892605e-19,
+      "terminal_COM_relative_rest_m": [
+        9.031724964624659e-06,
+        2.117005203125078e-18,
+        -2.8688856845704436e-13
+      ],
+      "global_closure_recomputed_J": 3.078722489822783e-19,
+      "global_closure_budget_J": 7.8e-08
+    },
+    {
+      "rate_hz": 120,
+      "zero_control": false,
+      "completed": 1560,
+      "expected": 1560,
+      "numerical_completed": true,
+      "status": "NUMERICAL_ONLY_PENDING_EXACT_BOUNDARY_AUDIT",
+      "failure": null,
+      "settling_after_release_s": 8.25,
+      "settling_status": "measured",
+      "physical_acceptance_claim": false,
+      "real_time_claim": false,
+      "native_claim": false,
+      "elapsed_cpu_s": 201.04098849599984,
+      "interface_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0.0,
+            "uniform_damping_N_s_m": 0.0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 2.9178319916473017e-13,
+            "hessian_directional_relative_error": 3.7311334577516675e-12
+          }
+        ]
+      },
+      "signed_work_sums_J": {
+        "stored_change_J": 7.32637076484171e-09,
+        "interface_physical_work_J": 0.0005786358489472863,
+        "material_nominal_work_J": 3.3394785636728415e-05,
+        "cap_endpoint_remainder_J": 0.00020091522532891885,
+        "NH_endpoint_remainder_J": 1.1812636243400789e-05,
+        "inertia_endpoint_remainder_J": 0.00021828317142288494,
+        "material_signed_remainder_J": -2.031824542725868e-12,
+        "holder_actuator_work_J": 0.0010430490109680692,
+        "residual_work_J": -1.904990980135228e-11,
+        "closure_J": 1.7076857526844238e-19
+      },
+      "max_residual_N": 1.474860177648812e-06,
+      "min_J": 0.9986813745026502,
+      "max_volume_error": 1.1909595154513397e-07,
+      "max_skin_edge": 1.0093865401609285,
+      "max_dome_edge": 1.0093865401609285,
+      "max_principal_stretch": 1.0101796755809926,
+      "max_signed_material_remainder_J": 1.4417579604475934e-12,
+      "terminal_displacement_m": 2.09116478617337e-05,
+      "terminal_speed_m_s": 9.459139214914222e-05,
+      "max_identity_closure_J": 1.8398453581926228e-19,
+      "terminal_COM_relative_rest_m": [
+        -1.9524121513333925e-05,
+        3.7032598099992515e-18,
+        -2.1036714037414583e-12
+      ],
+      "global_closure_recomputed_J": -6.869523022220928e-20,
+      "global_closure_budget_J": 1.56e-07
+    }
+  ],
+  "cross_rate": {
+    "scope": "common exact 10Hz samples, relative holder; 120Hz not convergence proof",
+    "rate_results": {
+      "20": {
+        "samples": 131,
+        "COM_max_m": 0.0035677428608816646,
+        "COM_RMS_m": 0.0010950549373025555,
+        "skin_max_m": 0.0038216156871973975,
+        "skin_RMS_m": 0.0010901289954955895,
+        "cap_max_m": 0.003433643241713469,
+        "cap_RMS_m": 0.0010344583980495487,
+        "settling_after_release_s": 2.5
+      },
+      "30": {
+        "samples": 131,
+        "COM_max_m": 0.002638530625494977,
+        "COM_RMS_m": 0.0008623053837439769,
+        "skin_max_m": 0.0028263832948418562,
+        "skin_RMS_m": 0.0008584270826467772,
+        "cap_max_m": 0.002539367940075074,
+        "cap_RMS_m": 0.0008146002102647825,
+        "settling_after_release_s": 3.3666666666666663
+      },
+      "60": {
+        "samples": 131,
+        "COM_max_m": 0.0011635559003693673,
+        "COM_RMS_m": 0.0004197945144756165,
+        "skin_max_m": 0.0012463954608082969,
+        "skin_RMS_m": 0.00041790673507971184,
+        "cap_max_m": 0.0011198375961919,
+        "cap_RMS_m": 0.0003965753113191498,
+        "settling_after_release_s": 5.566666666666666
+      },
+      "120": {
+        "samples": 131,
+        "COM_max_m": 0.0,
+        "COM_RMS_m": 0.0,
+        "skin_max_m": 0.0,
+        "skin_RMS_m": 0.0,
+        "cap_max_m": 0.0,
+        "cap_RMS_m": 0.0,
+        "settling_after_release_s": 8.25
+      }
+    },
+    "acceptance": "HOLD physical/native/continuous/visual checks"
+  },
+  "expected_full_target": 2990,
+  "strict_exact_boundary_audit_required": true,
+  "accepted_work_order": false
+}

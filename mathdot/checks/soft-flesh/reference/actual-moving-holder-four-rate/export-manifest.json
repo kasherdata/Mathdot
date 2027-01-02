@@ -1,0 +1,85 @@
+{
+  "scope": "raw trace provenance, exact cap/holder/velocity and all-frame export only; independent exact boundary audit not run by this exporter",
+  "fixture_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "summary_sha256": "3211790a1600c1226ae51e4d709c38c51ea8332a3c86d27320bd19586b930c7b",
+  "wrapper_sha256": "b8230c31a4d4c476adf3abf04156b3cd8c1e2355523c99618b1e0a9fc12a4ff0",
+  "exact_boundary_auditor_blob": "1fe22c3f2a0e3a0fdb0ac9e3f82a04c6e2e307a2",
+  "rates": [
+    {
+      "rate": 20,
+      "committed": 260,
+      "including_rest": 261,
+      "raw_exact_holder_and_velocity_checks": true,
+      "numerical_completed": true,
+      "explicit_failure": null
+    },
+    {
+      "rate": 30,
+      "committed": 390,
+      "including_rest": 391,
+      "raw_exact_holder_and_velocity_checks": true,
+      "numerical_completed": true,
+      "explicit_failure": null
+    },
+    {
+      "rate": 60,
+      "committed": 780,
+      "including_rest": 781,
+      "raw_exact_holder_and_velocity_checks": true,
+      "numerical_completed": true,
+      "explicit_failure": null
+    },
+    {
+      "rate": 120,
+      "committed": 1560,
+      "including_rest": 1561,
+      "raw_exact_holder_and_velocity_checks": true,
+      "numerical_completed": true,
+      "explicit_failure": null
+    }
+  ],
+  "chunks": [
+    {
+      "rate": 20,
+      "first": 0,
+      "last": 260,
+      "count": 261,
+      "frames": "20hz_0000_0260.json",
+      "sha256": "bd03f50fb48beb6f14ee083a0852aaed2c892c5de43884aeb157004a224c536e"
+    },
+    {
+      "rate": 30,
+      "first": 0,
+      "last": 390,
+      "count": 391,
+      "frames": "30hz_0000_0390.json",
+      "sha256": "2b989749d51011779c64767d6e598c6cc1dc819379e69c9142c5ef6605e6ccd4"
+    },
+    {
+      "rate": 60,
+      "first": 0,
+      "last": 780,
+      "count": 781,
+      "frames": "60hz_0000_0780.json",
+      "sha256": "e35b52c1d86fcd5f6685196f74ff9d2ce0ca0a4317b9492f2164d71be9a0a7fd"
+    },
+    {
+      "rate": 120,
+      "first": 0,
+      "last": 999,
+      "count": 1000,
+      "frames": "120hz_0000_0999.json",
+      "sha256": "6db1767ae4db1cdc33e87d35f5f0b14b0b104e4b70145b07df54e7b2555e1b6b"
+    },
+    {
+      "rate": 120,
+      "first": 1000,
+      "last": 1560,
+      "count": 561,
+      "frames": "120hz_1000_1560.json",
+      "sha256": "5df22a0e599c45f664ad1e3257007806f064fed89ffe90b3292f97957ad89138"
+    }
+  ],
+  "total_samples": 2994,
+  "no_swept_native_or_acceptance_claim": true
+}

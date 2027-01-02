@@ -1,0 +1,105 @@
+{
+  "scope": "DRAFT test-only N4 free-holder moving support (contact-free), ordinary BE.\nPredeclared plan blob 4963197a00b41532e1a47b46a8f7b0e831149583.\nActual material/Ka source unchanged. Not production, native, side-press/hanging,\nswept contact, real tissue calibration, or visual acceptance. No automatic retry.\nCLI: python free_holder.py side.py reference.py fixture-4.json NEW_OUTPUT_DIR\n      --mode zero-control | --mode pilot | --mode full\nPilot = one complete 60 Hz trajectory, full = all four fixed rates, both\nrequire explicit operator approval. Zero-control = one exact static step per rate.\nIndependent exact boundary audit is mandatory before geometric acceptance.\n",
+  "plan_blob": "4963197a00b41532e1a47b46a8f7b0e831149583",
+  "mode": "pilot",
+  "current_source_SHA256": "b8230c31a4d4c476adf3abf04156b3cd8c1e2355523c99618b1e0a9fc12a4ff0",
+  "source_pins": {
+    "side": "98d1c016074088e0b453a4c1388fbba346ed11ce0f2d04f08069a49f82cc09d7",
+    "reference": "ed59bace8d546bf7d01460773da7b39c8a7ddf591ccd931cce320dc27c408580",
+    "fixture": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf"
+  },
+  "frozen": {
+    "radius_m": 0.065,
+    "anchor": 0.2,
+    "interface_tau_s": 0.012,
+    "mu_Pa": 700,
+    "bulk_Pa": 35000,
+    "rho_kg_m3": 1000,
+    "eta_Pa_s": 8.4,
+    "drive_amplitude_m": 0.006500000000000001,
+    "drive_release_s": 1,
+    "fixed_observation_end_s": 13
+  },
+  "report_files": [
+    {
+      "report": "60hz.json",
+      "report_sha256": "023e8e117625c599548d4e679d000f6c62a87ac097469cba7d04f512b364e087",
+      "trace": "60hz.npz",
+      "trace_sha256": "0474cba72d78a1e3c63926b46418c5f75551c0ba2dcc15313cd18b042701649b"
+    }
+  ],
+  "cases": [
+    {
+      "rate_hz": 60,
+      "zero_control": false,
+      "completed": 780,
+      "expected": 780,
+      "numerical_completed": true,
+      "status": "NUMERICAL_ONLY_PENDING_EXACT_BOUNDARY_AUDIT",
+      "failure": null,
+      "settling_after_release_s": 5.566666666666666,
+      "settling_status": "measured",
+      "physical_acceptance_claim": false,
+      "real_time_claim": false,
+      "native_claim": false,
+      "elapsed_cpu_s": 86.87593478899998,
+      "interface_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0.0,
+            "uniform_damping_N_s_m": 0.0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 2.302282171330605e-13,
+            "hessian_directional_relative_error": 2.1951329642888595e-12
+          }
+        ]
+      },
+      "signed_work_sums_J": {
+        "stored_change_J": 1.0960280363629052e-09,
+        "interface_physical_work_J": 0.0003825816594469731,
+        "material_nominal_work_J": 2.2075992998115888e-05,
+        "cap_endpoint_remainder_J": 0.0002656817079492869,
+        "NH_endpoint_remainder_J": 1.5618648788197782e-05,
+        "inertia_endpoint_remainder_J": 0.00029326888291784177,
+        "material_signed_remainder_J": -1.4649417726142668e-12,
+        "holder_actuator_work_J": 0.00097922800866929,
+        "residual_work_J": -2.2005780318586542e-11,
+        "closure_J": 2.467956386525751e-19
+      },
+      "max_residual_N": 2.9412918687238064e-06,
+      "min_J": 0.9988308351068547,
+      "max_volume_error": 2.1609594558213985e-07,
+      "max_skin_edge": 1.0082927673691227,
+      "max_dome_edge": 1.0082927673691227,
+      "max_principal_stretch": 1.0089998034391776,
+      "max_signed_material_remainder_J": 3.706421506430394e-12,
+      "terminal_displacement_m": 9.674228977831192e-06,
+      "terminal_speed_m_s": 0.0,
+      "max_identity_closure_J": 1.4572133911892605e-19,
+      "terminal_COM_relative_rest_m": [
+        9.031724964624659e-06,
+        2.117005203125078e-18,
+        -2.8688856845704436e-13
+      ],
+      "global_closure_recomputed_J": 3.078722489822783e-19,
+      "global_closure_budget_J": 7.8e-08
+    }
+  ],
+  "cross_rate": {
+    "scope": "HOLD all four rates not run"
+  },
+  "expected_full_target": 2990,
+  "strict_exact_boundary_audit_required": true,
+  "accepted_work_order": false
+}
