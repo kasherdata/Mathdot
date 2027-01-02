@@ -1,0 +1,93 @@
+{
+  "scope": "calculated linear matrices and display mapping only",
+  "input_entries": 110592,
+  "groups": [
+    {
+      "group": 0,
+      "methods": {
+        "direct2": {
+          "negatives": 0,
+          "moment_max": 0.025992377160440176,
+          "linear_rms": 0.01593404779332652,
+          "display_rms": 2.9344382033900045
+        },
+        "hybrid1": {
+          "negatives": 402,
+          "moment_max": 3.7313176513521065e-16,
+          "linear_rms": 0.10859899681011721,
+          "display_rms": 15.141829936323475
+        },
+        "direct3": {
+          "negatives": 0,
+          "moment_max": 1.8249290967276015e-15,
+          "linear_rms": 4.543229321043602e-16,
+          "display_rms": 3.63293896816722e-14
+        },
+        "hybrid2": {
+          "negatives": 0,
+          "moment_max": 6.285481394622632e-16,
+          "linear_rms": 3.067728328228506e-16,
+          "display_rms": 2.8481302168240486e-14
+        }
+      }
+    },
+    {
+      "group": 1,
+      "methods": {
+        "direct2": {
+          "negatives": 244,
+          "moment_max": 0.18908685203972675,
+          "linear_rms": 0.22465492722820837,
+          "display_rms": 24.33303377804382
+        },
+        "hybrid1": {
+          "negatives": 703,
+          "moment_max": 1.0198049666328888e-16,
+          "linear_rms": 0.21523064665217925,
+          "display_rms": 26.48451933842528
+        },
+        "direct3": {
+          "negatives": 393,
+          "moment_max": 0.14270043993216913,
+          "linear_rms": 0.20776825259992227,
+          "display_rms": 24.112051315929236
+        },
+        "hybrid2": {
+          "negatives": 1032,
+          "moment_max": 1.0198049666328888e-16,
+          "linear_rms": 0.19988581862089486,
+          "display_rms": 27.4727387794049
+        }
+      }
+    },
+    {
+      "group": 2,
+      "methods": {
+        "direct2": {
+          "negatives": 11,
+          "moment_max": 0.14625696021925175,
+          "linear_rms": 0.23292636374787354,
+          "display_rms": 10.778741979914265
+        },
+        "hybrid1": {
+          "negatives": 248,
+          "moment_max": 2.5070205429725183e-16,
+          "linear_rms": 0.25146853330480556,
+          "display_rms": 16.559095400272003
+        },
+        "direct3": {
+          "negatives": 11,
+          "moment_max": 0.13616809734076224,
+          "linear_rms": 0.20930542883724726,
+          "display_rms": 9.684993480114121
+        },
+        "hybrid2": {
+          "negatives": 141,
+          "moment_max": 2.676988037411333e-16,
+          "linear_rms": 0.210176582903302,
+          "display_rms": 13.177351347605502
+        }
+      }
+    }
+  ]
+}

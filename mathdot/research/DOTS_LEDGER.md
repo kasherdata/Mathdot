@@ -773,3 +773,6 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-02 — [grh-schur-translation-projector-counterexample](grh-schur-translation-projector-counterexample/README.md)
 - +8 source paths absent from 408 directly matched identities (416/495 directly accounted; older declared454+8=462 remains unreconciled). Calculated exact periodic projector correlation counterexample: two equal-norm retained harmonics at π/2 have 0 and −1/2 autocorrelation, common-kernel shortcut gives −1/4 both. REJECT direct transfer: stronger source hypothesis is absent, ordinary per-signal correlation is correct. No graphics/engine result.
+
+## 2027-01-02 — [google-p2-conserved-angular-moment-low-rank](google-p2-conserved-angular-moment-low-rank/README.md)
+- +12 selected source IDs, 3310 returned lines; 1490 IDs directly matched central subset, wider historical4793 unreconciled. Calculated24 directional matrices110,592 entries; equal-storage direct rank2 vs moment-preserving hybrid display RMS broad2.934/15.142 narrow24.333/26.485 mixed10.779/16.559, hybrid raw negatives. Independent NumPy reproduced. REJECT general visual transfer; conditional exact-moment transport only, no renderer/GPU/visual claim.
