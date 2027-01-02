@@ -1,0 +1,57 @@
+{
+  "mode": "separate_actual_capture_comparison_to_frozen_parser_rest_prediction",
+  "prediction_sha256": "1a630801ad92cdafc9083a204dd5bfe7de67bc5062a684bb1f744ef70530e0d3",
+  "artifact_sha256": "15c771a9ddd3a5ed9c2870c6fcdcb773c4bbb0838ef6b3d0883298616572f6da",
+  "actual_parser_rest_exact": true,
+  "actual_q_v_exact_frames": 252,
+  "actual_routes_exact": true,
+  "actual_routes": {
+    "release": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      193,
+      194,
+      195,
+      196
+    ],
+    "stable": [
+      203
+    ],
+    "combined": []
+  },
+  "old_linked_first60_packets_exact": 60,
+  "sibling_packets_exact": 252,
+  "rollback_exact": true,
+  "actual_images_bound_to_state": 252,
+  "historical_dyadic_routes": {
+    "release": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      193,
+      196
+    ],
+    "stable": [],
+    "combined": [
+      196
+    ]
+  },
+  "original_historical_dyadic_gate_failed_preserved": true,
+  "this_comparator_passed": true,
+  "native_full_acceptance_claim": false,
+  "limitation": "Separate representation-matched comparator; independent actual full physical and exact geometry acceptance remains separately required. Historical run's original failed route gate is not retroactively changed."
+}
