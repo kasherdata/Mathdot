@@ -1,4 +1,4 @@
-name: Dots official Godot CPU FEM trace playback
+name: Dots official Godot CPU FEM gravity and side trace playback
 on:
   push:
     branches:
@@ -13,30 +13,32 @@ concurrency:
 jobs:
   reference-playback:
     runs-on: ubuntu-24.04
-    timeout-minutes: 70
+    timeout-minutes: 90
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       STOCK_ENGINE_HASH: 6b1d9928daae3867beddb1110a99468b4b09cf34
-      STAGE_PATH: mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending/curved-fixed-cap-fem/front-playback
-      STABLE_REF: 85c1dc0a6e58919bc4bfe414e26025e1be890410
-      PRIOR_REF: 8b6fecf6c41acc277ab02619716fbbd965bb0e0e
-      GEOMETRY_REF: f3d0784471ebfb9a17afe18271231743524233d5
-      BASE_PATH: mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending
+      BASE: mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending/curved-fixed-cap-fem
+      FIXTURE_REF: 852cb4b69d1dfe95b39c1ea13d01ed65921c0809
+      GRAVITY_SOURCE_REF: 04d414077a705f5997c93ff6b40dbe7e5426a899
+      GRAVITY_TRACE_REF: 4b3d709b7d3cd9fd15c932dd921a8ee8f6c50c22
+      STRONG_REF: ed61ebce88f5a54929e0c06a20d0c44aa3f2621a
+      WEAK_REF: 217a4daaf910258ba6fb53ab4536fddb9957808c
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           fetch-depth: 1
-      - name: Prepare software Vulkan and film tools
+      - name: Install stock display and encoding tools
         run: |
           set -euo pipefail
+          mkdir -p artifacts
           sudo apt-get update
           sudo apt-get install -y xvfb xauth mesa-vulkan-drivers vulkan-tools ffmpeg unzip python3-venv
           python3 -m venv "$RUNNER_TEMP/playback-venv"
           "$RUNNER_TEMP/playback-venv/bin/pip" install numpy Pillow
           echo "$RUNNER_TEMP/playback-venv/bin" >> "$GITHUB_PATH"
-          mkdir -p artifacts
-      - name: Pin official stock Godot 4.8 (not linked Mathdot)
+          printf '%s\n' 'Official stock Godot 4.8 software Vulkan viewport playback of exact recorded CPU FEM samples, not Mathdot-native physics or hardware performance. Gravity lean is 90 degree tangential, not 75. Mirrored side case is symmetry-only with alternative 1.10R per-axis slide (not .50R); both strict skin stretch gates fail.' > artifacts/SCOPE.txt
+      - name: Pin exact stock Godot 4.8 executable
         run: |
           set -euo pipefail
           zip="$RUNNER_TEMP/Godot_v4.8-stable_linux.x86_64.zip"
@@ -48,99 +50,196 @@ jobs:
           "$STOCK" --headless --version | tee artifacts/official-godot-version.txt
           grep -Fx '4.8.stable.official.6b1d9928d' artifacts/official-godot-version.txt
           echo "DOTS_STOCK_GODOT=$STOCK" >> "$GITHUB_ENV"
-      - name: Verify pinned source and reconstruct exact archived CPU trace
+      - name: Reconstruct exact archives and verify current source
+        id: prepare
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          G="$BASE/gravity-playback"
+          S="$BASE/side-playback"
           cat <<EOF_HASHES | sha256sum -c -
-          f8fb72866b1a225203c59a8e0f1a7dd2e2dc0283ff6ca7de74c24b26174819ab  $STAGE_PATH/prepare.py
-          598a06a81cbb5b347ee7e77b739248207c467151dd0ee7b912a49e3e8bcd9fd3  $STAGE_PATH/audit_film.py
-          c71b6345d5f75ce68453da2014dc02f4bd8d08af79983b5ef4194fd277d4bade  $STAGE_PATH/project/playback.gd
-          1e2949cc0e811e9048f17d050eae42be4c23200c76d09db9d8278ba402cc95ac  $STAGE_PATH/project/project.godot
-          e5cd7c789a3257292a483f76dd36064cf30b0295ae67e49c6ffa538d1dc9e5cb  $STAGE_PATH/project/playback.tscn
+          2bff7d2db17c937b8be2b011852185430daadc2dcffa7eb2a2ca3161a7943c5e  $G/prepare.py
+          d3d66db2113ff7e105eaf3e46866f7d9bd0aa0a7f30668b853b69ee08793299e  $G/audit_film.py
+          ca646370631bd5b549391b31c6cc5ecd4b8c63e327c1894a41854e186e10f607  $G/project/playback.gd
+          1e2949cc0e811e9048f17d050eae42be4c23200c76d09db9d8278ba402cc95ac  $G/project/project.godot
+          e5cd7c789a3257292a483f76dd36064cf30b0295ae67e49c6ffa538d1dc9e5cb  $G/project/playback.tscn
+          d17722949e43f4e6d32c5dc59cbc054f8c26c279adfd5add9d8fa5969031e25c  $S/prepare.py
+          8b31774f9341590e8a09bd7fc4e07a12d0fb3231a5b161a1fa0b228a9c246e21  $S/audit_film.py
+          abecd35015ef3f9d0b877aac203386bf38c9039e6efeab28d649dcc5a430046e  $S/project/playback.gd
+          1e2949cc0e811e9048f17d050eae42be4c23200c76d09db9d8278ba402cc95ac  $S/project/project.godot
+          e5cd7c789a3257292a483f76dd36064cf30b0295ae67e49c6ffa538d1dc9e5cb  $S/project/playback.tscn
           EOF_HASHES
-          for ref in "$STABLE_REF" "$PRIOR_REF" "$GEOMETRY_REF"; do
+          for ref in "$FIXTURE_REF" "$GRAVITY_SOURCE_REF" "$GRAVITY_TRACE_REF" "$STRONG_REF" "$WEAK_REF"; do
             git fetch --no-tags --depth=1 origin "$ref"
             test "$(git rev-parse FETCH_HEAD)" = "$ref"
           done
-          W="$(mktemp -d "$RUNNER_TEMP/soft-reference-playback.XXXXXX")"
-          S="$BASE_PATH/curved-fixed-cap-fem/front-press-stable-release"
-          P="$BASE_PATH/curved-fixed-cap-fem/front-press-partial-refusal"
-          G="$BASE_PATH/structured-curved-geometry-prerequisite"
-          for i in 00 01 02; do
-            git show "$STABLE_REF:$S/front-stable-positions.npz.part-$i" > "$W/front-stable-positions.npz.part-$i"
-            git show "$PRIOR_REF:$P/front-positions.npz.part-$i" > "$W/front-positions.npz.part-$i"
+          for file in prepare.py audit_film.py project/playback.gd project/project.godot project/playback.tscn; do
+            git show "$GRAVITY_SOURCE_REF:$G/$file" | cmp "$G/$file" -
           done
-          cat "$W"/front-stable-positions.npz.part-{00,01,02} > "$W/front-stable-positions.npz"
-          cat "$W"/front-positions.npz.part-{00,01,02} > "$W/front-positions.npz"
-          echo "345198fc6a761d5513aa8630ab92f9c6bf36f39abaf92f641fbeb58e50efd78a  $W/front-stable-positions.npz" | sha256sum -c -
-          echo "ee687d0727b5de8e8256875a746a3752d7ffd71e1f596a36093409f30b6f9762  $W/front-positions.npz" | sha256sum -c -
-          git show "$STABLE_REF:$S/front-stable-result.json.gz" | gzip -dc > "$W/front-stable-result.json"
-          echo "ed1e065284fd1f3f0ee82e3ba0f29a6dd8c8024105d31f19b1ef074d42bf9e7c  $W/front-stable-result.json" | sha256sum -c -
-          git show "$GEOMETRY_REF:$G/quality.cjs" > "$W/quality.cjs"
-          test "$(git hash-object "$W/quality.cjs")" = 588e26d88a4d77d0aed43e308a44696558bb26dc
-          echo "7791209d35a6599291678de93e53f1016c63764ab25473d6b7c8d73cde825a32  $W/quality.cjs" | sha256sum -c -
-          cp "$STAGE_PATH/fixture-4.json" "$W/fixture-4.json"
+          W="$(mktemp -d "$RUNNER_TEMP/gravity-side-playback.XXXXXX")"
+          mkdir -p "$W"/{gravity,side}/{project,renders} "$W"/{xdg-runtime,xdg-data,xdg-cache,xdg-config}
+          chmod 700 "$W/xdg-runtime"
+          git show "$FIXTURE_REF:$BASE/front-playback/fixture-4.json" > "$W/fixture-4.json"
           echo "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf  $W/fixture-4.json" | sha256sum -c -
-          mkdir "$W/project"
-          cp "$STAGE_PATH/project/"{playback.gd,playback.tscn,project.godot} "$W/project/"
-          python "$STAGE_PATH/prepare.py" "$W/front-stable-positions.npz" "$W/front-stable-result.json" "$W/fixture-4.json" "$W/front-positions.npz" "$W/project" | tee artifacts/conversion.log
-          echo "0e37006cb20d173a93c6b091848c49799043a3f100c266b2e2c9ad3d29c44584  $W/project/trace_f64.bin" | sha256sum -c -
-          cp "$W/project/trace.json" artifacts/trace.json
-          echo "PLAYBACK_DIR=$W" >> "$GITHUB_ENV"
-      - name: Verify actual stock headless mesh upload and complete source replay
-        run: |
-          set -euo pipefail
-          export XDG_DATA_HOME="$PLAYBACK_DIR/xdg-data"
-          export XDG_CACHE_HOME="$PLAYBACK_DIR/xdg-cache"
-          export XDG_CONFIG_HOME="$PLAYBACK_DIR/xdg-config"
-          mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
-          "$DOTS_STOCK_GODOT" --headless --path "$PLAYBACK_DIR/project" -- check 2>&1 | tee artifacts/headless-check.log
-          grep -F 'CPU_FEM_PLAYBACK_CHECK mode=check frames=252 vertices=405' artifacts/headless-check.log
-          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/headless-check.log
-      - name: Official displayed Forward+ Vulkan CPU FEM side and close playback
-        timeout-minutes: 50
-        run: |
-          set -euo pipefail
-          sha256sum -c artifacts/official-godot-binary.sha256
-          export XDG_RUNTIME_DIR="$PLAYBACK_DIR/xdg-runtime"
-          export XDG_DATA_HOME="$PLAYBACK_DIR/xdg-data"
-          export XDG_CACHE_HOME="$PLAYBACK_DIR/xdg-cache"
-          export XDG_CONFIG_HOME="$PLAYBACK_DIR/xdg-config"
-          mkdir -p "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"
+          T="$BASE/deformed-sampled-state-audit"
+          for i in 00 01 02 03 04; do
+            git show "$GRAVITY_TRACE_REF:$T/n4-positions.npz.part-$i"
+          done > "$W/n4-positions.npz"
+          git show "$GRAVITY_TRACE_REF:$T/traced-root-result.json" > "$W/traced-root-result.json"
+          echo "9eccfaf24b7373db3e032468b3c85d86c06ac8e25f97a33c03136f5e7ad9083e  $W/n4-positions.npz" | sha256sum -c -
+          echo "5353d48cc98edcc77992e1df9dc7e6bd65b857a5316846b2eefdf8ad5fb808ae  $W/traced-root-result.json" | sha256sum -c -
+          P="$BASE/side-pair-exploratory/strong-raw-audit"
+          Q="$BASE/side-pair-exploratory/weak-raw-audit"
+          for i in $(seq -w 00 07); do
+            git show "$STRONG_REF:$P/strong-positions.npz.part-$i"
+          done > "$W/strong-positions.npz"
+          for i in $(seq -w 00 26); do
+            git show "$WEAK_REF:$Q/weak-16s-positions.npz.part-$i"
+          done > "$W/weak-16s-positions.npz"
+          echo "1c40767b5aaf6480426c6cc6c06dba570e74a4e09a26bd0de6453446fc9751b9  $W/strong-positions.npz" | sha256sum -c -
+          echo "a8260c14a9ae426a555c82c033dc3e665a898b11fa34fd83533a85d3e6152d66  $W/weak-16s-positions.npz" | sha256sum -c -
+          cp "$G/project/"{playback.gd,playback.tscn,project.godot} "$W/gravity/project/"
+          cp "$S/project/"{playback.gd,playback.tscn,project.godot} "$W/side/project/"
+          python "$G/prepare.py" "$W/n4-positions.npz" "$W/fixture-4.json" "$W/traced-root-result.json" "$W/gravity/project" | tee artifacts/gravity-conversion.log
+          python "$S/prepare.py" "$W/strong-positions.npz" "$W/weak-16s-positions.npz" "$W/fixture-4.json" "$W/side/project" | tee artifacts/side-conversion.log
+          cat <<EOF_HASHES | sha256sum -c -
+          3be5877c0aadd38484687dc2b1db1f941aa729df3e46efb486c593ac5e840948  $W/gravity/project/nh_lean.bin
+          ed56ce93227479768386dc95928235c9a4be43f89b2bdd27bd8685faef857ab1  $W/gravity/project/linear_lean.bin
+          05c5218efa4c54eaf5d13eb4c9189a9c8c9715a8e57720ecf3a2022e185707e3  $W/gravity/project/nh_inverted.bin
+          79a888e5220edbad5c51376102806137876fde4dec3893324983dda3b1cc7aa3  $W/gravity/project/linear_inverted.bin
+          83c0389e0e5685e6c5e29ddd48502110e741e9ea32e60e90d0a60f0cf58e1515  $W/side/project/strong.bin
+          9b3350b8fc6d397f05b19cbb6b22682604515e6ecd980ec5553ff761d5fe2c89  $W/side/project/weak.bin
+          EOF_HASHES
+          cp "$W/gravity/project/trace.json" artifacts/gravity-trace.json
+          cp "$W/side/project/trace.json" artifacts/side-trace.json
           icd=''
           for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
             if [ -r "$f" ]; then icd="$f"; break; fi
           done
           test -n "$icd"
           cp "$icd" artifacts/software-icd.json
-          export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
-          unset VK_ADD_DRIVER_FILES
-          for view in side close; do
-            export DOTS_ARTIFACT_DIR="$PLAYBACK_DIR/$view"
-            xvfb-run -a -s "-screen 0 960x540x24 -nolisten tcp" timeout 1440 "$DOTS_STOCK_GODOT" --path "$PLAYBACK_DIR/project" --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- "$view" 2>&1 | tee "artifacts/$view-render.log"
-            grep -F "CPU_FEM_PLAYBACK_CHECK mode=$view frames=252 vertices=405" "artifacts/$view-render.log"
-            ! grep -Eq 'SCRIPT ERROR|^ERROR:' "artifacts/$view-render.log"
-            test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 252
-            cp "$DOTS_ARTIFACT_DIR/motion.json" "artifacts/$view-motion.json"
-          done
-      - name: Audit all actual viewport frames and encode source-only side-by-side film
+          {
+            echo "PLAYBACK_DIR=$W"
+            echo "XDG_RUNTIME_DIR=$W/xdg-runtime"
+            echo "XDG_DATA_HOME=$W/xdg-data"
+            echo "XDG_CACHE_HOME=$W/xdg-cache"
+            echo "XDG_CONFIG_HOME=$W/xdg-config"
+            echo "VK_DRIVER_FILES=$icd"
+            echo "VK_ICD_FILENAMES=$icd"
+          } >> "$GITHUB_ENV"
+          # Independently verify each completed case before first retention;
+          # preserve it if a later case refuses, without claiming a full film.
+          cat > "$W/retain_verified_case.py" <<'PY'
+          import hashlib, json, shutil, sys
+          from pathlib import Path
+          import numpy as np
+          from PIL import Image
+          mode,key,W,A,N=sys.argv[1:]
+          W,A,N=Path(W),Path(A),int(N)
+          project=W/mode/"project"; raw=W/mode/"renders"/key
+          def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          def need(ok,label):
+              if not ok:raise ValueError(label)
+          meta=json.loads((project/"trace.json").read_text());case=meta["cases"][key]
+          m=json.loads((raw/"motion.json").read_text())
+          blob=project/(key+".bin")
+          need(sha(blob)==case["packed_sha256"],"source blob")
+          rows=np.fromfile(blob,dtype="<f8").reshape(N,meta["record_width"])
+          reported_sha=m["case_metadata"]["packed_sha256"] if mode=="gravity" else m["packed_sha256"]
+          need(m["engine"]["hash"]=="6b1d9928daae3867beddb1110a99468b4b09cf34" and m["engine"]["build"]=="official" and m["renderer"]=="forward_plus" and m["driver"]=="vulkan" and m["display"].lower()!="headless","official displayed engine")
+          need(m["case"]==key and reported_sha==sha(blob) and m["fps"]==60 and m["frame_count"]==N and m["dimensions"]==[960,540] and len(m["frames"])==N,"source metadata")
+          need(m["max_upload_error_m"]<=1e-8,"coordinate upload error")
+          if mode=="gravity":
+              need(m["max_cap_delta_m"]==0 and m["min_local_z_m"]>=0,"gravity cap/support")
+          else:
+              need(m["max_mirror_normal_readback_error"]<2e-4 and m["max_cap_plane_m"]==0 and m["max_wrong_side_m"]<=1e-12 and abs(m["slip_per_axis_m"]-case["cap_slip_per_axis_m"])<1e-12,"side mirror/plane/plates")
+          expected=set()
+          for i,f in enumerate(m["frames"]):
+              name=f"frame_{i:04d}.png";expected.add(name);path=raw/name
+              need(f["filename"]==name and f["source_step"]==i+1 and abs(f["time_s"]-rows[i,1])<1e-12 and sha(path)==f["sha256"],"frame ID/hash")
+              if mode=="side":need(abs(f["plate_side_m"]-rows[i,2])<1e-12,"plate position")
+              with Image.open(path) as im:need(im.format=="PNG" and im.size==(960,540),"PNG dimensions")
+          need({p.name for p in raw.glob("*.png")}==expected,"frame set")
+          selected=([0,1,5,14,29,59,89,119] if mode=="gravity" else [0,59,119,171,179,204,251,479,719,959])
+          dst=A/mode/(key+"-selected");dst.mkdir(parents=True,exist_ok=False)
+          shutil.copy2(raw/"motion.json",dst/"motion.json")
+          for i in selected:
+              if i<N:shutil.copy2(raw/f"frame_{i:04d}.png",dst/f"frame_{i:04d}.png")
+          (dst/"case-audit.json").write_text(json.dumps({"scope":"completed actual official stock single-case displayed CPU trace replay; group film requires separate full audit","frames":N,"manifest_sha256":sha(raw/"motion.json"),"retained_indices":[i for i in selected if i<N]},indent=2)+"\n")
+          PY
+      - name: Actual stock headless gravity upload check
+        id: gravity_headless
         run: |
           set -euo pipefail
-          python "$STAGE_PATH/audit_film.py" "$PLAYBACK_DIR/project" "$PLAYBACK_DIR/side" "$PLAYBACK_DIR/close" artifacts/audited --engine-sha "$STOCK_ENGINE_HASH"
-          # Only after raw PNG SHA/time/engine/frame audit and film probe pass,
-          # retain selected exact original views and complete raw frame manifests.
-          for view in side close; do
-            mkdir "artifacts/$view-selected"
-            for n in 0000 0059 0119 0179 0204 0205 0251; do
-              cp "$PLAYBACK_DIR/$view/frame_$n.png" "artifacts/$view-selected/"
-            done
+          "$DOTS_STOCK_GODOT" --headless --path "$PLAYBACK_DIR/gravity/project" -- check 2>&1 | tee artifacts/gravity-headless.log
+          for key in nh_lean linear_lean nh_inverted linear_inverted; do
+            grep -F "CPU_FEM_GRAVITY_PLAYBACK_CHECK case=$key frames=120 vertices=405" artifacts/gravity-headless.log
           done
-          printf '%s\n' 'Official stock Godot 4.8 software-Vulkan viewport playback of the actual accepted CPU FEM trace. Not Mathdot-native physics, real-time speed, or interpolated frames.' > artifacts/SCOPE.txt
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/gravity-headless.log
+      - name: Actual displayed gravity comparison cases plus audited film
+        id: gravity_film
+        if: steps.gravity_headless.outcome == 'success'
+        timeout-minutes: 24
+        run: |
+          set -euo pipefail
+          unset VK_ADD_DRIVER_FILES
+          sha256sum -c artifacts/official-godot-binary.sha256
+          mkdir -p artifacts/gravity
+          failure=0
+          for key in nh_lean linear_lean nh_inverted linear_inverted; do
+            export DOTS_ARTIFACT_DIR="$PLAYBACK_DIR/gravity/renders/$key"
+            log="artifacts/gravity/$key-render.log"
+            if xvfb-run -a -s "-screen 0 960x540x24 -nolisten tcp" timeout 300 "$DOTS_STOCK_GODOT" --path "$PLAYBACK_DIR/gravity/project" --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- "$key" 2>&1 | tee "$log" &&
+               grep -F "CPU_FEM_GRAVITY_PLAYBACK_CHECK case=$key frames=120 vertices=405" "$log" &&
+               ! grep -Eq 'SCRIPT ERROR|^ERROR:' "$log" &&
+               python "$PLAYBACK_DIR/retain_verified_case.py" gravity "$key" "$PLAYBACK_DIR" "$PWD/artifacts" 120; then
+              echo "$key COMPLETE" >> artifacts/gravity/status.txt
+            else
+              printf '%s REFUSED_OR_INCOMPLETE raw PNGs=%s\n' "$key" "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' 2>/dev/null | wc -l || true)" >> artifacts/gravity/status.txt
+              failure=1
+            fi
+          done
+          if [ "$failure" -ne 0 ]; then exit 2; fi
+          python "$BASE/gravity-playback/audit_film.py" "$PLAYBACK_DIR/gravity/project" "$PLAYBACK_DIR/gravity/renders" artifacts/gravity/audited
+      - name: Actual stock headless mirrored side upload check
+        id: side_headless
+        if: always() && steps.prepare.outcome == 'success'
+        run: |
+          set -euo pipefail
+          "$DOTS_STOCK_GODOT" --headless --path "$PLAYBACK_DIR/side/project" -- check 2>&1 | tee artifacts/side-headless.log
+          grep -F 'SIDE_CPU_FEM_PLAYBACK_CHECK case=strong frames=252 two_pads=810' artifacts/side-headless.log
+          grep -F 'SIDE_CPU_FEM_PLAYBACK_CHECK case=weak frames=960 two_pads=810' artifacts/side-headless.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/side-headless.log
+      - name: Actual displayed mirrored press and settling cases plus audited films
+        if: always() && steps.side_headless.outcome == 'success'
+        timeout-minutes: 42
+        run: |
+          set -euo pipefail
+          unset VK_ADD_DRIVER_FILES
+          sha256sum -c artifacts/official-godot-binary.sha256
+          mkdir -p artifacts/side
+          failure=0
+          for key in strong weak; do
+            count=252; limit=600
+            if [ "$key" = weak ]; then count=960; limit=1620; fi
+            export DOTS_ARTIFACT_DIR="$PLAYBACK_DIR/side/renders/$key"
+            log="artifacts/side/$key-render.log"
+            if xvfb-run -a -s "-screen 0 960x540x24 -nolisten tcp" timeout "$limit" "$DOTS_STOCK_GODOT" --path "$PLAYBACK_DIR/side/project" --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- "$key" 2>&1 | tee "$log" &&
+               grep -F "SIDE_CPU_FEM_PLAYBACK_CHECK case=$key frames=$count two_pads=810" "$log" &&
+               ! grep -Eq 'SCRIPT ERROR|^ERROR:' "$log" &&
+               python "$PLAYBACK_DIR/retain_verified_case.py" side "$key" "$PLAYBACK_DIR" "$PWD/artifacts" "$count"; then
+              echo "$key COMPLETE" >> artifacts/side/status.txt
+            else
+              printf '%s REFUSED_OR_INCOMPLETE raw PNGs=%s\n' "$key" "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' 2>/dev/null | wc -l || true)" >> artifacts/side/status.txt
+              failure=1
+            fi
+          done
+          if [ "$failure" -ne 0 ]; then exit 2; fi
+          python "$BASE/side-playback/audit_film.py" "$PLAYBACK_DIR/side/project" "$PLAYBACK_DIR/side/renders" artifacts/side/audited
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-official-godot-cpu-fem-reference-playback
+          name: dots-official-godot-cpu-fem-gravity-and-side-playback
           path: artifacts/
           if-no-files-found: warn
           retention-days: 7

@@ -1,0 +1,10 @@
+config_version=5
+[application]
+config/name="Neutral CPU FEM playback"
+run/main_scene="res://playback.tscn"
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/stretch/mode="disabled"
+[rendering]
+renderer/rendering_method="forward_plus"
