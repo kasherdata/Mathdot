@@ -704,3 +704,18 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [gaussian-pixel-box-overlap-followup](gaussian-pixel-box-overlap-followup/README.md)
 - No new sources; 552,960 calculated moving pixel-frames show precomposited overlap error 1.53 codes vs ordinary8² .047, REJECT general.
+
+## 2027-01-01 — [gln-motion-quantization-drift](gln-motion-quantization-drift/README.md)
+- +12 GLn1328 lines; calculated endpoint low-bit packing eliminates drift but introduces flicker; HOLD narrow only.
+
+## 2027-01-01 — [grh-lib-crossed-procedural-stripes](grh-lib-crossed-procedural-stripes/README.md)
+- +8 proposed454/495,2000 lines; calculated guarded crossed procedural coverage reduces dense clips72.1%; ordinary Fourier strong, HOLD.
+
+## 2027-01-01 — [google-p2-exponential-shutter-32](google-p2-exponential-shutter-32/README.md)
+- +32 proposed4793/11003,30598 lines; calculated exponential shutter averaging exact ordinary filter; HOLD authored only.
+
+## 2027-01-01 — [anthropic-formal-math-hdr-log-quantizer](anthropic-formal-math-hdr-log-quantizer/README.md)
+- +12 Anthropic845 lines,total140/6480; calculated ordinary R11G11B10 below one code all channels, log quantizer interpolation fails; REJECT.
+
+## 2027-01-01 — [projective-stripe-visible-followup](projective-stripe-visible-followup/README.md)
+- No new source IDs; calculated 86,701 moving projected pixel-frames; ordinary exact corner shortcut strictly beats proposed guard, REJECT.
