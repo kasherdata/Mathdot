@@ -1,0 +1,150 @@
+--- a/modules/mathdot/mathdot_flesh_frame_test.inc
++++ b/modules/mathdot/mathdot_flesh_frame_test.inc
+@@ -21,10 +21,10 @@
+ 	const uint32_t generation = int64_t(p_fixture.get("generation", 0));
+ 	if (!rd || p_push.size() != sizeof(Push) || normal_bytes.size() != sizeof(Push) || p_bones.size() != 48 ||
+ 			structural.size() != 8 || wall.size() != 4 || restart_steps != 120 || normal_steps <= 2 || normal_steps > 128 || generation == 0 ||
+-			point_source.sha256_text() != "0586064b21308ef26de830e0e80f74e0ab8639f697b36d04d4666cbaddb7fe06" ||
+-			commit_source.sha256_text() != "00a8fe2ea4c73b9f99db5f336ef3717692622c23a1ba597e0408402e7f092ab5" ||
++			point_source.sha256_text() != "826a884f790a139f18cb60c1cc6e03d3d3209e35e1dbacddf68dea82dd4c57c3" ||
++			commit_source.sha256_text() != "46f5040047deaf05128627d4d79b398620d6d43e64031c3ce76ac59ba2009fc0" ||
+ 			setups[CAGE_BODY].points.size() != 384 || setups[CAGE_BODY].point_cells.size() != 256 || setups[CAGE_BODY].cell_points.size() != 32 ||
+-			setups[CAGE_BODY].stiffness.size() != 4 || !setups[CAGE_BODY].glide_interface.is_empty() || !setups[CAGE_TOUCH].points.is_empty()) {
++			setups[CAGE_BODY].stiffness.size() != 4 || setups[CAGE_BODY].bone_count != 1 || !setups[CAGE_BODY].glide_interface.is_empty() || !setups[CAGE_TOUCH].points.is_empty()) {
+ 		return result;
+ 	}
+ 	Push startup, normal;
+@@ -50,11 +50,34 @@
+ 		}
+ 		return p_rid;
+ 	};
++	// The pinned RD allocator records the exact requested byte size; the
++	// pinned _create_cage() derives native buffer sizes from the prechecked
++	// setup arrays. Track these private RIDs (including variable trace/banks)
++	// so an invalid descriptor never reaches a dispatch. No GPU readback.
++	Vector<RID> size_rids;
++	Vector<uint32_t> size_values;
++	const auto exact_size = [&](RID p_rid) -> uint32_t {
++		for (int i = 0; i < size_rids.size(); ++i) {
++			if (size_rids[i] == p_rid) {
++				return size_values[i];
++			}
++		}
++		return 0;
++	};
++	const auto pin_size = [&](RID p_rid, uint32_t p_size) {
++		if (!p_rid.is_valid() || p_size == 0 || exact_size(p_rid) != 0) {
++			return false;
++		}
++		size_rids.push_back(p_rid);
++		size_values.push_back(p_size);
++		return true;
++	};
+ 	const auto alloc = [&](uint32_t p_size, uint8_t p_fill = 0) {
+ 		Vector<uint8_t> bytes;
+ 		bytes.resize(p_size);
+ 		memset(bytes.ptrw(), p_fill, p_size);
+-		return track(rd->storage_buffer_create(p_size, bytes));
++		const RID rid = track(rd->storage_buffer_create(p_size, bytes));
++		return pin_size(rid, p_size) ? rid : RID();
+ 	};
+ 	const auto make_shader = [&](const String &p_source, const String &p_label) {
+ 		Ref<RDShaderFile> file;
+@@ -68,10 +91,20 @@
+ 	create(p_keep_alive);
+ 	do {
+ 		const Cage &cage = cages[CAGE_BODY];
+-		if (!cage.ready || cages[CAGE_TOUCH].ready) {
++		if (!cage.ready || cage.points != 8 || cages[CAGE_TOUCH].ready) {
++			break;
++		}
++		// Pin the immutable actual native allocations. Setup sizes/cell count
++		// were checked before create(); the source-pinned _create_cage() uses
++		// exactly those sizes and derives 8 points / 1 cell from them.
++		if (!pin_size(cage.buffers[BUFFER_POINTS], 384) ||
++				!pin_size(cage.buffers[BUFFER_POINT_CELLS], 256) ||
++				!pin_size(cage.buffers[BUFFER_CELL_POINTS], 32) ||
++				!pin_size(cage.buffers[BUFFER_STIFFNESS], 4)) {
+ 			break;
+ 		}
+ 		// Native allocation sizes, including the *entire* SHOWN muscle tail.
++		static_assert(MathdotFleshMuscles::MAX_MUSCLES == 64);
+ 		const int native_banks[9] = { BUFFER_MOTIONS, BUFFER_PULLS, BUFFER_FORCES, BUFFER_LASTS, BUFFER_WALLS, BUFFER_PRESSURES, BUFFER_SHOWN, BUFFER_TURN, BUFFER_BONES };
+ 		const uint32_t sizes[9] = { 256, 128, 96, 256, 384, 4, (8 + MathdotFleshMuscles::MAX_MUSCLES) * 16, 16, 48 };
+ 		const char *keys[9] = { "motion", "pulls", "forces", "lasts", "walls", "pressures", "shown", "turn", "bones" };
+@@ -80,9 +113,13 @@
+ 		uint32_t bank_bytes = 0;
+ 		for (int i = 0; i < 9; ++i) {
+ 			staged[i] = i == 7 ? alloc(sizes[i]) : cage.buffers[native_banks[i]];
++			if (i != 7 && !pin_size(staged[i], sizes[i])) {
++				allocation_ok = false;
++			}
+ 			committed[i] = alloc(sizes[i]);
+ 			sibling[i] = alloc(sizes[i]);
+-			allocation_ok = allocation_ok && staged[i].is_valid() && committed[i].is_valid() && sibling[i].is_valid();
++			allocation_ok = allocation_ok && exact_size(staged[i]) == sizes[i] &&
++					exact_size(committed[i]) == sizes[i] && exact_size(sibling[i]) == sizes[i];
+ 			bank_bytes += sizes[i];
+ 		}
+ 		if (!allocation_ok) {
+@@ -128,6 +165,9 @@
+ 		struct CommitPush { uint32_t words, generation, steps, reserved; };
+ 		static_assert(sizeof(CommitPush) == 16);
+ 		const auto run_one = [&](const char *p_label, const Push &p_frame_push, int p_steps, int p_inject, RID *p_committed, Dictionary &r_row) {
++			if (p_steps < 1 || p_steps > 128 || (p_inject != -1 && (p_inject < 2 || p_inject >= p_steps))) {
++				return false;
++			}
+ 			FrameFixture f = {};
+ 			f.step[0] = p_frame_push.step_time; f.step[1] = p_frame_push.lag; f.step[2] = p_frame_push.drag; f.step[3] = p_frame_push.cell_size;
+ 			f.material[0] = 1000.0f; f.material[1] = 35000.0f; f.material[2] = 35000.0f; f.material[3] = 0.5f;
+@@ -154,6 +194,15 @@
+ 				return false;
+ 			}
+ 			const RID point_bindings[11] = { fixture, cage.buffers[BUFFER_POINTS], cage.buffers[BUFFER_POINT_CELLS], cage.buffers[BUFFER_CELL_POINTS], staged[0], staged[2], staged[1], staged[4], status, trace, staged[5] };
++			const uint32_t point_sizes[11] = { sizeof(FrameFixture), 384, 256, 32, 256, 96, 128, 384, 32, trace_bytes, 4 };
++			for (int b = 0; b < 11; ++b) {
++				if (exact_size(point_bindings[b]) != point_sizes[b]) {
++					return false;
++				}
++			}
++			if (exact_size(readback) != total_bytes) {
++				return false;
++			}
+ 			Vector<RD::Uniform> point_uniforms;
+ 			for (int b = 0; b < 11; ++b) {
+ 				point_uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, b, point_bindings[b]));
+@@ -165,6 +214,10 @@
+ 			RID commit_sets[9];
+ 			// Establish all nine set allocations and sizes before any commit dispatch.
+ 			for (int i = 0; i < 9; ++i) {
++				if (exact_size(staged[i]) != sizes[i] || exact_size(p_committed[i]) != sizes[i] ||
++						staged[i] == p_committed[i] || exact_size(status) != 32) {
++					return false;
++				}
+ 				Vector<RD::Uniform> uniforms;
+ 				uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 0, status));
+ 				uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 1, staged[i]));
+--- a/modules/mathdot/mathdot_flesh_3d.cpp
++++ b/modules/mathdot/mathdot_flesh_3d.cpp
+@@ -795,8 +795,8 @@
+ 	CollisionShape3D *wall_node = nullptr;
+ 	Plane wall_plane;
+ 	if (frame_mode) {
+-		if (p_point_source.sha256_text() != "0586064b21308ef26de830e0e80f74e0ab8639f697b36d04d4666cbaddb7fe06" ||
+-				p_commit_source.sha256_text() != "00a8fe2ea4c73b9f99db5f336ef3717692622c23a1ba597e0408402e7f092ab5") {
++		if (p_point_source.sha256_text() != "826a884f790a139f18cb60c1cc6e03d3d3209e35e1dbacddf68dea82dd4c57c3" ||
++				p_commit_source.sha256_text() != "46f5040047deaf05128627d4d79b398620d6d43e64031c3ce76ac59ba2009fc0") {
+ 			return refuse("Exact archived shader sources required.");
+ 		}
+ 		// Exact 180-degree bone rotation; no approximate 90-degree quaternion.
+--- a/mathdot/checks/soft-flesh/reference/stage2b-native-frame/fixture/frame.gd
++++ b/mathdot/checks/soft-flesh/reference/stage2b-native-frame/fixture/frame.gd
+@@ -208,7 +208,7 @@
+ 		printerr("REFUSED: candidate tests=yes frame wrapper required")
+ 		quit(2)
+ 		return
+-	if not FileAccess.file_exists(point_path) or not FileAccess.file_exists(commit_path) or FileAccess.get_sha256(point_path) != "0586064b21308ef26de830e0e80f74e0ab8639f697b36d04d4666cbaddb7fe06" or FileAccess.get_sha256(commit_path) != "00a8fe2ea4c73b9f99db5f336ef3717692622c23a1ba597e0408402e7f092ab5":
++	if not FileAccess.file_exists(point_path) or not FileAccess.file_exists(commit_path) or FileAccess.get_sha256(point_path) != "826a884f790a139f18cb60c1cc6e03d3d3209e35e1dbacddf68dea82dd4c57c3" or FileAccess.get_sha256(commit_path) != "46f5040047deaf05128627d4d79b398620d6d43e64031c3ce76ac59ba2009fc0":
+ 		printerr("REFUSED: exact pinned shader source paths required")
+ 		quit(2)
+ 		return

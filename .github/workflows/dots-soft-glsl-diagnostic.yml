@@ -1,4 +1,4 @@
-name: Dots native private one-cell frame transaction
+name: Dots native one-cell transaction exact buffer layout
 on:
   push:
     branches:
@@ -34,7 +34,7 @@ jobs:
           echo "/usr/lib/ccache" >> "$GITHUB_PATH"
           echo "CCACHE_DIR=$RUNNER_TEMP/dots-soft-ccache" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/dots-soft-ccache" artifacts
-      - name: Pin exact native sources and apply both isolated test patches
+      - name: Pin exact native sources and apply three isolated test patches
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -51,10 +51,13 @@ jobs:
           FRAME=mathdot/checks/soft-flesh/reference/stage2b-native-frame
           test "$(git hash-object "$PATCH")" = dbcdf85e05b524d94373cb895f7a957541565bac
           test "$(git hash-object "$REF/native-frame-wrapper.patch")" = 3e7b4891c2a8fcfdf97a16aab798b7123f378824
-          test "$(git hash-object "$REF/native_solver_v2.glsl")" = 9670cf41e25a40feff1e3217acae8e6538ecc6b2
-          test "$(git hash-object "$REF/conditional_commit.glsl")" = fa733580614c011a166854b19319826110a20e29
-          test "$(git hash-object "$REF/audit_native_frame.py")" = e8557d1d4c08c2798312af1accc9a92b7551174a
-          printf '%s  %s\n' b7cc3a0e3e1e0f19b60bbb8413733f327082624dffd7dbe365a7da66ceabc40e "$PATCH" 23271367201ec96faaa6ef2a5e1ff2ef2d313f8ad9f5701a23d6f71acdee381d "$REF/native-frame-wrapper.patch" 0586064b21308ef26de830e0e80f74e0ab8639f697b36d04d4666cbaddb7fe06 "$REF/native_solver_v2.glsl" 00a8fe2ea4c73b9f99db5f336ef3717692622c23a1ba597e0408402e7f092ab5 "$REF/conditional_commit.glsl" b0781202876fe3c840f2606fe3bf9e743c0f0f38b072341e8547dbe6c9544c41 "$REF/audit_native_frame.py" > artifacts/source-pins.sha256
+          test "$(git hash-object "$REF/native_solver_v3.glsl")" = 5193396a0426bfc85df346da7a5fe37756a0540f
+          test "$(git hash-object "$REF/conditional_commit_v2.glsl")" = 135911daff7aa0d0f82d3713361f99be64e3794e
+          test "$(git hash-object "$REF/audit_native_frame_v3.py")" = 9626848dc2e66a7cf3bf3ab0cf68d1d66d3c581f
+          test "$(git hash-object servers/rendering/rendering_device.cpp)" = 71af66d5c80638171d888ff885c49433193a2587
+          test "$(git hash-object "$REF/native-frame-v3-host.patch")" = 386a4d56965af6785d92c6b9e7d50154c47b9c57
+          test "$(git hash-object "$REF/audit_invalid_guard.py")" = f4d2a502c214fa5a57a9dc33949fe0ba7d171cad
+          printf '%s  %s\n' ca081610f9b50f5ec7fd9396429a738e03148f5726fb21012410ba0984adb987 "$REF/native-frame-v3-host.patch" 95b901827050e5c29a2cfd4fcbd985acec5ec875dcbe2e06aa1db087bc097793 "$REF/audit_invalid_guard.py" b7cc3a0e3e1e0f19b60bbb8413733f327082624dffd7dbe365a7da66ceabc40e "$PATCH" 23271367201ec96faaa6ef2a5e1ff2ef2d313f8ad9f5701a23d6f71acdee381d "$REF/native-frame-wrapper.patch" 826a884f790a139f18cb60c1cc6e03d3d3209e35e1dbacddf68dea82dd4c57c3 "$REF/native_solver_v3.glsl" 46f5040047deaf05128627d4d79b398620d6d43e64031c3ce76ac59ba2009fc0 "$REF/conditional_commit_v2.glsl" 9f7e7cdb6ac80a949d9f4716745c19631b0aa5db6ed2ef6894e7fcd5b6485465 "$REF/audit_native_frame_v3.py" > artifacts/source-pins.sha256
           sha256sum -c artifacts/source-pins.sha256
           test ! -e "$FRAME"
           git apply --check "$PATCH"
@@ -69,13 +72,22 @@ jobs:
           test "$(git hash-object modules/mathdot/mathdot_flesh_frame_test.inc)" = 7409590ec04c267944d2c3a5df2c0762d2288a1b
           test "$(git hash-object "$FRAME/fixture/frame.gd")" = aefb10477099d314739c43486ab2d7f56f642e32
           test "$(git hash-object "$FRAME/fixture/project.godot")" = 53ca62b4f1f927df3c9776fc4a0da5cdf25fc036
+          git apply --check "$REF/native-frame-v3-host.patch"
+          git apply "$REF/native-frame-v3-host.patch"
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 09e1f2d52b093c9e7d48848b68c0d8047d4d01cb
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = cfc8cb46f703d072b449110a33769cd2d160c3f5
+          test "$(git hash-object modules/mathdot/mathdot_flesh_frame_test.inc)" = 115e642aa23d4dab2953154103bd75eb51cea533
+          test "$(git hash-object "$FRAME/fixture/frame.gd")" = 442e7aa03a0185b6f7d1d71c8bf37d6878519399
+          gzip -dc "$REF/actual-early-refusal/raw-failed-result.json.gz" > "$RUNNER_TEMP/previous-actual-refusal.json"
+          printf '%s  %s\n' a5da1fc40fe5515d3b37591dcdd971cb0d46c441ac113a927fcd1d7c581db2f4 "$RUNNER_TEMP/previous-actual-refusal.json" | sha256sum -c -
+          python "$REF/audit_invalid_guard.py" "$RUNNER_TEMP/previous-actual-refusal.json" | tee artifacts/previous-early-refusal-audit.log
           git diff --exit-code -- modules/mathdot/mathdot_flesh_body.cpp modules/mathdot/mathdot_flesh_body.h modules/mathdot/mathdot_flesh_mass_test.h modules/mathdot/mathdot_flesh.glsl
           git diff --stat | tee artifacts/native-patch.diffstat
           git status --short | tee artifacts/native-patch.status
           printf '%s\n' "$GITHUB_SHA" > artifacts/checkout-head.txt
           test ! -e modules/mathdot/tests/test_mathdot_flesh_mass_init.h
           printf '#include "../mathdot_flesh_mass_test.h"\n' > modules/mathdot/tests/test_mathdot_flesh_mass_init.h
-          PYTHONDONTWRITEBYTECODE=1 python "$REF/audit_native_frame.py" --self-test | tee artifacts/negative-controls.json
+          PYTHONDONTWRITEBYTECODE=1 python "$REF/audit_native_frame_v3.py" --self-test | tee artifacts/negative-controls.json
           python - artifacts/negative-controls.json <<'PY'
           import json,sys
           r=json.load(open(sys.argv[1]))
@@ -127,10 +139,10 @@ jobs:
           mkdir -p "$stage/fixture" "$stage/runtime" "$stage/cache" "$stage/config" "$stage/data"
           chmod 700 "$stage/runtime"
           cp "$FRAME/fixture/project.godot" "$FRAME/fixture/frame.gd" "$stage/fixture/"
-          cp "$REF/native_solver_v2.glsl" "$REF/conditional_commit.glsl" "$REF/audit_native_frame.py" "$stage/"
+          cp "$REF/native_solver_v3.glsl" "$REF/conditional_commit_v2.glsl" "$REF/audit_native_frame_v3.py" "$stage/"
           cmp "$FRAME/fixture/frame.gd" "$stage/fixture/frame.gd"
           cmp "$FRAME/fixture/project.godot" "$stage/fixture/project.godot"
-          for f in native_solver_v2.glsl conditional_commit.glsl audit_native_frame.py; do cmp "$REF/$f" "$stage/$f"; done
+          for f in native_solver_v3.glsl conditional_commit_v2.glsl audit_native_frame_v3.py; do cmp "$REF/$f" "$stage/$f"; done
           candidates=()
           for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
             if [ -r "$f" ]; then candidates+=("$f"); fi
@@ -150,13 +162,13 @@ jobs:
           set +e
           timeout --signal=TERM --kill-after=15s 600s xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' "$SOFT_ENGINE" \
             --path "$stage/fixture" --display-driver x11 --rendering-driver vulkan --rendering-method forward_plus --audio-driver Dummy \
-            --script frame.gd -- --expected-engine-sha="$GITHUB_SHA" --out="$ART/actual-result.json" --point-shader="$stage/native_solver_v2.glsl" --commit-shader="$stage/conditional_commit.glsl" 2>&1 | tee "$ART/actual-run.log"
+            --script frame.gd -- --expected-engine-sha="$GITHUB_SHA" --out="$ART/actual-result.json" --point-shader="$stage/native_solver_v3.glsl" --commit-shader="$stage/conditional_commit_v2.glsl" 2>&1 | tee "$ART/actual-run.log"
           frame_rc=${PIPESTATUS[0]}
           set -e
           echo "$frame_rc" > "$ART/actual-exit-code.txt"
           test -s "$ART/actual-result.json"
           set +e
-          PYTHONDONTWRITEBYTECODE=1 python "$stage/audit_native_frame.py" "$ART/actual-result.json" --engine-sha "$GITHUB_SHA" --require-software 2>&1 | tee "$ART/raw-audit.json"
+          PYTHONDONTWRITEBYTECODE=1 python "$stage/audit_native_frame_v3.py" "$ART/actual-result.json" --engine-sha "$GITHUB_SHA" --require-software 2>&1 | tee "$ART/raw-audit.json"
           audit_rc=${PIPESTATUS[0]}
           set -e
           echo "$audit_rc" > "$ART/audit-exit-code.txt"
@@ -172,7 +184,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-private-native-frame-evidence
+          name: dots-private-native-frame-v3-evidence
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn
