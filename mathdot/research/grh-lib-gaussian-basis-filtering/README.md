@@ -1,0 +1,11 @@
+# GRH r53 — alternative separable Gaussian bases (HOLD)
+Pin lsernau/grh-lean72fead102f663d5c7a407964a13dc0cf9d977207.8 distinct1976 selected lines,438/495. Tensor/product factorization analogy. Continuous covariance Σ=e1e1ᵀ+e2e2ᵀ same for eigen/root Cholesky (ordinary established), discrete bilinear/taps differ. LCG0x063fe2c8,1024 cases4 anisotropy strata [1,1.5],[1.5,3],[3,6],[6,12],σmax=.5+5.5u,σmin=σmax/ratio,θ=πu,16 plane frequencies each wx/wy±π. Truth exp(−.5 wᵀΣw). Symmetric taps z±4 weighted normalized, two 1D bilinear response product. Choose eigen vs Cholesky roots by min weighted frac variance Σw f(1−f). Fixed9 selected RMS .18754/.18416/.18568/.21011 vs eigen .18188/.16791/.19032/.23771; 17/33 standard stronger. Adaptive n=max(3,2ceil(4||basis||)+1): eigen .027135/.042980/.065341/.081590; axis+y Cholesky .015978/.038346/.064869/.083052; axis+x .016319/.037879/.063535/.083894; selected .017320/.039346/.063873/.081916. Mean taps51.41/42.51/36.10/34.18 vs eigen51.45/41.99/34.92/33.20; 36.2% low-aniso RMS improvement but worst .213 transfer; high aniso no benefit. Dense discrete EWA normalized4σ cutoff RMS .02404/.07161/.13640/.20425 taps536/308/140/78 (narrow ellipse itself alias-prone). Axis aligned isotropic separability/FFT static stronger. Conditional HOLD near-isotropic dynamic blur, actual screen/GPU/render or theorem proof absent.
+Paths grh/src/Lib:
+PadicHodge/Kisin/KummerChartExistence.lean c5d814281e4f360f3239f7297fe4e0467858f4ee L50–64,93–127,136–162
+ClassField/LocalDuality/CrystallineDuality.lean ef4116053f3f421b0bfdddec747dc840e1aa3e0e L111–147,169–202,224–230
+PadicComparison/Duality/GoodPairs.lean 804f1de9c509862b9a20724fe43caa32e0cf829e L62–72,103–140,200–242
+PadicComparison/Descent/TestCovers.lean 56b51f07f47a141a7b3deda7c1643618021f7fda L75–120,139–185,213–234
+Cohomology/SmoothBaseChange.lean b3fc05f1c981f01006ebe74d3059622ae95442e4 L60–73,113–194
+Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean da6b70b23861a08c7652059793b63e871d6f7f2c L79–134,156–207,222–235
+ClassField/Avatar/LocalGlobalCompatibility.lean 9117cdac850b32f1a9657ad23186e9cd52c7a3cb L44–79,122–191
+ClassField/Grunwald.lean 82071a9add85bb899e34432b69bbcc34873cee2f L85–115,163–177

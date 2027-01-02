@@ -677,3 +677,15 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [gln-spectral-diffraction-followup](gln-spectral-diffraction-followup/README.md)
 - No new source identities. 10,752 calculated spectral/angular pixel samples; refined ordinary LUT beats harmonic across all12 regimes (64px broad RMS1.030 vs6.118); REJECT runtime method.
+
+## 2027-01-01 — [gln-oscillator-recurrence-stability](gln-oscillator-recurrence-stability/README.md)
+- +12 GLn1228 lines; calculated aggregate oscillator recurrence unstable even F64 K8, ordinary per-mode wins; REJECT.
+
+## 2027-01-01 — [grh-lib-gaussian-basis-filtering](grh-lib-gaussian-basis-filtering/README.md)
+- +8 proposed438/495,1976 lines; calculated near-isotropic Cholesky filter lower error at similar taps; high anisotropy inconsistent, HOLD.
+
+## 2027-01-01 — [google-p2-modal-chain-32](google-p2-modal-chain-32/README.md)
+- +32 proposed4729/11003,26645 lines; calculated modal chain small swing accurate but large RMS36.58px, ordinary substeps win; HOLD tiny authored motion.
+
+## 2027-01-01 — [anthropic-formal-math-defensive-light-mixture](anthropic-formal-math-defensive-light-mixture/README.md)
+- +12 Anthropic876 lines,total116/6480; calculated bounded stale-light proposal loses moving occluder/bright cases; ordinary invalidation wins REJECT.
