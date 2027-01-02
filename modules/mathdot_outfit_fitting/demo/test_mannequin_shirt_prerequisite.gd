@@ -1,0 +1,405 @@
+extends SceneTree
+# Native HEADLESS prerequisite only. Never submit its JSON as a finite-view manifest.
+# Single connected body-conformal shirt (not an authored/draped linen garment).
+# Poses use one rest garment per shape; no per-pose refitting or weight changes.
+const BODIES := ["A_base","B_tall_lean","C_short_broad","D_upper_broad","E_fuller_mid"]
+const OUTFITS := ["linen_shirt","tunic_cuff_buckle","shirt_vest_buttons","shirt_vest_open_coat","coat_mantle_free_drape"]
+const POSES := ["rest_A","walk_L","walk_R","arms_overhead","arms_forward","elbow_flex","lunge_L","seated","crossbody_twist","deep_crouch"]
+const HELD := ["crossbody_twist","deep_crouch"]
+const BODY_SHA := ["422a098df09e9219782488a20e641bcd61511db3ec300f96ccd0a93a1aa3618a","60729ffff7dd21717015e48b21b6165a9f1148f52e783cc395f633152abe65ad","9b6ce0ab8588080531bcd73d0805a524fa96bed7b5b58bc5fe4dbcbc5899d777","4b7736ad18455615c5405366420dfb8bbe63f84f14b0b12c1625e56df3149420","330f23e320cc52b67f3742f1d1cadf2a0cb44fc6a347f8f5ded8107b989579f0"]
+const EXACT_SHA := "6f38ffd20940e6c75b3daecaf8af51f16abcdacdf34adce9c2d8d1d1c2b2ee5d"
+const FACE_SHA := "5cdee370f6fc8b7e006138e3f1041ce1df6033f0ec4b8bd22de2f78d93e4e93c"
+const FROZEN_INVALID := {"A_base/deep_crouch":124, "B_tall_lean/deep_crouch":102, "C_short_broad/elbow_flex":9, "C_short_broad/seated":14, "C_short_broad/deep_crouch":138, "D_upper_broad/elbow_flex":4, "D_upper_broad/deep_crouch":118, "E_fuller_mid/deep_crouch":130}
+const BODY_GAP := .005
+const SOURCE_OFFSET := .004
+const OFFSET_STEP := .002
+const MAX_ADDITION := .024
+var fit:Object
+var qa:Object
+var checks:=0
+var errors:Array[String]=[]
+func _initialize()->void:
+	call_deferred("run")
+func ck(ok:bool,msg:String)->bool:
+	checks+=1
+	if not ok:
+		errors.append(msg)
+		printerr("PREREQUISITE_INVALID ",msg)
+	return ok
+func read_exact(path:String,sha:String)->Dictionary:
+	if not ck(FileAccess.file_exists(path) and FileAccess.get_sha256(path)==sha,"input digest mismatch "+path.get_file()): return {}
+	var raw:Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not ck(raw is Dictionary,"input JSON not dictionary "+path.get_file()): return {}
+	return raw as Dictionary
+func digest(bytes:PackedByteArray)->String:
+	var context:=HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(bytes)
+	return context.finish().hex_encode()
+func v3(a:Array)->Vector3:
+	return Vector3(float(a[0]),float(a[1]),float(a[2]))
+func vertices(a:Array)->PackedVector3Array:
+	var s:=PackedVector3Array()
+	for p:Array in a: s.append(v3(p))
+	return s
+func indices(a:Array)->PackedInt32Array:
+	var s:=PackedInt32Array()
+	for f:Array in a: s.append_array(PackedInt32Array(f))
+	return s
+func array_data(v:PackedVector3Array,i:PackedInt32Array)->Array:
+	var a:Array=[]
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX]=v
+	a[Mesh.ARRAY_INDEX]=i
+	return a
+func mesh_from(v:PackedVector3Array,i:PackedInt32Array)->ArrayMesh:
+	var m:=ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,array_data(v,i))
+	return m
+func body(d:Dictionary)->ArrayMesh:
+	var a:=array_data(vertices(d.vertices),indices(d.triangles_clockwise))
+	var w:=PackedFloat32Array()
+	var j:=PackedInt32Array()
+	for i in range(d.vertices.size()):
+		w.append_array(PackedFloat32Array(d.joint_weights[i]))
+		j.append_array(PackedInt32Array(d.joint_indices[i]))
+	a[Mesh.ARRAY_BONES]=j
+	a[Mesh.ARRAY_WEIGHTS]=w
+	var m:=ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a,[],{},Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
+	return m
+func regions()->PackedInt32Array:
+	var r:=PackedInt32Array()
+	r.resize(7232)
+	r.fill(0)
+	return r
+func topo(shirt_indices:PackedInt32Array,nv:int)->Dictionary:
+	var edges:Dictionary={}
+	var adj:Array=[]
+	adj.resize(nv)
+	for j in range(nv): adj[j]=[]
+	for f in range(0,shirt_indices.size(),3):
+		for k in range(3):
+			var x:int=shirt_indices[f+k]
+			var y:int=shirt_indices[f+(k+1)%3]
+			var e:=Vector2i(mini(x,y),maxi(x,y))
+			edges[e]=int(edges.get(e,0))+1
+			adj[x].append(y)
+			adj[y].append(x)
+	var boundary:Dictionary={}
+	for e:Vector2i in edges:
+		var count:int=edges[e]
+		if count<1 or count>2:return {}
+		if count==1:
+			if not boundary.has(e.x):boundary[e.x]=[]
+			if not boundary.has(e.y):boundary[e.y]=[]
+			boundary[e.x].append(e.y)
+			boundary[e.y].append(e.x)
+	for j:int in boundary:
+		if boundary[j].size()!=2:return {}
+	var todo:Array=[0]
+	var seen:Dictionary={}
+	while not todo.is_empty():
+		var j:int=todo.pop_back()
+		if seen.has(j):continue
+		seen[j]=true
+		todo.append_array(adj[j])
+	var nloops:=0
+	var bv:Dictionary={}
+	for j:int in boundary:
+		if bv.has(j):continue
+		nloops+=1
+		todo=[j]
+		while not todo.is_empty():
+			var k:int=todo.pop_back()
+			if bv.has(k):continue
+			bv[k]=true
+			todo.append_array(boundary[k])
+	return {"vertices":nv,"triangles":shirt_indices.size()/3,"edges":edges.size(),"connected_vertices":seen.size(),"boundary_loops":nloops,"boundary_edges":boundary.size(),"euler":nv-edges.size()+shirt_indices.size()/3}
+func garment(src:ArrayMesh)->Dictionary:
+	var a:Array=src.surface_get_arrays(0)
+	var v:PackedVector3Array=a[Mesh.ARRAY_VERTEX]
+	var ix:PackedInt32Array=a[Mesh.ARRAY_INDEX]
+	var use:Dictionary={}
+	var selected:=PackedInt32Array()
+	var area:=PackedVector3Array()
+	area.resize(v.size())
+	var normals:=PackedVector3Array()
+	var incident:Array=[]
+	incident.resize(v.size())
+	for j in range(v.size()): incident[j]=[]
+	for f in range(ix.size()/3):
+		var t:=Vector3i(ix[3*f],ix[3*f+1],ix[3*f+2])
+		var n:Vector3=(v[t.z]-v[t.x]).cross(v[t.y]-v[t.x])
+		if not ck(n.length_squared()>0,"degenerate body triangle"):return {}
+		normals.append(n.normalized())
+		for k in range(3):
+			area[t[k]]+=n
+			incident[t[k]].append(f)
+		var c:Vector3=(v[t.x]+v[t.y]+v[t.z])/3.0
+		if c.y>.94 and c.y<1.455 and absf(c.x)<.31:
+			selected.append(f)
+			for k in range(3): use[t[k]]=true
+	if not ck(selected.size()==1117 and use.size()==604 and digest(selected.to_byte_array())==FACE_SHA,"frozen hem/neck/cuff chart selection mismatch"):return {}
+	var local_ids:Array=use.keys()
+	local_ids.sort()
+	var index_by_body_id:Dictionary={}
+	var gv:=PackedVector3Array()
+	var gix:=PackedInt32Array()
+	var af:=PackedInt32Array()
+	var bary:=PackedVector3Array()
+	var offset:=PackedFloat32Array()
+	var reg:=PackedInt32Array()
+	var groups:=PackedInt32Array()
+	var alignment:=1.0
+	for j:int in local_ids:
+		# Frozen deterministic exact one-vertex chart. Choose incident face
+		# most aligned with the body area-weighted vertex normal. No pose used.
+		var n:Vector3=area[j].normalized()
+		var f_best:=-1
+		var d_best:=-INF
+		for f:int in incident[j]:
+			var dot:float=normals[f].dot(n)
+			if dot>d_best:
+				f_best=f
+				d_best=dot
+		if not ck(f_best>=0 and d_best>.95,"weak chart orientation"):return {}
+		alignment=minf(alignment,d_best)
+		var b:=Vector3.ZERO
+		for k in range(3):
+			if ix[3*f_best+k]==j:b[k]=1
+		index_by_body_id[j]=gv.size()
+		af.append(f_best)
+		bary.append(b)
+		offset.append(SOURCE_OFFSET)
+		reg.append(0)
+		groups.append(-1)
+		gv.append(v[j]+normals[f_best]*offset[offset.size()-1])
+	for f:int in selected:
+		for k in range(3): gix.append(int(index_by_body_id[ix[3*f+k]]))
+	var topology:Dictionary=topo(gix,gv.size())
+	if not ck(topology.get("vertices",0)==604 and topology.get("triangles",0)==1117 and topology.get("edges",0)==1723 and topology.get("connected_vertices",0)==604 and topology.get("boundary_loops",0)==4 and topology.get("boundary_edges",0)==95 and topology.get("euler",0)==-2,"one connected shirt with four open boundaries"):return {}
+	var bind_map:=PackedInt32Array()
+	for j in range(21):bind_map.append(j)
+	var recipe:Dictionary={"source_face_regions":regions(),"target_face_regions":regions(),"surface_maps":[{"face":af,"bary":bary,"offset":offset,"region":reg,"rigid_group":groups}],"rigid_groups":[],"target_bind_map":bind_map,"destination_bind_count":21,"max_influences":8,"max_dropped_mass":.005,"source_match_tolerance":.0001}
+	var g:=mesh_from(gv,gix)
+	var mat:=StandardMaterial3D.new()
+	mat.albedo_color=Color(.42,.32,.23,1)
+	g.surface_set_material(0,mat)
+	g.surface_set_name(0,"diagnostic_connected_shirt")
+	return {"garment":g,"fit_recipe":recipe,"topology":topology,"selected_face_sha256":FACE_SHA,"minimum_anchor_alignment":alignment}
+func transform_rows(rows:Array)->Transform3D:
+	var b:=Basis(Vector3(rows[0][0],rows[1][0],rows[2][0]),Vector3(rows[0][1],rows[1][1],rows[2][1]),Vector3(rows[0][2],rows[1][2],rows[2][2]))
+	return Transform3D(b,Vector3(rows[0][3],rows[1][3],rows[2][3]))
+func palette(data:Dictionary,p:Dictionary)->Array:
+	var mats:Array=[]
+	for k in range(21):
+		var m:Transform3D=transform_rows(p.pose_model_matrices[k])*transform_rows(data.inverse_bind_model_matrices[k])
+		var a:Vector3=m.basis.x
+		var b:Vector3=m.basis.y
+		var c:Vector3=m.basis.z
+		if not ck(m.is_finite() and absf(m.basis.determinant()-1)<.00001 and absf(a.length_squared()-1)<.00001 and absf(b.length_squared()-1)<.00001 and absf(c.length_squared()-1)<.00001 and absf(a.dot(b))<.00001 and absf(a.dot(c))<.00001 and absf(b.dot(c))<.00001,"original palette non-rigid"):return []
+		mats.append(m)
+	return mats
+func valid_skin(m:ArrayMesh,topology:PackedInt32Array)->bool:
+	if m==null or m.get_surface_count()!=1:return false
+	var a:Array=m.surface_get_arrays(0)
+	var p:PackedVector3Array=a[Mesh.ARRAY_VERTEX]
+	var w:PackedFloat32Array=a[Mesh.ARRAY_WEIGHTS]
+	var j:PackedInt32Array=a[Mesh.ARRAY_BONES]
+	if a[Mesh.ARRAY_INDEX]!=topology or w.size()!=8*p.size() or j.size()!=w.size():return false
+	for x in range(p.size()):
+		if not p[x].is_finite():return false
+		var sum:=0.0
+		for k in range(8):
+			var i:=x*8+k
+			if not is_finite(w[i]) or w[i]<0 or w[i]>1 or j[i]<0 or j[i]>=21:return false
+			sum+=w[i]
+		if absf(sum-1.0)>.0005:return false
+	return true
+func bake(m:ArrayMesh,palette_mats:Array)->ArrayMesh:
+	var a:Array=m.surface_get_arrays(0)
+	var p:PackedVector3Array=a[Mesh.ARRAY_VERTEX]
+	var w:PackedFloat32Array=a[Mesh.ARRAY_WEIGHTS]
+	var j:PackedInt32Array=a[Mesh.ARRAY_BONES]
+	var v:=PackedVector3Array()
+	for i in range(p.size()):
+		var q:=Vector3.ZERO
+		for k in range(8):
+			var t:Transform3D=palette_mats[j[i*8+k]]
+			q+=(t*p[i])*w[i*8+k]
+		v.append(q)
+	return mesh_from(v,a[Mesh.ARRAY_INDEX])
+func pose_audits(b:ArrayMesh,g:ArrayMesh,offline:ArrayMesh,q:Dictionary,mats:Array)->Dictionary:
+	var pg:=bake(g,mats)
+	var native:Dictionary=qa.call("audit_pose_geometry",b,[{"mesh":pg}],q)
+	var mixed:Dictionary=qa.call("audit_pose_geometry",offline,[{"mesh":pg}],q)
+	return {"native_lbs_pair":native,"frozen_dqs_body_vs_native_lbs_shirt_diagnostic":mixed}
+func run()->void:
+	var folder:=""
+	var out:=""
+	var expected_sha:=""
+	for arg:String in OS.get_cmdline_user_args():
+		if arg.begins_with("--fixtures="):folder=arg.trim_prefix("--fixtures=")
+		elif arg.begins_with("--output="):out=arg.trim_prefix("--output=")
+		elif arg.begins_with("--expected-engine-sha="):expected_sha=arg.trim_prefix("--expected-engine-sha=")
+	var engine:=Engine.get_version_info()
+	if not ck(folder.is_absolute_path() and out.is_absolute_path() and not FileAccess.file_exists(out),"fresh absolute inputs/output required") or not ck(expected_sha.length()==40 and engine.get("hash","")==expected_sha and engine.get("build","")=="custom_build","exact custom linked Mathdot required") or not ck(ClassDB.class_exists("MathdotOutfitFitting") and ClassDB.class_exists("MathdotOutfitRestQA"),"native classes required"):
+		quit(2)
+		return
+	fit=ClassDB.instantiate("MathdotOutfitFitting")
+	qa=ClassDB.instantiate("MathdotOutfitRestQA")
+	var exact:=read_exact(folder.path_join("exact_diffused.json"),EXACT_SHA)
+	if exact.is_empty():quit(2);return
+	var statuses:Dictionary={}
+	for row:Dictionary in exact.results:
+		var name:String=String(row.body).trim_suffix("_diffused8")
+		var p:String=row.pose
+		var k:=name+"/"+p
+		var ct:int=int(row.summary.contacts)
+		var valid:bool=int(row.return_code)==0 and int(row.summary.self_clear)==1 and ct==0 and int(row.summary.unknown)==0 and int(row.summary.budget)==0
+		if not ck(name in BODIES and p in POSES and row.withheld==(p in HELD) and not statuses.has(k) and valid==(not FROZEN_INVALID.has(k)) and (valid or ct==int(FROZEN_INVALID.get(k,-1))),"frozen exact audit row mismatch "+k):
+			quit(2)
+			return
+		statuses[k]={"valid":valid,"receipt":row}
+	if not ck(statuses.size()==50 and FROZEN_INVALID.size()==8,"frozen complete body grid"):quit(2);return
+	var datasets:Array=[]
+	for i in range(5):
+		var d:=read_exact(folder.path_join(BODIES[i]+"_diffused8.json"),BODY_SHA[i])
+		if d.is_empty():quit(2);return
+		if not ck(d.vertices.size()==3618 and d.triangles_clockwise.size()==7232 and d.slots==8 and d.bone_names.size()==21 and d.poses.size()==10 and (i==0 or d.triangles_clockwise==datasets[0].triangles_clockwise),"frozen original mesh and topology"):
+			quit(2)
+			return
+		datasets.append(d)
+	var src:=body(datasets[0])
+	var cloth:=garment(src)
+	if cloth.is_empty():quit(2);return
+	var g:ArrayMesh=cloth.garment
+	var shirt_ix:PackedInt32Array=g.surface_get_arrays(0)[Mesh.ARRAY_INDEX]
+	var src_arrays:=src.surface_get_arrays(0).duplicate(true)
+	var g_arrays:=g.surface_get_arrays(0).duplicate(true)
+	var rec0:Dictionary=cloth.fit_recipe.duplicate(true)
+	var q:Dictionary={"body_face_regions":regions(),"body_gap":BODY_GAP,"layer_gap":.005,"chart_gap":.005,"match_tolerance":.0001}
+	# Freeze bounded repair before pose checks. Same rest fit for train and held-out;
+	# poses never influence offset choices; this is not a pose-aware optimizer.
+	var prop:Dictionary={"step_m":OFFSET_STEP,"max_addition_m":MAX_ADDITION,"max_candidates":16,"max_audits":16,"pose_transforms":[]}
+	var rows:Array=[]
+	var rest_reports:Array=[]
+	var counts:Dictionary={}
+	var native_clear:=0
+	var mixed_clear:=0
+	var ordinary_clear:=0
+	var recovered_native:=0
+	var lost_native:=0
+	var frozen_body_blocks:=0
+	for i in range(5):
+		var name:String=BODIES[i]
+		var d:Dictionary=datasets[i]
+		var tgt:=body(d)
+		var t_arrays:=tgt.surface_get_arrays(0).duplicate(true)
+		var body_ix:PackedInt32Array=t_arrays[Mesh.ARRAY_INDEX]
+		if not ck(valid_skin(tgt,body_ix),"native decoded body weight validation "+name):quit(2);return
+		# Ordinary direct Stage1 first. Do not use bounded result to define baseline.
+		var old:Dictionary=fit.call("fit",src,tgt,g,cloth.fit_recipe)
+		var base:ArrayMesh=old.get("mesh",null)
+		var old_rest:Dictionary={}
+		if old.get("ok",false):
+			if not ck(valid_skin(base,shirt_ix) and base.surface_get_material(0)==g.surface_get_material(0),"ordinary topology/bind/material invariant"):quit(2);return
+			old_rest=qa.call("audit",tgt,[{"mesh":base}],q)
+		else:
+			if not ck(base==null and old.has("reason"),"ordinary refusal leaked mesh"):quit(2);return
+		var result:Dictionary=fit.call("fit_layered",src,tgt,[{"garment":g,"fit_recipe":cloth.fit_recipe}],q,prop)
+		var candidate:ArrayMesh=null
+		var candidate_rest:Dictionary={}
+		var extra:Variant=null
+		if result.get("ok",false):
+			if not ck(result.get("meshes",[]).size()==1 and result.get("offset_additions",[]).size()==1 and result.get("pose_count",-1)==0,"one rest-only bounded result"):quit(2);return
+			candidate=result.meshes[0]
+			extra=result.offset_additions[0]
+			if not ck(valid_skin(candidate,shirt_ix) and candidate.surface_get_material(0)==g.surface_get_material(0) and float(extra)>=0 and float(extra)<=MAX_ADDITION and absf(float(extra)/OFFSET_STEP-roundf(float(extra)/OFFSET_STEP))<.0001,"bounded topology/bind/material invariant"):quit(2);return
+			candidate_rest=qa.call("audit",tgt,[{"mesh":candidate}],q)
+			if not ck(candidate_rest.get("ok",false),"independent native rest audit contradicted accepted fit"):quit(2);return
+		else:
+			if not ck(not result.has("mesh") and not result.has("meshes") and result.has("reason"),"bounded transactional refusal"):quit(2);return
+		var fit_receipt:Dictionary=result.duplicate()
+		fit_receipt.erase("meshes")
+		rest_reports.append({"body":name,"ordinary_fit_ok":old.get("ok",false),"ordinary_reason":old.get("reason",""),"ordinary_rest_qa":old_rest,"bounded_fit":fit_receipt,"bounded_rest_qa_independent":candidate_rest,"offset_addition_m":extra})
+		for p:Dictionary in d.poses:
+			var pn:String=p.name
+			var key:=name+"/"+pn
+			if not ck(statuses.has(key) and p.withheld==(pn in HELD),"original pose label/split mismatch "+key):quit(2);return
+			var frozen:Dictionary=statuses[key]
+			var row:Dictionary={"body":name,"pose":pn,"outfit":"linen_shirt","withheld":pn in HELD,"mask_enabled":false,"ordinary_baseline":"not_run","status":"blocked_fit","reason":"rest fit refused; no pose garment"}
+			if not frozen.valid:
+				row.status="blocked_body"
+				row.reason="exact frozen body contact; no garment evaluation"
+				row.block_evidence=frozen.receipt
+			else:
+				var mats:=palette(d,p)
+				if mats.size()!=21:quit(2);return
+				var native_body:=bake(tgt,mats)
+				var frozen_body:=mesh_from(vertices(p.positions),body_ix)
+				var bv:PackedVector3Array=native_body.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+				var fv:PackedVector3Array=frozen_body.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+				var discrepancy:=0.0
+				for j in range(bv.size()):discrepancy=maxf(discrepancy,bv[j].distance_to(fv[j]))
+				row["native_vs_frozen_body_max_m"]=discrepancy
+				var ob:=false
+				var cb:=false
+				if base!=null:
+					var audit:=pose_audits(native_body,base,frozen_body,q,mats)
+					row["ordinary_pose_audits"]=audit
+					ob=old_rest.get("ok",false) and audit.native_lbs_pair.get("ok",false)
+					row.ordinary_baseline="pass" if ob else "refuse"
+				else:
+					row.ordinary_baseline="refuse"
+				if ob:ordinary_clear+=1
+				if candidate!=null:
+					var audit:=pose_audits(native_body,candidate,frozen_body,q,mats)
+					row["bounded_pose_audits"]=audit
+					cb=candidate_rest.get("ok",false) and audit.native_lbs_pair.get("ok",false)
+					if cb:
+						native_clear+=1
+						if not ob:recovered_native+=1
+					elif ob:lost_native+=1
+					if audit.frozen_dqs_body_vs_native_lbs_shirt_diagnostic.get("ok",false):mixed_clear+=1
+					if not audit.native_lbs_pair.get("body_closed",false):
+						row.status="blocked_body"
+						row.reason="native CPU LBS body not certified; separate from frozen offline body"
+					elif not cb:
+						row.status="blocked_unmasked_geometry"
+						row.reason="native paired LBS unmasked pose audit refused"
+					elif not audit.frozen_dqs_body_vs_native_lbs_shirt_diagnostic.get("ok",false):
+						row.status="blocked_unmasked_geometry"
+						row.reason="native LBS pair clear; mixed offline-body stress refused (diagnostic only)"
+					else:
+						row.status="blocked_lod"
+						row.reason="geometry prerequisite only; authored garment/LOD/coverage/render/visual gates pending"
+				elif ob:
+					lost_native+=1
+			for o:String in OUTFITS:
+				var r:Dictionary=row.duplicate(true) if o=="linen_shirt" else {"body":name,"pose":pn,"outfit":o,"withheld":pn in HELD,"mask_enabled":false,"ordinary_baseline":"not_run","status":"blocked_fit","reason":"outfit not authored; outside single-shirt prerequisite"}
+				if not frozen.valid:
+					r.status="blocked_body"
+					r.reason="exact frozen body contact; no garment evaluation"
+					r.block_evidence=frozen.receipt
+					frozen_body_blocks+=1
+				rows.append(r)
+				counts[r.status]=int(counts.get(r.status,0))+1
+		if not ck(tgt.surface_get_arrays(0)==t_arrays,"target rest body unchanged "+name):quit(2);return
+	if not ck(src.surface_get_arrays(0)==src_arrays and g.surface_get_arrays(0)==g_arrays and cloth.fit_recipe==rec0,"source garment and recipe unchanged") or not ck(rows.size()==250 and frozen_body_blocks==40,"complete 250-row denominator; 40 frozen invalid rows retained"):quit(2);return
+	var dedup:Dictionary={}
+	for r:Dictionary in rows:
+		var k:String=r.body+"/"+r.outfit+"/"+r.pose
+		if not ck(not dedup.has(k),"duplicate matrix row"):quit(2);return
+		dedup[k]=true
+	var report:Dictionary={"mode":"native_headless_single_mannequin_shirt_prerequisite_NOT_FINAL","finite_view_gate_passed":false,"universal_view_claim":false,"engine":engine,"engine_commit":expected_sha,"input_body_sha256":BODY_SHA,"input_exact_body_audit_sha256":EXACT_SHA,"topology":cloth.topology,"selected_face_sha256":FACE_SHA,"minimum_anchor_alignment":cloth.minimum_anchor_alignment,"original_offset_m":SOURCE_OFFSET,"offset_step_m":OFFSET_STEP,"max_addition_m":MAX_ADDITION,"body_gap_m":BODY_GAP,"case_status":counts,"planned_views":12000,"accepted_views":0,"frozen_valid_bodies":42,"frozen_invalid_body_rows":frozen_body_blocks,"ordinary_native_lbs_clear_of_50_shirt_poses":ordinary_clear,"bounded_native_lbs_clear_of_50_shirt_poses":native_clear,"bounded_mixed_method_clear_of_50_shirt_poses":mixed_clear,"recovered_native":recovered_native,"lost_native":lost_native,"rest_reports":rest_reports,"cases":rows,"checks":checks,"failures":errors,"inputs_unchanged":true,"limitations":["one diagnostic body-conformal shirt, not actual authored linen/drape","no multilayer fitting, body mask, LOD, coverage or render","native decoded CPU LBS paired body and shirt; frozen Blender DQS/corrective-smoothed body vs LBS shirt is only a separate cross-method stress diagnostic","four outfits not authored; their admissible rows explicitly blocked_fit","no final finite-view gate or production acceptance"]}
+	var writer:=FileAccess.open(out,FileAccess.WRITE)
+	if not ck(writer!=null,"cannot write fresh evidence JSON"):quit(2);return
+	writer.store_string(JSON.stringify(report,"\t")+"\n")
+	writer.flush()
+	var write_ok:bool=writer.get_error()==OK
+	writer.close()
+	if not ck(write_ok,"failed writing evidence JSON"):quit(2);return
+	print("OUTFIT_MANNEQUIN_SHIRT_PREREQUISITE_NOT_FINAL rows=250 frozen_invalid_rows=40 ordinary_native_clear=",ordinary_clear," bounded_native_clear=",native_clear," mixed_clear=",mixed_clear," recovered=",recovered_native," lost=",lost_native," accepted_views=0")
+	quit(0)

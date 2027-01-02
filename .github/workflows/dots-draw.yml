@@ -1,4 +1,4 @@
-name: Dots native outfit curved articulated control
+name: Dots native outfit frozen mannequin shirt prerequisite
 on:
   push:
     branches:
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   outfit-stage1:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 160
     env:
       CCACHE_MAXSIZE: 3G
       LIBGL_ALWAYS_SOFTWARE: '1'
@@ -51,6 +51,21 @@ jobs:
           test "$(git hash-object "$D/demo/test_stage2_curved.gd")" = eaab6a993fd782d1b45f471e5620f6c77875964f
           printf '%s  %s\n' c355ee1ee017518257fd37f6ca605a1c2a49c5b9130b65d07d7685c01bed3092 "$D/demo/test_stage2_curved.gd" > artifacts/fixture.sha256
           sha256sum -c artifacts/fixture.sha256
+          test "$(git hash-object "$D/demo/test_mannequin_shirt_prerequisite.gd")" = 0355cae62358cb31fccd4e14100d5e592f737c5a
+          F="$D/fixtures/frozen_body_inputs"
+          test "$(git hash-object "$F/A_base_diffused8.json.xz")" = 5697601a8e503f0b7a457e06b9c32ea532ea8db1
+          test "$(git hash-object "$F/B_tall_lean_diffused8.json.xz")" = e4adbee639b9d532202e62051e3721df9fd09c1b
+          test "$(git hash-object "$F/C_short_broad_diffused8.json.xz")" = fe003d054a0dce87b46b4f4bd94958e1927a54ee
+          test "$(git hash-object "$F/D_upper_broad_diffused8.json.xz")" = 372f128697f174eef585358ddf42dbcf840edb0e
+          test "$(git hash-object "$F/E_fuller_mid_diffused8.json.xz")" = 593084c5cd9ff6a703313d50f2b79653145ba015
+          test "$(git hash-object "$D/fixtures/weight_diffusion_audit/exact_diffused.json")" = d1287e060bc97dc3eae05362399c15a710631b3d
+          OUT="$RUNNER_TEMP/frozen-outfit-body-inputs"
+          mkdir -p "$OUT"
+          for f in "$F/"*.json.xz; do xz -dc "$f" > "$OUT/$(basename "$f" .xz)"; done
+          cp "$D/fixtures/weight_diffusion_audit/exact_diffused.json" "$OUT/exact_diffused.json"
+          printf '%s  %s\n' 422a098df09e9219782488a20e641bcd61511db3ec300f96ccd0a93a1aa3618a "$OUT/A_base_diffused8.json" 60729ffff7dd21717015e48b21b6165a9f1148f52e783cc395f633152abe65ad "$OUT/B_tall_lean_diffused8.json" 9b6ce0ab8588080531bcd73d0805a524fa96bed7b5b58bc5fe4dbcbc5899d777 "$OUT/C_short_broad_diffused8.json" 4b7736ad18455615c5405366420dfb8bbe63f84f14b0b12c1625e56df3149420 "$OUT/D_upper_broad_diffused8.json" 330f23e320cc52b67f3742f1d1cadf2a0cb44fc6a347f8f5ded8107b989579f0 "$OUT/E_fuller_mid_diffused8.json" 6f38ffd20940e6c75b3daecaf8af51f16abcdacdf34adce9c2d8d1d1c2b2ee5d "$OUT/exact_diffused.json" > artifacts/frozen-inputs.sha256
+          sha256sum -c artifacts/frozen-inputs.sha256
+          echo "OUTFIT_FROZEN=$OUT" >> "$GITHUB_ENV"
       - name: Frozen bounded fitting standalone regression
         run: |
           set -euo pipefail
@@ -90,10 +105,32 @@ jobs:
           grep -Eq 'OUTFIT_STAGE2_CURVED_NATIVE checks=[0-9]+ failures=0 .*scope=five-curved-controls-only' artifacts/outfit-stage2-curved-native.log
           test "$(grep -c '^CURVED_CASE' artifacts/outfit-stage2-curved-native.log)" -eq 5
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/outfit-stage2-curved-native.log
+      - name: Actual native connected mannequin shirt geometry prerequisite and full denominator
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/frozen-inputs.sha256
+          export XDG_DATA_HOME="$RUNNER_TEMP/shirt-data" XDG_CACHE_HOME="$RUNNER_TEMP/shirt-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/shirt-config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+          test ! -e "$PWD/artifacts/shirt-prerequisite.json"
+          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_mannequin_shirt_prerequisite.gd -- --fixtures="$OUTFIT_FROZEN" --output="$PWD/artifacts/shirt-prerequisite.json" --expected-engine-sha="$GITHUB_SHA" 2>&1 | tee artifacts/shirt-prerequisite.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/shirt-prerequisite.log
+          python - artifacts/shirt-prerequisite.json "$GITHUB_SHA" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert d['mode']=='native_headless_single_mannequin_shirt_prerequisite_NOT_FINAL' and d['engine_commit']==sys.argv[2]
+          assert d['frozen_valid_bodies']==42 and d['frozen_invalid_body_rows']==40 and d['planned_views']==12000 and d['accepted_views']==0
+          assert d['finite_view_gate_passed'] is False and d['universal_view_claim'] is False and d['inputs_unchanged'] is True
+          cases=d['cases']; assert len(cases)==250 and len({(r['body'],r['outfit'],r['pose']) for r in cases})==250
+          assert not d['failures'] and all(r['mask_enabled'] is False and r['status']!='pass_finite' for r in cases)
+          assert sum(r['outfit']=='linen_shirt' for r in cases)==50
+          assert all(r['status'] in ('blocked_body','blocked_fit') for r in cases if r['outfit']!='linen_shirt')
+          print('FULL_DENOMINATOR_NOT_FINAL rows=250, frozen_invalid_rows=40, rendered_views=0')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-outfit-curved-native-evidence
+          name: dots-outfit-mannequin-shirt-prerequisite
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn
