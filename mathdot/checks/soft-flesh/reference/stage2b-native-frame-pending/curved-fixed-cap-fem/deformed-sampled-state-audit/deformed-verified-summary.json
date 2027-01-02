@@ -1,0 +1,48 @@
+{
+  "mode": "actual sampled CPU represented states, not continuous contact",
+  "frames": 480,
+  "tets_checked": 737280,
+  "triangle_pairs": 62791680,
+  "exact_pairs": 1546307,
+  "pruned": 61245373,
+  "adjacent_exact_pairs": 1466880,
+  "all_global_PL_injective": true,
+  "cases": [
+    {
+      "case": "nh_lean",
+      "frames": 120,
+      "min_J": 0.9623103912685093,
+      "max_volume_error": 0.00024206141472604692,
+      "min_z": 0.0,
+      "cap_exact": true
+    },
+    {
+      "case": "nh_inverted",
+      "frames": 120,
+      "min_J": 0.9880608876219839,
+      "max_volume_error": 0.005089755890385517,
+      "min_z": 0.0,
+      "cap_exact": true
+    },
+    {
+      "case": "linear_lean",
+      "frames": 120,
+      "min_J": 0.945204953139444,
+      "max_volume_error": 0.007958519657580876,
+      "min_z": 0.0,
+      "cap_exact": true
+    },
+    {
+      "case": "linear_inverted",
+      "frames": 120,
+      "min_J": 0.988147571718665,
+      "max_volume_error": 0.003522525933230769,
+      "min_z": 0.0,
+      "cap_exact": true
+    }
+  ],
+  "trace_sha256": "9eccfaf24b7373db3e032468b3c85d86c06ac8e25f97a33c03136f5e7ad9083e",
+  "audit_sha256": "647dd62af4825986409faa570418aaf16c6e53062102a94fd1407be6582cfc8d",
+  "base_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "frames_sha256": "caff0c98267d9edf6f15790dc5cd66a7a8560162cdbe088cb40db2897fe2d371"
+}

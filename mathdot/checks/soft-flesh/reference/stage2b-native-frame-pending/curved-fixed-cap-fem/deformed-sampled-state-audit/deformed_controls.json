@@ -1,0 +1,29 @@
+{
+  "source_blob": "7be740b7e31abae3d433a65148a6f0061520c031",
+  "base_generator_blob": "588e26d88a4d77d0aed43e308a44696558bb26dc",
+  "mode": "represented_geometry_only",
+  "controls": {
+    "controls": 14,
+    "all_pass": true
+  },
+  "frames": [
+    {
+      "label": "source_rest_only",
+      "tets": 1536,
+      "boundary_faces": 512,
+      "pruned": 127552,
+      "exact_pairs": 3264,
+      "adjacent_exact_pairs": 3056,
+      "exact_positive_tets": true,
+      "exact_volume_closed": true,
+      "embedded_boundary": true,
+      "global_pl_injective_by_Lipman_Theorem1": true
+    }
+  ],
+  "limits": [
+    "Only sampled frame states, no continuous swept collision or physics validity",
+    "Solver input and output fixture hashes must match expected provenance, no tuning/no shape modification",
+    "Global PL injectivity by orientation-preserving nondegenerate map of original compact manifold with bijective boundary (Lipman Theorem 1, https://epubs.siam.org/doi/10.1137/130939754)"
+  ],
+  "execution": "independent V8 source-rest and controls only, no deformed FEM frames supplied or tested"
+}
