@@ -1,4 +1,4 @@
-name: Dots active-axis and native input validation
+name: Dots native private one-cell frame transaction
 on:
   push:
     branches:
@@ -11,7 +11,7 @@ concurrency:
   group: dots-soft-body-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  active-and-native-vulkan:
+  private-native-frame:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -27,118 +27,16 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y build-essential clang lld ccache time pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools ffmpeg libshaderc1 libx11-dev libxcursor-dev libxinerama-dev libxi-dev libxrandr-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
+          sudo apt-get install -y build-essential clang lld ccache time pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools ffmpeg libshaderc1 libx11-dev libxcursor-dev libxinerama-dev libxrandr-dev libxi-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
           python3 -m venv "$RUNNER_TEMP/dots-venv"
           "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard numpy scipy Pillow
           echo "$RUNNER_TEMP/dots-venv/bin" >> "$GITHUB_PATH"
           echo "/usr/lib/ccache" >> "$GITHUB_PATH"
           echo "CCACHE_DIR=$RUNNER_TEMP/dots-soft-ccache" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/dots-soft-ccache" artifacts
-      - name: Pin unchanged conforming candidate sources
+      - name: Pin exact native sources and apply both isolated test patches
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git hash-object modules/mathdot/mathdot_flesh_body.cpp)" = 663ccdf18d3273806b44b9ba01f68e37f7c0002a
-          test "$(git hash-object modules/mathdot/mathdot_flesh_body.h)" = 47f686b207cce488562e320ea61e00ac96b5d067
-          test "$(git hash-object modules/mathdot/mathdot_flesh_mass_test.h)" = 9cbb7197ec16fcbe59af7b1fcad5c301ef9cd6b5
-          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = c253004e7b2a0b4e3be40a4adafcaff652988cad
-          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = 93e9023135a83a389dea52e3d54df3d522f19f62
-          test "$(git hash-object modules/mathdot/mathdot_flesh.glsl)" = 879e8ab288454a26be23b49d187dd492bd3761bf
-          test ! -e modules/mathdot/tests/test_mathdot_flesh_mass_init.h
-          printf '#include "../mathdot_flesh_mass_test.h"\n' > modules/mathdot/tests/test_mathdot_flesh_mass_init.h
-      - uses: actions/cache@v4
-        with:
-          path: ${{ runner.temp }}/dots-soft-ccache
-          key: dots-soft-body-ubuntu24-${{ github.sha }}
-          restore-keys: dots-soft-body-ubuntu24-
-      - name: Build exact unchanged linked Mathdot
-        run: |
-          set -euo pipefail
-          scons platform=linuxbsd target=editor tests=yes scu_build=all debug_symbols=no linker=lld -j2 2>&1 | tee artifacts/build-candidate.log
-          ENGINE="$(find bin -maxdepth 1 -type f -executable -name 'godot.linuxbsd.editor*' -print -quit)"
-          test -x "$ENGINE"
-          echo "SOFT_ENGINE=$PWD/$ENGINE" >> "$GITHUB_ENV"
-          sha256sum "$ENGINE" > artifacts/candidate-binary.sha256
-          "$ENGINE" --headless --version | tee artifacts/candidate-version.txt
-      - name: Actual standalone generated-cube active-axis Vulkan diagnostic
-        id: stage2b_active_glsl
-        timeout-minutes: 6
-        run: |
-          set -euo pipefail
-          REF=mathdot/checks/soft-flesh/reference/stage2b-glsl-active-axis
-          ART="$PWD/artifacts/stage2b-glsl-active"
-          mkdir -p "$ART"
-          test ! -e "$ART/actual-result.json"
-          test ! -e "$ART/raw-audit.json"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test -x "$SOFT_ENGINE"
-          sha256sum -c artifacts/candidate-binary.sha256 | tee "$ART/candidate-binary-check.log"
-          sha256sum "$SOFT_ENGINE" > "$ART/executed-binary.sha256"
-          test "$(cut -d' ' -f1 "$ART/executed-binary.sha256")" = "$(cut -d' ' -f1 artifacts/candidate-binary.sha256)"
-          # Archive/source pins are deliberately independent of workflow commit.
-          test "$(git hash-object "$REF/component_active_axis.comp.glsl")" = c00b6e5ceb8ec5fca0de6cbe943e525a087dd165
-          test "$(git hash-object "$REF/fixtures.json")" = 87d1f31e2af4aa8580bf081f300a62139026a66e
-          test "$(git hash-object "$REF/runner/project.godot")" = 376357a6c10d69a711ec79d0e7512398de23eb29
-          test "$(git hash-object "$REF/runner/run_fixture.gd")" = 0a9781a35f2c4407b3bdccf9d4915d79f71a17e0
-          test "$(git hash-object "$REF/runner/audit_actual_raw.py")" = 9345ddd1d6bdd5f4574ea99ce28c7cdef7a45639
-          {
-            printf '%s  %s\n' 1a282d831baef584187d0e178ef681fa65352a3b651374dfffae815219cf5d1a "$REF/component_active_axis.comp.glsl"
-            printf '%s  %s\n' 22b83fccc5bee9ba0ae632e55af96e87923e35860479759c108a1be82b7a4acb "$REF/fixtures.json"
-            printf '%s  %s\n' c8b10412d7c37c558be05841a44f74d00b1704a8a957d76564231d559cb168e8 "$REF/runner/project.godot"
-            printf '%s  %s\n' bcda6382b5e4de0879a72154b559c7ff0cffb8e71c59facad3aa687227de5430 "$REF/runner/run_fixture.gd"
-            printf '%s  %s\n' 2788a904c0ba1ff3b86aa5c52ae78ee37fcb912eb1ccfcf66023a1f0cf44f88f "$REF/runner/audit_actual_raw.py"
-          } > "$ART/source-pins.sha256"
-          sha256sum -c "$ART/source-pins.sha256"
-          # Keep checkout read-only; temporary Godot import/cache and auditor copy.
-          stage="$(mktemp -d "$RUNNER_TEMP/stage2b-active.XXXXXX")"
-          mkdir -p "$stage/runner" "$stage/cache" "$stage/config" "$stage/data"
-          cp "$REF/component_active_axis.comp.glsl" "$REF/fixtures.json" "$stage/"
-          cp "$REF/runner/project.godot" "$REF/runner/run_fixture.gd" "$REF/runner/audit_actual_raw.py" "$stage/runner/"
-          for f in component_active_axis.comp.glsl fixtures.json runner/project.godot runner/run_fixture.gd runner/audit_actual_raw.py; do
-            cmp "$REF/$f" "$stage/$f"
-          done
-
-          candidates=()
-          for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
-            if [ -r "$f" ]; then candidates+=("$f"); fi
-          done
-          test "${#candidates[@]}" -ge 1
-          icd="${candidates[0]}"
-          python - "$icd" <<'PY'
-          import json,pathlib,sys
-          d=json.loads(pathlib.Path(sys.argv[1]).read_text())
-          assert 'libvulkan_lvp.so' in d['ICD']['library_path'],d
-          PY
-          cp "$icd" "$ART/software-icd.json"
-          export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
-          unset VK_ADD_DRIVER_FILES
-          export XDG_CACHE_HOME="$stage/cache" XDG_CONFIG_HOME="$stage/config" XDG_DATA_HOME="$stage/data"
-          timeout --signal=TERM --kill-after=10s 30s xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' vulkaninfo --summary > "$ART/vulkan-selected-summary.txt" 2>&1
-          # Exactly the linked Mathdot candidate; no headless/schema fallback.
-          /usr/bin/time -v -o "$ART/diagnostic-walltime.txt" \
-            timeout --signal=TERM --kill-after=15s 300s xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' \
-            "$SOFT_ENGINE" --path "$stage/runner" --display-driver x11 --rendering-driver vulkan \
-            --rendering-method forward_plus --audio-driver Dummy --script res://run_fixture.gd \
-            -- --out="$ART/actual-result.json" 2>&1 | tee "$ART/actual-run.log"
-          ! grep -Eq 'SCRIPT ERROR|^ERROR:' "$ART/actual-run.log"
-          test -s "$ART/actual-result.json"
-          PYTHONDONTWRITEBYTECODE=1 python "$stage/runner/audit_actual_raw.py" "$ART/actual-result.json" \
-            --fixtures "$stage/fixtures.json" --require-software | tee "$ART/raw-audit.json"
-          python - "$ART/raw-audit.json" <<'PY'
-          import json,pathlib,sys
-          r=json.loads(pathlib.Path(sys.argv[1]).read_text())
-          assert r['mode']=='actual_vulkan_independent_raw_audit' and r['passed'] is True
-          assert r['dispatches']==51 and r['verified_accept']==34 and r['verified_refuse']==17
-          assert r['verified_cpu_active_cases']==5 and r['exact_contact_coordinates']>0
-          print('ACTUAL_STAGE2B_ACTIVE_AXIS_PASS dispatches=51 accepts=34 refusals=17')
-          PY
-          git diff --exit-code -- "$REF"
-      - name: Pin exact source and apply isolated native capture patch
-        run: |
-          set -euo pipefail
-          cp artifacts/build-candidate.log artifacts/stage2b-glsl-active/build-before-native.log
-          cp artifacts/candidate-binary.sha256 artifacts/stage2b-glsl-active/binary-before-native.sha256
-          cp artifacts/candidate-version.txt artifacts/stage2b-glsl-active/version-before-native.txt
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain --untracked-files=no)"
           test "$(git hash-object modules/mathdot/SCsub)" = dc4e56196370951d870ddd5ef47c52dd3ff3a0d0
@@ -149,34 +47,48 @@ jobs:
           test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = 93e9023135a83a389dea52e3d54df3d522f19f62
           test "$(git hash-object modules/mathdot/mathdot_flesh.glsl)" = 879e8ab288454a26be23b49d187dd492bd3761bf
           PATCH=mathdot/checks/soft-flesh/reference/stage2b-native-input-pending/stage2b-native-input-corrected.patch
-          REF=mathdot/checks/soft-flesh/reference/stage2b-native-input
+          REF=mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending
+          FRAME=mathdot/checks/soft-flesh/reference/stage2b-native-frame
           test "$(git hash-object "$PATCH")" = dbcdf85e05b524d94373cb895f7a957541565bac
-          printf '%s  %s\n' b7cc3a0e3e1e0f19b60bbb8413733f327082624dffd7dbe365a7da66ceabc40e "$PATCH" > artifacts/native-input-patch.sha256
-          sha256sum -c artifacts/native-input-patch.sha256
-          test ! -e "$REF"
+          test "$(git hash-object "$REF/native-frame-wrapper.patch")" = 3e7b4891c2a8fcfdf97a16aab798b7123f378824
+          test "$(git hash-object "$REF/native_solver_v2.glsl")" = 9670cf41e25a40feff1e3217acae8e6538ecc6b2
+          test "$(git hash-object "$REF/conditional_commit.glsl")" = fa733580614c011a166854b19319826110a20e29
+          test "$(git hash-object "$REF/audit_native_frame.py")" = e8557d1d4c08c2798312af1accc9a92b7551174a
+          printf '%s  %s\n' b7cc3a0e3e1e0f19b60bbb8413733f327082624dffd7dbe365a7da66ceabc40e "$PATCH" 23271367201ec96faaa6ef2a5e1ff2ef2d313f8ad9f5701a23d6f71acdee381d "$REF/native-frame-wrapper.patch" 0586064b21308ef26de830e0e80f74e0ab8639f697b36d04d4666cbaddb7fe06 "$REF/native_solver_v2.glsl" 00a8fe2ea4c73b9f99db5f336ef3717692622c23a1ba597e0408402e7f092ab5 "$REF/conditional_commit.glsl" b0781202876fe3c840f2606fe3bf9e743c0f0f38b072341e8547dbe6c9544c41 "$REF/audit_native_frame.py" > artifacts/source-pins.sha256
+          sha256sum -c artifacts/source-pins.sha256
+          test ! -e "$FRAME"
           git apply --check "$PATCH"
           git apply "$PATCH"
           test "$(git hash-object modules/mathdot/SCsub)" = a55991d547244784d56a092034ecc91bdbafa6e8
           test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 8939e10e36df1a3f3a83a1f3694b0e15d61d4ae9
           test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = 656a2091f349ecd764869cb5544377601c6c0894
-          test "$(git hash-object "$REF/README.md")" = 9899f660677d65dec0609556e931bd6f0f3a66d5
-          test "$(git hash-object "$REF/fixture/project.godot")" = 53ca62b4f1f927df3c9776fc4a0da5cdf25fc036
-          test "$(git hash-object "$REF/fixture/capture.gd")" = 14177719138fe58f9a06c0427972ded1b8b89082
-          test "$(git hash-object "$REF/audit_native_raw.py")" = 9c27c0e5b343d23d037e4e86be32a4ff324fac3b
-          test "$(git hash-object "$REF/audit_negative_controls.py")" = e7f74a731d2717c025ba4fba40e219d330f716b1
+          git apply --check "$REF/native-frame-wrapper.patch"
+          git apply "$REF/native-frame-wrapper.patch"
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 8b7a4d01e9721f9a729a0ad6eb091ab43c7f1b38
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = cfc8cb46f703d072b449110a33769cd2d160c3f5
+          test "$(git hash-object modules/mathdot/mathdot_flesh_frame_test.inc)" = 7409590ec04c267944d2c3a5df2c0762d2288a1b
+          test "$(git hash-object "$FRAME/fixture/frame.gd")" = aefb10477099d314739c43486ab2d7f56f642e32
+          test "$(git hash-object "$FRAME/fixture/project.godot")" = 53ca62b4f1f927df3c9776fc4a0da5cdf25fc036
           git diff --exit-code -- modules/mathdot/mathdot_flesh_body.cpp modules/mathdot/mathdot_flesh_body.h modules/mathdot/mathdot_flesh_mass_test.h modules/mathdot/mathdot_flesh.glsl
           git diff --stat | tee artifacts/native-patch.diffstat
           git status --short | tee artifacts/native-patch.status
           printf '%s\n' "$GITHUB_SHA" > artifacts/checkout-head.txt
-          test "$(cat modules/mathdot/tests/test_mathdot_flesh_mass_init.h)" = '#include "../mathdot_flesh_mass_test.h"'
-          PYTHONDONTWRITEBYTECODE=1 python "$REF/audit_negative_controls.py" | tee artifacts/native-audit-negative-controls.json
-          python - artifacts/native-audit-negative-controls.json <<'PY'
+          test ! -e modules/mathdot/tests/test_mathdot_flesh_mass_init.h
+          printf '#include "../mathdot_flesh_mass_test.h"\n' > modules/mathdot/tests/test_mathdot_flesh_mass_init.h
+          PYTHONDONTWRITEBYTECODE=1 python "$REF/audit_native_frame.py" --self-test | tee artifacts/negative-controls.json
+          python - artifacts/negative-controls.json <<'PY'
           import json,sys
           r=json.load(open(sys.argv[1]))
           assert r['mode']=='negative_controls_only' and r['passed'] is True
-          assert r['explicit_refusals']==28 and r['actual_native_captures']==0
+          assert r['explicit_refusals']==26 and r['ordinary_dense_arithmetic_controls']==1
+          assert r['actual_native_frames']==r['actual_native_dispatches']==0
           PY
-      - name: Incrementally build native input candidate after active gate
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/dots-soft-ccache
+          key: dots-soft-body-ubuntu24-${{ github.sha }}
+          restore-keys: dots-soft-body-ubuntu24-
+      - name: Build exact linked private test candidate
         run: |
           set -euo pipefail
           scons platform=linuxbsd target=editor tests=yes scu_build=all debug_symbols=no linker=lld -j2 2>&1 | tee artifacts/build-candidate.log
@@ -185,47 +97,40 @@ jobs:
           echo "SOFT_ENGINE=$PWD/$ENGINE" >> "$GITHUB_ENV"
           sha256sum "$ENGINE" > artifacts/candidate-binary.sha256
           "$ENGINE" --headless --version | tee artifacts/candidate-version.txt
-      - name: Actual native candidate mass and geometry regressions
+      - name: Actual linked flesh and conforming regressions
         run: |
           set -euo pipefail
           export XDG_DATA_HOME="$RUNNER_TEMP/soft-body-data" XDG_CACHE_HOME="$RUNNER_TEMP/soft-body-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/soft-body-config"
           mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
           "$SOFT_ENGINE" --headless --test --test-case="*MathdotFlesh*" 2>&1 | tee artifacts/flesh-engine-tests.log
           grep -Eq 'test cases:[[:space:]]+18 [|][[:space:]]+18 passed' artifacts/flesh-engine-tests.log
-          "$SOFT_ENGINE" --headless --test --test-case="*Soft mass accumulation initializes*,*Repeated native coarse and fine cages*" 2>&1 | tee artifacts/soft-mass-native-tests-candidate.log
-          grep -Eq 'test cases:[[:space:]]+2 [|][[:space:]]+2 passed' artifacts/soft-mass-native-tests-candidate.log
+          "$SOFT_ENGINE" --headless --test --test-case="*Soft mass accumulation initializes*,*Repeated native coarse and fine cages*" 2>&1 | tee artifacts/soft-mass-native-tests.log
+          grep -Eq 'test cases:[[:space:]]+2 [|][[:space:]]+2 passed' artifacts/soft-mass-native-tests.log
           "$SOFT_ENGINE" --headless --test --test-case="*Internal conforming slab*,*Internal Q1 slab*,*Internal slab invalid owner*" 2>&1 | tee artifacts/conforming-native-tests.log
           grep -Eq 'test cases:[[:space:]]+3 [|][[:space:]]+3 passed' artifacts/conforming-native-tests.log
-          "$SOFT_ENGINE" --headless --editor --path mathdot/checks/soft-flesh/project --import 2>&1 | tee artifacts/native-import.log
-          for pads in 1 2; do for radius in .065 .10; do
-            for scene in standing front_press side_press cylinders; do
-              "$SOFT_ENGINE" --headless --path mathdot/checks/soft-flesh/project res://soft_body_stage1_native.tscn -- validate=1 scenario="$scene" pads="$pads" radius="$radius"
-            done
-          done; done 2>&1 | tee artifacts/native-geometry.log
-          test "$(grep -c 'SOFT_BODY_STAGE1_VALIDATE.*failures=0' artifacts/native-geometry.log)" -eq 16
-          ! grep -q 'SCRIPT ERROR' artifacts/native-geometry.log
-      - name: Actual native PREPARE and CELLS input capture
-        timeout-minutes: 8
+          "$SOFT_ENGINE" --headless --path mathdot/checks/soft-flesh/reference/stage2b-native-frame/fixture --script res://frame.gd --check-only 2>&1 | tee artifacts/frame-parser.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/frame-parser.log
+      - name: Actual native four-frame capture and independent raw audit
+        timeout-minutes: 15
         run: |
           set -euo pipefail
-          REF=mathdot/checks/soft-flesh/reference/stage2b-native-input
-          ART="$PWD/artifacts/native-input"
+          REF="$PWD/mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending"
+          FRAME="$PWD/mathdot/checks/soft-flesh/reference/stage2b-native-frame"
+          ART="$PWD/artifacts/native-frame"
           mkdir -p "$ART"
           test ! -e "$ART/actual-result.json"
-          test ! -e "$ART/raw-audit.json"
           sha256sum -c artifacts/candidate-binary.sha256 | tee "$ART/candidate-binary-check.log"
           sha256sum "$SOFT_ENGINE" > "$ART/executed-binary.sha256"
           test "$(cut -d' ' -f1 "$ART/executed-binary.sha256")" = "$(cut -d' ' -f1 artifacts/candidate-binary.sha256)"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 8939e10e36df1a3f3a83a1f3694b0e15d61d4ae9
-          test "$(git hash-object "$REF/fixture/capture.gd")" = 14177719138fe58f9a06c0427972ded1b8b89082
-          test "$(git hash-object "$REF/audit_native_raw.py")" = 9c27c0e5b343d23d037e4e86be32a4ff324fac3b
-          stage="$(mktemp -d "$RUNNER_TEMP/stage2b-native.XXXXXX")"
+          sha256sum -c artifacts/source-pins.sha256
+          stage="$(mktemp -d "$RUNNER_TEMP/stage2b-frame.XXXXXX")"
           mkdir -p "$stage/fixture" "$stage/runtime" "$stage/cache" "$stage/config" "$stage/data"
           chmod 700 "$stage/runtime"
-          cp "$REF/fixture/project.godot" "$REF/fixture/capture.gd" "$stage/fixture/"
-          cp "$REF/audit_native_raw.py" "$stage/"
-          for f in fixture/project.godot fixture/capture.gd audit_native_raw.py; do cmp "$REF/$f" "$stage/$f"; done
+          cp "$FRAME/fixture/project.godot" "$FRAME/fixture/frame.gd" "$stage/fixture/"
+          cp "$REF/native_solver_v2.glsl" "$REF/conditional_commit.glsl" "$REF/audit_native_frame.py" "$stage/"
+          cmp "$FRAME/fixture/frame.gd" "$stage/fixture/frame.gd"
+          cmp "$FRAME/fixture/project.godot" "$stage/fixture/project.godot"
+          for f in native_solver_v2.glsl conditional_commit.glsl audit_native_frame.py; do cmp "$REF/$f" "$stage/$f"; done
           candidates=()
           for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
             if [ -r "$f" ]; then candidates+=("$f"); fi
@@ -240,94 +145,34 @@ jobs:
           cp "$icd" "$ART/software-icd.json"
           export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
           unset VK_ADD_DRIVER_FILES
-          printf 'VK_DRIVER_FILES=%s\nVK_ICD_FILENAMES=%s\n' "$icd" "$icd" >> "$GITHUB_ENV"
           export XDG_RUNTIME_DIR="$stage/runtime" XDG_CACHE_HOME="$stage/cache" XDG_CONFIG_HOME="$stage/config" XDG_DATA_HOME="$stage/data"
           timeout --signal=TERM --kill-after=10s 30s xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' vulkaninfo --summary > "$ART/vulkan-selected-summary.txt" 2>&1
-          timeout --signal=TERM --kill-after=15s 300s xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' "$SOFT_ENGINE" \
+          set +e
+          timeout --signal=TERM --kill-after=15s 600s xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' "$SOFT_ENGINE" \
             --path "$stage/fixture" --display-driver x11 --rendering-driver vulkan --rendering-method forward_plus --audio-driver Dummy \
-            --script capture.gd -- --expected-engine-sha="$GITHUB_SHA" --out="$ART/actual-result.json" 2>&1 | tee "$ART/actual-run.log"
-          ! grep -Eq 'SCRIPT ERROR|^ERROR:' "$ART/actual-run.log"
+            --script frame.gd -- --expected-engine-sha="$GITHUB_SHA" --out="$ART/actual-result.json" --point-shader="$stage/native_solver_v2.glsl" --commit-shader="$stage/conditional_commit.glsl" 2>&1 | tee "$ART/actual-run.log"
+          frame_rc=${PIPESTATUS[0]}
+          set -e
+          echo "$frame_rc" > "$ART/actual-exit-code.txt"
           test -s "$ART/actual-result.json"
-          PYTHONDONTWRITEBYTECODE=1 python "$stage/audit_native_raw.py" "$ART/actual-result.json" \
-            --engine-sha "$GITHUB_SHA" --require-software | tee "$ART/raw-audit.json"
+          set +e
+          PYTHONDONTWRITEBYTECODE=1 python "$stage/audit_native_frame.py" "$ART/actual-result.json" --engine-sha "$GITHUB_SHA" --require-software 2>&1 | tee "$ART/raw-audit.json"
+          audit_rc=${PIPESTATUS[0]}
+          set -e
+          echo "$audit_rc" > "$ART/audit-exit-code.txt"
+          test "$frame_rc" -eq 0
+          test "$audit_rc" -eq 0
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' "$ART/actual-run.log"
           python - "$ART/raw-audit.json" <<'PY'
           import json,sys
           r=json.load(open(sys.argv[1]))
-          assert r['mode']=='actual_native_vulkan_independent_raw_audit' and r['passed'] is True
-          assert r['verified_captures']==2 and r['verified_explicit_holder_refusals']==1
-          assert r['verified_prepare_dispatches']==2 and r['verified_cells_dispatches']==2
-          assert r['verified_points_dispatches']==0 and r['verified_show_dispatches']==0
-          assert r['total_native_staging_bytes']==2248 and r['verified_q1_links']==128 and r['verified_free_points']==16
-          print('ACTUAL_NATIVE_INPUT_CAPTURE_PASS captures=2 holder_refusals=1 prepare=2 cells=2 points=0 show=0')
-          PY
-      - name: Candidate actual zero-mode trace controls
-        timeout-minutes: 20
-        run: |
-          set -euo pipefail
-          test "$(git hash-object mathdot/checks/soft-flesh/stage2diag/run_diagnostics.sh)" = 87dad96460bd0f75145be34644f6f497b8045aa3
-          test "$(git hash-object mathdot/checks/soft-flesh/stage2diag/analyze_tagged.py)" = 81915075263074a6283ddd42e3c4a6159883cf8a
-          test "$(git hash-object mathdot/checks/soft-flesh/stage2diag/test_analyze_tagged.py)" = ec0c9114e980c296108862fa466df102af6d5c31
-          test "$(git hash-object mathdot/checks/soft-flesh/project/soft_body_stage1_native.tscn)" = e3ffb03de098a86e1eedb596dd83a7d26bf4c341
-          test "$(git hash-object mathdot/checks/soft-flesh/project/soft_body_stage1_native.gd)" = 894515daeea52221b58a5ab963828a6ffd8a0507
-          test "$(git hash-object mathdot/checks/soft-flesh/project/tagged_copy_control.gd)" = f599add975e1813d53cc7b23f4da0dfbf512134d
-          test "$(git hash-object mathdot/checks/soft-flesh/project/project.godot)" = eee0eac7283913f8ca3a3a1978b4ea526267d751
-          python mathdot/checks/soft-flesh/stage2diag/test_analyze_tagged.py | tee artifacts/tagged-comparator-tests.log
-          sha256sum -c artifacts/candidate-binary.sha256
-          bash mathdot/checks/soft-flesh/stage2diag/run_diagnostics.sh "$SOFT_ENGINE" "$PWD/artifacts/stage2diag" candidate 2>&1 | tee artifacts/stage2diag-candidate.log
-          test "$(cat artifacts/stage2diag/candidate/status.txt)" = 0
-          test ! -s artifacts/stage2diag/failed-cases.txt
-      - name: Restore pinned corrected legacy sources and rebuild incrementally
-        run: |
-          set -euo pipefail
-          LEGACY_EXACT=74044731154752b9cc6398ccb217f29f31a4e033
-          CORRECTED_EXACT=959ba3b782d59e6f497bd5d6837313f45b882641
-          if ! git cat-file -e "$LEGACY_EXACT^{commit}"; then git fetch --depth=1 origin "$LEGACY_EXACT"; fi
-          if ! git cat-file -e "$CORRECTED_EXACT^{commit}"; then git fetch --depth=1 origin "$CORRECTED_EXACT"; fi
-          test "$(git hash-object mathdot/checks/soft-flesh/stage2diag/legacy-trace.patch)" = abd9ac43485b60f9a4899cd6004426670f4ebb20
-          test "$(git hash-object mathdot/checks/soft-flesh/stage2a/shader_validate.py)" = 3b2ec1dd1c9cbfe7dc6938ec86a9b70a56fedcff
-          git show "$LEGACY_EXACT:modules/mathdot/mathdot_flesh.glsl" > "$RUNNER_TEMP/dots-legacy-flesh.glsl"
-          test "$(git hash-object "$RUNNER_TEMP/dots-legacy-flesh.glsl")" = e059103144e400cb7882819c5ae1884e31109eae
-          python mathdot/checks/soft-flesh/stage2a/shader_validate.py "$RUNNER_TEMP/dots-legacy-flesh.glsl" modules/mathdot/mathdot_flesh.glsl > artifacts/shader-parity.json
-          git restore --source="$GITHUB_SHA" -- modules/mathdot/SCsub
-          test "$(git hash-object modules/mathdot/SCsub)" = dc4e56196370951d870ddd5ef47c52dd3ff3a0d0
-          git restore --source="$LEGACY_EXACT" -- modules/mathdot/mathdot_flesh_3d.cpp modules/mathdot/mathdot_flesh_3d.h modules/mathdot/mathdot_flesh.glsl
-          git restore --source="$CORRECTED_EXACT" -- modules/mathdot/mathdot_flesh_body.cpp modules/mathdot/mathdot_flesh_body.h modules/mathdot/mathdot_flesh_mass_test.h
-          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 4dc6a013de9b3cd10bbab3d90fcfe05f3499273c
-          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = 6bb8c25a274173c3e47432c00d01a3133a250a85
-          test "$(git hash-object modules/mathdot/mathdot_flesh.glsl)" = e059103144e400cb7882819c5ae1884e31109eae
-          test "$(git hash-object modules/mathdot/mathdot_flesh_body.cpp)" = 3035bb79c09ecffba42e0a85d19ff85e98a8caf0
-          test "$(git hash-object modules/mathdot/mathdot_flesh_body.h)" = 3fa7f2821f4b01cccf4cd6a56ffe1809a63bd1d4
-          test "$(git hash-object modules/mathdot/mathdot_flesh_mass_test.h)" = e8cfbc44720f1fc9707a8b7cbb3e1a05a6bcfb50
-          git apply --check mathdot/checks/soft-flesh/stage2diag/legacy-trace.patch
-          git apply mathdot/checks/soft-flesh/stage2diag/legacy-trace.patch
-          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 692668dfc542955e83700de0b0de9a98ae7c0fcd
-          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = a4649d2d3208e4064acc7407c28fe2f4056faf47
-          scons platform=linuxbsd target=editor tests=yes scu_build=all debug_symbols=no linker=lld -j2 2>&1 | tee artifacts/build-legacy.log
-          sha256sum "$SOFT_ENGINE" > artifacts/legacy-binary.sha256
-          test "$(cut -d' ' -f1 artifacts/candidate-binary.sha256)" != "$(cut -d' ' -f1 artifacts/legacy-binary.sha256)"
-          "$SOFT_ENGINE" --headless --test --test-case="*Soft mass accumulation initializes*,*Repeated native coarse and fine cages*" 2>&1 | tee artifacts/soft-mass-native-tests-legacy.log
-          grep -Eq 'test cases:[[:space:]]+2 [|][[:space:]]+2 passed' artifacts/soft-mass-native-tests-legacy.log
-      - name: Actual corrected legacy traces and byte-exact parity
-        timeout-minutes: 20
-        run: |
-          set -euo pipefail
-          sha256sum -c artifacts/legacy-binary.sha256
-          bash mathdot/checks/soft-flesh/stage2diag/run_diagnostics.sh "$SOFT_ENGINE" "$PWD/artifacts/stage2diag" legacy 2>&1 | tee artifacts/stage2diag-legacy.log
-          test "$(cat artifacts/stage2diag/legacy/status.txt)" = 0
-          test ! -s artifacts/stage2diag/failed-cases.txt
-          python mathdot/checks/soft-flesh/stage2diag/analyze_tagged.py artifacts/stage2diag | tee artifacts/tagged-report.log
-          python - artifacts/stage2diag/tagged-report.json <<'PY'
-          import json,sys
-          r=json.load(open(sys.argv[1]))
-          assert not r['missing_or_invalid']
-          pairs=[p for cases in r['cases'].values() for p in cases.values()]
-          assert len(pairs)==16 and all(p['setup_exact'] and p['comparison_ready'] and p['input_mismatch_count']==0 and p['output_mismatch_count']==0 for p in pairs)
-          print('NATIVE_INPUT_CANDIDATE_LEGACY_BYTE_EXACT_PARITY 16 pairs')
+          assert r['passed'] is True and r['mode']=='actual_native_frame_independent_raw_audit'
+          assert r['verified_frames']==4 and r['verified_commits']==3 and r['verified_late_gpu_refusals']==1
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-neutral-active-and-native-vulkan
+          name: dots-private-native-frame-evidence
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn

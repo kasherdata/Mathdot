@@ -195,7 +195,10 @@ def setup(report):
     pr=np.r_[R.T@nw,dw-float(nw@t)]
     exact(nums(report,"wall_local_plane",4),pr,"world boundary rest transform")
     exact(pr,[0,-1,0,-(H+H/32)],"actual static inward-contact fixture plane")
-    return {"owners":owners,"generation":generation,"raw_struct":raw_struct,"holds":np.array(holds),
+    normal_push=raw(report,"normal_push",112)
+    normal_steps=integer(report.get("native_normal_steps"),"native normal steps")
+    need(2<normal_steps<=128,"actual native nonrestart schedule")
+    return {"owners":owners,"generation":generation,"normal_push":normal_push,"normal_steps":normal_steps,"raw_struct":raw_struct,"holds":np.array(holds),
             "inv":inv,"reach_idx":np.array(reaches),"stiffness":stiffness,"bone":bone,
             "holder_min":low,"holder_max":high,"plane":pr}
 
@@ -217,13 +220,13 @@ def frame_params(row,ctx,ordinal):
         scalarclose(dt,longest,"native restart step_time")
     else:
         n=max(2,min(128,math.ceil(P[3]/longest)))
-        need(steps==n,"native nonrestart _get_steps result")
+        need(steps==n==ctx["normal_steps"] and push==ctx["normal_push"],"native nonrestart _get_steps result and recorded Push")
         scalarclose(dt,min(P[3]/n,longest),"native normal step_time")
     fixture=raw(row,"fixture_hex",176)
     F=f32buf(fixture[:64],16)
     exact(F[:4],[P[4],P[6],P[17],P[7]],"actual Push and Fixture.step represented bytes")
     rho,mount,ks,alpha=F[4:8]
-    need(rho==1000 and mount==MOUNT and ks>0 and 0<alpha<=1,"explicit positive mount/ks/glide fixture")
+    need(rho==1000 and mount==MOUNT and ks==35000 and alpha==.5,"exact explicit wrapper mount/ks/glide fixture")
     exact(F[8:11],ctx["holder_min"],"Fixture holder min")
     exact(F[12:15],ctx["holder_max"],"Fixture holder max")
     need(F[11]==P[16] and F[15]==0,"Fixture travel and reserved lane")
@@ -568,7 +571,8 @@ def audit(report,sha,software):
     device=report.get("native_device_name");vendor=report.get("native_device_vendor")
     need(isinstance(device,str) and device.strip() and isinstance(vendor,str) and vendor.strip(),"actual native RD adapter required")
     if software: need(any(x in device.lower() for x in ("llvmpipe","lavapipe")),"explicit software Vulkan required")
-    need(report.get("passed") is True and report.get("failures")==[],"fixture failure or incomplete report")
+    need(report.get("passed") is True and report.get("failures")==[] and integer(report.get("checks"),"fixture checks")>0,"fixture failure or incomplete report")
+    need(report.get("ok") is True and report.get("done") is True and report.get("frame_mode") is True and report.get("native_capture_kind")=="actual_global_rd_private_frame_transaction","completed native global RD frame capture kind required")
     frames=report.get("frames")
     need(isinstance(frames,list) and len(frames)==4,"exact four ordered frame records required")
     ctx=setup(report)
@@ -612,7 +616,7 @@ def negative_selftests():
         except (Refused, ValueError, TypeError, KeyError, struct.error): count+=1;return
         raise RuntimeError("invalid control admitted: "+label)
     fake="0123456789abcdef0123456789abcdef01234567"
-    root={"mode":"actual_native_vulkan_frame_transaction","engine":{"hash":fake,"major":4,"minor":8,"build":"custom_build"},"driver":"vulkan","renderer":"forward_plus","display":"X11","native_device_name":"llvmpipe unit-only","native_device_vendor":"unit-only","passed":True,"failures":[],"frames":[]}
+    root={"mode":"actual_native_vulkan_frame_transaction","engine":{"hash":fake,"major":4,"minor":8,"build":"custom_build"},"driver":"vulkan","renderer":"forward_plus","display":"X11","native_device_name":"llvmpipe unit-only","native_device_vendor":"unit-only","passed":True,"failures":[],"checks":1,"ok":True,"done":True,"frame_mode":True,"native_capture_kind":"actual_global_rd_private_frame_transaction","frames":[]}
     for label,change in [
         ("empty",None),("schema mode",{"mode":"schema_only"}),("stock engine",{"engine":dict(root["engine"],build="official")}),
         ("hash mismatch",{"engine":dict(root["engine"],hash="f"*40)}),("headless",{"display":"headless"}),("OpenGL",{"driver":"opengl3"}),
