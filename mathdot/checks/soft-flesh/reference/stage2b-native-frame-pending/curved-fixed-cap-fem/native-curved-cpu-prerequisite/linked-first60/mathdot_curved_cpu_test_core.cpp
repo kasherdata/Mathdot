@@ -1,0 +1,302 @@
+#ifdef MATHDOT_CURVED_CPU_CAPTURE_TEST
+#include "mathdot_curved_cpu_test_core.h"
+#include <memory>
+#include <cstdio>
+// Test-only curved N4 CPU FEM prerequisite. Standalone C++17, no engine hooks.
+// Input: authenticated fixture and raw controls serialized by companion auditor.
+// Ordinary matrix-free Newton/PCG, no regularization and no production claim.
+#include <array>
+#include <vector>
+#include <cmath>
+#include <algorithm>
+#include <cstdint>
+#include <cstring>
+#include <iostream>
+#include <iomanip>
+#include <stdexcept>
+#include <limits>
+#include <string>
+
+namespace curved_n4 {
+using V=std::array<double,3>;
+using M=std::array<double,9>;
+using A=std::vector<double>;
+constexpr double mu=700., bulk=35000., lam=bulk-2.*mu/3., rho=1000., lag=.012, R=.065, dt=1./60.;
+constexpr double tolerance=1e-6*mu*R*R;
+constexpr unsigned N=405,T=1536,NC=81,DOF=3*N;
+void need(bool ok,const char *why) {if(!ok)throw std::runtime_error(why);}
+bool finite(double x){return std::isfinite(x);}
+double maxabs(const A& a){double r=0.;for(double x:a){need(finite(x),"nonfinite vector");r=std::max(r,std::abs(x));}return r;}
+double dot(const A& a,const A& b){need(a.size()==b.size(),"dot shape");double s=0.;for(unsigned i=0;i<a.size();++i)s+=a[i]*b[i];return s;}
+double mdot(const M&a,const M&b){double s=0.;for(unsigned i=0;i<9;++i)s+=a[i]*b[i];return s;}
+M eye(){return {1,0,0,0,1,0,0,0,1};}
+M transpose(const M&a){M b{};for(unsigned i=0;i<3;++i)for(unsigned j=0;j<3;++j)b[3*i+j]=a[3*j+i];return b;}
+M mm(const M&a,const M&b){M c{};for(unsigned i=0;i<3;++i)for(unsigned j=0;j<3;++j)for(unsigned k=0;k<3;++k)c[3*i+j]+=a[3*i+k]*b[3*k+j];return c;}
+M add(const M&a,const M&b,double s=1.){M c{};for(unsigned i=0;i<9;++i)c[i]=a[i]+s*b[i];return c;}
+M scale(const M&a,double s){M c{};for(unsigned i=0;i<9;++i)c[i]=s*a[i];return c;}
+M dev(M a){const double t=(a[0]+a[4]+a[8])/3.;a[0]-=t;a[4]-=t;a[8]-=t;return a;}
+double det(const M&a){return a[0]*(a[4]*a[8]-a[5]*a[7])-a[1]*(a[3]*a[8]-a[5]*a[6])+a[2]*(a[3]*a[7]-a[4]*a[6]);}
+M inverse(const M&a,double j){
+    need(finite(j)&&j>0.,"inverse positive determinant");
+    return scale(M{a[4]*a[8]-a[5]*a[7],a[2]*a[7]-a[1]*a[8],a[1]*a[5]-a[2]*a[4],
+                   a[5]*a[6]-a[3]*a[8],a[0]*a[8]-a[2]*a[6],a[2]*a[3]-a[0]*a[5],
+                   a[3]*a[7]-a[4]*a[6],a[1]*a[6]-a[0]*a[7],a[0]*a[4]-a[1]*a[3]},1./j);
+}
+struct Tet{std::array<uint32_t,4> id;std::array<V,4> G;double vol;};
+struct Local{M F,invT,dc;double b,J;};
+struct Eval{double energy=0.,minJ=std::numeric_limits<double>::infinity(),volume=0.;A g;std::vector<Local> state;};
+struct Model{
+    A X,mass,md;std::vector<Tet> t;std::vector<bool> fixed;double restvol=0.,min_rest_edge=std::numeric_limits<double>::infinity();
+    Model(A q,const std::vector<std::array<uint32_t,4>>& cells,const std::vector<uint32_t>& cap):X(std::move(q)),mass(N,0.),md(DOF,0.),fixed(DOF,false){
+        need(X.size()==DOF&&cells.size()==T&&cap.size()==NC,"pinned N4 dimensions");
+        maxabs(X);
+        for(auto k:cap){need(k<N&&!fixed[3*k]&&X[3*k+2]==0.,"unique planar cap");for(unsigned a=0;a<3;++a)fixed[3*k+a]=true;}
+        for(unsigned i=0;i<N;++i)need((X[3*i+2]==0.)==fixed[3*i]&&X[3*i+2]>=0.,"complete cap/halfspace");
+        for(auto ids:cells){
+            Tet c{};c.id=ids;auto s=ids;std::sort(s.begin(),s.end());
+            need(s.back()<N&&std::adjacent_find(s.begin(),s.end())==s.end(),"tet indices");
+            for(unsigned a=0;a<4;++a)for(unsigned b=a+1;b<4;++b){double d2=0.;for(unsigned k=0;k<3;++k){const double d=X[3*ids[a]+k]-X[3*ids[b]+k];d2+=d*d;}min_rest_edge=std::min(min_rest_edge,std::sqrt(d2));}
+            M D{};for(unsigned i=0;i<3;++i)for(unsigned j=0;j<3;++j)D[3*i+j]=X[3*ids[j+1]+i]-X[3*ids[0]+i];
+            const double j=det(D);need(finite(j)&&j>0.,"positive rest tetra");
+            c.vol=j/6.;restvol+=c.vol;const M inv=inverse(D,j);
+            for(unsigned a=1;a<4;++a)for(unsigned k=0;k<3;++k){c.G[a][k]=inv[3*(a-1)+k];c.G[0][k]-=c.G[a][k];}
+            for(auto id:ids)mass[id]+=rho*c.vol/4.;
+            t.push_back(c);
+        }
+        double sum=0.;for(unsigned i=0;i<N;++i){need(mass[i]>0.&&finite(mass[i]),"positive nodal mass");sum+=mass[i];for(unsigned a=0;a<3;++a)md[3*i+a]=mass[i];}
+        need(std::abs(sum-rho*restvol)<1e-12&&std::abs(restvol-.000564953982993307)<1e-15,"pinned rest mass/volume");
+    }
+    M deformation(const Tet& c,const A& q)const {
+        M F{};for(unsigned a=0;a<4;++a)for(unsigned i=0;i<3;++i)for(unsigned k=0;k<3;++k)F[3*i+k]+=q[3*c.id[a]+i]*c.G[a][k];
+        return F;
+    }
+    std::vector<M> history(const A& x)const{
+        std::vector<M> out;for(const Tet& c:t){const M F=deformation(c,x);need(det(F)>.05,"history positive determinant");out.push_back(dev(mm(transpose(F),F)));}
+        return out;
+    }
+    void scatter(A& g,const Tet& c,const M& P)const {
+        for(unsigned a=0;a<4;++a)for(unsigned i=0;i<3;++i){double f=0.;for(unsigned k=0;k<3;++k)f+=P[3*i+k]*c.G[a][k];g[3*c.id[a]+i]+=c.vol*f;}
+    }
+    bool eval(const A& q,const A& pred,const V& gravity,const std::vector<M>& cp,Eval& e)const{
+        need(q.size()==DOF&&pred.size()==DOF&&cp.size()==T,"eval shape");
+        e=Eval{};e.g.assign(DOF,0.);e.state.reserve(T);
+        for(unsigned k=0;k<DOF;++k){if(!finite(q[k])||(fixed[k]&&q[k]!=X[k])||(k%3==2&&q[k]<0.))return false;}
+        const double visc=mu*lag/dt;
+        for(unsigned i=0;i<T;++i){
+            const Tet& c=t[i];Local s{};s.F=deformation(c,q);s.J=det(s.F);
+            if(!finite(s.J)||s.J<=.05)return false;
+            const double l=std::log(s.J);s.invT=transpose(inverse(s.F,s.J));s.b=lam*l-mu;
+            s.dc=add(dev(mm(transpose(s.F),s.F)),cp[i],-1.);
+            double W=.5*mu*(mdot(s.F,s.F)-3.)-mu*l+.5*lam*l*l+.25*visc*mdot(s.dc,s.dc);
+            M P=add(scale(s.F,mu),s.invT,s.b);P=add(P,mm(s.F,s.dc),visc);
+            scatter(e.g,c,P);e.energy+=c.vol*W;e.volume+=c.vol*s.J;e.minJ=std::min(e.minJ,s.J);e.state.push_back(s);
+        }
+        for(unsigned k=0;k<DOF;++k){const double d=q[k]-pred[k];const double ff=md[k]*gravity[k%3];e.energy+=.5*md[k]/(dt*dt)*d*d-ff*(q[k]-X[k]);e.g[k]+=md[k]/(dt*dt)*d-ff;}
+        need(finite(e.energy)&&finite(e.volume),"nonfinite energy/volume");maxabs(e.g);return true;
+    }
+    M dP(const Local&s,const M&D)const{
+        const double vis=mu*lag/dt;
+        // dJ/J=F^-T:D. d(F^-T)=-F^-T D^T F^-T.
+        M out=add(scale(D,mu),s.invT,lam*mdot(s.invT,D));
+        out=add(out,mm(mm(s.invT,transpose(D)),s.invT),-s.b);
+        const M dC=dev(add(mm(transpose(s.F),D),mm(transpose(D),s.F)));
+        return add(out,add(mm(D,s.dc),mm(s.F,dC)),vis);
+    }
+    A hvp(const Eval&e,const A& d)const{
+        need(e.state.size()==T&&d.size()==DOF,"HVP inputs");A out(DOF,0.);
+        for(unsigned i=0;i<T;++i)scatter(out,t[i],dP(e.state[i],deformation(t[i],d)));
+        for(unsigned k=0;k<DOF;++k)out[k]+=md[k]/(dt*dt)*d[k];
+        maxabs(out);return out;
+    }
+    A diag(const Eval&e)const{
+        A out(DOF);for(unsigned k=0;k<DOF;++k)out[k]=md[k]/(dt*dt);
+        for(unsigned i=0;i<T;++i){
+            const Tet&c=t[i];
+            for(unsigned a=0;a<4;++a)for(unsigned k=0;k<3;++k){
+                M D{};for(unsigned j=0;j<3;++j)D[3*k+j]=c.G[a][j];const M P=dP(e.state[i],D);
+                double z=0.;for(unsigned j=0;j<3;++j)z+=P[3*k+j]*c.G[a][j];out[3*c.id[a]+k]+=c.vol*z;
+            }
+        }
+        for(unsigned k=0;k<DOF;++k)if(!fixed[k])need(finite(out[k])&&out[k]>0.,"nonpositive Jacobi diagonal");
+        return out;
+    }
+    void project(A& x)const{for(unsigned k=0;k<DOF;++k)if(fixed[k])x[k]=0.;}
+    A cg(const Eval&e,unsigned &count,double &residual,const std::vector<bool>* working=nullptr)const{
+        const auto& locked=working?*working:fixed;
+        auto mask=[&](A& a){for(unsigned k=0;k<DOF;++k)if(locked[k])a[k]=0.;};
+        A b=e.g;for(double &x:b)x=-x;mask(b);A x(DOF,0.),r=b,z(DOF),p(DOF);const A dc=diag(e);
+        for(unsigned i=0;i<DOF;++i){if(!locked[i])z[i]=r[i]/dc[i];}
+        p=z;
+        const double threshold=1e-8*std::max(maxabs(b),1e-12);
+        double rz=dot(r,z);need(rz>0.&&finite(rz),"PCG start");
+        for(unsigned it=0;it<4*DOF;++it){
+            A Hp=hvp(e,p);mask(Hp);const double curv=dot(p,Hp);
+            need(curv>0.&&finite(curv),"PCG indefinite curvature");
+            const double step=rz/curv;need(finite(step),"PCG nonfinite step");
+            for(unsigned i=0;i<DOF;++i){x[i]+=step*p[i];r[i]-=step*Hp[i];}
+            if(maxabs(r)<=.5*threshold){
+                A rr=hvp(e,x);mask(rr);for(unsigned i=0;i<DOF;++i)rr[i]-=b[i];residual=maxabs(rr);
+                if(residual<=threshold){count=it+1;need(dot(e.g,x)<0.,"PCG not descent");return x;}
+                // Residual replacement avoids false convergence on a recursive residual.
+                for(unsigned i=0;i<DOF;++i)r[i]=-rr[i];
+                for(unsigned i=0;i<DOF;++i)z[i]=locked[i]?0.:r[i]/dc[i];
+                p=z;rz=dot(r,z);need(rz>0.&&finite(rz),"PCG residual replacement");continue;
+            }
+            for(unsigned i=0;i<DOF;++i)z[i]=locked[i]?0.:r[i]/dc[i];
+            const double rz2=dot(r,z);need(rz2>0.&&finite(rz2),"PCG preconditioned residual");
+            for(unsigned i=0;i<DOF;++i)p[i]=z[i]+rz2/rz*p[i];
+            rz=rz2;
+        }
+        throw std::runtime_error("PCG iteration cap");
+    }
+    bool front_eval(const A& q,const A& y,const std::vector<M>& cp,double plane,Eval& e)const{
+        need(finite(plane)&&plane>=.04&&plane<=.067,"finite scheduled plate");
+        for(unsigned i=0;i<N;++i)if(!(std::abs(q[3*i])<.125&&std::abs(q[3*i+1])<.125&&q[3*i+2]>=0.&&q[3*i+2]<=plane))return false;
+        return eval(q,y,V{},cp,e);
+    }
+    struct Reactions{double residual=0.,upper=0.,lower=0.,comp=0.;unsigned touch=0,loaded=0;std::vector<bool> active,upper_loaded;};
+    Reactions reactions(const A&q,const Eval&e,double plane)const{
+        Reactions r;r.active=fixed;r.upper_loaded.assign(DOF,false);
+        for(unsigned k=0;k<DOF;++k){
+            if(fixed[k])continue;
+            const bool low=k%3==2&&q[k]==0.,high=k%3==2&&q[k]==plane;
+            if(high)++r.touch;
+            if(low&&e.g[k]>=0.){r.lower+=e.g[k];r.comp=std::max(r.comp,std::abs(e.g[k]*q[k]));r.active[k]=true;}
+            if(high&&e.g[k]<=0.){r.upper-=e.g[k];r.comp=std::max(r.comp,std::abs(e.g[k]*(plane-q[k])));r.active[k]=true;if(e.g[k]<0.){++r.loaded;r.upper_loaded[k]=true;}}
+            if(!r.active[k])r.residual=std::max(r.residual,std::abs(e.g[k]));
+        }
+        return r;
+    }
+    struct FrontStep{A q,v;unsigned newton=0,pcg=0,blocked=0,backtracks=0;double maxlinear=0.,minJ=0.,volume_ratio=0.;Reactions reaction;};
+    FrontStep front_step(const A& x,const A& v,double plane,const std::vector<bool>* previous_active=nullptr,double previous_plane=0.)const{
+        FrontStep out;out.q=x;
+        // Conventional feasible warm start, matching the independent reference.
+        // It is NOT committed, and all actual acceptance follows constrained equilibrium.
+        for(unsigned k=2;k<DOF;k+=3)if(!fixed[k])out.q[k]=std::clamp(out.q[k],0.,plane);
+        if(previous_active){
+            need(previous_active->size()==DOF&&plane>previous_plane&&previous_plane>0.&&plane-previous_plane<=.1*min_rest_edge,"release warm-start provenance");
+            unsigned seeded=0;
+            for(unsigned k=0;k<DOF;++k)if((*previous_active)[k]){
+                need(!fixed[k]&&k%3==2&&x[k]==previous_plane,"previous positive upper contact");
+                out.q[k]=plane;++seeded;
+            }
+            need(seeded>0,"release warm-start must seed physical prior contacts");
+        }
+        const A y=predicted(x,v);const auto cp=history(x);
+        for(unsigned it=0;it<40;++it){
+            Eval e;need(front_eval(out.q,y,cp,plane,e),"front initial infeasible");
+            const auto r=reactions(out.q,e,plane);
+            if(r.residual<tolerance){
+                out.newton=it;out.reaction=r;out.minJ=e.minJ;out.volume_ratio=e.volume/restvol;
+                need(std::abs(out.volume_ratio-1.)<=.03&&r.comp<1e-8*mu*R*R*R,"front volume/complementarity");
+                out.v.resize(DOF);for(unsigned k=0;k<DOF;++k)out.v[k]=(out.q[k]-x[k])/dt;
+                return out;
+            }
+            auto active=r.active;A d;
+            bool tangent=false;
+            for(unsigned a=0;a<=N-NC;++a){
+                unsigned n=0;double rr=0.;d=cg(e,n,rr,&active);out.pcg+=n;out.maxlinear=std::max(out.maxlinear,rr);
+                unsigned blocks=0;
+                for(unsigned k=2;k<DOF;k+=3)if(!active[k]&&((out.q[k]==0.&&d[k]<0.)||(out.q[k]==plane&&d[k]>0.))){active[k]=true;++blocks;}
+                out.blocked+=blocks;if(!blocks){tangent=true;break;}
+            }
+            need(tangent&&dot(e.g,d)<0.,"front tangent descent");
+            double alpha=1.;A ratios(DOF,std::numeric_limits<double>::infinity());
+            for(unsigned k=2;k<DOF;k+=3)if(!fixed[k]&&d[k]!=0.){
+                ratios[k]=((d[k]<0.?0.:plane)-out.q[k])/d[k];alpha=std::min(alpha,ratios[k]);
+            }
+            need(alpha>0.&&finite(alpha),"front feasible event");
+            const double event=alpha;bool accepted=false;
+            for(unsigned j=0;j<35;++j){
+                A trial=out.q;
+                for(unsigned k=0;k<DOF;++k)trial[k]+=alpha*d[k];
+                // Snap exactly the first reached physical event, no projection of
+                // other candidate motion (apart from rounding-size violation at that event).
+                if(j==0)for(unsigned k=2;k<DOF;k+=3)if(!fixed[k]&&ratios[k]==event)trial[k]=(d[k]<0.?0.:plane);
+                A delta(DOF);for(unsigned k=0;k<DOF;++k)delta[k]=trial[k]-out.q[k];
+                const double gd=dot(e.g,delta);Eval z;
+                if(gd<0.&&front_eval(trial,y,cp,plane,z)&&z.energy<=e.energy+1e-4*gd){
+                    out.q=std::move(trial);out.backtracks+=j;accepted=true;break;
+                }
+                alpha*=.5;
+            }
+            need(accepted,"front bounded line search refused");
+        }
+        throw std::runtime_error("front Newton iteration cap");
+    }
+    A predicted(const A&x,const A&v)const{A y(DOF);for(unsigned i=0;i<DOF;++i)y[i]=x[i]+dt*v[i];return y;}
+    struct Step{A q,v;unsigned newton=0,pcg=0,backtracks=0;double maxlinear=0.,residual=0.,minJ=0.,volume_ratio=0.;};
+    Step one_step(const A&x,const A&v,const V& gravity)const{
+        Step out;out.q=x;const A y=predicted(x,v);const auto cp=history(x);
+        for(unsigned i=0;i<30;++i){
+            Eval e;need(eval(out.q,y,gravity,cp,e),"Newton initial infeasible");
+            A r=e.g;project(r);out.residual=maxabs(r);
+            if(out.residual<tolerance){
+                out.newton=i;out.minJ=e.minJ;out.volume_ratio=e.volume/restvol;need(std::abs(out.volume_ratio-1.)<=.03,"volume gate");
+                out.v.resize(DOF);for(unsigned k=0;k<DOF;++k)out.v[k]=(out.q[k]-x[k])/dt;return out;
+            }
+            unsigned n=0;double rr=0.;A d=cg(e,n,rr);out.pcg+=n;out.maxlinear=std::max(out.maxlinear,rr);
+            const double gd=dot(e.g,d);need(gd<0.,"Newton not descent");
+            bool accept=false;double alpha=1.;
+            for(unsigned j=0;j<35;++j){
+                A trial=out.q;for(unsigned k=0;k<DOF;++k)trial[k]+=alpha*d[k];
+                Eval z;if(eval(trial,y,gravity,cp,z)&&z.energy<=e.energy+1e-4*alpha*gd){out.q=std::move(trial);out.backtracks+=j;accept=true;break;}
+                alpha*=.5;
+            }
+            need(accept,"ordinary line search refused");
+        }
+        throw std::runtime_error("Newton iteration cap");
+    }
+};
+}
+
+namespace {
+struct State {
+    curved_n4::Model model;
+    curved_n4::A q,v;
+    curved_n4::Model::FrontStep scratch;
+    bool prepared=false;
+    State(curved_n4::A x,const std::vector<std::array<uint32_t,4>>& cells,const std::vector<uint32_t>& cap):model(x,cells,cap),q(std::move(x)),v(curved_n4::DOF,0.){}
+};
+void set_reason(char *dst,std::size_t size,const char *value) noexcept{
+    if(dst&&size)std::snprintf(dst,size,"%s",value);
+}
+}
+extern "C" void *mathdot_curved_cpu_create(const double *rest,const uint32_t *cells,const uint32_t *cap,char *reason,std::size_t reason_size) noexcept{
+    try{
+        curved_n4::need(rest&&cells&&cap,"null fixture");
+        curved_n4::A x(rest,rest+curved_n4::DOF);
+        std::vector<std::array<uint32_t,4>> t(curved_n4::T);
+        for(unsigned i=0;i<curved_n4::T;++i)for(unsigned k=0;k<4;++k)t[i][k]=cells[4*i+k];
+        std::vector<uint32_t> c(cap,cap+curved_n4::NC);
+        auto p=std::make_unique<State>(std::move(x),t,c);set_reason(reason,reason_size,"");return p.release();
+    }catch(const std::exception& e){set_reason(reason,reason_size,e.what());return nullptr;}
+    catch(...){set_reason(reason,reason_size,"unknown test core exception");return nullptr;}
+}
+extern "C" bool mathdot_curved_cpu_prepare(void *opaque,double plane,double *q,double *v,MathdotCurvedCPUStats *stats,char *reason,std::size_t reason_size) noexcept{
+    auto *p=static_cast<State*>(opaque);
+    try{
+        curved_n4::need(p&&q&&v&&stats&&!p->prepared,"invalid prepare state");
+        // First linked fixture intentionally admits only the ordinary solver.
+        // No warm-start release or separate stable energy path is needed by its 60-frame schedule.
+        auto scratch=p->model.front_step(p->q,p->v,plane);
+        const auto &r=scratch.reaction;
+        *stats={r.residual,r.upper,r.lower,r.comp,scratch.minJ,scratch.volume_ratio,scratch.maxlinear,r.touch,r.loaded,scratch.newton,scratch.pcg,scratch.blocked,scratch.backtracks};
+        std::copy(scratch.q.begin(),scratch.q.end(),q);std::copy(scratch.v.begin(),scratch.v.end(),v);
+        p->scratch=std::move(scratch);p->prepared=true;set_reason(reason,reason_size,"");return true;
+    }catch(const std::exception& e){set_reason(reason,reason_size,e.what());return false;}
+    catch(...){set_reason(reason,reason_size,"unknown test core exception");return false;}
+}
+extern "C" bool mathdot_curved_cpu_read(void *opaque,double *q,double *v) noexcept{
+    auto *p=static_cast<State*>(opaque);if(!p||!q||!v)return false;
+    std::copy(p->q.begin(),p->q.end(),q);std::copy(p->v.begin(),p->v.end(),v);return true;
+}
+extern "C" bool mathdot_curved_cpu_commit(void *opaque) noexcept{
+    auto *p=static_cast<State*>(opaque);if(!p||!p->prepared)return false;
+    p->q.swap(p->scratch.q);p->v.swap(p->scratch.v);p->prepared=false;return true;
+}
+extern "C" void mathdot_curved_cpu_discard(void *opaque) noexcept{
+    auto *p=static_cast<State*>(opaque);if(p)p->prepared=false;
+}
+extern "C" void mathdot_curved_cpu_destroy(void *opaque) noexcept{delete static_cast<State*>(opaque);}
+#endif

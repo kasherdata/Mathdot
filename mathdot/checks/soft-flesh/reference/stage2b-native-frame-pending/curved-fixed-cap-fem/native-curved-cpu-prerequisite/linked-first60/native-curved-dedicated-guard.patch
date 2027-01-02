@@ -1,0 +1,80 @@
+--- a/modules/mathdot/mathdot_flesh_3d.cpp
++++ b/modules/mathdot/mathdot_flesh_3d.cpp
+@@ -745,7 +745,7 @@
+ 
+ } // namespace
+ 
+-#ifdef MATHDOT_CONFORMING_CAPTURE_TEST
++#if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_CURVED_CPU_CAPTURE_TEST)
+ #include "mathdot_flesh_curved_test.inc"
+ #endif
+ 
+@@ -766,7 +766,12 @@
+ 		result["reason"] = p_reason;
+ 		return result;
+ 	};
+-	if (active || built || curved_cpu_state.owner != 0) {
++#ifdef MATHDOT_CURVED_CPU_CAPTURE_TEST
++	if (curved_cpu_state.owner != 0) {
++		return refuse("Curved CPU test owns the isolated capture.");
++	}
++#endif
++	if (active || built) {
+ 		return refuse("Use one fresh inactive test-only flesh node.");
+ 	}
+ 	if (!RD::get_singleton()) {
+@@ -2403,7 +2408,7 @@
+ }
+ 
+ void MathdotFlesh3D::set_active(bool p_active) {
+-#ifdef MATHDOT_CONFORMING_CAPTURE_TEST
++#if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_CURVED_CPU_CAPTURE_TEST)
+ 	if (Thread::is_main_thread() && p_active) { ERR_FAIL_COND(curved_cpu_state.owner == uint64_t(get_instance_id())); }
+ #endif
+ 	active = p_active;
+@@ -2655,10 +2660,12 @@
+ 	ClassDB::bind_method(D_METHOD("_test_start_conforming_capture", "mesh", "holder"), &MathdotFlesh3D::_test_start_conforming_capture);
+ 	ClassDB::bind_method(D_METHOD("_test_start_conforming_frame", "mesh", "holder", "wall", "point_source", "commit_source"), &MathdotFlesh3D::_test_start_conforming_frame);
+ 	ClassDB::bind_method(D_METHOD("_test_get_conforming_capture"), &MathdotFlesh3D::_test_get_conforming_capture);
++#ifdef MATHDOT_CURVED_CPU_CAPTURE_TEST
+ 	ClassDB::bind_method(D_METHOD("_test_start_curved_cpu", "mesh", "holder", "plate", "fixture_json"), &MathdotFlesh3D::_test_start_curved_cpu);
+ 	ClassDB::bind_method(D_METHOD("_test_step_curved_cpu", "step", "inject_failure"), &MathdotFlesh3D::_test_step_curved_cpu, DEFVAL(false));
+ 	ClassDB::bind_method(D_METHOD("_test_get_curved_cpu_capture"), &MathdotFlesh3D::_test_get_curved_cpu_capture);
+ 	ClassDB::bind_method(D_METHOD("_test_stop_curved_cpu"), &MathdotFlesh3D::_test_stop_curved_cpu);
++#endif
+ #endif
+ #define BIND_PROPERTY(m_type, m_name, m_hint, m_hint_text) \
+ 	ClassDB::bind_method(D_METHOD("set_" #m_name, #m_name), &MathdotFlesh3D::set_##m_name); \
+@@ -2763,7 +2770,7 @@
+ }
+ 
+ MathdotFlesh3D::~MathdotFlesh3D() {
+-#ifdef MATHDOT_CONFORMING_CAPTURE_TEST
++#if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_CURVED_CPU_CAPTURE_TEST)
+ 	if (Thread::is_main_thread()) { curved_cleanup(uint64_t(get_instance_id())); }
+ #endif
+ 	if (solver.is_valid()) {
+--- a/modules/mathdot/mathdot_flesh_3d.h
++++ b/modules/mathdot/mathdot_flesh_3d.h
+@@ -292,7 +292,7 @@
+ 	Dictionary _test_start_conforming_capture_impl(const NodePath &p_mesh, const NodePath &p_holder, const NodePath &p_wall, const String &p_point_source, const String &p_commit_source);
+ 	Dictionary _test_start_conforming_frame(const NodePath &p_mesh, const NodePath &p_holder, const NodePath &p_wall, const String &p_point_source, const String &p_commit_source);
+ 	Dictionary _test_get_conforming_capture();
+-#ifdef MATHDOT_CONFORMING_CAPTURE_TEST
++#if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_CURVED_CPU_CAPTURE_TEST)
+ 	Dictionary _test_start_curved_cpu(const NodePath &p_mesh, const NodePath &p_holder, const NodePath &p_plate, const String &p_fixture_json);
+ 	Dictionary _test_step_curved_cpu(int p_step, bool p_inject_failure);
+ 	Dictionary _test_get_curved_cpu_capture();
+--- a/modules/mathdot/SCsub
++++ b/modules/mathdot/SCsub
+@@ -13,8 +13,8 @@
+ env_mathdot.add_source_files(module_obj, "*.cpp")
+ # Ephemeral hosted test only. Existing production wildcard excludes the subdirectory.
+ # Explicit cppdefines flag required; never enable exceptions for ordinary files.
+-if "MATHDOT_CONFORMING_CAPTURE_TEST" in env_mathdot.get("cppdefines", "").split():
+-    if env_mathdot["platform"] != "linuxbsd" or env_mathdot["scu_build"]:
++if "MATHDOT_CURVED_CPU_CAPTURE_TEST" in env_mathdot.get("cppdefines", "").split():
++    if not env["tests"] or env_mathdot["platform"] != "linuxbsd" or env_mathdot["scu_build"]:
+         raise RuntimeError("curved CPU capture is an isolated Linux non-SCU test build")
+     core_env = env_mathdot.Clone()
+     core_env.Replace(CXXFLAGS=[f for f in core_env["CXXFLAGS"] if str(f) != "-fno-exceptions"])
