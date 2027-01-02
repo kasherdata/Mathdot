@@ -1,0 +1,67 @@
+{
+  "scope": "test-only audited Python reference seed; no native or visual claim",
+  "fixture_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "source_trace_sha256": "084bff9da09f482b333ba82dcddbfb9b50b269043add0d749aa5bb5afd74b2ed",
+  "source_report_sha256": "1bd2d3970f6d79b94d7a58120c2158d96d4c90be6a2d961b651489a4afd33b8f",
+  "rate_hz": 60,
+  "source_t0": 1.0,
+  "vertices": 405,
+  "tets": 1536,
+  "cap_nodes": 81,
+  "boundary_faces": 512,
+  "skin_nodes": 258,
+  "input": {
+    "file": "neutral-input-f64le.bin",
+    "bytes": 29160,
+    "sha256": "40b7224e236afc47de4464afef59d996d6114b9604c4466bc8eb99bc57446c80",
+    "format": "concatenated row-major IEEE binary64 little-endian, no header",
+    "arrays": [
+      {
+        "name": "rest",
+        "offset_bytes": 0,
+        "count": 1215,
+        "sha256": "53aa788312a56fe07b929403a77e79ac0e9d851427c8d11e19bf77953358cb18"
+      },
+      {
+        "name": "q0",
+        "offset_bytes": 9720,
+        "count": 1215,
+        "sha256": "131dcc061341c2682cef108416b9f86a3382930dcf4cee2a9439dcdcef91b8b5"
+      },
+      {
+        "name": "v0",
+        "offset_bytes": 19440,
+        "count": 1215,
+        "sha256": "06d5fdfc2b047748e371138e84867e50c04df9ac94bb068ba66050ba17357e8c"
+      }
+    ]
+  },
+  "reference_first_step": {
+    "file": "neutral-firststep60-reference-f64le.bin",
+    "bytes": 29160,
+    "sha256": "e0d6de26574dee6c6cf4b4e7a9bfd85ea8f5389e56135dbcab342212dcb3e373",
+    "format": "concatenated row-major IEEE binary64 little-endian, no header",
+    "arrays": [
+      {
+        "name": "q1",
+        "offset_bytes": 0,
+        "count": 1215,
+        "sha256": "f7890a46de745757775b89464abe163de124cca8936ed6af9d6039bdb66dd299"
+      },
+      {
+        "name": "v1",
+        "offset_bytes": 9720,
+        "count": 1215,
+        "sha256": "f8a06729f8768a971d0da2563b706127b4b3d335bffdb61a110887433648774e"
+      },
+      {
+        "name": "qmid",
+        "offset_bytes": 19440,
+        "count": 1215,
+        "sha256": "89a07282df65ed4e3f1183003b78ee2ce3b52bac3e627315f6a9e1ade20a2b4a"
+      }
+    ]
+  },
+  "position_tolerance_not_predeclared_yet": true,
+  "human_asset": false
+}

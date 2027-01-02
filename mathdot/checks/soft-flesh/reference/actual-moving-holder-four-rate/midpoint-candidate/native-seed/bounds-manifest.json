@@ -1,0 +1,17 @@
+{
+  "bytes": 5216,
+  "sha256": "c95120154882262887e7aae772f1687577fa400b69f110f4cbbe797ad28c2b23",
+  "order": [
+    "xlo",
+    "xhi",
+    "ylo",
+    "yhi",
+    "caplo[162]",
+    "caphi[162]",
+    "smalllo[162]",
+    "smallhi[162]"
+  ],
+  "cap_tangential_order": "cap index source order, x then y",
+  "format": "little-endian IEEE binary64 no header",
+  "independent_fraction_bounds": true
+}
