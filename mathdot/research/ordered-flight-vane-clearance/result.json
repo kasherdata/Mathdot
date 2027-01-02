@@ -1,0 +1,35 @@
+{
+  "pose_count": 240,
+  "feathers": 12,
+  "ordinary_rigid": {
+    "collision_pairs": 1141,
+    "max_tip_shift_mm": 0
+  },
+  "ordinary_uniform": {
+    "collision_pairs": 0,
+    "max_tip_shift_mm": 30.379622700475398,
+    "max_correction_step_mm": 1.9066189770231734,
+    "mean_tip_shift_mm": 9.357178794378202
+  },
+  "candidate": {
+    "collision_pairs": 0,
+    "max_tip_shift_mm": 11.914842865248064,
+    "refused": 0,
+    "max_correction_step_mm": 0.8469392278758853,
+    "mean_tip_shift_mm": 2.154538053964833
+  },
+  "overlapping_pairs": 2640,
+  "static_uniform_ramp": 0.010622245699466923,
+  "ordinary_static_per_feather": {
+    "collision_pairs": 0,
+    "max_tip_shift_mm": 28.383029672487183,
+    "mean_tip_shift_mm": 14.22022318254874
+  },
+  "static_max_tip_shift_mm": 30.379622700475398,
+  "projected_px_per_mm_1080p_vfov60": {
+    "1": 0.9353074360871938,
+    "5": 0.18706148721743876,
+    "14": 0.06680767400622813
+  },
+  "scope": "Exact endpoint clearance only for ordered parallel authored straight strips with shared chord coordinate and positive overlap start. No feather thickness volume, root/shaft twist, 3D collisions, anatomy, motion shading, or runtime claim."
+}
