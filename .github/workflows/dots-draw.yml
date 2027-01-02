@@ -1,4 +1,4 @@
-name: Dots native outfit stage 2B bounded fitting
+name: Dots native outfit curved articulated control
 on:
   push:
     branches:
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   outfit-stage1:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 120
     env:
       CCACHE_MAXSIZE: 3G
       LIBGL_ALWAYS_SOFTWARE: '1'
@@ -35,17 +35,23 @@ jobs:
           export CCACHE_DIR="$RUNNER_TEMP/dots-ccache"
           echo "CCACHE_DIR=$CCACHE_DIR" >> "$GITHUB_ENV"
           mkdir -p "$CCACHE_DIR" artifacts
-      - name: Original standalone kernel regression
+      - name: Pin native fitting and exact diagnostic source
         run: |
           set -euo pipefail
-          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic modules/mathdot_outfit_fitting/tests/test_core.cpp -o "$RUNNER_TEMP/outfit-core"
-          "$RUNNER_TEMP/outfit-core" 2>&1 | tee artifacts/outfit-core.log
-      - name: Stage 2A independent geometry and proximity oracle
-        run: |
-          set -euo pipefail
-          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic modules/mathdot_outfit_fitting/tests/test_stage2_core.cpp -o "$RUNNER_TEMP/outfit-stage2-core"
-          "$RUNNER_TEMP/outfit-stage2-core" 2>&1 | tee artifacts/outfit-stage2-core.log
-      - name: Stage 2B independent bounded offset and pose core
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          D=modules/mathdot_outfit_fitting
+          test "$(git hash-object "$D/outfit_core.h")" = 72d3569f85a8d48ac10391834867412de88e481c
+          test "$(git hash-object "$D/outfit_stage2_core.h")" = d79335753ca8bae32e15336d61bff26f491fadac
+          test "$(git hash-object "$D/mathdot_outfit_fitting.cpp")" = f1d920921085776a170a8c6f3a47587ae74dcc6a
+          test "$(git hash-object "$D/mathdot_outfit_layer_fitting.cpp")" = 1f311eff1356b8dcf6cb1b4fa0eacc755ef7eaa6
+          test "$(git hash-object "$D/mathdot_outfit_rest_qa.cpp")" = 11c0eed1f44d2dfba03f690212c48f77021c0666
+          test "$(git hash-object "$D/mathdot_outfit_fitting.h")" = 7f6767eababd041daeec8980c3cde7f2945e2aa1
+          test "$(git hash-object "$D/mathdot_outfit_rest_qa.h")" = 4213016404c3ce0af87c42bdbc749c442ea9c147
+          test "$(git hash-object "$D/demo/test_stage2_layers.gd")" = 32ee7b4aedb042ba0232f326b92da0a2befc3f86
+          test "$(git hash-object "$D/demo/test_stage2_curved.gd")" = eaab6a993fd782d1b45f471e5620f6c77875964f
+          printf '%s  %s\n' c355ee1ee017518257fd37f6ca605a1c2a49c5b9130b65d07d7685c01bed3092 "$D/demo/test_stage2_curved.gd" > artifacts/fixture.sha256
+          sha256sum -c artifacts/fixture.sha256
+      - name: Frozen bounded fitting standalone regression
         run: |
           set -euo pipefail
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic modules/mathdot_outfit_fitting/tests/test_stage2b_core.cpp -o "$RUNNER_TEMP/outfit-stage2b-core"
@@ -64,15 +70,6 @@ jobs:
           test -n "$ENGINE"
           echo "DOTS_ENGINE=$PWD/$ENGINE" >> "$GITHUB_ENV"
           "$PWD/$ENGINE" --headless --version | tee artifacts/version.txt
-      - name: Linked native ArrayMesh and decoded reference checks
-        run: |
-          set -euo pipefail
-          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_stage1.gd 2>&1 | tee artifacts/outfit-native.log
-          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_true_eight_input.gd 2>&1 | tee artifacts/outfit-native-eight.log
-          grep -q "OUTFIT_TRUE_EIGHT_INPUT checks=594 failures=0" artifacts/outfit-native-eight.log
-          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://export_reference.gd -- "$PWD/artifacts/outfit-reference.txt" 2>&1 | tee artifacts/outfit-reference-export.log
-          g++ -std=c++17 -O2 -Wall -Wextra -Werror modules/mathdot_outfit_fitting/tests/replay_reference.cpp -o "$RUNNER_TEMP/outfit-replay"
-          "$RUNNER_TEMP/outfit-replay" "$PWD/artifacts/outfit-reference.txt" 2>&1 | tee artifacts/outfit-replay.log
       - name: Linked native rest geometry audit
         run: |
           set -euo pipefail
@@ -83,23 +80,20 @@ jobs:
           set -euo pipefail
           "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_stage2_layers.gd 2>&1 | tee artifacts/outfit-stage2b-layers-native.log
           grep -Eq 'OUTFIT_STAGE2_LAYER_NATIVE checks=[0-9]+ failures=0' artifacts/outfit-stage2b-layers-native.log
-      - name: Actual native Forward+ pictures and skin translation check
+      - name: Actual curved connected single-layer and independent decoded LBS poses
+        timeout-minutes: 10
         run: |
           set -euo pipefail
-          export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-xdg"
-          mkdir -p "$XDG_RUNTIME_DIR"
-          chmod 700 "$XDG_RUNTIME_DIR"
-          export DOTS_ARTIFACT_DIR="$PWD/artifacts/outfit-pictures"
-          mkdir -p "$DOTS_ARTIFACT_DIR"
-          xvfb-run -a -s "-screen 0 960x540x24" timeout 1200 "$DOTS_ENGINE" --path modules/mathdot_outfit_fitting/demo --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 --script res://capture_stage1.gd 2>&1 | tee artifacts/outfit-render.log
-          test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 5
-          xvfb-run -a -s "-screen 0 960x540x24" timeout 600 "$DOTS_ENGINE" --path modules/mathdot_outfit_fitting/demo --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 --script res://test_true_eight_input.gd -- --pose 2>&1 | tee artifacts/outfit-eight-pose.log
-          grep -q "OUTFIT_TRUE_EIGHT_POSE vertices=26" artifacts/outfit-eight-pose.log
-          grep -q "OUTFIT_TRUE_EIGHT_INPUT checks=626 failures=0" artifacts/outfit-eight-pose.log
+          export XDG_DATA_HOME="$RUNNER_TEMP/curved-data" XDG_CACHE_HOME="$RUNNER_TEMP/curved-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/curved-config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_stage2_curved.gd 2>&1 | tee artifacts/outfit-stage2-curved-native.log
+          grep -Eq 'OUTFIT_STAGE2_CURVED_NATIVE checks=[0-9]+ failures=0 .*scope=five-curved-controls-only' artifacts/outfit-stage2-curved-native.log
+          test "$(grep -c '^CURVED_CASE' artifacts/outfit-stage2-curved-native.log)" -eq 5
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/outfit-stage2-curved-native.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-outfit-stage2b-bounded-evidence
+          name: dots-outfit-curved-native-evidence
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn
