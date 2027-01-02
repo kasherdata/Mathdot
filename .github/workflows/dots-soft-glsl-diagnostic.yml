@@ -1,4 +1,4 @@
-name: Dots native one/two/four-cell regressions and linked curved first60
+name: Dots native one/two/four-cell regressions and linked curved full252
 on:
   push:
     branches:
@@ -108,6 +108,7 @@ jobs:
           # Curved integration only after the established five exact patch applications.
           C="$REF/curved-fixed-cap-fem/native-curved-cpu-prerequisite/linked-first60"
           R="$REF/curved-fixed-cap-fem/native-curved-cpu-prerequisite/represented-plane/reference"
+          F="$REF/curved-fixed-cap-fem/native-curved-cpu-prerequisite/linked-full252"
           test "$(git hash-object "$C/native-curved-host.patch")" = d4a069ccc8fa47d1586925eda7b1091a4fcea4aa
           echo "2046ad85ed471a570af4176762dd0494d4e384fb6e6b851b443ddae80bd1ef0c  $C/native-curved-dedicated-guard.patch" | sha256sum -c -
           test "$(git hash-object "$C/mathdot_curved_cpu_test_core.cpp")" = fc9618cdf2c0fbc89256b35f16568681e4b863bc
@@ -128,6 +129,20 @@ jobs:
           646a53c4e49932c40b6c8bac7a2ef276ee9d40ba3dc1688d08017c11e378ac87  $C/audit_native_front60.py
           b3d8545a8adc0e452b30bf1820e6462074f1f2e48749ed5b7a166224796d86b5  $R/represented-plane-schedule.json
           EOF_CURVED
+          test "$(git hash-object "$F/mathdot_curved_cpu_test_core.h")" = fcf7d35f718f4b76e78852e7a5e12a033cbc1216
+          echo "c32eb700649f064518ea12761b485e6d8c22cf797a28d9be6c33b11be291d0d0  $F/mathdot_curved_cpu_test_core.h" | sha256sum -c -
+          test "$(git hash-object "$F/mathdot_curved_cpu_test_core.cpp")" = ddfb3d5fbc6ced0c00a03d813a54225f7816e848
+          echo "cde7b8bf0a36968e9067e498d5a9a50638abd61f7b4d7aa83dfc8dbcc2742359  $F/mathdot_curved_cpu_test_core.cpp" | sha256sum -c -
+          test "$(git hash-object "$F/mathdot_flesh_curved_test.inc")" = 383268cfeeb47dc615e773861162cd35ea960811
+          echo "32f4cb3ecb44ab98ba082720118a112850a4fab5780e1b6a35ea543374eee562  $F/mathdot_flesh_curved_test.inc" | sha256sum -c -
+          test "$(git hash-object "$F/curved_core_shim_full.cpp")" = 14a8a8cdcf26d0c2d6c007060a3f1a95b2681e55
+          echo "c58d3449555e37aa420f1085b7e397bf8a6d285333d733fd49c1b03add37fb16  $F/curved_core_shim_full.cpp" | sha256sum -c -
+          test "$(git hash-object "$F/project/native_front252.gd")" = ddcc0604fea0c4df921824eabd587472741b4e4b
+          echo "eec7e8216d92711ef8c31236a90aa3a1cabacbe79dc1d60b22ba1a745531b966  $F/project/native_front252.gd" | sha256sum -c -
+          test "$(git hash-object "$F/project/native_front252.tscn")" = 6673f7dbf374925dea7e4eb3f61dd19c67faa227
+          echo "ce3c7aec57efaa352e6ba97e24c9842039ebe6a88e37772fea312906baff4f4d  $F/project/native_front252.tscn" | sha256sum -c -
+          test "$(git hash-object "$F/audit_native_front252.py")" = 49031bd828aa8fef1b079b2d2d92c993f3fdffed
+          echo "e5ac27adb72fc1286fbf423a6a25d7b74b2ad8077b967c0c3945a2da07aa827d  $F/audit_native_front252.py" | sha256sum -c -
           git apply --check "$C/native-curved-host.patch"
           git apply "$C/native-curved-host.patch"
           test "$(git hash-object modules/mathdot/SCsub)" = 4612e82443dc1db34f7b6d2ed3ab0f5171972e79
@@ -141,16 +156,16 @@ jobs:
           test ! -e modules/mathdot/mathdot_flesh_curved_test.inc
           test ! -e modules/mathdot/curved_test
           mkdir modules/mathdot/curved_test
-          cp "$C/mathdot_flesh_curved_test.inc" modules/mathdot/
-          cp "$C/"{mathdot_curved_cpu_test_core.cpp,mathdot_curved_cpu_test_core.h} modules/mathdot/curved_test/
-          cmp "$C/mathdot_flesh_curved_test.inc" modules/mathdot/mathdot_flesh_curved_test.inc
-          for f in mathdot_curved_cpu_test_core.cpp mathdot_curved_cpu_test_core.h; do cmp "$C/$f" "modules/mathdot/curved_test/$f"; done
+          cp "$F/mathdot_flesh_curved_test.inc" modules/mathdot/
+          cp "$F/"{mathdot_curved_cpu_test_core.cpp,mathdot_curved_cpu_test_core.h} modules/mathdot/curved_test/
+          cmp "$F/mathdot_flesh_curved_test.inc" modules/mathdot/mathdot_flesh_curved_test.inc
+          for f in mathdot_curved_cpu_test_core.cpp mathdot_curved_cpu_test_core.h; do cmp "$F/$f" "modules/mathdot/curved_test/$f"; done
           # Original native body, shader, mass test and renderer are unchanged.
           git diff --exit-code -- modules/mathdot/mathdot_flesh_body.cpp modules/mathdot/mathdot_flesh_body.h modules/mathdot/mathdot_flesh_mass_test.h modules/mathdot/mathdot_flesh.glsl servers/rendering/rendering_device.cpp
           cat > artifacts/curved-applied.sha256 <<'EOF_CURVED_APPLIED'
-          2ca460ea0cace431d17f48ac8339ce9428e3e9f33240bd1e76f812008a093060  modules/mathdot/mathdot_flesh_curved_test.inc
-          8e36386394933e979427685ce4f52343a37f63f942aa7003d1a8f7595eff9d82  modules/mathdot/curved_test/mathdot_curved_cpu_test_core.cpp
-          c209d7dc2c22c52d405713bd900ea31520d9d2fb4e27418be5b0477cafe454b5  modules/mathdot/curved_test/mathdot_curved_cpu_test_core.h
+          32f4cb3ecb44ab98ba082720118a112850a4fab5780e1b6a35ea543374eee562  modules/mathdot/mathdot_flesh_curved_test.inc
+          cde7b8bf0a36968e9067e498d5a9a50638abd61f7b4d7aa83dfc8dbcc2742359  modules/mathdot/curved_test/mathdot_curved_cpu_test_core.cpp
+          c32eb700649f064518ea12761b485e6d8c22cf797a28d9be6c33b11be291d0d0  modules/mathdot/curved_test/mathdot_curved_cpu_test_core.h
           EOF_CURVED_APPLIED
           sha256sum -c artifacts/curved-applied.sha256
           gzip -dc "$REF/actual-early-refusal/raw-failed-result.json.gz" > "$RUNNER_TEMP/previous-actual-refusal.json"
@@ -202,7 +217,10 @@ jobs:
           REF="$PWD/mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending"
           C="$REF/curved-fixed-cap-fem/native-curved-cpu-prerequisite/linked-first60"
           R="$REF/curved-fixed-cap-fem/native-curved-cpu-prerequisite/represented-plane/reference"
-          W="$(mktemp -d "$RUNNER_TEMP/curved-first60.XXXXXX")"
+          F="$REF/curved-fixed-cap-fem/native-curved-cpu-prerequisite/linked-full252"
+          P="$REF/curved-fixed-cap-fem/native-curved-first60-actual"
+          B="$REF/curved-fixed-cap-fem/native-curved-cpu-prerequisite/represented-plane/step196-roundoff/combined-pass"
+          W="$(mktemp -d "$RUNNER_TEMP/curved-full252.XXXXXX")"
           mkdir "$W/project" "$W/stock-receipt" "$W/xdg-data" "$W/xdg-cache" "$W/xdg-config"
           export XDG_DATA_HOME="$W/xdg-data" XDG_CACHE_HOME="$W/xdg-cache" XDG_CONFIG_HOME="$W/xdg-config"
           for ref in 62d37cd34532676d48add322d11138ad15671278 852cb4b69d1dfe95b39c1ea13d01ed65921c0809; do
@@ -215,6 +233,11 @@ jobs:
           cmp "$R/represented-plane-schedule.json" "$W/represented-plane-schedule.json"
           echo "b3d8545a8adc0e452b30bf1820e6462074f1f2e48749ed5b7a166224796d86b5  $W/represented-plane-schedule.json" | sha256sum -c -
           cp "$C/project/"{front_fixture.gd,front_fixture.tscn,project.godot,native_front60.gd,native_front60.tscn} "$W/project/"
+          cp "$F/project/"{native_front252.gd,native_front252.tscn} "$W/project/"
+          cat "$P/actual-native-first60.npz.part-"* > "$W/previous-first60.npz"
+          echo "60374f96d82d5d3ae7b990946d0ec8dee8f1c044e4b1fb8d8e0d529ad7557702  $W/previous-first60.npz" | sha256sum -c -
+          cat "$B/combined-new.npz.part-"* > "$W/combined-new.npz"
+          echo "d70589d1445162b67956583d14df773b30abbf1a702b16e891d1fd867ee3daaf  $W/combined-new.npz" | sha256sum -c -
           git show "852cb4b69d1dfe95b39c1ea13d01ed65921c0809:mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending/curved-fixed-cap-fem/front-playback/fixture-4.json" > "$W/project/fixture-4.json"
           echo "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf  $W/project/fixture-4.json" | sha256sum -c -
           stock_zip="$RUNNER_TEMP/Godot_v4.8-stable_linux.x86_64.zip"
@@ -228,6 +251,8 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/curved-stock-geometry.log
           "$STOCK" --headless --path "$W/project" --script res://native_front60.gd --check-only 2>&1 | tee artifacts/curved-stock-parser.log
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/curved-stock-parser.log
+          "$STOCK" --headless --path "$W/project" --script res://native_front252.gd --check-only 2>&1 | tee artifacts/curved-stock-full252-parser.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/curved-stock-full252-parser.log
           cp "$W/stock-receipt/fixture-plane-schedule.json" artifacts/curved-stock-actual-plane-schedule.json
           python - "$W" <<'PY'
           import json, pathlib, sys, numpy as np
@@ -241,20 +266,22 @@ jobs:
           planes=np.array([r['exact_difference_of_represented_components_m'] for r in actual['rows']],dtype='<f8')
           assert np.array_equal(planes,ref['plate_bottom_z_m']) and ref['positions'].shape==(252,405,3)
           assert np.array_equal(ref['rest_positions'],np.array(f['v']))
-          payload=b''.join(a.tobytes(order='C') for a in (np.array(f['v'],dtype='<f8'),np.array(f['tets'],dtype='<u4'),np.array(f['cap'],dtype='<u4'),planes[:60],np.array(ref['positions'][:60],dtype='<f8')))
+          combined=np.load(w/'combined-new.npz',allow_pickle=False)
+          assert np.array_equal(combined['plate_bottom_z_m'],planes) and combined['positions'].shape==(252,405,3)
+          payload=b''.join(a.tobytes(order='C') for a in (np.array(f['v'],dtype='<f8'),np.array(f['tets'],dtype='<u4'),np.array(f['cap'],dtype='<u4'),np.array(f['skin'],dtype='<u4'),planes,combined['positions'].astype('<f8'),combined['velocities'].astype('<f8')))
           (w/'shim-input.bin').write_bytes(payload)
           PY
           # Core only receives exceptions; shim and all ordinary Godot code do not.
-          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic -DMATHDOT_CURVED_CPU_CAPTURE_TEST -fexceptions -c "$C/mathdot_curved_cpu_test_core.cpp" -o "$W/core.o"
-          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic -DMATHDOT_CURVED_CPU_CAPTURE_TEST -fno-exceptions -I "$C" "$C/curved_core_shim.cpp" "$W/core.o" -o "$W/shim"
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic -DMATHDOT_CURVED_CPU_CAPTURE_TEST -fexceptions -c "$F/mathdot_curved_cpu_test_core.cpp" -o "$W/core.o"
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic -DMATHDOT_CURVED_CPU_CAPTURE_TEST -fno-exceptions -I "$F" "$F/curved_core_shim_full.cpp" "$W/core.o" -o "$W/shim"
           "$W/shim" < "$W/shim-input.bin" | tee artifacts/curved-core-shim.json
           python - artifacts/curved-core-shim.json <<'PY'
           import json,sys
           d=json.load(open(sys.argv[1]))
-          assert d['mode']=='standalone_opaque_core_shim_not_engine' and d['accepted'] and d['steps']==60
-          assert d['negative_controls']>=5 and d['retry_sibling_bitwise']
-          assert d['max_coordinate_error_m']<2e-6 and d['max_residual_N']<2.9575e-6
-          assert d['late_coordinate_delta_m']>1e-5 and d['late_velocity_delta_m_s']>1e-5
+          assert d['mode']=='standalone_full252_opaque_core_shim_not_engine' and d['accepted'] and d['steps']==252
+          assert d['negative_controls']>=7 and d['retry_sibling_bitwise'] and d['all_standalone_combined_bytes_exact'] and d['contact_state_rollback_exact']
+          assert d['combined_retries']==1 and d['release_retries']==11 and d['accepted_stable_retries']==0 and d['long_double_digits']>53 and d['max_residual_N']<2.9575e-6 and d['max_volume_error']<=.03
+          assert d['max_injected_coordinate_delta_m']>1e-5 and d['max_injected_velocity_delta_m_s']>1e-5
           PY
           echo "CURVED_STAGE=$W" >> "$GITHUB_ENV"
       - uses: actions/cache@v4
@@ -290,7 +317,7 @@ jobs:
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/frame-two-cell-parser.log
           "$SOFT_ENGINE" --headless --path mathdot/checks/soft-flesh/reference/stage2b-native-frame/fixture --script res://frame_four_cell.gd --check-only 2>&1 | tee artifacts/frame-four-cell-parser.log
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/frame-four-cell-parser.log
-          "$SOFT_ENGINE" --headless --path "$CURVED_STAGE/project" --script res://native_front60.gd --check-only 2>&1 | tee artifacts/curved-linked-parser.log
+          "$SOFT_ENGINE" --headless --path "$CURVED_STAGE/project" --script res://native_front252.gd --check-only 2>&1 | tee artifacts/curved-linked-parser.log
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/curved-linked-parser.log
       - name: Actual native one-cell four-frame regression and independent raw audit
         timeout-minutes: 15
@@ -474,19 +501,21 @@ jobs:
           assert r['verified_frames']==4 and r['verified_commits']==3 and r['verified_late_gpu_refusals']==1
           assert r['verified_exact_retry_sibling'] is True and r['verified_steps']==134
           PY
-      - name: Actual linked curved first60 CPU test and independent raw audit
+      - name: Actual linked curved full252 CPU test and independent raw audit
         if: always() && steps.native_regressions.outcome == 'success' && steps.curved_shim.outcome == 'success'
-        timeout-minutes: 20
+        timeout-minutes: 45
         run: |
           set -euo pipefail
           C="$PWD/mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending/curved-fixed-cap-fem/native-curved-cpu-prerequisite/linked-first60"
+          F="$PWD/mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending/curved-fixed-cap-fem/native-curved-cpu-prerequisite/linked-full252"
           W="$CURVED_STAGE"
-          ART="$PWD/artifacts/native-curved-first60"
+          ART="$PWD/artifacts/native-curved-full252"
           mkdir -p "$ART" "$W/xdg-runtime"
           chmod 700 "$W/xdg-runtime"
           sha256sum -c artifacts/candidate-binary.sha256
           sha256sum -c artifacts/curved-applied.sha256
-          for file in front_fixture.gd front_fixture.tscn project.godot native_front60.gd native_front60.tscn; do cmp "$C/project/$file" "$W/project/$file"; done
+          for file in front_fixture.gd front_fixture.tscn project.godot; do cmp "$C/project/$file" "$W/project/$file"; done
+          for file in native_front252.gd native_front252.tscn; do cmp "$F/project/$file" "$W/project/$file"; done
           export XDG_RUNTIME_DIR="$W/xdg-runtime" XDG_DATA_HOME="$W/xdg-data" XDG_CACHE_HOME="$W/xdg-cache" XDG_CONFIG_HOME="$W/xdg-config"
           candidates=()
           for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
@@ -504,34 +533,35 @@ jobs:
           unset VK_ADD_DRIVER_FILES
           export DOTS_ARTIFACT_DIR="$ART/capture"
           set +e
-          timeout --signal=TERM --kill-after=15s 900s xvfb-run -a -s '-screen 0 960x540x24 -nolisten tcp' "$SOFT_ENGINE" --path "$W/project" res://native_front60.tscn --display-driver x11 --rendering-driver vulkan --rendering-method forward_plus --audio-driver Dummy --resolution 960x540 -- native-render 2>&1 | tee "$ART/native-render.log"
+          timeout --signal=TERM --kill-after=15s 2400s xvfb-run -a -s '-screen 0 960x540x24 -nolisten tcp' "$SOFT_ENGINE" --path "$W/project" res://native_front252.tscn --display-driver x11 --rendering-driver vulkan --rendering-method forward_plus --audio-driver Dummy --resolution 960x540 -- native-render 2>&1 | tee "$ART/native-render.log"
           frame_rc=${PIPESTATUS[0]}
           set -e
           echo "$frame_rc" > "$ART/actual-exit-code.txt"
           test "$frame_rc" -eq 0
-          grep -F 'NATIVE_CURVED_FRONT60 mode=native-render primary=60 sibling=60 images=60 rollback_byte_exact=true failures=0' "$ART/native-render.log"
+          grep -F 'NATIVE_CURVED_FRONT252 mode=native-render primary=252 sibling=252 images=252 rollback_byte_exact=true failures=0' "$ART/native-render.log"
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' "$ART/native-render.log"
-          python "$C/audit_native_front60.py" "$ART/capture" "$W/project/fixture-4.json" "$W/represented-plane-schedule.json" "$W/represented-front-reference.npz" "$ART/audited" --engine-sha "$GITHUB_SHA" | tee "$ART/raw-audit.log"
-          python - "$ART/audited/native-front60-audit.json" <<'PY'
+          python "$F/audit_native_front252.py" "$ART/capture" "$W/project/fixture-4.json" "$W/represented-plane-schedule.json" "$W/represented-front-reference.npz" "$ART/audited" --engine-sha "$GITHUB_SHA" --previous-first60 "$W/previous-first60.npz" --standalone-full252 "$W/combined-new.npz" | tee "$ART/raw-audit.log"
+          python - "$ART/audited/native-front252-audit.json" <<'PY'
           import json,sys
           r=json.load(open(sys.argv[1]))
-          assert r['steps']==r['actual_render_frames']==60 and r['rollback_exact'] and r['sibling_byte_exact']
+          assert r['steps']==r['actual_render_frames']==252 and r['rollback_exact'] and r['sibling_byte_exact'] and r['previous_first60_bitwise_exact']
+          assert r['stable_cap_then_warm_retries']==[196]
           assert r['max_q_error_vs_independent_reference_m']<2e-6 and r['max_independent_residual_N']<2.9575e-6
-          assert r['max_independent_loaded']>0
+          assert r['max_independent_loaded']>0 and r['max_volume_error']<=.03
           PY
           # Encode the accepted actual native frames only, no interpolation.
-          ffmpeg -nostdin -hide_banner -loglevel error -framerate 60 -i "$ART/capture/frame_%04d.png" -frames:v 60 -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p "$ART/native-first60.mp4"
+          ffmpeg -nostdin -hide_banner -loglevel error -framerate 60 -i "$ART/capture/frame_%04d.png" -frames:v 252 -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p "$ART/native-full252.mp4"
           ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=width,height,avg_frame_rate,nb_read_frames -of json "$ART/native-first60.mp4" > "$ART/film-probe.json"
           python - "$ART/film-probe.json" <<'PY'
           import json,sys
           r=json.load(open(sys.argv[1]))['streams'][0]
-          assert r['width']==960 and r['height']==540 and r['avg_frame_rate']=='60/1' and int(r['nb_read_frames'])==60
+          assert r['width']==960 and r['height']==540 and r['avg_frame_rate']=='60/1' and int(r['nb_read_frames'])==252
           PY
-          sha256sum "$ART/native-first60.mp4" > "$ART/native-first60-film.sha256"
+          sha256sum "$ART/native-first60.mp4" > "$ART/native-full252-film.sha256"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-private-native-regressions-and-curved-first60-evidence
+          name: dots-private-native-regressions-and-curved-full252-evidence
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn
