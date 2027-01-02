@@ -1,0 +1,354 @@
+{
+  "scope": "calculated synthetic analytic wave/foot crossing; dense sampled oracle not universal root proof; unresolved intervals counted; no motion/splash output",
+  "cases": 96,
+  "rows": {
+    "walking/30/ordinary_flat_endpoints": {
+      "cases": 64,
+      "ref_events": 249,
+      "found": 224,
+      "miss": 153,
+      "extra": 128,
+      "matched": 96,
+      "max_matched_ms": 24.65766795938995,
+      "calls": 7744,
+      "unresolved_intervals": 0,
+      "rms_matched_ms": 13.537565230346909,
+      "mean_height_queries_per_case": 121
+    },
+    "walking/30/ordinary_actual_wave_endpoints": {
+      "cases": 64,
+      "ref_events": 249,
+      "found": 247,
+      "miss": 2,
+      "extra": 0,
+      "matched": 247,
+      "max_matched_ms": 17.468375236487255,
+      "calls": 7744,
+      "unresolved_intervals": 0,
+      "rms_matched_ms": 2.764600391842135,
+      "mean_height_queries_per_case": 121
+    },
+    "walking/30/bounded_subdivision": {
+      "cases": 64,
+      "ref_events": 249,
+      "found": 249,
+      "miss": 0,
+      "extra": 0,
+      "matched": 249,
+      "max_matched_ms": 0.002058773967750227,
+      "calls": 17651,
+      "unresolved_intervals": 1039,
+      "rms_matched_ms": 0.00020194074619756788,
+      "mean_height_queries_per_case": 275.796875
+    },
+    "walking/60/ordinary_flat_endpoints": {
+      "cases": 64,
+      "ref_events": 249,
+      "found": 224,
+      "miss": 152,
+      "extra": 127,
+      "matched": 97,
+      "max_matched_ms": 24.826196036248138,
+      "calls": 15424,
+      "unresolved_intervals": 0,
+      "rms_matched_ms": 13.647673552196185,
+      "mean_height_queries_per_case": 241
+    },
+    "walking/60/ordinary_actual_wave_endpoints": {
+      "cases": 64,
+      "ref_events": 249,
+      "found": 247,
+      "miss": 2,
+      "extra": 0,
+      "matched": 247,
+      "max_matched_ms": 13.555890657906744,
+      "calls": 15424,
+      "unresolved_intervals": 0,
+      "rms_matched_ms": 1.2028939985696414,
+      "mean_height_queries_per_case": 241
+    },
+    "walking/60/bounded_subdivision": {
+      "cases": 64,
+      "ref_events": 249,
+      "found": 249,
+      "miss": 0,
+      "extra": 0,
+      "matched": 249,
+      "max_matched_ms": 0.00022316540260192141,
+      "calls": 25406,
+      "unresolved_intervals": 1015,
+      "rms_matched_ms": 0.000022989259594055937,
+      "mean_height_queries_per_case": 396.96875
+    },
+    "walking/120/ordinary_flat_endpoints": {
+      "cases": 64,
+      "ref_events": 249,
+      "found": 225,
+      "miss": 152,
+      "extra": 128,
+      "matched": 97,
+      "max_matched_ms": 24.625665425317855,
+      "calls": 30784,
+      "unresolved_intervals": 0,
+      "rms_matched_ms": 13.653228633079891,
+      "mean_height_queries_per_case": 481
+    },
+    "walking/120/ordinary_actual_wave_endpoints": {
+      "cases": 64,
+      "ref_events": 249,
+      "found": 249,
+      "miss": 0,
+      "extra": 0,
+      "matched": 249,
+      "max_matched_ms": 1.4171348925393623,
+      "calls": 30784,
+      "unresolved_intervals": 0,
+      "rms_matched_ms": 0.1989344997373418,
+      "mean_height_queries_per_case": 481
+    },
+    "walking/120/bounded_subdivision": {
+      "cases": 64,
+      "ref_events": 249,
+      "found": 249,
+      "miss": 0,
+      "extra": 0,
+      "matched": 249,
+      "max_matched_ms": 0.0004760568546036126,
+      "calls": 40796,
+      "unresolved_intervals": 1020,
+      "rms_matched_ms": 0.000044738314478051026,
+      "mean_height_queries_per_case": 637.4375
+    },
+    "near_surface/30/ordinary_flat_endpoints": {
+      "cases": 32,
+      "ref_events": 143,
+      "found": 0,
+      "miss": 143,
+      "extra": 0,
+      "matched": 0,
+      "max_matched_ms": 0,
+      "calls": 3872,
+      "unresolved_intervals": 0,
+      "rms_matched_ms": 0,
+      "mean_height_queries_per_case": 121
+    },
+    "near_surface/30/ordinary_actual_wave_endpoints": {
+      "cases": 32,
+      "ref_events": 143,
+      "found": 109,
+      "miss": 34,
+      "extra": 0,
+      "matched": 109,
+      "max_matched_ms": 13.605825195839639,
+      "calls": 3872,
+      "unresolved_intervals": 0,
+      "rms_matched_ms": 4.4065900800702975,
+      "mean_height_queries_per_case": 121
+    },
+    "near_surface/30/bounded_subdivision": {
+      "cases": 32,
+      "ref_events": 143,
+      "found": 143,
+      "miss": 0,
+      "extra": 0,
+      "matched": 143,
+      "max_matched_ms": 0.0011342240125999936,
+      "calls": 11682,
+      "unresolved_intervals": 835,
+      "rms_matched_ms": 0.0004281835353756191,
+      "mean_height_queries_per_case": 365.0625
+    },
+    "near_surface/60/ordinary_flat_endpoints": {
+      "cases": 32,
+      "ref_events": 143,
+      "found": 0,
+      "miss": 143,
+      "extra": 0,
+      "matched": 0,
+      "max_matched_ms": 0,
+      "calls": 7712,
+      "unresolved_intervals": 0,
+      "rms_matched_ms": 0,
+      "mean_height_queries_per_case": 241
+    },
+    "near_surface/60/ordinary_actual_wave_endpoints": {
+      "cases": 32,
+      "ref_events": 143,
+      "found": 134,
+      "miss": 9,
+      "extra": 0,
+      "matched": 134,
+      "max_matched_ms": 13.675702017037494,
+      "calls": 7712,
+      "unresolved_intervals": 0,
+      "rms_matched_ms": 3.4850242940748473,
+      "mean_height_queries_per_case": 241
+    },
+    "near_surface/60/bounded_subdivision": {
+      "cases": 32,
+      "ref_events": 143,
+      "found": 143,
+      "miss": 0,
+      "extra": 0,
+      "matched": 143,
+      "max_matched_ms": 0.0002586716325581051,
+      "calls": 15803,
+      "unresolved_intervals": 818,
+      "rms_matched_ms": 0.0000663681012252252,
+      "mean_height_queries_per_case": 493.84375
+    },
+    "near_surface/120/ordinary_flat_endpoints": {
+      "cases": 32,
+      "ref_events": 143,
+      "found": 0,
+      "miss": 143,
+      "extra": 0,
+      "matched": 0,
+      "max_matched_ms": 0,
+      "calls": 15392,
+      "unresolved_intervals": 0,
+      "rms_matched_ms": 0,
+      "mean_height_queries_per_case": 481
+    },
+    "near_surface/120/ordinary_actual_wave_endpoints": {
+      "cases": 32,
+      "ref_events": 143,
+      "found": 143,
+      "miss": 0,
+      "extra": 0,
+      "matched": 143,
+      "max_matched_ms": 1.336893566592945,
+      "calls": 15392,
+      "unresolved_intervals": 0,
+      "rms_matched_ms": 0.5993104776512614,
+      "mean_height_queries_per_case": 481
+    },
+    "near_surface/120/bounded_subdivision": {
+      "cases": 32,
+      "ref_events": 143,
+      "found": 143,
+      "miss": 0,
+      "extra": 0,
+      "matched": 143,
+      "max_matched_ms": 0.0002357619917070508,
+      "calls": 23594,
+      "unresolved_intervals": 822,
+      "rms_matched_ms": 0.00009022905335611508,
+      "mean_height_queries_per_case": 737.3125
+    }
+  },
+  "sizing": [
+    {
+      "radius_m": 0.035,
+      "incoming_relative_normal_speed_mps": 0.5,
+      "illustrative_cross_section_m2": 0.0038484510006474974,
+      "displaced_flux_proxy_l_per_s": 1.9242255003237487,
+      "dynamic_pressure_proxy_Pa": 125
+    },
+    {
+      "radius_m": 0.035,
+      "incoming_relative_normal_speed_mps": 1,
+      "illustrative_cross_section_m2": 0.0038484510006474974,
+      "displaced_flux_proxy_l_per_s": 3.8484510006474975,
+      "dynamic_pressure_proxy_Pa": 500
+    },
+    {
+      "radius_m": 0.035,
+      "incoming_relative_normal_speed_mps": 2,
+      "illustrative_cross_section_m2": 0.0038484510006474974,
+      "displaced_flux_proxy_l_per_s": 7.696902001294995,
+      "dynamic_pressure_proxy_Pa": 2000
+    },
+    {
+      "radius_m": 0.035,
+      "incoming_relative_normal_speed_mps": 4,
+      "illustrative_cross_section_m2": 0.0038484510006474974,
+      "displaced_flux_proxy_l_per_s": 15.39380400258999,
+      "dynamic_pressure_proxy_Pa": 8000
+    },
+    {
+      "radius_m": 0.08,
+      "incoming_relative_normal_speed_mps": 0.5,
+      "illustrative_cross_section_m2": 0.02010619298297468,
+      "displaced_flux_proxy_l_per_s": 10.05309649148734,
+      "dynamic_pressure_proxy_Pa": 125
+    },
+    {
+      "radius_m": 0.08,
+      "incoming_relative_normal_speed_mps": 1,
+      "illustrative_cross_section_m2": 0.02010619298297468,
+      "displaced_flux_proxy_l_per_s": 20.10619298297468,
+      "dynamic_pressure_proxy_Pa": 500
+    },
+    {
+      "radius_m": 0.08,
+      "incoming_relative_normal_speed_mps": 2,
+      "illustrative_cross_section_m2": 0.02010619298297468,
+      "displaced_flux_proxy_l_per_s": 40.21238596594936,
+      "dynamic_pressure_proxy_Pa": 2000
+    },
+    {
+      "radius_m": 0.08,
+      "incoming_relative_normal_speed_mps": 4,
+      "illustrative_cross_section_m2": 0.02010619298297468,
+      "displaced_flux_proxy_l_per_s": 80.42477193189872,
+      "dynamic_pressure_proxy_Pa": 8000
+    },
+    {
+      "radius_m": 0.15,
+      "incoming_relative_normal_speed_mps": 0.5,
+      "illustrative_cross_section_m2": 0.07068583470577035,
+      "displaced_flux_proxy_l_per_s": 35.34291735288517,
+      "dynamic_pressure_proxy_Pa": 125
+    },
+    {
+      "radius_m": 0.15,
+      "incoming_relative_normal_speed_mps": 1,
+      "illustrative_cross_section_m2": 0.07068583470577035,
+      "displaced_flux_proxy_l_per_s": 70.68583470577035,
+      "dynamic_pressure_proxy_Pa": 500
+    },
+    {
+      "radius_m": 0.15,
+      "incoming_relative_normal_speed_mps": 2,
+      "illustrative_cross_section_m2": 0.07068583470577035,
+      "displaced_flux_proxy_l_per_s": 141.3716694115407,
+      "dynamic_pressure_proxy_Pa": 2000
+    },
+    {
+      "radius_m": 0.15,
+      "incoming_relative_normal_speed_mps": 4,
+      "illustrative_cross_section_m2": 0.07068583470577035,
+      "displaced_flux_proxy_l_per_s": 282.7433388230814,
+      "dynamic_pressure_proxy_Pa": 8000
+    },
+    {
+      "radius_m": 0.25,
+      "incoming_relative_normal_speed_mps": 0.5,
+      "illustrative_cross_section_m2": 0.19634954084936207,
+      "displaced_flux_proxy_l_per_s": 98.17477042468103,
+      "dynamic_pressure_proxy_Pa": 125
+    },
+    {
+      "radius_m": 0.25,
+      "incoming_relative_normal_speed_mps": 1,
+      "illustrative_cross_section_m2": 0.19634954084936207,
+      "displaced_flux_proxy_l_per_s": 196.34954084936206,
+      "dynamic_pressure_proxy_Pa": 500
+    },
+    {
+      "radius_m": 0.25,
+      "incoming_relative_normal_speed_mps": 2,
+      "illustrative_cross_section_m2": 0.19634954084936207,
+      "displaced_flux_proxy_l_per_s": 392.6990816987241,
+      "dynamic_pressure_proxy_Pa": 2000
+    },
+    {
+      "radius_m": 0.25,
+      "incoming_relative_normal_speed_mps": 4,
+      "illustrative_cross_section_m2": 0.19634954084936207,
+      "displaced_flux_proxy_l_per_s": 785.3981633974482,
+      "dynamic_pressure_proxy_Pa": 8000
+    }
+  ]
+}
