@@ -1,0 +1,80 @@
+{
+  "accepted": true,
+  "completed": 252,
+  "safeguarded_retry_frames": 2,
+  "retry": [
+    {
+      "step": 82,
+      "max_pd_shift": 0.01,
+      "pd_events": 4,
+      "iterations": 4,
+      "stationarity": 3.538245962210615e-7
+    },
+    {
+      "step": 189,
+      "max_pd_shift": 0.001,
+      "pd_events": 25,
+      "iterations": 25,
+      "stationarity": 1.5737200215836283e-12
+    }
+  ],
+  "max_volume_error": 0.018644807935646157,
+  "min_J": 0.7917255546404296,
+  "max_skin_edge": 3.1083545104267425,
+  "max_skin_edge_p95": 1.4647838451567279,
+  "max_stationarity": 9.98133104755558e-7,
+  "max_medial_area": 0.002710460978336648,
+  "final": {
+    "step": 252,
+    "time_s": 4.2,
+    "plate_side_m": 0.13720000000000002,
+    "max_displacement_m": 0.00012225564295538998,
+    "max_speed_m_s": 0.0024182404521853555,
+    "iterations": 1,
+    "backtracks": 0,
+    "blocked": 0,
+    "projected_residual_N": 4.472904933074883e-7,
+    "stationarity_nondim": 1.5123938911495797e-7,
+    "complementarity_J": 0,
+    "complementarity_nondim": 0,
+    "min_J": 0.9998591206768545,
+    "max_J": 1.000136763772378,
+    "volume_ratio": 1.000000501446554,
+    "outer_force_N": 0,
+    "medial_force_N": 0,
+    "holder_floor_force_N": 0,
+    "outer_bound_vertices": 0,
+    "medial_bound_vertices": 0,
+    "outer_loaded_vertices": 0,
+    "medial_loaded_vertices": 0,
+    "slide_bound_dofs": 0,
+    "wrong_side_m": 0,
+    "all_element_halfspace_witness_count": 1536,
+    "finite_plate_margin_y_m": 0.06000021730776843,
+    "finite_plate_margin_top_m": 0.05999754826021332,
+    "max_cap_slide_m": 0.000029457644696584406,
+    "edge_p95": 1.0006091580677972,
+    "edge_max": 1.0010588349430296,
+    "skin_edge_p95": 1.0005323708660432,
+    "skin_edge_max": 1.0010588349430296,
+    "hanging_extent_m": 0.06500245173978668,
+    "outer_contact": {
+      "projected_area_m2": 0,
+      "nonzero_area_faces": 0,
+      "extent_yz_m": [
+        0,
+        0
+      ]
+    },
+    "medial_contact": {
+      "projected_area_m2": 0,
+      "nonzero_area_faces": 0,
+      "extent_yz_m": [
+        0,
+        0
+      ]
+    }
+  },
+  "elapsed_cpu_s": 65.56249785700004,
+  "scope": "worker continuation from reproduced original 81-frame prefix; five prefix positions bitwise checked; no full raw trace persisted"
+}
