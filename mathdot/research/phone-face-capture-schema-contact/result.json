@@ -1,0 +1,24 @@
+{
+  "rigs": 24,
+  "frames_per_rig": 240,
+  "closed_frames": 1440,
+  "open_frames": 4320,
+  "simple_mix": {
+    "pass": 0,
+    "max_gap": 11.00955323347797,
+    "mean_jaw_change": 0.07999999999999854
+  },
+  "authored_neutral_override": {
+    "pass": 1440,
+    "max_gap": 0.12,
+    "mean_jaw_change": 0.4450000000000008
+  },
+  "calibrated_close_only": {
+    "pass": 602,
+    "refused": 838,
+    "max_gap": 0.5000000000000009,
+    "mean_jaw_change": 0
+  },
+  "exact_contact_by_rig_spatial_correctives": "Not simulated: strongest ordinary custom corrective shapes/keyframes can independently close multiple lip points.",
+  "scope": "Synthetic affine signed gaps in mm at 3 authored lip contact points across 24 numerical rig variants, no images, inference, actual topology, tongue, occlusion, physical contact, real expression or visibility claim. Open frames unchanged; refused close-only rows remain explicit and go to artist review/ordinary authored pose."
+}

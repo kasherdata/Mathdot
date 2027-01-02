@@ -755,3 +755,6 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-02 — [ordered-flight-vane-clearance](ordered-flight-vane-clearance/README.md)
 - Sixth #12 source-only calculated narrow 12-vane/240-pose/2640 pair proxy. Ordinary rigid 1141 clearance violations; ordinary uniform and local both zero, mean upward tip lift 9.36→2.15mm, max30.38→11.91mm, sampled max frame-to-frame correction1.907→.847mm. No real render, arbitrary feather collision, continuous contact, or GPU claim. HOLD ordinary baked authored fan and wolf shell/card baseline at1/5/14m; specialist offline correction only, no new shader or duplication of Cloud hair.
+
+## 2027-01-02 — [phone-face-capture-schema-contact](phone-face-capture-schema-contact/README.md)
+- Sixth #13 source-only: MediaPipe52 includes neutral and 51 named controls, not tongueOut; explicitly flag missing, avoid index mapping. Component model cards Apache2 but exact binary and notice verify before distribution. 1440 synthetic authored closure rows: ordinary neutral override1440, fixed-jaw scalar602 passes/838 refusal, simple additive0 (not existing living-face behavior). HOLD ordinary calibrated editable Godot named tracks and living-face integration, real silent-expression acceptance; no actual video capture, inference or visual claim.
