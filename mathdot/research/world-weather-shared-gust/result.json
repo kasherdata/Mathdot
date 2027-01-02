@@ -1,0 +1,271 @@
+{
+  "scope": "calculated authored gust forcing and analytic planar roof test, no visual, sensor, dynamics or CFD",
+  "users": [
+    {
+      "name": "tree",
+      "x": 0,
+      "gain": 1,
+      "hz": 60
+    },
+    {
+      "name": "near_cloak",
+      "x": 3,
+      "gain": 0.45,
+      "hz": 30
+    },
+    {
+      "name": "smoke",
+      "x": 6,
+      "gain": 1.2,
+      "hz": 10
+    },
+    {
+      "name": "grass",
+      "x": 9,
+      "gain": 0.65,
+      "hz": 12
+    },
+    {
+      "name": "snow",
+      "x": 12,
+      "gain": 0.6,
+      "hz": 4
+    },
+    {
+      "name": "banner",
+      "x": 15,
+      "gain": 1,
+      "hz": 30
+    }
+  ],
+  "stats": {
+    "same_global_pulse": {
+      "tree": {
+        "rms_wind_input_mps": 0,
+        "max_wind_error_mps": 0,
+        "onset_error_s": 0,
+        "max_sample_jump_mps": 0.01516186839475031
+      },
+      "near_cloak": {
+        "rms_wind_input_mps": 0.20625314259097338,
+        "max_wind_error_mps": 0.6016120126969742,
+        "onset_error_s": -0.4999999999999999,
+        "max_sample_jump_mps": 0.006822840777637618
+      },
+      "smoke": {
+        "rms_wind_input_mps": 0.6854176532305778,
+        "max_wind_error_mps": 1.7993961672697756,
+        "onset_error_s": -0.9999999999999999,
+        "max_sample_jump_mps": 0.01819424207370024
+      },
+      "grass": {
+        "rms_wind_input_mps": 0.37469220679266424,
+        "max_wind_error_mps": 0.97499998515077,
+        "onset_error_s": -1.5,
+        "max_sample_jump_mps": 0.009855214456587658
+      },
+      "snow": {
+        "rms_wind_input_mps": 0.3458910537180127,
+        "max_wind_error_mps": 0.8999999999999886,
+        "onset_error_s": -2,
+        "max_sample_jump_mps": 0.00909712103685012
+      },
+      "banner": {
+        "rms_wind_input_mps": 0.5764851219634465,
+        "max_wind_error_mps": 1.5,
+        "onset_error_s": -2.5,
+        "max_sample_jump_mps": 0.01516186839475031
+      }
+    },
+    "shared_local_last_hold": {
+      "tree": {
+        "rms_wind_input_mps": 0.008986447750684653,
+        "max_wind_error_mps": 0.04545237906124999,
+        "onset_error_s": 0.008333333333333304,
+        "max_sample_jump_mps": 0.0605647652931538
+      },
+      "near_cloak": {
+        "rms_wind_input_mps": 0.009038297872818683,
+        "max_wind_error_mps": 0.04770728877681818,
+        "onset_error_s": 0.025000000000000133,
+        "max_sample_jump_mps": 0.054506942514329304
+      },
+      "smoke": {
+        "rms_wind_input_mps": 0.07693749322631399,
+        "max_wind_error_mps": 0.413423177916433,
+        "onset_error_s": 0.09166666666666679,
+        "max_sample_jump_mps": 0.430914206004696
+      },
+      "grass": {
+        "rms_wind_input_mps": 0.03456528112665831,
+        "max_wind_error_mps": 0.18158268681899015,
+        "onset_error_s": 0.04166666666666652,
+        "max_sample_jump_mps": 0.19053290997531014
+      },
+      "snow": {
+        "rms_wind_input_mps": 0.09513520302499222,
+        "max_wind_error_mps": 0.4199648436159456,
+        "onset_error_s": 0.04166666666666652,
+        "max_sample_jump_mps": 0.4240758388284186
+      },
+      "banner": {
+        "rms_wind_input_mps": 0.02008510638404149,
+        "max_wind_error_mps": 0.10601619728181788,
+        "onset_error_s": 0.02499999999999991,
+        "max_sample_jump_mps": 0.1211265389207341
+      }
+    },
+    "shared_local_linear_authored": {
+      "tree": {
+        "rms_wind_input_mps": 0.00014291413226686888,
+        "max_wind_error_mps": 0.0008317142910825304,
+        "onset_error_s": 0,
+        "max_sample_jump_mps": 0.015141191323288616
+      },
+      "near_cloak": {
+        "rms_wind_input_mps": 0.0002575306994697189,
+        "max_wind_error_mps": 0.0014883715179881962,
+        "onset_error_s": 0,
+        "max_sample_jump_mps": 0.006813367814291205
+      },
+      "smoke": {
+        "rms_wind_input_mps": 0.006133818973783028,
+        "max_wind_error_mps": 0.03355290020418744,
+        "onset_error_s": 0,
+        "max_sample_jump_mps": 0.017954758583530017
+      },
+      "grass": {
+        "rms_wind_input_mps": 0.0023134166949820697,
+        "max_wind_error_mps": 0.012896697733269846,
+        "onset_error_s": 0,
+        "max_sample_jump_mps": 0.009526645498766029
+      },
+      "snow": {
+        "rms_wind_input_mps": 0.018251836060520055,
+        "max_wind_error_mps": 0.07279856206230106,
+        "onset_error_s": -0.012500000000000178,
+        "max_sample_jump_mps": 0.00706793064714073
+      },
+      "banner": {
+        "rms_wind_input_mps": 0.0005722904432661198,
+        "max_wind_error_mps": 0.0033074922621958436,
+        "onset_error_s": 0,
+        "max_sample_jump_mps": 0.015140817365092873
+      }
+    },
+    "exact_local_clock": {
+      "tree": {
+        "rms_wind_input_mps": 0,
+        "max_wind_error_mps": 0,
+        "onset_error_s": 0,
+        "max_sample_jump_mps": 0.01516186839475031,
+        "reference_onset_s": 0.7083333333333334,
+        "weak_peak_mps": 2.1,
+        "strong_peak_mps": 5.6,
+        "strong_samples_over_living_air_component_cap": 167
+      },
+      "near_cloak": {
+        "rms_wind_input_mps": 0,
+        "max_wind_error_mps": 0,
+        "onset_error_s": 0,
+        "max_sample_jump_mps": 0.006822840777637729,
+        "reference_onset_s": 1.2083333333333333,
+        "weak_peak_mps": 0.9450000000000001,
+        "strong_peak_mps": 2.52,
+        "strong_samples_over_living_air_component_cap": 17
+      },
+      "smoke": {
+        "rms_wind_input_mps": 0,
+        "max_wind_error_mps": 0,
+        "onset_error_s": 0,
+        "max_sample_jump_mps": 0.018194242073700462,
+        "reference_onset_s": 1.7083333333333333,
+        "weak_peak_mps": 2.52,
+        "strong_peak_mps": 6.72,
+        "strong_samples_over_living_air_component_cap": 187
+      },
+      "grass": {
+        "rms_wind_input_mps": 0,
+        "max_wind_error_mps": 0,
+        "onset_error_s": 0,
+        "max_sample_jump_mps": 0.009855214456588102,
+        "reference_onset_s": 2.2083333333333335,
+        "weak_peak_mps": 1.3650000000000002,
+        "strong_peak_mps": 3.6399999999999997,
+        "strong_samples_over_living_air_component_cap": 111
+      },
+      "snow": {
+        "rms_wind_input_mps": 0,
+        "max_wind_error_mps": 0,
+        "onset_error_s": 0,
+        "max_sample_jump_mps": 0.009097121036851119,
+        "reference_onset_s": 2.7083333333333335,
+        "weak_peak_mps": 1.26,
+        "strong_peak_mps": 3.36,
+        "strong_samples_over_living_air_component_cap": 99
+      },
+      "banner": {
+        "rms_wind_input_mps": 0,
+        "max_wind_error_mps": 0,
+        "onset_error_s": 0,
+        "max_sample_jump_mps": 0.015161868394751865,
+        "reference_onset_s": 3.2083333333333335,
+        "weak_peak_mps": 2.1,
+        "strong_peak_mps": 5.6,
+        "strong_samples_over_living_air_component_cap": 167
+      }
+    }
+  },
+  "roof": [
+    {
+      "horizontal_mps": 0,
+      "fall_mps": 10,
+      "roof_height_m": 3,
+      "drift_m": 0,
+      "trajectory_tilt_deg": 0,
+      "queries": 4000,
+      "vertical_false_exposed": 0,
+      "vertical_false_sheltered": 0
+    },
+    {
+      "horizontal_mps": 2,
+      "fall_mps": 10,
+      "roof_height_m": 3,
+      "drift_m": 0.6,
+      "trajectory_tilt_deg": 11.309932474020213,
+      "queries": 4000,
+      "vertical_false_exposed": 240,
+      "vertical_false_sheltered": 240
+    },
+    {
+      "horizontal_mps": 4,
+      "fall_mps": 10,
+      "roof_height_m": 3,
+      "drift_m": 1.2,
+      "trajectory_tilt_deg": 21.80140948635181,
+      "queries": 4000,
+      "vertical_false_exposed": 480,
+      "vertical_false_sheltered": 480
+    },
+    {
+      "horizontal_mps": 6,
+      "fall_mps": 10,
+      "roof_height_m": 3,
+      "drift_m": 1.8,
+      "trajectory_tilt_deg": 30.96375653207352,
+      "queries": 4000,
+      "vertical_false_exposed": 720,
+      "vertical_false_sheltered": 720
+    },
+    {
+      "horizontal_mps": 8,
+      "fall_mps": 10,
+      "roof_height_m": 3,
+      "drift_m": 2.4,
+      "trajectory_tilt_deg": 38.65980825409009,
+      "queries": 4000,
+      "vertical_false_exposed": 960,
+      "vertical_false_sheltered": 960
+    }
+  ]
+}
