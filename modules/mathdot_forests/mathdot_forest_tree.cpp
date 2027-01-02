@@ -39,6 +39,7 @@ void MathdotForestTree3D::shake(float strength,float shed){if(!std::isfinite(str
 void MathdotForestTree3D::_notification(int p_what){if(p_what==NOTIFICATION_READY){apply_properties();set_process(false);}if(p_what==NOTIFICATION_PROCESS){shake_amount*=std::exp(-4.0*get_process_delta_time());if(shake_amount<.001f){shake_amount=0;set_process(false);}set_instance_shader_parameter("shake_strength",shake_amount);}}
 bool MathdotForestTree3D::bake(){
  if(!is_inside_tree()){last_error="Add the tree node to a scene before baking.";return false;}
+ if(bark_detail>0&&picture_enabled){last_error="Bark detail requires geometry-only trees; picture transition remains unverified.";return false;}
  if(picture_enabled&&lod_end<=lod_start){last_error="Picture transition end must exceed start.";return false;}
  Node *existing=get_node_or_null(NodePath("ForestPicture")); if(existing&&(!picture()||!existing->has_meta("md_forest_generated"))){last_error="ForestPicture is occupied by an unrelated node.";return false;}
  auto tree=md_forest::generate(species,uint64_t(tree_seed),height);if(tree.tris.empty()){last_error="Invalid tree settings.";return false;}
@@ -60,7 +61,7 @@ bool MathdotForestTree3D::bake(){
   if(verts.is_empty()){continue;}Array a;a.resize(Mesh::ARRAY_MAX);a[Mesh::ARRAY_VERTEX]=verts;a[Mesh::ARRAY_NORMAL]=norm;a[Mesh::ARRAY_COLOR]=color;a[Mesh::ARRAY_TEX_UV]=uv;a[Mesh::ARRAY_INDEX]=all;
   Dictionary lods;if(l1.size()<all.size())lods[0.08f]=l1;if(l2.size()<l1.size())lods[0.18f]=l2;
   mesh->add_surface_from_arrays(Mesh::PRIMITIVE_TRIANGLES,a,TypedArray<Array>(),lods);
-  auto m=material(forest_mesh_shader);m->set_shader_parameter("foliage",bool(leaf));m->set_shader_parameter("center",gv(tree.center));m->set_shader_parameter("tree_height",height);m->set_shader_parameter("use_picture",picture_enabled);m->set_shader_parameter("lod_start",lod_start);m->set_shader_parameter("lod_end",lod_end);mesh->surface_set_material(mesh->get_surface_count()-1,m);
+  const bool detail=bark_detail>0&&leaf==0;auto m=material(detail?forest_bark_detail_shader:forest_mesh_shader);if(detail)m->set_shader_parameter("bark_detail_mode",bark_detail);m->set_shader_parameter("foliage",bool(leaf));m->set_shader_parameter("center",gv(tree.center));m->set_shader_parameter("tree_height",height);m->set_shader_parameter("use_picture",picture_enabled);m->set_shader_parameter("lod_start",lod_start);m->set_shader_parameter("lod_end",lod_end);mesh->surface_set_material(mesh->get_surface_count()-1,m);
  }
  // Inflate culling bounds for shader displacement (up to declared wind/shake maxima).
  AABB box=mesh->get_aabb();double margin=2*(.07*height+.08*height+.06)+.15*height;box=box.grow(margin);mesh->set_custom_aabb(box);
@@ -83,6 +84,7 @@ void MathdotForestTree3D::_bind_methods(){
  PROP(INT,"tree_seed",set_tree_seed,get_tree_seed,PROPERTY_HINT_NONE,"");
  PROP(FLOAT,"height",set_height,get_height,PROPERTY_HINT_RANGE,"0.5,30,0.1");
  PROP(INT,"atlas_size",set_atlas_size,get_atlas_size,PROPERTY_HINT_RANGE,"32,256,16");
+ PROP(INT,"bark_detail",set_bark_detail,get_bark_detail,PROPERTY_HINT_ENUM,"Legacy,Colour Only,Colour and Relief");
  PROP(BOOL,"picture_enabled",set_picture_enabled,is_picture_enabled,PROPERTY_HINT_NONE,"");
  PROP(FLOAT,"lod_start",set_lod_start,get_lod_start,PROPERTY_HINT_RANGE,"4,1000,1");
  PROP(FLOAT,"lod_end",set_lod_end,get_lod_end,PROPERTY_HINT_RANGE,"5,2000,1");

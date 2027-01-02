@@ -23,6 +23,7 @@
  </methods>
  <members>
   <member name="atlas_size" type="int" setter="set_atlas_size" getter="get_atlas_size" default="96">Pixels per view in the eight azimuth by three elevation picture atlas. Re-bake required.</member>
+  <member name="bark_detail" type="int" setter="set_bark_detail" getter="get_bark_detail" default="0">Optional module-local bark appearance: 0 preserves legacy shader, 1 adds filtered procedural colour, 2 adds the same colour and bounded surface-gradient normal relief. This is shading only; geometry, wind and foliage are unchanged. Re-bake required. Nonzero mode refuses directional pictures because their material is not validated.</member>
   <member name="bake_now" type="bool" setter="set_bake_now" getter="get_bake_now" default="false">Momentary editor-only bake trigger. Save the generated scene afterward.</member>
   <member name="height" type="float" setter="set_height" getter="get_height" default="6.0">Nominal tree height from 0.5 to 30 metres. Actual foliage extent varies. Re-bake required.</member>
   <member name="leaf_loss" type="float" setter="set_leaf_loss" getter="get_leaf_loss" default="0.0">Deterministic fraction of leaves removed by the geometry shader. The baked picture remains unchanged.</member>
