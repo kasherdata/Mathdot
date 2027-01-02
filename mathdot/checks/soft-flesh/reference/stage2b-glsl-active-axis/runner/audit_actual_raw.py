@@ -9,7 +9,7 @@ import re
 import struct
 import sys
 
-SHADER='b2d58245ecfb4badce14be105af0ee73b45c4950219dd61585810674313c9bf6'
+SHADER='1a282d831baef584187d0e178ef681fa65352a3b651374dfffae815219cf5d1a'
 MANIFEST='22b83fccc5bee9ba0ae632e55af96e87923e35860479759c108a1be82b7a4acb'
 BASE=(0,2,4,6)
 POS=2e-6
@@ -25,6 +25,30 @@ def exact(a):
 def axis(n):
     indices=[i for i,v in enumerate(n) if v]
     return indices[0] if len(indices)==1 and abs(n[indices[0]])==1 else None
+
+# All values are exact rational representations of uploaded binary32.
+# The global gap is min over all cube rest points and the full travel ball.
+def global_axis_certificate(w,ax,h,travel):
+    lower=min(F(0),w[ax]*h)
+    margin=lower-travel-w[3]
+    scale=abs(lower)+travel+abs(w[3])
+    return margin > F(1,2**18)*scale,margin
+
+def nonlattice_plan(exp):
+    params=bytes.fromhex(exp['params_hex'])
+    h=exact(struct.unpack_from('<f',params,12)[0])
+    travel=exact(struct.unpack_from('<f',params,44)[0])
+    count=struct.unpack_from('<I',params,72)[0]
+    found=[]
+    for j in range(count):
+        w=tuple(map(exact,struct.unpack_from('<4f',params,96+j*16)))
+        ax=axis(w[:3])
+        if ax is None:continue
+        index=w[3]/(h/32)
+        if index.denominator!=1 or abs(index)>131072:
+            ok,margin=global_axis_certificate(w,ax,h,travel)
+            found.append((j,ok,margin))
+    return found
 
 def audit_positive(exp,raw,maxima):
     values=struct.unpack('<96f',raw)
@@ -43,8 +67,11 @@ def audit_positive(exp,raw,maxima):
     for j in range(counts[2]):
         w=tuple(map(exact,struct.unpack('<4f',params[96+j*16:112+j*16])))
         ax=axis(w[:3])
-        require(ax is None or lattice(w[3]),'nonlattice active wall')
-        walls.append((w[:3],w[3],ax))
+        skip=ax is not None and not lattice(w[3])
+        if skip:
+            ok,margin=global_axis_certificate(w,ax,exact(h),travel)
+            require(ok and margin>0,'nonlattice axis not globally inactive')
+        walls.append((w[:3],w[3],ax,skip))
     contacts=0
     for i,ref in enumerate(exp['cpu_expected']):
         raw_x,raw_v,reaction=values[12*i:12*i+4],values[12*i+4:12*i+8],values[12*i+8:12*i+12]
@@ -68,11 +95,11 @@ def audit_positive(exp,raw,maxima):
             lower(2,-rest[2])
             require(all(holder_lo[a]<q[a]<holder_hi[a] for a in range(2)),'upper footprint strict guard')
         require(sum(a*a for a in x)<travel*travel,'travel strict guard')
-        for n,b,ax in walls:
+        for n,b,ax,skip in walls:
             d=sum(n[a]*q[a] for a in range(3))-b
-            require(d>=0 if ax is not None else d>0,'physical plane')
+            require(d>=0 if ax is not None and not skip else d>0,'physical plane')
             if d==0: require(sum(n[a]*v[a] for a in range(3))>=0,'inward plane velocity')
-            if ax is not None:
+            if ax is not None and not skip:
                 if n[ax]>0:lower(ax,b-rest[ax])
                 else:upper(ax,-b-rest[ax])
         for a in range(3):
@@ -121,8 +148,13 @@ def main():
     require(len(rows)==len(expected)==51,'case count')
     maxima=dict(position=0.,velocity=0.,reaction=0.,upper_position=0.,upper_velocity=0.)
     contacts=0;active_cases=0;accept=0;refuse=0
+    certificates={}
     for row,exp in zip(rows,expected):
         label=exp['label']
+        plan=nonlattice_plan(exp)
+        if plan:
+            certificates[exp['generation']]=[(j,ok,str(margin)) for j,ok,margin in plan]
+            require(all(ok for _,ok,_ in plan) if exp['expected_status']==0 else exp['expected_status']==2,'unexpected certificate/status '+label)
         require(row['label']==label and row['generation']==exp['generation'] and row['dispatched'] is True and row['passed'] is True,'case identity/dispatch '+label)
         raw_status=bytes.fromhex(row['actual_status_hex']);raw=bytes.fromhex(row['actual_output_hex'])
         require(len(raw_status)==16 and len(raw)==384,'readback length '+label)
@@ -136,11 +168,13 @@ def main():
         else:
             require(node==0xffffffff and stage==4,'actual success '+label)
             require(row['cpu_active_count']==exp['cpu_active_count'] and row['cpu_velocity_active_count']==exp['cpu_velocity_active_count'],'CPU metadata '+label)
+            require(row['global_nonlattice_axis_count']==len(plan),'runner certificate count '+label)
             count=audit_positive(exp,raw,maxima)
             require(row['exact_cpu_contact_coordinates']==count,'runner/audit active count '+label)
             contacts+=count;active_cases+=int(exp['cpu_active_count']>0);accept+=1
     require((accept,refuse,active_cases)==(34,17,5),'audit counts')
-    print(json.dumps(dict(mode='actual_vulkan_independent_raw_audit',passed=True,dispatches=51,verified_accept=accept,verified_refuse=refuse,verified_cpu_active_cases=active_cases,exact_contact_coordinates=contacts,max_errors=maxima,shader_sha256=SHADER,fixture_sha256=MANIFEST,device_name=r['device_name']),indent=2,sort_keys=True))
+    require({k:[(j,ok) for j,ok,_ in v] for k,v in certificates.items()}=={28:[(0,True)],47:[(0,False)],48:[(0,False)]},'exact global certificate fixture coverage')
+    print(json.dumps(dict(mode='actual_vulkan_independent_raw_audit',passed=True,dispatches=51,verified_accept=accept,verified_refuse=refuse,verified_cpu_active_cases=active_cases,exact_contact_coordinates=contacts,max_errors=maxima,global_nonlattice_axis_certificates=certificates,shader_sha256=SHADER,fixture_sha256=MANIFEST,device_name=r['device_name']),indent=2,sort_keys=True))
 
 if __name__=='__main__':
     try: main()

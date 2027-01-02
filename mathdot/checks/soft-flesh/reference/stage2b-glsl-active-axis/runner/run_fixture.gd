@@ -7,7 +7,7 @@ const REACTION_TOL: float = 5e-7
 const EXPECTED_COUNT: int = 51
 const EXPECTED_ACCEPT: int = 34
 const EXPECTED_REFUSE: int = 17
-const EXPECTED_SHADER_SHA: String = "b2d58245ecfb4badce14be105af0ee73b45c4950219dd61585810674313c9bf6"
+const EXPECTED_SHADER_SHA: String = "1a282d831baef584187d0e178ef681fa65352a3b651374dfffae815219cf5d1a"
 const EXPECTED_FIXTURE_SHA: String = "22b83fccc5bee9ba0ae632e55af96e87923e35860479759c108a1be82b7a4acb"
 
 var fixture_path: String = ""
@@ -210,6 +210,17 @@ func _axis_of(n: Array[float]) -> int:
 			return a
 	return -1
 
+func _lattice_axis(bound: float, h: float) -> bool:
+	var index: float = bound/(h/32.0)
+	return is_finite(index) and absf(index)<=131072.0 and index==round(index) and bound==index*(h/32.0)
+
+# Double-precision independent check of the whole cube's travel support.
+func _globally_inactive_axis(n: Array[float], axis: int, bound: float, h: float, travel: float) -> bool:
+	var lower: float=0.0 if n[axis]>0.0 else -h
+	var margin: float=lower-travel-bound
+	var scale: float=absf(lower)+travel+absf(bound)
+	return is_finite(margin) and is_finite(scale) and margin>32.0*1.1920928955078125e-7*scale
+
 func _bounds(params: PackedByteArray, i: int) -> Dictionary:
 	var h: float = params.decode_float(12)
 	var rest: Array[float] = [float((i >> 2) & 1)*h,float((i >> 1) & 1)*h,float(i & 1)*h]
@@ -229,6 +240,8 @@ func _bounds(params: PackedByteArray, i: int) -> Dictionary:
 		var axis: int = _axis_of(n)
 		if axis >= 0:
 			var bound: float = params.decode_float(w+12)
+			if not _lattice_axis(bound,h):
+				continue # endpoint independently checks every skipped plane
 			if n[axis]>0:
 				lo[axis] = maxf(lo[axis],bound-rest[axis])
 			else:
@@ -273,9 +286,10 @@ func _physical_endpoint(params: PackedByteArray, x: Array[float], v: Array[float
 		var b: float=params.decode_float(w+12)
 		var axis: int=_axis_of(n)
 		if axis>=0:
-			var index: float=b/lattice
-			if absf(index)>131072.0 or index!=round(index):
-				return false
+			if not _lattice_axis(b,h):
+				if not _globally_inactive_axis(n,axis,b,h,travel) or not n[axis]*q[axis]>b:
+					return false
+				continue
 			# Compare actual displacement against exact lattice difference;
 			# do not prove wall position through rounded binary32 rest+x.
 			var edge: float=n[axis]*b-rest[axis]
@@ -295,6 +309,18 @@ func _check_positive(item: Dictionary, output: PackedByteArray, row: Dictionary)
 	var old_pmax: float = 0.0
 	var old_vmax: float = 0.0
 	var exact_contact_coordinates: int = 0
+	var global_nonlattice_axis_count: int = 0
+	var h: float=params.decode_float(12)
+	for j in range(params.decode_u32(72)):
+		var w: int=96+j*16
+		var n: Array[float]=[params.decode_float(w),params.decode_float(w+4),params.decode_float(w+8)]
+		var axis: int=_axis_of(n)
+		if axis>=0 and not _lattice_axis(params.decode_float(w+12),h):
+			if not _globally_inactive_axis(n,axis,params.decode_float(w+12),h,params.decode_float(44)):
+				_error("nonlattice axis not globally inactive: "+item["label"])
+				return false
+			global_nonlattice_axis_count+=1
+	row["global_nonlattice_axis_count"]=global_nonlattice_axis_count
 	for i in range(8):
 		var o: int = i * 48
 		var n: int = i * 80

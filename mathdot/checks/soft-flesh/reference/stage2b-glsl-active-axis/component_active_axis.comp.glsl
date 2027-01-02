@@ -4,7 +4,8 @@
 // One invocation owns all eight distinct nodes of a verified generated full cube.
 // Axis-aligned static contact: coupled box QP (enumerated active sets) for
 // position and friction-zero velocity. Oblique active, travel active, and
-// non-lattice bounds refuse. No arbitrary shapes or native integration.
+// potentially reachable non-lattice bounds refuse. Globally separated axis
+// planes omit interval bounds but keep the guarded endpoint check.
 layout(local_size_x=1, local_size_y=1, local_size_z=1) in;
 
 layout(std430,set=0,binding=0) readonly buffer Fixture {
@@ -83,6 +84,18 @@ bool lattice(float x,float q) {
     return finite1(t)&&abs(t)<=131072.0&&t==round(t)&&x==t*q;
 }
 
+// Exact signed axis minimum over all rest corners and the full travel ball:
+ // min(n dot rest) - radius. 32 EPS times the magnitude sum conservatively
+ // bounds the two rounded subtractions and scale evaluation. No endpoint
+ // rounding or contact tolerance is used to admit a nonlattice bound.
+bool globally_inactive_axis(vec4 w,int a) {
+    float r=p.holder_min.w;
+    float lower=w[a]>0.0?0.0:-p.step.w;
+    float margin=(lower-r)-w.w;
+    float scale=abs(lower)+r+abs(w.w);
+    return finite1(margin)&&finite1(scale)&&margin>32.0*EPS*scale;
+}
+
 bool bounds_for(int i,out vec3 lo,out vec3 hi) {
     vec3 rest=rest_at(i,p.step.w);
     lo=vec3(-FAR);
@@ -97,7 +110,7 @@ bool bounds_for(int i,out vec3 lo,out vec3 hi) {
     for(uint j=0u;j<p.counts.z;j++){
         vec4 w=p.walls[j];
         int a=axis_of(w.xyz);
-        if(a<0)continue; // exact position guard below handles only inactive oblique
+        if(a<0||!lattice(w.w,p.step.w/32.0))continue; // preflight certified any nonlattice axis
         if(w[a]>0.0)lo[a]=max(lo[a],w.w-rest[a]);
         else hi[a]=min(hi[a],-w.w-rest[a]);
     }
@@ -128,7 +141,7 @@ bool feasible_position(int i,vec3 x,vec3 v,vec3 lo,vec3 hi) {
     if(!finite1(length2)||!finite1(travel2)||!(travel2-length2>32.0*EPS*(travel2+length2)))return false;
     for(uint j=0u;j<p.counts.z;j++){
         vec4 w=p.walls[j];
-        if(axis_of(w.xyz)>=0)continue;
+        if(axis_of(w.xyz)>=0&&lattice(w.w,h/32.0))continue;
         float value=dot(w.xyz,q);
         float bound=dot(abs(w.xyz),abs(rest)+abs(x))+abs(w.w);
         float guard=32.0*EPS*bound;
@@ -302,7 +315,8 @@ void main() {
         }
     }
     for(uint j=0u;j<p.counts.z;j++){
-        if(axis_of(p.walls[j].xyz)>=0&&!lattice(p.walls[j].w,quantum)){
+        int a=axis_of(p.walls[j].xyz);
+        if(a>=0&&!lattice(p.walls[j].w,quantum)&&!globally_inactive_axis(p.walls[j],a)){
             refuse(INVALID,NO_NODE,0u);return;
         }
     }

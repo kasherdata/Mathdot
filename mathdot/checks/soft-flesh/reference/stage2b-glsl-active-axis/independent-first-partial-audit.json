@@ -1,0 +1,41 @@
+{
+  "status": "partial_pass_original_active_failure",
+  "accept": 33,
+  "refuse": 17,
+  "active": 5,
+  "contacts": 10,
+  "failed": [
+    28
+  ],
+  "max_errors": {
+    "position": 9.818903762975895e-11,
+    "velocity": 1.3154590736141891e-08,
+    "reaction": 2.0283245867397035e-11,
+    "upper_position": 8.99173673886422e-11,
+    "upper_velocity": 1.0108060610747316e-08
+  },
+  "certificates": {
+    "28": [
+      [
+        0,
+        true,
+        "13421773/268435456"
+      ]
+    ],
+    "47": [
+      [
+        0,
+        false,
+        "-13180181/268435456"
+      ]
+    ],
+    "48": [
+      [
+        0,
+        false,
+        "-3875249/1073741824"
+      ]
+    ]
+  },
+  "actual_dispatches": 51
+}
