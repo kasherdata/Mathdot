@@ -1,0 +1,44 @@
+{
+  "scope": "flat geometry identity, original native StandardMaterial3D versus new explicit phase shader",
+  "thresholds": {
+    "roi_mean": 2,
+    "roi_p95": 6,
+    "roi_p99": 15
+  },
+  "roi": "center 480x270, display uint8 absolute RGB code",
+  "rows": [
+    {
+      "view": "identity_roof_14m_low_sun.png",
+      "full_mean": 3.6651234567901234e-05,
+      "full_p95": 0.0,
+      "roi_mean": 1.54320987654321e-05,
+      "roi_p95": 0.0,
+      "roi_p99": 0.0
+    },
+    {
+      "view": "identity_roof_close_low_sun.png",
+      "full_mean": 6.430041152263375e-07,
+      "full_p95": 0.0,
+      "roi_mean": 0.0,
+      "roi_p95": 0.0,
+      "roi_p99": 0.0
+    },
+    {
+      "view": "identity_wall_14m_low_sun.png",
+      "full_mean": 3.407921810699589e-05,
+      "full_p95": 0.0,
+      "roi_mean": 0.00013631687242798355,
+      "roi_p95": 0.0,
+      "roi_p99": 0.0
+    },
+    {
+      "view": "identity_wall_close_low_sun.png",
+      "full_mean": 0.0003497942386831276,
+      "full_p95": 0.0,
+      "roi_mean": 0.00102880658436214,
+      "roi_p95": 0.0,
+      "roi_p99": 0.0
+    }
+  ],
+  "passed": true
+}

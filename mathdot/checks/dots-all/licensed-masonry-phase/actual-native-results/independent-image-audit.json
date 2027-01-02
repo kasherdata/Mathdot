@@ -1,0 +1,200 @@
+{
+  "scope": "actual image code differences, no quality metric or FPS",
+  "pictures": 58,
+  "identity": [
+    {
+      "view": "identity_roof_14m_low_sun.png",
+      "roi_mean": 1.54320987654321e-05,
+      "roi_p95": 0.0,
+      "roi_p99": 0.0
+    },
+    {
+      "view": "identity_roof_close_low_sun.png",
+      "roi_mean": 0.0,
+      "roi_p95": 0.0,
+      "roi_p99": 0.0
+    },
+    {
+      "view": "identity_wall_14m_low_sun.png",
+      "roi_mean": 0.00013631687242798355,
+      "roi_p95": 0.0,
+      "roi_p99": 0.0
+    },
+    {
+      "view": "identity_wall_close_low_sun.png",
+      "roi_mean": 0.00102880658436214,
+      "roi_p95": 0.0,
+      "roi_p99": 0.0
+    }
+  ],
+  "wall": [
+    {
+      "baseline": "ordinary",
+      "view": "wall_14m",
+      "light": "noon",
+      "full_mean": 0.16054912551440328,
+      "roi_mean": 0.6421965020576131,
+      "roi_p95": 4.0,
+      "roi_p99": 11.0
+    },
+    {
+      "baseline": "ordinary",
+      "view": "wall_14m",
+      "light": "low_sun",
+      "full_mean": 0.13222543724279837,
+      "roi_mean": 0.5289017489711935,
+      "roi_p95": 3.0,
+      "roi_p99": 9.0
+    },
+    {
+      "baseline": "ordinary",
+      "view": "wall_14m",
+      "light": "night",
+      "full_mean": 0.05233989197530864,
+      "roi_mean": 0.20935956790123456,
+      "roi_p95": 1.0,
+      "roi_p99": 4.0
+    },
+    {
+      "baseline": "ordinary",
+      "view": "wall_close",
+      "light": "noon",
+      "full_mean": 2.538968621399177,
+      "roi_mean": 6.151766975308642,
+      "roi_p95": 21.0,
+      "roi_p99": 41.0
+    },
+    {
+      "baseline": "ordinary",
+      "view": "wall_close",
+      "light": "low_sun",
+      "full_mean": 1.7921604938271605,
+      "roi_mean": 5.16650462962963,
+      "roi_p95": 18.0,
+      "roi_p99": 32.0
+    },
+    {
+      "baseline": "ordinary",
+      "view": "wall_close",
+      "light": "night",
+      "full_mean": 0.7046186985596707,
+      "roi_mean": 1.87070987654321,
+      "roi_p95": 7.0,
+      "roi_p99": 11.0
+    },
+    {
+      "baseline": "normal",
+      "view": "wall_14m",
+      "light": "noon",
+      "full_mean": 0.13934927983539094,
+      "roi_mean": 0.5573971193415638,
+      "roi_p95": 3.0,
+      "roi_p99": 10.0
+    },
+    {
+      "baseline": "normal",
+      "view": "wall_14m",
+      "light": "low_sun",
+      "full_mean": 0.11905799897119342,
+      "roi_mean": 0.47623199588477366,
+      "roi_p95": 2.0,
+      "roi_p99": 8.0
+    },
+    {
+      "baseline": "normal",
+      "view": "wall_14m",
+      "light": "night",
+      "full_mean": 0.047213220164609056,
+      "roi_mean": 0.18885288065843622,
+      "roi_p95": 1.0,
+      "roi_p99": 4.0
+    },
+    {
+      "baseline": "normal",
+      "view": "wall_close",
+      "light": "noon",
+      "full_mean": 2.281087962962963,
+      "roi_mean": 5.650951646090535,
+      "roi_p95": 20.0,
+      "roi_p99": 38.0
+    },
+    {
+      "baseline": "normal",
+      "view": "wall_close",
+      "light": "low_sun",
+      "full_mean": 1.609144804526749,
+      "roi_mean": 4.778526234567901,
+      "roi_p95": 17.0,
+      "roi_p99": 31.0
+    },
+    {
+      "baseline": "normal",
+      "view": "wall_close",
+      "light": "night",
+      "full_mean": 0.633980195473251,
+      "roi_mean": 1.7302031893004115,
+      "roi_p95": 6.0,
+      "roi_p99": 11.0
+    }
+  ],
+  "original_png_sha256": {
+    "detail_roof_14m_low_sun.png": "0ed01703fe4c3a12d304f13be7921c173e7cb19cb89c393d87dbe47e35708536",
+    "detail_roof_14m_night.png": "1ecf813935f2285c2d07e8719cb4a518d7c55770c78588f19f4ce3828e1aa115",
+    "detail_roof_14m_noon.png": "d5f607c2ea326439cc136ae6f850f509564f02c7a269be996ab535b33c43f086",
+    "detail_roof_close_low_sun.png": "40a90c72d6eac4412591e12465d02649f89b99726bb58b7cb083d9a4c83080e4",
+    "detail_roof_close_night.png": "586d62b46604fdfea9dda20a7f06c6767a447ae557976fc2fd3aeb40bf669a71",
+    "detail_roof_close_noon.png": "110fe1cc1d005d4058c4be167e618cf13c0b9c0aa42160103a0ba1321adda220",
+    "detail_street_low_sun.png": "d998a72a6839925568bca28b54e9c8ac840a822df4574c5988116cbf9ca8c607",
+    "detail_street_night.png": "dd5aa06e37ebd2074982cda972ba0cd6df9304f211860d2adce4d8c88a99edd1",
+    "detail_street_noon.png": "0f2afd1b2355794f95ec55c71fa0e324004b3f13bb4a2a1efb9e8464b40959a3",
+    "detail_tavern_close_low_sun.png": "62a8a7d3fccce566793ed92cb8993b6628a2ffdffca07b550131f7808aa5475e",
+    "detail_tavern_close_night.png": "6411cbb9a883b9accf979212fd25c9e4275de84728bee4dee13c6f177fdb558a",
+    "detail_tavern_close_noon.png": "e820f93278a8b8a4dcef55ba67ec548e8b7616261834c38254089e391bd155ec",
+    "detail_wall_14m_low_sun.png": "2927a7a42703b05eb01666be4b564f13aee9085e2b1a25163b545b6ec3ee5dd8",
+    "detail_wall_14m_night.png": "a6d837d244ae42780cb89ac6f9a0a48b616234ab1a086daa99b4c67c1c18a236",
+    "detail_wall_14m_noon.png": "44200e9cd7d6e6a21b92b0673c762944915e2980133deee461ee13d90c069a54",
+    "detail_wall_close_low_sun.png": "0db02264be01b4d1ee08f61d1796742093cc8c9980a9f2b27084b1554c0931e3",
+    "detail_wall_close_night.png": "fbe0fbac1cbe00f16966f6a3da0d9ec5ca5193a36c0036170b1efb3d5ae0fbef",
+    "detail_wall_close_noon.png": "f8ae78dd230b918f300638c828c2728c7c5a6645966ca67356945ae9f43adbbd",
+    "identity_roof_14m_low_sun.png": "18d68b1c662dd9b23c931072d2564705cbe5585a6728b0b2dfe093b5bc50a5c1",
+    "identity_roof_close_low_sun.png": "afc35cdd502f8dc4c72de2d583a7d4436b02f02b20ee10f904df44a214a7944c",
+    "identity_wall_14m_low_sun.png": "6a7b54f30621c5ceb37edb3cff6135f09f06ee33bd590a6656c6819618d1caa3",
+    "identity_wall_close_low_sun.png": "b62d86b582bb17ed7c8ea9281145a562cc66435dfbf84c90bccc2be54199a455",
+    "normal_roof_14m_low_sun.png": "944d8eee79efa2e4b1a100f68011c7f8a7bdf65299430fd9c34c80cfeef61a96",
+    "normal_roof_14m_night.png": "1e618d2259dfaca968efa7559037e51997610c1a1cc4d72767798742bb659c7c",
+    "normal_roof_14m_noon.png": "d71bcdbd0a58fd3b53161473e8b8563b70829cae24795ef86fb37a53234b697c",
+    "normal_roof_close_low_sun.png": "cc5fc10aa3586f29af21bfaeb1c126b484d420ab93934c13292bdd6ded888bfa",
+    "normal_roof_close_night.png": "f8d6de9740a88188327a789bbd15e93ede927d6972e9a7e1f72cb997f0f48959",
+    "normal_roof_close_noon.png": "0ba300461494a0b079c5deb4f1dc64dd644940e3563189081aa7be9225368375",
+    "normal_street_low_sun.png": "0d5d8964e50634b6848241c573e58fbb60ad819a3c32f3a8d9a477fce42aaad4",
+    "normal_street_night.png": "d9006c285e61d71b5d705044f03ab5ec7052decc72c888aa5d26087a767e7105",
+    "normal_street_noon.png": "9b6e56dc1c69fe5ec9495cca42479feba3928670d08eaefc7456cc15cd0b5d0b",
+    "normal_tavern_close_low_sun.png": "42c4e49079f1195011f6669341b01d69b1e565a1c6eb51d2392f716a206426e1",
+    "normal_tavern_close_night.png": "a54fc7c3db0810a2188eb51118cd50740959d2f0d55a6cabae66d60b01b08bef",
+    "normal_tavern_close_noon.png": "811ebc83723c9cb50363cff52d7262956b6e951763177728176e51292aa1cdc5",
+    "normal_wall_14m_low_sun.png": "a780edee9049c6cc454e083d0992c31b678a18ca34d6ec7f12824dea323820b4",
+    "normal_wall_14m_night.png": "17a2a4935ff675c1e913f207b45603879d710942e764d0ace49f114e88a46620",
+    "normal_wall_14m_noon.png": "cb6175c7e7a9bb46e932ccaa96eca975f4ab5c45905a934f664b952cfe850c05",
+    "normal_wall_close_low_sun.png": "713b92a760e757b12fef125c5ac139017e994da892725516f85ffc752ad2fbfb",
+    "normal_wall_close_night.png": "cdd7ddf5c4aa1ccbb5608bc6fc532e22cbcf61773985dbcc18b42a1a39d66b2b",
+    "normal_wall_close_noon.png": "129be311f26b1f478d31659b3fb4ac4ec5c1300ff6bc72000a2fd97f8d6edfff",
+    "ordinary_roof_14m_low_sun.png": "d4f1d5126af06383f0bff3c7ddf929ecdc0e7f639c9fd226254e01e1ef265157",
+    "ordinary_roof_14m_night.png": "9feeb8b2d57413259f276d8943d82134c8acd32e286788b278f272b5ea91c773",
+    "ordinary_roof_14m_noon.png": "5772dc26b1239e45dac9559bcf1fb44ece9bd60a99161231361b451e1de43d6d",
+    "ordinary_roof_close_low_sun.png": "1763a274958e70dbcf25f85ecfb0e034c9ac32c44013b2a16b9f9c7ef7ddc533",
+    "ordinary_roof_close_night.png": "fdfbb8b2a4de7f17a9652d19f1733f9490c520118720b044627a99a86eb7d4c8",
+    "ordinary_roof_close_noon.png": "e1ae5052a7407b4e13336292fb4cba8b24f7a739fc45dbb6ec60960a2465f45a",
+    "ordinary_street_low_sun.png": "2dc638d4ac038b4cb0432cb102fcc882adadc9cff4691f66dedb5669a49d9623",
+    "ordinary_street_night.png": "67c4d15d9c1a71d88a5677fe101c40abbdf7d50f484b1ba99a5538b632653bb8",
+    "ordinary_street_noon.png": "4241e6efa4bcfa48b21936afa1029d70a42d5f3f0f0e2a071877935e60192438",
+    "ordinary_tavern_close_low_sun.png": "e6e9302d79430c72ffaa6703b5eb5a05ff2a9304cc8903a001fd704abebfe82a",
+    "ordinary_tavern_close_night.png": "81d7bfdcb3fd611d4ed2177afd6714ea13ed0b5278a4b97481cd098a55c6707b",
+    "ordinary_tavern_close_noon.png": "ff05613dbd7bccd124df0b3807c5080b4ef38b400c7f3260780822066f1cd639",
+    "ordinary_wall_14m_low_sun.png": "de2098dabc6a2dee2c19f1a5284fa503a1f29807ea07d99636d63d4776775975",
+    "ordinary_wall_14m_night.png": "c63be0bb9a16c65b99621257b5b2736bb1c21514b947c4b7306339e8616a5ec4",
+    "ordinary_wall_14m_noon.png": "e4b8a5211c6c36df6dd57f755147d5a488cb3520e584c1b853c4babb2ca15bcd",
+    "ordinary_wall_close_low_sun.png": "88cb6f909f8604ceec7667db0c21682614a0a5d5c09aed308d77b986e60f6fbc",
+    "ordinary_wall_close_night.png": "5f762745266c546428f20f0e47ea3b08d86e5dcbcc5270f9e568b6b3e8a97b88",
+    "ordinary_wall_close_noon.png": "c02e8babb37447129f4f50fbf1fc8e10c010c670c936b7ff10aba0d56db2366c"
+  }
+}
