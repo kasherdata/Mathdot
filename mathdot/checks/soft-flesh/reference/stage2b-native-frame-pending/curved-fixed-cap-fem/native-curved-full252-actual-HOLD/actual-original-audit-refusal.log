@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/6ad32e86360f/soft0700/linked-full252/audit_native_front252.py", line 140, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/workspace/scratch/6ad32e86360f/soft0700/linked-full252/audit_native_front252.py", line 118, in main
+    need(warm==[181,182,183,184,185,186,187,188,189,193,196] and stable==[] and combined==[196],"expected standalone recovery routes")
+  File "/workspace/scratch/6ad32e86360f/soft0700/linked-full252/audit_native_front252.py", line 13, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: expected standalone recovery routes

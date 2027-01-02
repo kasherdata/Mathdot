@@ -1,0 +1,43 @@
+{
+  "scope": "actual linked Mathdot CPU test-only full252, independent measured-plane KKT and byte replay",
+  "steps": 252,
+  "previous_first60_bitwise_exact": true,
+  "release_warm_start_retries": [
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    193,
+    194,
+    195,
+    196
+  ],
+  "stable_line_search_retries": [
+    203
+  ],
+  "stable_cap_then_warm_retries": [],
+  "max_contact_area_m2": 0.007949759383575651,
+  "max_standalone_position_error_m": 2.3972351881340614e-12,
+  "max_standalone_velocity_error_m_s": 8.322134648075519e-11,
+  "rollback_exact": true,
+  "sibling_byte_exact": true,
+  "actual_render_frames": 252,
+  "max_q_error_vs_independent_reference_m": 1.4707771306410322e-08,
+  "max_mesh_upload_error_m": 3.7223995413837585e-09,
+  "max_independent_residual_N": 2.9562550437198167e-06,
+  "max_independent_loaded": 45,
+  "min_J": 0.9040881479699543,
+  "max_volume_error": 0.01664791017636802,
+  "actual_npz_sha256": "fa72ef2ab094401c4c72cd190135ce1e70328099629de5f53ee7abf595610a48",
+  "acceptance_status": "HOLD_ORIGINAL_ROUTE_GATE_FAILED",
+  "original_route_gate": false,
+  "original_step196_gate": false,
+  "original_step196_actual_reason": "ordinary_existing_route",
+  "diagnostic_only": true
+}
