@@ -1,0 +1,98 @@
+{
+  "accepted": true,
+  "completed": 960,
+  "tau": 0.012,
+  "near_bound_retry_frames": 1,
+  "retry": [
+    {
+      "step": 190,
+      "iterations": 26,
+      "stable_events": 10,
+      "stationarity": 1.3698250292308442e-9,
+      "original": {
+        "iteration": 39,
+        "streak": 34,
+        "projected_residual_N": 0.40218750077018556,
+        "stationarity_nondim": 0.13598901124942875,
+        "active_dofs": 27,
+        "first_event_alpha": 1.6477400034036844e-16,
+        "accepted_alpha": 5.149187510636514e-18,
+        "coordinate_step_m": 3.0054597596000157e-21,
+        "direct_energy_difference_J": 0,
+        "directional_derivative_J": -9.209428243433091e-38
+      }
+    }
+  ],
+  "rest_after_release_s": 4.866666666666666,
+  "max_volume_error": 0.01044124687089365,
+  "min_J": 0.8765065153610259,
+  "max_stationarity": 9.900277162317417e-7,
+  "max_complementarity": 0,
+  "max_wrong_side": 0,
+  "max_visible_dome_edge": 1.3237185575857595,
+  "max_medial_area": 0.00411009317158602,
+  "total_interface_dissipation_J": 0.0010915309856837972,
+  "final": {
+    "step": 960,
+    "time_s": 16,
+    "plate_side_m": 0.13720000000000002,
+    "COM_local_m": [
+      -0.000009801047695170621,
+      9.085730545990065e-19,
+      0.02424869981819683
+    ],
+    "COM_speed_m_s": 0,
+    "max_displacement_m": 0.00001049828022637809,
+    "max_speed_m_s": 0,
+    "iterations": 0,
+    "backtracks": 0,
+    "blocked": 0,
+    "projected_residual_N": 0.0000025431913421871864,
+    "stationarity_nondim": 8.599125417370029e-7,
+    "complementarity_J": 0,
+    "complementarity_nondim": 0,
+    "min_J": 0.9999981416621209,
+    "max_J": 1.0000018583409789,
+    "volume_ratio": 1.0000000000000728,
+    "anchor_spring_energy_J": 1.2191244223941213e-9,
+    "interface_dissipation_step_J": 0,
+    "outer_force_N": 0,
+    "medial_force_N": 0,
+    "holder_floor_force_N": 0,
+    "outer_bound_vertices": 0,
+    "medial_bound_vertices": 0,
+    "outer_loaded_vertices": 0,
+    "medial_loaded_vertices": 0,
+    "slide_bound_dofs": 0,
+    "wrong_side_m": 0,
+    "all_element_halfspace_witness_count": 1536,
+    "finite_plate_margin_y_m": 0.06000000238560886,
+    "finite_plate_margin_top_m": 0.060000002386369766,
+    "max_cap_slide_m": 0.00000943204370558448,
+    "edge_p95": 1.0000073480141816,
+    "edge_max": 1.0000130613074227,
+    "skin_edge_p95": 1.0000068376735711,
+    "skin_edge_max": 1.0000130613074227,
+    "visible_dome_edge_p95": 1.000008013390303,
+    "visible_dome_edge_max": 1.0000130613074227,
+    "hanging_extent_m": 0.06499999761363023,
+    "outer_contact": {
+      "projected_area_m2": 0,
+      "nonzero_area_faces": 0,
+      "extent_yz_m": [
+        0,
+        0
+      ]
+    },
+    "medial_contact": {
+      "projected_area_m2": 0,
+      "nonzero_area_faces": 0,
+      "extent_yz_m": [
+        0,
+        0
+      ]
+    }
+  },
+  "elapsed_cpu_s": 79.31156191200012,
+  "scope": "worker continuation from reproduced original accepted prefix; five sampled prefix positions bitwise checked; raw full trace not persisted"
+}

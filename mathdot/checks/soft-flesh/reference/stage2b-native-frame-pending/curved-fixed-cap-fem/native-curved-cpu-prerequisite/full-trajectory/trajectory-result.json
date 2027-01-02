@@ -1,0 +1,92 @@
+{
+  "mode": "native_curved_cpu_standalone_not_engine",
+  "passed": true,
+  "nodes": 405,
+  "tets": 1536,
+  "replayed_frames": 7,
+  "rest_volume_m3": 0.000564953982993307,
+  "max_gradient_error_N": 8.0027147696159e-15,
+  "max_HVP_relative_error": 1.0067083165573915e-15,
+  "max_fd_gradient_relative_error": 1.481471393943324e-10,
+  "max_fd_HVP_relative_error": 3.028226596826546e-10,
+  "max_raw_residual_N": 2.6660046712964625e-06,
+  "max_J_error": 4.440892098500626e-16,
+  "max_volume_ratio_error": 6.439293542825908e-15,
+  "one_step_position_error_m": 2.773253333805635e-13,
+  "one_step_velocity_error_m_s": 1.663952000283381e-11,
+  "one_step_residual_N": 1.597872433548031e-06,
+  "one_step_min_J": 0.9902145884650154,
+  "one_step_volume_ratio": 0.9999816979351992,
+  "newton_iterations": 2,
+  "pcg_iterations": 250,
+  "max_linear_residual_N": 1.3835969192238903e-10,
+  "line_search_backtracks": 0,
+  "trajectories": {
+    "nh_lean": {
+      "completed": 120,
+      "accepted": true,
+      "max_position_error_m": 2.773253333805635e-13,
+      "max_velocity_error_m_s": 1.663952000283381e-11,
+      "max_independent_residual_N": 2.8100936641309304e-06,
+      "min_J": 0.9623103912681286,
+      "max_volume_error": 0.00024206141470073383,
+      "max_report_discrepancy": 6.217248937900877e-15,
+      "total_newton": 94,
+      "total_pcg": 12825,
+      "max_frame_pcg": 418,
+      "total_backtracks": 0
+    },
+    "nh_inverted": {
+      "completed": 120,
+      "accepted": true,
+      "max_position_error_m": 1.1185983029736193e-13,
+      "max_velocity_error_m_s": 5.870225261868592e-12,
+      "max_independent_residual_N": 1.6015280481923577e-06,
+      "min_J": 0.98806088762223,
+      "max_volume_error": 0.0050897558903844065,
+      "max_report_discrepancy": 7.105427357601002e-15,
+      "total_newton": 40,
+      "total_pcg": 3710,
+      "max_frame_pcg": 282,
+      "total_backtracks": 0
+    }
+  },
+  "refusal": "",
+  "one_step_passed": true,
+  "raw_sha256": "e5068a123161f71fd956d25b057b55993e80660ecdf9a33dd4a3e6c6e37e2e14",
+  "fixture_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "trace_sha256": "9eccfaf24b7373db3e032468b3c85d86c06ac8e25f97a33c03136f5e7ad9083e",
+  "control_frames": [
+    [
+      "nh_lean",
+      1
+    ],
+    [
+      "nh_lean",
+      3
+    ],
+    [
+      "nh_lean",
+      30
+    ],
+    [
+      "nh_lean",
+      120
+    ],
+    [
+      "nh_inverted",
+      1
+    ],
+    [
+      "nh_inverted",
+      30
+    ],
+    [
+      "nh_inverted",
+      120
+    ]
+  ],
+  "control_max_residual_N": 2.6660046729895526e-06,
+  "packet_bytes": 2776056,
+  "packet_sha256": "ddebb867e9c33cccb042078b7e38e4354585b969465540b9b0a5cfabc729b29f"
+}
