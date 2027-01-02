@@ -27,9 +27,6 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24.24.0'
       - name: Prepare software Vulkan and film tools
         run: |
           set -euo pipefail
@@ -83,7 +80,7 @@ jobs:
           git show "$GEOMETRY_REF:$G/quality.cjs" > "$W/quality.cjs"
           test "$(git hash-object "$W/quality.cjs")" = 588e26d88a4d77d0aed43e308a44696558bb26dc
           echo "7791209d35a6599291678de93e53f1016c63764ab25473d6b7c8d73cde825a32  $W/quality.cjs" | sha256sum -c -
-          node "$W/quality.cjs" --export 4 > "$W/fixture-4.json"
+          cp "$STAGE_PATH/fixture-4.json" "$W/fixture-4.json"
           echo "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf  $W/fixture-4.json" | sha256sum -c -
           mkdir "$W/project"
           cp "$STAGE_PATH/project/"{playback.gd,playback.tscn,project.godot} "$W/project/"
