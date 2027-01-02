@@ -1,0 +1,61 @@
+{
+  "repository": "anthropics/formal-math",
+  "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+  "scope": "Selected source line ranges independently checked; not proof verification or reconciled entire corpus",
+  "files": [
+    {
+      "path": "lattices/proof/QL/LinAlg/Form/Values.lean",
+      "sha": "96f76a21f06a0a74332902a357a9457e91a16bb7",
+      "start_line": 20,
+      "end_line": 42
+    },
+    {
+      "path": "lattices/proof/QL/LinAlg/Positive/SimDiag.lean",
+      "sha": "b98d3f537323809d3b073d6f7ef8263fb98e76d1",
+      "start_line": 25,
+      "end_line": 105
+    },
+    {
+      "path": "lattices/proof/QL/Comb/Sums.lean",
+      "sha": "094267c0e654a00311906e045787b0bed3dcfa3d",
+      "start_line": 28,
+      "end_line": 136
+    },
+    {
+      "path": "lattices/proof/QL/LinAlg/Field/Factor.lean",
+      "sha": "3746609eeb6b41d8efe2a1fce3f2a307670b9d4d",
+      "start_line": 30,
+      "end_line": 75
+    },
+    {
+      "path": "lattices/proof/QL/LinAlg/Positive/Order.lean",
+      "sha": "76af0172ae34d65293505be045ea13df13e376bc",
+      "start_line": 39,
+      "end_line": 105
+    },
+    {
+      "path": "lattices/proof/QL/LinAlg/Tensor/By.lean",
+      "sha": "36228e37eccf52fe4e20870034f9f5ee949f2f0e",
+      "start_line": 23,
+      "end_line": 45
+    },
+    {
+      "path": "lattices/proof/QL/LinAlg/Span/Rows.lean",
+      "sha": "527eb41cde0e44883defe940296ef07dc08949f3",
+      "start_line": 22,
+      "end_line": 67
+    },
+    {
+      "path": "lattices/proof/QL/LinAlg/Form/Matrix.lean",
+      "sha": "a4a84143fc969463e579dd769536673067d163c2",
+      "start_line": 44,
+      "end_line": 145
+    },
+    {
+      "path": "lattices/proof/QL/LinAlg/Field/Rank.lean",
+      "sha": "690d1dbae61c871c5888ae847bed051a47bb3a55",
+      "start_line": 24,
+      "end_line": 53
+    }
+  ]
+}

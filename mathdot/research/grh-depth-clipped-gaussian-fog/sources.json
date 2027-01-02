@@ -1,0 +1,61 @@
+{
+  "repository": "lsernau/grh-lean",
+  "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "scope": "Selected source line ranges independently checked; not proof verification or reconciled entire corpus",
+  "files": [
+    {
+      "path": "grh/src/Lib/General/Analysis/GaussianIntegral.lean",
+      "sha": "b1ef68e17f165ba15ff4e752090019128a6ba441",
+      "start_line": 1,
+      "end_line": 236
+    },
+    {
+      "path": "grh/src/Lib/DiscreteSeries/Haar/CayleyChart.lean",
+      "sha": "9892a11ee127f21ce5136738011e00ea74dab63e",
+      "start_line": 1,
+      "end_line": 250
+    },
+    {
+      "path": "grh/src/Lib/DiscreteSeries/Bruhat/ComplexPlace.lean",
+      "sha": "918256766a5e060e3c0ceab093044b3abe1e1351",
+      "start_line": 1,
+      "end_line": 250
+    },
+    {
+      "path": "grh/src/Lib/General/LinearAlgebra/HermitianMatrices.lean",
+      "sha": "002511228cce7115de55a836ce9373c68f472374",
+      "start_line": 1,
+      "end_line": 250
+    },
+    {
+      "path": "grh/src/Lib/General/Analysis/HolomorphicIntegrals.lean",
+      "sha": "3b1f9850611ba06a05ccda7012503a7f837aad56",
+      "start_line": 1,
+      "end_line": 250
+    },
+    {
+      "path": "grh/src/Lib/General/Measure/IntegralOperators.lean",
+      "sha": "c938aeca7b88d4a66987a6dff4c17ab978192daf",
+      "start_line": 1,
+      "end_line": 250
+    },
+    {
+      "path": "grh/src/Lib/General/Measure/FibreMeasure.lean",
+      "sha": "6ffb713d20c65dda6a2bb00d1763337f8745aaf9",
+      "start_line": 1,
+      "end_line": 235
+    },
+    {
+      "path": "grh/src/Lib/DiscreteSeries/Character/OpenOrbitIntegral.lean",
+      "sha": "83bddcac132c166a9f870af6dc52486f1c561e12",
+      "start_line": 1,
+      "end_line": 250
+    },
+    {
+      "path": "grh/src/Lib/DiscreteSeries/Character/MultiplicityOrbitalIntegral.lean",
+      "sha": "2b51e094a61a615ffb16fd250d9f74cd8db78e8c",
+      "start_line": 1,
+      "end_line": 250
+    }
+  ]
+}
