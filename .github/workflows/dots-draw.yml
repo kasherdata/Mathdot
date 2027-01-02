@@ -1,0 +1,192 @@
+name: Dots native original forest harbor baseline
+on:
+  push:
+    branches:
+      - 'review/dots-build-forests'
+    paths:
+      - '.github/workflows/dots-draw.yml'
+permissions:
+  contents: read
+concurrency:
+  group: dots-forests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  forest-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    env:
+      CCACHE_MAXSIZE: 3G
+      GALLIVM_PERF: no_aos_sampling
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install actual build and software Vulkan tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld ccache time pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools libx11-dev libxcursor-dev libxinerama-dev libxrandr-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
+          python3 -m venv "$RUNNER_TEMP/dots-venv"
+          "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard Pillow numpy
+          echo "$RUNNER_TEMP/dots-venv/bin" >> "$GITHUB_PATH"
+          echo "/usr/lib/ccache" >> "$GITHUB_PATH"
+          echo "CCACHE_DIR=$RUNNER_TEMP/dots-ccache" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/dots-ccache" artifacts
+      - name: Pin original forest module and exact baseline scaffold
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          OLD=0dd2c8d40723a48ffbbdc8f954f1fff77642f38b
+          S=modules/mathdot_forests
+          git fetch --no-tags --depth=1 origin "$OLD"
+          test "$(git rev-parse FETCH_HEAD)" = "$OLD"
+          # The entire existing module, not just selected files, must be unchanged.
+          git ls-tree -r "$OLD" -- "$S" > artifacts/forest-original-tree.txt
+          git ls-tree -r HEAD -- "$S" | grep -v "modules/mathdot_forests/demo/harbor_baseline/" > artifacts/forest-current-original-tree.txt
+          cmp artifacts/forest-original-tree.txt artifacts/forest-current-original-tree.txt
+          # Only this branch-local workflow and new fixture files may differ.
+          git diff --name-only "$OLD" HEAD > artifacts/forest-scoped-changes.txt
+          if grep -Ev '^([.]github/workflows/dots-draw[.]yml|modules/mathdot_forests/demo/harbor_baseline/(forest_harbor_baseline[.]gd|forest_harbor_baseline[.]tscn|audit_forest_baseline[.]py|README[.]md|FIFTH_FOREST_BASELINE_PLAN[.]md))$' artifacts/forest-scoped-changes.txt; then
+            echo 'Out-of-scope changes refused.' >&2; exit 2
+          fi
+          test "$(git hash-object "$S/README.md")" = e519afb82ac19d26d1c628eb718bd73cc1d4488e
+          test "$(git hash-object "$S/forest_core.h")" = cdc8ac6636d0ec25804902da9d23132e69a5719d
+          test "$(git hash-object "$S/forest_shaders.h")" = ddc691be04e8633e8269f4371f11f72a4a30f2b0
+          test "$(git hash-object "$S/mathdot_forest_tree.cpp")" = ceca445e2f0b3776debd3d756ac46b22945d629f
+          test "$(git hash-object "$S/demo/demo.gd")" = e6bf6765598c98ecba502adc10ccc057b27cfaa3
+          test "$(git hash-object "$S/demo/test_native.gd")" = d9aa0acd47a9596812b97004f1a505ebf49a356a
+          test "$(git hash-object "$S/tests/impostor_gate.cpp")" = 038b5aa3c2b33d490b498246604efe22fb287946
+          test "$(git hash-object "$S/demo/harbor_baseline/forest_harbor_baseline.gd")" = 3541c46f06ac998bd3055bd9ee805e081931acfd
+          test "$(git hash-object "$S/demo/harbor_baseline/forest_harbor_baseline.tscn")" = 65f99437ab679c49803eb9f99a563ffa1b3dd1c8
+          test "$(git hash-object "$S/demo/harbor_baseline/audit_forest_baseline.py")" = 09b7f9e4b2a53e0960275e1c72ac763c7f65be91
+      - name: Reproduce original core and known failed CPU gate
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          S=modules/mathdot_forests
+          g++ -O2 -std=c++17 "$S/tests/core_test.cpp" -o "$RUNNER_TEMP/forest-core"
+          "$RUNNER_TEMP/forest-core" 2>&1 | tee artifacts/forest-core.log
+          g++ -O2 -std=c++17 "$S/tests/impostor_gate.cpp" -o "$RUNNER_TEMP/forest-impostor-gate"
+          "$RUNNER_TEMP/forest-impostor-gate" 2>&1 | tee artifacts/forest-impostor-gate.log
+          cmp "$S/tests/impostor.log" artifacts/forest-impostor-gate.log
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/dots-ccache
+          key: dots-ccache-ubuntu24-scu-${{ github.sha }}
+          restore-keys: dots-ccache-ubuntu24-scu-
+      - name: Build exact linked Mathdot editor
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          scons platform=linuxbsd target=editor tests=yes scu_build=all debug_symbols=no linker=lld -j2 2>&1 | tee artifacts/build.log
+          ENGINE="$(find bin -maxdepth 1 -type f -executable -name 'godot.linuxbsd.editor*' -print -quit)"
+          test -x "$ENGINE"
+          echo "DOTS_ENGINE=$PWD/$ENGINE" >> "$GITHUB_ENV"
+          sha256sum "$ENGINE" > artifacts/engine-binary.sha256
+          "$ENGINE" --headless --version | tee artifacts/version.txt
+      - name: Existing linked native forest tests
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout 1200 "$DOTS_ENGINE" --headless --path modules/mathdot_forests/demo -s res://test_native.gd 2>&1 | tee artifacts/forest-native-tests.log
+          grep -Eq 'native checks=[1-9][0-9]* failures=0' artifacts/forest-native-tests.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/forest-native-tests.log
+      - name: Stage exact previously approved licensed harbor and original assets
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          HARBOR=4d58af5774a239c756c0e2ca284e6532b8c1e5fd
+          git fetch --no-tags --depth=1 origin "$HARBOR"
+          test "$(git rev-parse FETCH_HEAD)" = "$HARBOR"
+          stage="$(mktemp -d "$RUNNER_TEMP/dots-forest-harbor.XXXXXX")"
+          git archive FETCH_HEAD modules/mathdot_dots_showcase/demo modules/mathdot_masonry/demo/addons/mathdot_masonry/masonry_architecture.gd modules/mathdot_masonry/demo/addons/mathdot_masonry/masonry_baker.gd | tar -x -C "$stage"
+          D="$stage/modules/mathdot_dots_showcase/demo"
+          M="$stage/modules/mathdot_masonry/demo/addons/mathdot_masonry"
+          S=modules/mathdot_forests/demo
+          test "$(git hash-object "$D/showcase.gd")" = 9511bd6c4118f280c003a2968bb6e4c30f1d92f9
+          test "$(git hash-object "$D/showcase.tscn")" = 1385f01ec12fb4a682f0dd8ad1629e0e2e58b591
+          test "$(git hash-object "$D/project.godot")" = 1109ce698376e4c7bd3f10d0f4584f04258860e3
+          test "$(git hash-object "$D/polyhaven_assets.json")" = b2ad418fca00d197f0437fa45064863593034505
+          test "$(git hash-object "$D/fetch_public_assets.py")" = edc66edb7356754ca4e8e43ab27158202baced21
+          test "$(git hash-object "$D/fetch_rocketbox.py")" = c33af3c6ad38224c3094f41965479c4311676721
+          test "$(git hash-object "$D/convert_avatar.py")" = 569c300d97dfe1042cfe05326b8d08dec55e6463
+          test "$(git hash-object "$M/masonry_architecture.gd")" = 3d43255ba61b65a7a6cfacdc4e2a66b79abc1289
+          test "$(git hash-object "$M/masonry_baker.gd")" = 1e9c6ed5d48abfdbf4bdd6d091a504d59d492cf3
+          mkdir -p "$D/addons/mathdot_masonry"
+          cp "$M/"{masonry_architecture,masonry_baker}.gd "$D/addons/mathdot_masonry/"
+          cp "$S/harbor_baseline/"{forest_harbor_baseline.gd,forest_harbor_baseline.tscn} "$D/"
+          echo "HARBOR_DEMO=$D" >> "$GITHUB_ENV"
+          archive="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
+          # Exact already-approved public download only. A 403 or any failure
+          # stops this job; no mirrors, retries, alternate identities or credentials.
+          curl --fail --location --max-time 240 --output "$archive" https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz 2>&1 | tee artifacts/showcase-blender-download.log
+          echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  $archive" | sha256sum -c -
+          tar -xf "$archive" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/blender-4.3.2-linux-x64:$PATH"
+          blender --version | sed -n '1,5p' | tee artifacts/showcase-blender-version.log
+          blender -b --python-exit-code 1 --python-expr 'import numpy as np; print("BLENDER_NUMPY", np.__version__)' 2>&1 | tee artifacts/showcase-blender-dependency.log
+          # Exact original materializer verifies source URLs, licenses, hashes,
+          # sizes and 150MB cap. Any HTTP error (including 403) aborts here.
+          python "$D/fetch_public_assets.py" 2>&1 | tee artifacts/showcase-assets.log
+          cp "$D/rocketbox_source/source_manifest.json" artifacts/showcase-avatar-source.json
+      - name: Native forest harbor preflights
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          for mode in beauty diagnostic; do
+            timeout 500 "$DOTS_ENGINE" --headless --path "$HARBOR_DEMO" res://forest_harbor_baseline.tscn -- --forest-check "$mode" 2>&1 | tee "artifacts/forest-$mode-check.log"
+            grep -Eq "FOREST_BASELINE_NATIVE_CHECKS checks=[1-9][0-9]* failures=0 pass=$mode native=true no_images=true" "artifacts/forest-$mode-check.log"
+            ! grep -Eq 'SCRIPT ERROR|^ERROR:' "artifacts/forest-$mode-check.log"
+          done
+      - name: Actual native Forward+ matched forest beauty baseline
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/engine-binary.sha256
+          export DOTS_ARTIFACT_DIR="$PWD/artifacts/forest-beauty"
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-forest-xdg"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          icd=''
+          for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
+            if [ -r "$f" ]; then icd="$f"; break; fi
+          done
+          test -n "$icd"
+          cp "$icd" artifacts/software-icd.json
+          export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
+          unset VK_ADD_DRIVER_FILES
+          xvfb-run -a -s "-screen 0 960x540x24 -nolisten tcp" timeout 1800 "$DOTS_ENGINE" --path "$HARBOR_DEMO" res://forest_harbor_baseline.tscn --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --forest-capture beauty 2>&1 | tee artifacts/forest-beauty-render.log
+          grep -Eq 'FOREST_BASELINE_COMPLETE pass=beauty images=30 checks=[1-9][0-9]* failures=0' artifacts/forest-beauty-render.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/forest-beauty-render.log
+          test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 30
+          python modules/mathdot_forests/demo/harbor_baseline/audit_forest_baseline.py "$DOTS_ARTIFACT_DIR" --engine-sha "$GITHUB_SHA" --output artifacts/forest-beauty-audit.json
+      - name: Actual native Forward+ isolated original distance baseline
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/engine-binary.sha256
+          export DOTS_ARTIFACT_DIR="$PWD/artifacts/forest-diagnostic"
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-forest-xdg"
+          icd=''
+          for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
+            if [ -r "$f" ]; then icd="$f"; break; fi
+          done
+          test -n "$icd"
+          cmp "$icd" artifacts/software-icd.json
+          export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
+          unset VK_ADD_DRIVER_FILES
+          xvfb-run -a -s "-screen 0 960x540x24 -nolisten tcp" timeout 2400 "$DOTS_ENGINE" --path "$HARBOR_DEMO" res://forest_harbor_baseline.tscn --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --forest-capture diagnostic 2>&1 | tee artifacts/forest-diagnostic-render.log
+          grep -Eq 'FOREST_BASELINE_COMPLETE pass=diagnostic images=120 checks=[1-9][0-9]* failures=0' artifacts/forest-diagnostic-render.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/forest-diagnostic-render.log
+          test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 120
+          python modules/mathdot_forests/demo/harbor_baseline/audit_forest_baseline.py "$DOTS_ARTIFACT_DIR" --engine-sha "$GITHUB_SHA" --output artifacts/forest-diagnostic-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dots-native-original-forest-baseline
+          path: artifacts/
+          retention-days: 10
+          if-no-files-found: warn
+
