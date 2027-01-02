@@ -1,0 +1,108 @@
+{
+  "status": "HOLD: final geometry evidence not recoverable due truncated output, not claimed successful or refused",
+  "source_blob": "c473c5ec9b2ee439485236d33124eef04f510b1b",
+  "preflight": {
+    "initial": {
+      "scope": "one original 2D shirt pattern; no licensed model or historical shell alteration",
+      "raw": {
+        "v": 240,
+        "f": 344,
+        "edges": 578,
+        "components": [
+          72,
+          24,
+          24,
+          72,
+          24,
+          24
+        ],
+        "boundary_loops": [
+          30,
+          16,
+          16,
+          30,
+          16,
+          16
+        ],
+        "euler": 6
+      },
+      "sewn_abstract": {
+        "v": 188,
+        "f": 344,
+        "edges": 534,
+        "components": [
+          188
+        ],
+        "boundary_loops": [
+          16,
+          8,
+          6,
+          6
+        ],
+        "euler": -2
+      },
+      "seam_pairs": 56,
+      "unique_seam_pairs": 56,
+      "body_plane_min_clearance_m": 0.035617274045944225,
+      "initial_panel_min_gap_m": 0.03,
+      "config": {
+        "fps": 30,
+        "frames": 120,
+        "gravity_zero_through": 60,
+        "gravity_after": [
+          0,
+          -9.81,
+          0
+        ],
+        "cloth_quality": 10,
+        "mass": 0.02,
+        "tension": 15,
+        "compression": 15,
+        "shear": 8,
+        "bending": 0.5,
+        "sewing_force_max": 10,
+        "body_collision_outer": 0.005,
+        "cloth_collision_distance": 0.005,
+        "self_collision_distance": 0.003,
+        "collision_quality": 4,
+        "seam_weld_gate_m": 0.002,
+        "required_body_gap_m": 0.005
+      },
+      "body_source_sha256": "f2cfd7eccb66bc34a95c7cdac954324043474e717da0e3c1a63fad77a1cbb196"
+    },
+    "self": {
+      "exact": 2092,
+      "pruned": 56904,
+      "bad": 0
+    },
+    "body": {
+      "exact": 0,
+      "pruned": 2487808,
+      "bad": 0
+    },
+    "controls": {
+      "controls": 14,
+      "all_pass": true
+    }
+  },
+  "actual_blender": "4.3.2 stock, single bounded 120-frame CPU run emitted DRAPE_RECEIPT after loop, all evaluated topology assertions passed and body_unchanged true",
+  "actual_settings_observed": {
+    "fps": 30,
+    "cloth_quality": 10,
+    "mass": 0.019999999552965164,
+    "tension": 15,
+    "compression": 15,
+    "shear": 8,
+    "bending": 0.5,
+    "sewing": true,
+    "sewing_force_max": 10,
+    "body_collision_outer": 0.004999999888241291,
+    "cloth_collision_distance": 0.004999999888241291,
+    "self_collision_distance": 0.003000000026077032,
+    "collision_quality": 4,
+    "body_collision": true,
+    "self_collision": true,
+    "gravity_weight": 1
+  },
+  "capture_issue": "Output token total 24106 exceeds requested22000; final sample positions/metrics unrecoverable. No final exact audit, welding or exterior claim. No repeated run or tuning, no historical 250 matrix modification."
+}
