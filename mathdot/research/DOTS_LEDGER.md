@@ -767,3 +767,6 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-02 — [offline-film-tiling-accumulation](offline-film-tiling-accumulation/README.md)
 - Sixth #15 ordinary Movie Maker/fixedFPS viewport first. Calculated scalar96×64 midpoint quadrature: static16 RMS.1322→space/time256 .004918 vs4096 reference; per-sample tone mapping RMS .09372 vs linear. Compact 5px tile halo exact; 0/2 halos1445/881 pixels differ. 8K RGBA16F payload253.125→36.125MiB largest tile (+11.22% pixels), full CPU FP32 sum506.25MiB, not full GPU memory. HOLD verified linear HDR access, state replay/global exposure/screen effects and native side-by-side film; no new shader or visual claim.
+
+## 2027-01-02 — [anthropic-formal-math-layered-stochastic-coverage](anthropic-formal-math-layered-stochastic-coverage/README.md)
+- +12 Anthropic distinct source bodies, 494 selected lines, total152/6480; calculated 4096 synthetic stacks × 4/8/16 samples. Ordinary independently stratified subsets beat cheap cyclic layers at N16 on all 3072 multilayer cases (4-layer RMS .03187 vs .05219; contrasting 6-layer .06458 vs .11068). 64 exact-model enumeration checks max variance error1.06e−15. REJECT general cyclic shortcut; no engine/GPU/visible claim; transparency remains Cloud Claude’s scope.
