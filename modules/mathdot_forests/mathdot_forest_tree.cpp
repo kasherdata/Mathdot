@@ -39,10 +39,12 @@ void MathdotForestTree3D::shake(float strength,float shed){if(!std::isfinite(str
 void MathdotForestTree3D::_notification(int p_what){if(p_what==NOTIFICATION_READY){apply_properties();set_process(false);}if(p_what==NOTIFICATION_PROCESS){shake_amount*=std::exp(-4.0*get_process_delta_time());if(shake_amount<.001f){shake_amount=0;set_process(false);}set_instance_shader_parameter("shake_strength",shake_amount);}}
 bool MathdotForestTree3D::bake(){
  if(!is_inside_tree()){last_error="Add the tree node to a scene before baking.";return false;}
+ if(pine_fascicles>0&&(species!=md_forest::PINE||picture_enabled)){last_error="Pine fascicles require pine geometry only; no picture transition.";return false;}
  if(bark_detail>0&&picture_enabled){last_error="Bark detail requires geometry-only trees; picture transition remains unverified.";return false;}
  if(picture_enabled&&lod_end<=lod_start){last_error="Picture transition end must exceed start.";return false;}
  Node *existing=get_node_or_null(NodePath("ForestPicture")); if(existing&&(!picture()||!existing->has_meta("md_forest_generated"))){last_error="ForestPicture is occupied by an unrelated node.";return false;}
  auto tree=md_forest::generate(species,uint64_t(tree_seed),height);if(tree.tris.empty()){last_error="Invalid tree settings.";return false;}
+ if(pine_fascicles>0&&!md_forest::narrow_pine_fascicles(tree)){last_error="Original pine blade layout not recognized; no mesh published.";return false;}
  Ref<ArrayMesh> mesh;mesh.instantiate();
  for(int leaf=0;leaf<2;leaf++){
   PackedVector3Array verts,norm;PackedColorArray color;PackedVector2Array uv;PackedInt32Array all,l1,l2;
@@ -84,6 +86,7 @@ void MathdotForestTree3D::_bind_methods(){
  PROP(INT,"tree_seed",set_tree_seed,get_tree_seed,PROPERTY_HINT_NONE,"");
  PROP(FLOAT,"height",set_height,get_height,PROPERTY_HINT_RANGE,"0.5,30,0.1");
  PROP(INT,"atlas_size",set_atlas_size,get_atlas_size,PROPERTY_HINT_RANGE,"32,256,16");
+ PROP(INT,"pine_fascicles",set_pine_fascicles,get_pine_fascicles,PROPERTY_HINT_ENUM,"Legacy,Narrow Cluster");
  PROP(INT,"bark_detail",set_bark_detail,get_bark_detail,PROPERTY_HINT_ENUM,"Legacy,Colour Only,Colour and Relief");
  PROP(BOOL,"picture_enabled",set_picture_enabled,is_picture_enabled,PROPERTY_HINT_NONE,"");
  PROP(FLOAT,"lod_start",set_lod_start,get_lod_start,PROPERTY_HINT_RANGE,"4,1000,1");

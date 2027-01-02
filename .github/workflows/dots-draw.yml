@@ -1,4 +1,4 @@
-name: Dots native forest bark ordinary material comparison
+name: Dots native pine ordinary foliage comparison
 on:
   push:
     branches:
@@ -11,7 +11,7 @@ concurrency:
   group: dots-forests-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  forest-bark:
+  forest-pine:
     runs-on: ubuntu-24.04
     timeout-minutes: 210
     env:
@@ -34,45 +34,47 @@ jobs:
           echo "/usr/lib/ccache" >> "$GITHUB_PATH"
           echo "CCACHE_DIR=$RUNNER_TEMP/dots-ccache" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/dots-ccache" artifacts
-      - name: Pin exact reviewed bark candidate and archived prior captures
+      - name: Pin exact reviewed pine candidate and actual prior captures
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          BASE=1b0355a9dd9e02eef793aa520b3567727ce79069
+          BASE=191ccc1d16774ebd9a41c4199f370771a0d5307d
           S=modules/mathdot_forests
           git fetch --no-tags --depth=1 origin "$BASE"
           test "$(git rev-parse FETCH_HEAD)" = "$BASE"
           git diff --name-only "$BASE" HEAD > artifacts/forest-scoped-changes.txt
           cat > "$RUNNER_TEMP/expected-changes" <<'EOF'
           .github/workflows/dots-draw.yml
-          modules/mathdot_forests/forest_shaders.h
-          modules/mathdot_forests/mathdot_forest_tree.cpp
+          modules/mathdot_forests/forest_core.h
           modules/mathdot_forests/mathdot_forest_tree.h
+          modules/mathdot_forests/mathdot_forest_tree.cpp
           modules/mathdot_forests/doc_classes/MathdotForestTree3D.xml
-          modules/mathdot_forests/demo/test_bark_detail.gd
-          modules/mathdot_forests/demo/harbor_baseline/forest_bark_ab.gd
-          modules/mathdot_forests/demo/harbor_baseline/forest_bark_ab.tscn
-          modules/mathdot_forests/demo/harbor_baseline/audit_forest_bark.py
-          modules/mathdot_forests/demo/harbor_baseline/test_bark_gradient.py
-          modules/mathdot_forests/demo/harbor_baseline/BARK_DETAIL_PLAN.md
-          modules/mathdot_forests/demo/harbor_baseline/bark-gradient-preflight.json
+          modules/mathdot_forests/demo/test_pine_fascicles.gd
+          modules/mathdot_forests/demo/harbor_baseline/forest_pine_ab.gd
+          modules/mathdot_forests/demo/harbor_baseline/forest_pine_ab.tscn
+          modules/mathdot_forests/demo/harbor_baseline/audit_forest_pine.py
+          modules/mathdot_forests/tests/test_pine_fascicles.cpp
+          modules/mathdot_forests/demo/harbor_baseline/PINE_FASCICLE_PLAN.md
+          modules/mathdot_forests/demo/harbor_baseline/pine-preflight.log
           EOF
           sort "$RUNNER_TEMP/expected-changes" > "$RUNNER_TEMP/expected-sorted"
           sort artifacts/forest-scoped-changes.txt > "$RUNNER_TEMP/actual-sorted"
           cmp "$RUNNER_TEMP/expected-sorted" "$RUNNER_TEMP/actual-sorted"
-          test "$(git hash-object "$S/forest_core.h")" = cdc8ac6636d0ec25804902da9d23132e69a5719d
           test "$(git hash-object "$S/demo/test_native.gd")" = d9aa0acd47a9596812b97004f1a505ebf49a356a
           test "$(git hash-object "$S/tests/impostor_gate.cpp")" = 038b5aa3c2b33d490b498246604efe22fb287946
           test "$(git hash-object "$S/forest_shaders.h")" = 6ca6130c52b2fd4185a7a367917f534d977bc0d6
-          test "$(git hash-object "$S/mathdot_forest_tree.cpp")" = 479c4cfef91019e9cf8644f5dca73e2526d4bc35
-          test "$(git hash-object "$S/mathdot_forest_tree.h")" = 6578086220c01f51f3f6f4218d2a407225632fda
-          test "$(git hash-object "$S/doc_classes/MathdotForestTree3D.xml")" = 2db64d77d7e125145dc9a7c0c29f9dcc62d3e54d
           test "$(git hash-object "$S/demo/test_bark_detail.gd")" = f8c3a7aa4b706b45291b028607f3a98b7f354262
-          test "$(git hash-object "$S/demo/harbor_baseline/forest_bark_ab.gd")" = 7eae060f842ab16c9b779b41dc925dd6c1cca9b9
-          test "$(git hash-object "$S/demo/harbor_baseline/forest_bark_ab.tscn")" = 0c63a88cda8eb2d1a431510c0b5fe77630ec1304
-          test "$(git hash-object "$S/demo/harbor_baseline/audit_forest_bark.py")" = 848d6e03c9e2b834802ae8b0f03b3b2ff90d8d33
           test "$(git hash-object "$S/demo/harbor_baseline/test_bark_gradient.py")" = ac564c07ea5eb38918ac79c4a9ee9c37167eaa5c
-          echo "31b05a037055d82f5c39d8abaf08cc6dc9e759e00eb6c49cefd8972a7088fb9f  $S/demo/harbor_baseline/actual-native-original/forest-beauty/forest_baseline.json" | sha256sum -c -
+          test "$(git hash-object "$S/forest_core.h")" = e45cccd583021029dc1618386f50ddc79a5436b8
+          test "$(git hash-object "$S/mathdot_forest_tree.h")" = 2fc95c55c01d447e5791ecd37fde27fa5a2d5c08
+          test "$(git hash-object "$S/mathdot_forest_tree.cpp")" = c00e907adaad7835d9ec89f86e3fab1d4f54c75a
+          test "$(git hash-object "$S/doc_classes/MathdotForestTree3D.xml")" = 7407f9c004fac133a8949fe9b0d59bbbd6d76659
+          test "$(git hash-object "$S/demo/test_pine_fascicles.gd")" = 1d1d5072bb1ac4ec5318f083c448f242b9043f43
+          test "$(git hash-object "$S/demo/harbor_baseline/forest_pine_ab.gd")" = a5d0e29c528a13c146cca5acbe203e9ac6c6a73a
+          test "$(git hash-object "$S/demo/harbor_baseline/forest_pine_ab.tscn")" = b71cffe80c3fec1c0a91fc69eeae058813356d17
+          test "$(git hash-object "$S/demo/harbor_baseline/audit_forest_pine.py")" = f8716e730e71e486322c56d071c22b3d874a0e11
+          test "$(git hash-object "$S/tests/test_pine_fascicles.cpp")" = 691e812a936ad92f27a438b067ba2b964b452e4c
+          echo "1ed38a605897237738568e638c99c75c248bb9fefa931e8de41f67b0f9aab790  $S/demo/harbor_baseline/actual-native-bark-comparison/forest_bark.json" | sha256sum -c -
       - name: Reproduce original core and known failed CPU gate
         timeout-minutes: 15
         run: |
@@ -84,6 +86,9 @@ jobs:
           "$RUNNER_TEMP/forest-impostor-gate" 2>&1 | tee artifacts/forest-impostor-gate.log
           cmp "$S/tests/impostor.log" artifacts/forest-impostor-gate.log
           python "$S/demo/harbor_baseline/test_bark_gradient.py" | tee artifacts/forest-bark-gradient.json
+          g++ -O2 -std=c++17 -Wall -Wextra -Werror -pedantic -I "$S" "$S/tests/test_pine_fascicles.cpp" -o "$RUNNER_TEMP/pine-core"
+          "$RUNNER_TEMP/pine-core" | tee artifacts/pine-preflight.log
+          grep -F "PINE_FASCICLE_CPU checks=25806720 foliage_tris=1658720 wood_tris=921952" artifacts/pine-preflight.log
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/dots-ccache
@@ -113,6 +118,13 @@ jobs:
           timeout 1200 "$DOTS_ENGINE" --headless --path modules/mathdot_forests/demo -s res://test_bark_detail.gd 2>&1 | tee artifacts/forest-bark-native-tests.log
           grep -Eq 'FOREST_BARK_TEST checks=[1-9][0-9]* failures=0' artifacts/forest-bark-native-tests.log
           ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/forest-bark-native-tests.log
+      - name: Native opt-in pine fascicle and unchanged original controls
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout 1200 "$DOTS_ENGINE" --headless --path modules/mathdot_forests/demo -s res://test_pine_fascicles.gd 2>&1 | tee artifacts/forest-pine-native-tests.log
+          grep -Eq 'FOREST_PINE_TEST checks=[1-9][0-9]* failures=0' artifacts/forest-pine-native-tests.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/forest-pine-native-tests.log
       - name: Stage exact previously approved licensed harbor and original assets
         timeout-minutes: 30
         run: |
@@ -136,7 +148,7 @@ jobs:
           test "$(git hash-object "$M/masonry_baker.gd")" = 1e9c6ed5d48abfdbf4bdd6d091a504d59d492cf3
           mkdir -p "$D/addons/mathdot_masonry"
           cp "$M/"{masonry_architecture,masonry_baker}.gd "$D/addons/mathdot_masonry/"
-          cp "$S/harbor_baseline/"{forest_bark_ab.gd,forest_bark_ab.tscn} "$D/"
+          cp "$S/harbor_baseline/"{forest_pine_ab.gd,forest_pine_ab.tscn} "$D/"
           echo "HARBOR_DEMO=$D" >> "$GITHUB_ENV"
           archive="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
           # Exact already-approved public download only. A 403 or any failure
@@ -155,15 +167,15 @@ jobs:
         timeout-minutes: 20
         run: |
           set -euo pipefail
-          timeout 500 "$DOTS_ENGINE" --headless --path "$HARBOR_DEMO" res://forest_bark_ab.tscn -- --forest-bark-check 2>&1 | tee artifacts/forest-bark-check.log
-          grep -Eq 'FOREST_BARK_NATIVE_CHECKS checks=[1-9][0-9]* failures=0 native=true no_images=true' artifacts/forest-bark-check.log
-          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/forest-bark-check.log
-      - name: Actual native Forward+ bark ordinary colour relief comparison
+          timeout 500 "$DOTS_ENGINE" --headless --path "$HARBOR_DEMO" res://forest_pine_ab.tscn -- --forest-pine-check 2>&1 | tee artifacts/forest-pine-check.log
+          grep -Eq 'FOREST_PINE_NATIVE_CHECKS checks=[1-9][0-9]* failures=0 native=true no_images=true' artifacts/forest-pine-check.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/forest-pine-check.log
+      - name: Actual native Forward+ pine ordinary foliage comparison
         timeout-minutes: 45
         run: |
           set -euo pipefail
           sha256sum -c artifacts/engine-binary.sha256
-          export DOTS_ARTIFACT_DIR="$PWD/artifacts/forest-bark"
+          export DOTS_ARTIFACT_DIR="$PWD/artifacts/forest-pine"
           export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-forest-xdg"
           mkdir -p "$XDG_RUNTIME_DIR"
           chmod 700 "$XDG_RUNTIME_DIR"
@@ -175,15 +187,15 @@ jobs:
           cp "$icd" artifacts/software-icd.json
           export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
           unset VK_ADD_DRIVER_FILES
-          xvfb-run -a -s "-screen 0 960x540x24 -nolisten tcp" timeout 2400 "$DOTS_ENGINE" --path "$HARBOR_DEMO" res://forest_bark_ab.tscn --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --forest-bark-capture 2>&1 | tee artifacts/forest-bark-render.log
-          grep -Eq 'FOREST_BARK_COMPLETE images=40 checks=[1-9][0-9]* failures=0' artifacts/forest-bark-render.log
-          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/forest-bark-render.log
-          test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 40
-          python modules/mathdot_forests/demo/harbor_baseline/audit_forest_bark.py "$DOTS_ARTIFACT_DIR" --prior modules/mathdot_forests/demo/harbor_baseline/actual-native-original/forest-beauty/forest_baseline.json --engine-sha "$GITHUB_SHA" --output artifacts/forest-bark-audit.json
+          xvfb-run -a -s "-screen 0 960x540x24 -nolisten tcp" timeout 2400 "$DOTS_ENGINE" --path "$HARBOR_DEMO" res://forest_pine_ab.tscn --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --forest-pine-capture 2>&1 | tee artifacts/forest-pine-render.log
+          grep -Eq 'FOREST_PINE_COMPLETE images=24 checks=[1-9][0-9]* failures=0' artifacts/forest-pine-render.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/forest-pine-render.log
+          test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 24
+          python modules/mathdot_forests/demo/harbor_baseline/audit_forest_pine.py "$DOTS_ARTIFACT_DIR" --prior modules/mathdot_forests/demo/harbor_baseline/actual-native-bark-comparison/forest_bark.json --engine-sha "$GITHUB_SHA" --output artifacts/forest-pine-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dots-native-forest-bark-comparison
+          name: dots-native-forest-pine-comparison
           path: artifacts/
           retention-days: 10
           if-no-files-found: warn

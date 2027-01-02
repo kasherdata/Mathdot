@@ -109,6 +109,46 @@ struct Builder{
    tree.center=(lo+hi)*.5;tree.h=hi.y-lo.y;tree.radius=.01;for(auto&t:tree.tris)for(auto&v:t.a)tree.radius=std::max(tree.radius,len(v.p-tree.center));tree.radius*=1.035;return std::move(tree);
  }
 };
+// Opt-in ordinary pine fascicle proxy. Replace exactly four contiguous
+// triangles of each original pine blade with four tapered narrow needles.
+// No RNG draws, no changes to wood, original LOD/leaf-loss identity/anchor,
+// no extra triangles. Keep legacy tree center/radius; actual mesh AABB still
+// derived by engine. This is an authored visual proxy, not botanical geometry.
+inline bool narrow_pine_fascicles(Tree &tree) {
+ for(size_t j=0;j<tree.tris.size();){
+  if(!tree.tris[j].leaf){++j;continue;}
+  if(j+3>=tree.tris.size())return false;
+  const Tri t0=tree.tris[j],t1=tree.tris[j+1],t2=tree.tris[j+2],t3=tree.tris[j+3];
+  const Vertex a=t0.a[0],b=t0.a[1],c=t1.a[1],d=t2.a[1],e=t0.a[2];
+  const auto same=[](V x,V y){return x.x==y.x&&x.y==y.y&&x.z==y.z;};
+  for(const Tri *t:{&t0,&t1,&t2,&t3}){
+   if(!t->leaf||t->lod!=t0.lod)return false;
+   for(const Vertex &v:t->a)if(v.id!=a.id||v.wind!=a.wind||!same(v.anchor,a.anchor))return false;
+  }
+  if(!same(t1.a[0].p,b.p)||!same(t2.a[0].p,c.p)||!same(t3.a[0].p,d.p)||!same(t3.a[1].p,a.p)||
+     !same(t1.a[2].p,e.p)||!same(t2.a[2].p,e.p)||!same(t3.a[2].p,e.p))return false;
+  const double L=len(c.p-a.p);if(!std::isfinite(L)||L<1e-8)return false;
+  const V axis=unit(c.p-a.p),side=unit(b.p-d.p),up=unit(cross(axis,side));
+  const double fan[4]={-.105,-.035,.035,.105};
+  const double depth[4]={-.038,.035,-.035,.038};
+  const double lengths[4]={.86,1.00,.95,.89};
+  const double twists[4]={-.75,.80,-.80,.75};
+  for(int k=0;k<4;k++){
+   const V base=a.p+side*(L*fan[k]*.16);
+   const V tip=a.p+axis*(L*lengths[k])+side*(L*fan[k])+up*(L*depth[k]);
+   const V tangent=unit(tip-base),raw=side*std::cos(twists[k])+up*std::sin(twists[k]);
+   const V width=unit(raw-tangent*dot(raw,tangent))*(.018*L);
+   Vertex left=b,top=c,right=d;
+   left.p=base-width;top.p=tip;right.p=base+width;
+   const V n=unit(cross(right.p-left.p,top.p-left.p)); // Godot clockwise
+   left.n=top.n=right.n=n;
+   if(len(cross(top.p-left.p,right.p-left.p))<=1e-10)return false;
+   tree.tris[j+k]={{left,top,right},t0.lod,true};
+  }
+  j+=4;
+ }
+ return true;
+}
 inline Tree generate(int kind,uint64_t seed,double height){if(kind<0||kind>6||!std::isfinite(height)||height<.5||height>30)return{};Builder b{{seed},Tree{},kind,height,{},{}};const V bark[]={{.28,.17,.097},{.24,.13,.08},{.39,.29,.19},{.37,.32,.23},{.33,.16,.09},{.36,.29,.23},{.28,.23,.13}};const V green[]={{.10,.22,.040},{.055,.14,.045},{.13,.30,.035},{.19,.27,.15},{.075,.17,.065},{0,0,0},{.14,.30,.055}};b.bark=bark[kind];b.green=green[kind];return b.run();}
 struct Atlas{int tile=0,width=0,height=0;std::vector<uint8_t> rgba,normal;};
 inline uint8_t quant(double x){return uint8_t(std::round(clamp(x,0,1)*255));}
