@@ -1,0 +1,149 @@
+name: Dots official Godot CPU FEM trace playback
+on:
+  push:
+    branches:
+      - 'review/dots-build-soft-body'
+    paths:
+      - '.github/workflows/dots-soft-reference-playback.yml'
+permissions:
+  contents: read
+concurrency:
+  group: dots-soft-reference-playback-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reference-playback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      STOCK_ENGINE_HASH: 6b1d9928daae3867beddb1110a99468b4b09cf34
+      STAGE_PATH: mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending/curved-fixed-cap-fem/front-playback
+      STABLE_REF: 85c1dc0a6e58919bc4bfe414e26025e1be890410
+      PRIOR_REF: 8b6fecf6c41acc277ab02619716fbbd965bb0e0e
+      GEOMETRY_REF: f3d0784471ebfb9a17afe18271231743524233d5
+      BASE_PATH: mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - name: Prepare software Vulkan and film tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth mesa-vulkan-drivers vulkan-tools ffmpeg unzip python3-venv
+          python3 -m venv "$RUNNER_TEMP/playback-venv"
+          "$RUNNER_TEMP/playback-venv/bin/pip" install numpy Pillow
+          echo "$RUNNER_TEMP/playback-venv/bin" >> "$GITHUB_PATH"
+          mkdir -p artifacts
+      - name: Pin official stock Godot 4.8 (not linked Mathdot)
+        run: |
+          set -euo pipefail
+          zip="$RUNNER_TEMP/Godot_v4.8-stable_linux.x86_64.zip"
+          curl --fail --location --max-time 240 --output "$zip" https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q "$zip" -d "$RUNNER_TEMP/stock-godot"
+          STOCK="$RUNNER_TEMP/stock-godot/Godot_v4.8-stable_linux.x86_64"
+          echo "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  $STOCK" | sha256sum -c -
+          sha256sum "$STOCK" > artifacts/official-godot-binary.sha256
+          "$STOCK" --headless --version | tee artifacts/official-godot-version.txt
+          grep -Fx '4.8.stable.official.6b1d9928d' artifacts/official-godot-version.txt
+          echo "DOTS_STOCK_GODOT=$STOCK" >> "$GITHUB_ENV"
+      - name: Verify pinned source and reconstruct exact archived CPU trace
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cat <<EOF_HASHES | sha256sum -c -
+          f8fb72866b1a225203c59a8e0f1a7dd2e2dc0283ff6ca7de74c24b26174819ab  $STAGE_PATH/prepare.py
+          598a06a81cbb5b347ee7e77b739248207c467151dd0ee7b912a49e3e8bcd9fd3  $STAGE_PATH/audit_film.py
+          c71b6345d5f75ce68453da2014dc02f4bd8d08af79983b5ef4194fd277d4bade  $STAGE_PATH/project/playback.gd
+          1e2949cc0e811e9048f17d050eae42be4c23200c76d09db9d8278ba402cc95ac  $STAGE_PATH/project/project.godot
+          e5cd7c789a3257292a483f76dd36064cf30b0295ae67e49c6ffa538d1dc9e5cb  $STAGE_PATH/project/playback.tscn
+          EOF_HASHES
+          for ref in "$STABLE_REF" "$PRIOR_REF" "$GEOMETRY_REF"; do
+            git fetch --no-tags --depth=1 origin "$ref"
+            test "$(git rev-parse FETCH_HEAD)" = "$ref"
+          done
+          W="$(mktemp -d "$RUNNER_TEMP/soft-reference-playback.XXXXXX")"
+          S="$BASE_PATH/curved-fixed-cap-fem/front-press-stable-release"
+          P="$BASE_PATH/curved-fixed-cap-fem/front-press-partial-refusal"
+          G="$BASE_PATH/structured-curved-geometry-prerequisite"
+          for i in 00 01 02; do
+            git show "$STABLE_REF:$S/front-stable-positions.npz.part-$i" > "$W/front-stable-positions.npz.part-$i"
+            git show "$PRIOR_REF:$P/front-positions.npz.part-$i" > "$W/front-positions.npz.part-$i"
+          done
+          cat "$W"/front-stable-positions.npz.part-{00,01,02} > "$W/front-stable-positions.npz"
+          cat "$W"/front-positions.npz.part-{00,01,02} > "$W/front-positions.npz"
+          echo "345198fc6a761d5513aa8630ab92f9c6bf36f39abaf92f641fbeb58e50efd78a  $W/front-stable-positions.npz" | sha256sum -c -
+          echo "ee687d0727b5de8e8256875a746a3752d7ffd71e1f596a36093409f30b6f9762  $W/front-positions.npz" | sha256sum -c -
+          git show "$STABLE_REF:$S/front-stable-result.json.gz" | gzip -dc > "$W/front-stable-result.json"
+          echo "ed1e065284fd1f3f0ee82e3ba0f29a6dd8c8024105d31f19b1ef074d42bf9e7c  $W/front-stable-result.json" | sha256sum -c -
+          git show "$GEOMETRY_REF:$G/quality.cjs" > "$W/quality.cjs"
+          test "$(git hash-object "$W/quality.cjs")" = 588e26d88a4d77d0aed43e308a44696558bb26dc
+          echo "7791209d35a6599291678de93e53f1016c63764ab25473d6b7c8d73cde825a32  $W/quality.cjs" | sha256sum -c -
+          node "$W/quality.cjs" --export 4 > "$W/fixture-4.json"
+          echo "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf  $W/fixture-4.json" | sha256sum -c -
+          mkdir "$W/project"
+          cp "$STAGE_PATH/project/"{playback.gd,playback.tscn,project.godot} "$W/project/"
+          python "$STAGE_PATH/prepare.py" "$W/front-stable-positions.npz" "$W/front-stable-result.json" "$W/fixture-4.json" "$W/front-positions.npz" "$W/project" | tee artifacts/conversion.log
+          echo "0e37006cb20d173a93c6b091848c49799043a3f100c266b2e2c9ad3d29c44584  $W/project/trace_f64.bin" | sha256sum -c -
+          cp "$W/project/trace.json" artifacts/trace.json
+          echo "PLAYBACK_DIR=$W" >> "$GITHUB_ENV"
+      - name: Verify actual stock headless mesh upload and complete source replay
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$PLAYBACK_DIR/xdg-data"
+          export XDG_CACHE_HOME="$PLAYBACK_DIR/xdg-cache"
+          export XDG_CONFIG_HOME="$PLAYBACK_DIR/xdg-config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+          "$DOTS_STOCK_GODOT" --headless --path "$PLAYBACK_DIR/project" -- check 2>&1 | tee artifacts/headless-check.log
+          grep -F 'CPU_FEM_PLAYBACK_CHECK mode=check frames=252 vertices=405' artifacts/headless-check.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/headless-check.log
+      - name: Official displayed Forward+ Vulkan CPU FEM side and close playback
+        timeout-minutes: 50
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/official-godot-binary.sha256
+          export XDG_RUNTIME_DIR="$PLAYBACK_DIR/xdg-runtime"
+          export XDG_DATA_HOME="$PLAYBACK_DIR/xdg-data"
+          export XDG_CACHE_HOME="$PLAYBACK_DIR/xdg-cache"
+          export XDG_CONFIG_HOME="$PLAYBACK_DIR/xdg-config"
+          mkdir -p "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"
+          icd=''
+          for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
+            if [ -r "$f" ]; then icd="$f"; break; fi
+          done
+          test -n "$icd"
+          cp "$icd" artifacts/software-icd.json
+          export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
+          unset VK_ADD_DRIVER_FILES
+          for view in side close; do
+            export DOTS_ARTIFACT_DIR="$PLAYBACK_DIR/$view"
+            xvfb-run -a -s "-screen 0 960x540x24 -nolisten tcp" timeout 1440 "$DOTS_STOCK_GODOT" --path "$PLAYBACK_DIR/project" --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- "$view" 2>&1 | tee "artifacts/$view-render.log"
+            grep -F "CPU_FEM_PLAYBACK_CHECK mode=$view frames=252 vertices=405" "artifacts/$view-render.log"
+            ! grep -Eq 'SCRIPT ERROR|^ERROR:' "artifacts/$view-render.log"
+            test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 252
+            cp "$DOTS_ARTIFACT_DIR/motion.json" "artifacts/$view-motion.json"
+          done
+      - name: Audit all actual viewport frames and encode source-only side-by-side film
+        run: |
+          set -euo pipefail
+          python "$STAGE_PATH/audit_film.py" "$PLAYBACK_DIR/project" "$PLAYBACK_DIR/side" "$PLAYBACK_DIR/close" artifacts/audited --engine-sha "$STOCK_ENGINE_HASH"
+          # Only after raw PNG SHA/time/engine/frame audit and film probe pass,
+          # retain selected exact original views and complete raw frame manifests.
+          for view in side close; do
+            mkdir "artifacts/$view-selected"
+            for n in 0000 0059 0119 0179 0204 0205 0251; do
+              cp "$PLAYBACK_DIR/$view/frame_$n.png" "artifacts/$view-selected/"
+            done
+          done
+          printf '%s\n' 'Official stock Godot 4.8 software-Vulkan viewport playback of the actual accepted CPU FEM trace. Not Mathdot-native physics, real-time speed, or interpolated frames.' > artifacts/SCOPE.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dots-official-godot-cpu-fem-reference-playback
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 7
