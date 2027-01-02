@@ -1,0 +1,118 @@
+{
+  "mode": "additional_actual_parser_rest_control_not_original_acceptance",
+  "artifact_sha256": "15c771a9ddd3a5ed9c2870c6fcdcb773c4bbb0838ef6b3d0883298616572f6da",
+  "fixture_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "parser_source": "core/string/ustring.cpp@7a6fdf3f033b8e4559dc5f594b7d6ee9330c08a6; core/io/json.cpp@6663afe6685c9741d220d122f32bb91872d89449",
+  "actual_rest_sha256": "a6efc1884baeaeaeb5cdfbd7980dc5d834d0c59fd3f2319dc148125d35e20743",
+  "parser_exact_native_initial": true,
+  "rest_changed_coordinates": 586,
+  "max_rest_difference_m": 8.673617379884035e-18,
+  "exact_float32_rest": true,
+  "old_first60_raw_packets_exact": 60,
+  "sibling_packets_exact": 252,
+  "rollback_exact": true,
+  "original_dyadic_route_gate_passed": false,
+  "dyadic_routes": {
+    "release": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      193,
+      196
+    ],
+    "stable": [],
+    "combined": [
+      196
+    ]
+  },
+  "native_routes": {
+    "release": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      193,
+      194,
+      195,
+      196
+    ],
+    "stable": [
+      203
+    ],
+    "combined": []
+  },
+  "physical": {
+    "frames": 252,
+    "max_residual_N": 0.0000029562550437198167,
+    "max_q_vs_reference_m": 1.940268284394594e-8,
+    "max_v_vs_reference_m_s": 0.0000011641609655995434,
+    "max_reaction_error_N": 0.00006025730618297587,
+    "max_report_error": 7.904787935331115e-14,
+    "max_volume_error": 0.01664791017636802,
+    "min_J": 0.9040881479699543,
+    "max_area_m2": 0.007949759383575651,
+    "max_upper_force_N": 11.718599410632338,
+    "max_loaded": 45,
+    "min_plate_margin_m": 0.05481344065279939,
+    "rest_volume_m3": 0.0005649539829933089
+  },
+  "packet_bytes": 2963252,
+  "packet_sha256": "b92649ce1540eecf3dc35bd7f2599eb4d2fb349894d674893d396c00ab0d6ccb",
+  "binary_sha256": "f6549f2cc9a8406ae328d2f3e6de2fc021addde1784c24e3d0bad66123e676a8",
+  "control_frames": [
+    1,
+    36,
+    47,
+    80,
+    123,
+    180,
+    206,
+    252
+  ],
+  "replay_returncode": 0,
+  "replay_completed": 252,
+  "replay_refusal": "",
+  "replay_routes": {
+    "release": [
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      193,
+      194,
+      195,
+      196
+    ],
+    "stable": [
+      203
+    ],
+    "combined": []
+  },
+  "replay_routes_exact_native": true,
+  "replay_q_frames_exact": 252,
+  "replay_v_frames_exact": 252,
+  "max_q_native_component": 0,
+  "max_v_native_component": 0,
+  "max_reported_KKT_N": 0.000002956255042443006,
+  "native_full_acceptance_claim": false,
+  "replay_raw_bytes": 1388474,
+  "replay_raw_sha256": "2d4ce5b8b2fcc18035b614771311124480787cd9901fab1cbe00440e41201d1c"
+}
