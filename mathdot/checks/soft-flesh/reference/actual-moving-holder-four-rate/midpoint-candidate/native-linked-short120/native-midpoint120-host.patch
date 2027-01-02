@@ -1,0 +1,90 @@
+--- a/modules/mathdot/SCsub
++++ b/modules/mathdot/SCsub
+@@ -31,4 +31,15 @@
+     midpoint_env.AppendUnique(CXXFLAGS=["-fexceptions", "-ffp-contract=off"])
+     midpoint_env.add_source_files(module_obj, [midpoint_env.File("midpoint_test/midpoint_c_api.cpp")])
+ 
++# Separate default-off bounded midpoint trajectory; mutually exclusive diagnostic variants.
++if "MATHDOT_MIDPOINT120_CPU_CAPTURE_TEST" in env_mathdot.get("cppdefines", "").split():
++    if (not env["tests"] or env_mathdot["platform"] != "linuxbsd" or env_mathdot["scu_build"] or
++            "MATHDOT_CURVED_CPU_CAPTURE_TEST" in env_mathdot.get("cppdefines", "").split() or
++            "MATHDOT_MIDPOINT_CPU_CAPTURE_TEST" in env_mathdot.get("cppdefines", "").split()):
++        raise RuntimeError("midpoint120 CPU capture is isolated Linux non-SCU, exclusive of other CPU capture variants")
++    trace_env = env_mathdot.Clone()
++    trace_env.Replace(CXXFLAGS=[f for f in trace_env["CXXFLAGS"] if str(f) not in ("-fno-exceptions", "-ffp-contract=fast", "-ffp-contract=on")])
++    trace_env.AppendUnique(CXXFLAGS=["-fexceptions", "-ffp-contract=off"])
++    trace_env.add_source_files(module_obj, [trace_env.File("midpoint120_test/midpoint120_c_api.cpp")])
++
+ env.modules_sources += module_obj
+--- a/modules/mathdot/mathdot_flesh_3d.cpp
++++ b/modules/mathdot/mathdot_flesh_3d.cpp
+@@ -751,6 +751,9 @@
+ #if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_MIDPOINT_CPU_CAPTURE_TEST)
+ #include "mathdot_flesh_midpoint_test.inc"
+ #endif
++#if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_MIDPOINT120_CPU_CAPTURE_TEST)
++#include "mathdot_flesh_midpoint120_test.inc"
++#endif
+ 
+ #ifdef MATHDOT_CONFORMING_CAPTURE_TEST
+ // This test hook is unavailable in production builds. It admits exactly the
+@@ -779,6 +782,11 @@
+ 		return refuse("Midpoint CPU test owns the isolated capture.");
+ 	}
+ #endif
++#ifdef MATHDOT_MIDPOINT120_CPU_CAPTURE_TEST
++	if (midpoint120_cpu_state.owner != 0) {
++		return refuse("Midpoint120 CPU test owns the isolated capture.");
++	}
++#endif
+ 	if (active || built) {
+ 		return refuse("Use one fresh inactive test-only flesh node.");
+ 	}
+@@ -2422,6 +2430,9 @@
+ #if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_MIDPOINT_CPU_CAPTURE_TEST)
+ 	if (Thread::is_main_thread() && p_active) { ERR_FAIL_COND(midpoint_cpu_state.owner == uint64_t(get_instance_id())); }
+ #endif
++#if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_MIDPOINT120_CPU_CAPTURE_TEST)
++	if (Thread::is_main_thread() && p_active) { ERR_FAIL_COND(midpoint120_cpu_state.owner == uint64_t(get_instance_id())); }
++#endif
+ 	active = p_active;
+ }
+ 
+@@ -2683,6 +2694,12 @@
+ 	ClassDB::bind_method(D_METHOD("_test_get_midpoint_cpu_capture"), &MathdotFlesh3D::_test_get_midpoint_cpu_capture);
+ 	ClassDB::bind_method(D_METHOD("_test_stop_midpoint_cpu"), &MathdotFlesh3D::_test_stop_midpoint_cpu);
+ #endif
++#ifdef MATHDOT_MIDPOINT120_CPU_CAPTURE_TEST
++	ClassDB::bind_method(D_METHOD("_test_start_midpoint120_cpu", "mesh", "holder", "fixture_json", "seed", "bounds"), &MathdotFlesh3D::_test_start_midpoint120_cpu);
++	ClassDB::bind_method(D_METHOD("_test_step_midpoint120_cpu", "step", "dt", "inject_failure"), &MathdotFlesh3D::_test_step_midpoint120_cpu, DEFVAL(false));
++	ClassDB::bind_method(D_METHOD("_test_get_midpoint120_cpu_capture"), &MathdotFlesh3D::_test_get_midpoint120_cpu_capture);
++	ClassDB::bind_method(D_METHOD("_test_stop_midpoint120_cpu"), &MathdotFlesh3D::_test_stop_midpoint120_cpu);
++#endif
+ #endif
+ #define BIND_PROPERTY(m_type, m_name, m_hint, m_hint_text) \
+ 	ClassDB::bind_method(D_METHOD("set_" #m_name, #m_name), &MathdotFlesh3D::set_##m_name); \
+@@ -2793,6 +2810,9 @@
+ #if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_MIDPOINT_CPU_CAPTURE_TEST)
+ 	if (Thread::is_main_thread()) { midpoint_cleanup(uint64_t(get_instance_id())); }
+ #endif
++#if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_MIDPOINT120_CPU_CAPTURE_TEST)
++	if (Thread::is_main_thread()) { midpoint120_cleanup(uint64_t(get_instance_id())); }
++#endif
+ 	if (solver.is_valid()) {
+ 		_clear();
+ 	}
+--- a/modules/mathdot/mathdot_flesh_3d.h
++++ b/modules/mathdot/mathdot_flesh_3d.h
+@@ -304,6 +304,12 @@
+ 	Dictionary _test_get_midpoint_cpu_capture();
+ 	Dictionary _test_stop_midpoint_cpu();
+ #endif
++#if defined(MATHDOT_CONFORMING_CAPTURE_TEST) && defined(MATHDOT_MIDPOINT120_CPU_CAPTURE_TEST)
++	Dictionary _test_start_midpoint120_cpu(const NodePath &p_mesh, const NodePath &p_holder, const String &p_fixture_json, const PackedByteArray &p_seed, const PackedByteArray &p_bounds);
++	Dictionary _test_step_midpoint120_cpu(int p_step, double p_dt, bool p_inject_failure);
++	Dictionary _test_get_midpoint120_cpu_capture();
++	Dictionary _test_stop_midpoint120_cpu();
++#endif
+ 	int build_usec = 0;
+ 	int last_steps[MathdotFleshSolver::CAGE_MAX] = {};
+ 	uint64_t frame_usec = 0;

@@ -1,0 +1,374 @@
+name: Dots native midpoint short120 motion only
+on:
+  push:
+    branches:
+      - 'review/dots-build-soft-body'
+    paths:
+      - '.github/workflows/dots-soft-midpoint-short120.yml'
+permissions:
+  contents: read
+concurrency:
+  group: dots-soft-body-midpoint-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  linked-midpoint-short120:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      CCACHE_MAXSIZE: 3G
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GALLIVM_PERF: no_aos_sampling
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Install actual build and software Vulkan tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld ccache time pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools ffmpeg unzip libshaderc1 libx11-dev libxcursor-dev libxinerama-dev libxrandr-dev libxi-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
+          python3 -m venv "$RUNNER_TEMP/dots-venv"
+          "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard numpy scipy Pillow
+          echo "$RUNNER_TEMP/dots-venv/bin" >> "$GITHUB_PATH"
+          echo "/usr/lib/ccache" >> "$GITHUB_PATH"
+          echo "CCACHE_DIR=$RUNNER_TEMP/dots-soft-ccache" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/dots-soft-ccache" artifacts
+      - name: Pin exact native sources and apply five isolated regressions then two curved test patches
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test "$(git hash-object modules/mathdot/SCsub)" = dc4e56196370951d870ddd5ef47c52dd3ff3a0d0
+          test "$(git hash-object modules/mathdot/mathdot_flesh_body.cpp)" = 663ccdf18d3273806b44b9ba01f68e37f7c0002a
+          test "$(git hash-object modules/mathdot/mathdot_flesh_body.h)" = 47f686b207cce488562e320ea61e00ac96b5d067
+          test "$(git hash-object modules/mathdot/mathdot_flesh_mass_test.h)" = 9cbb7197ec16fcbe59af7b1fcad5c301ef9cd6b5
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = c253004e7b2a0b4e3be40a4adafcaff652988cad
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = 93e9023135a83a389dea52e3d54df3d522f19f62
+          test "$(git hash-object modules/mathdot/mathdot_flesh.glsl)" = 879e8ab288454a26be23b49d187dd492bd3761bf
+          PATCH=mathdot/checks/soft-flesh/reference/stage2b-native-input-pending/stage2b-native-input-corrected.patch
+          REF=mathdot/checks/soft-flesh/reference/stage2b-native-frame-pending
+          FRAME=mathdot/checks/soft-flesh/reference/stage2b-native-frame
+          test "$(git hash-object "$PATCH")" = dbcdf85e05b524d94373cb895f7a957541565bac
+          test "$(git hash-object "$REF/native-frame-wrapper.patch")" = 3e7b4891c2a8fcfdf97a16aab798b7123f378824
+          test "$(git hash-object "$REF/native_solver_v3.glsl")" = 5193396a0426bfc85df346da7a5fe37756a0540f
+          test "$(git hash-object "$REF/conditional_commit_v2.glsl")" = 135911daff7aa0d0f82d3713361f99be64e3794e
+          test "$(git hash-object "$REF/audit_native_frame_v3.py")" = 9626848dc2e66a7cf3bf3ab0cf68d1d66d3c581f
+          test "$(git hash-object servers/rendering/rendering_device.cpp)" = 71af66d5c80638171d888ff885c49433193a2587
+          test "$(git hash-object "$REF/native-frame-v3-host.patch")" = 386a4d56965af6785d92c6b9e7d50154c47b9c57
+          test "$(git hash-object "$REF/audit_invalid_guard.py")" = f4d2a502c214fa5a57a9dc33949fe0ba7d171cad
+          test "$(git hash-object "$REF/native-frame-two-cell-host.patch")" = 5def5f5d07ea83b35d31f4419f66e084606b4d8f
+          test "$(git hash-object "$REF/native_solver_two_cell.glsl")" = a43fb92324bc722736c27698917a0923a1a1a1d5
+          test "$(git hash-object "$REF/conditional_commit_two_cell.glsl")" = a795de2cf39a32700b1e7e005c3d80a74475b47b
+          test "$(git hash-object "$REF/audit_native_frame_two_cell.py")" = 2ae231aad6f71db9374c7d6738aec30e51714d2e
+          test "$(git hash-object "$REF/test_global_coupling.py")" = 7271d364887d0be152f5dc0a0c5efcf06a021c89
+          test "$(git hash-object "$REF/native-frame-four-cell-host.patch")" = 75bcddb1e391a1fa082286e37d834bdd980b0dc4
+          test "$(git hash-object "$REF/native_solver_four_cell.glsl")" = a69008a8d8fabe31da3b4d727815bc01bffca359
+          test "$(git hash-object "$REF/conditional_commit_four_cell.glsl")" = 29495ddb1b95f138d0685bd30888d782896ebe27
+          test "$(git hash-object "$REF/test_augmented_f32.py")" = e53c0e65cc13620ca3c2ba433f84e490792199e5
+          test "$(git hash-object "$REF/audit_native_frame_four_cell.py")" = 5c94ea4aeab0d912b180cd5203443a0ed01ef90c
+          printf '%s  %s\n' ca081610f9b50f5ec7fd9396429a738e03148f5726fb21012410ba0984adb987 "$REF/native-frame-v3-host.patch" 95b901827050e5c29a2cfd4fcbd985acec5ec875dcbe2e06aa1db087bc097793 "$REF/audit_invalid_guard.py" b7cc3a0e3e1e0f19b60bbb8413733f327082624dffd7dbe365a7da66ceabc40e "$PATCH" 23271367201ec96faaa6ef2a5e1ff2ef2d313f8ad9f5701a23d6f71acdee381d "$REF/native-frame-wrapper.patch" 826a884f790a139f18cb60c1cc6e03d3d3209e35e1dbacddf68dea82dd4c57c3 "$REF/native_solver_v3.glsl" 46f5040047deaf05128627d4d79b398620d6d43e64031c3ce76ac59ba2009fc0 "$REF/conditional_commit_v2.glsl" 9f7e7cdb6ac80a949d9f4716745c19631b0aa5db6ed2ef6894e7fcd5b6485465 "$REF/audit_native_frame_v3.py" 6a5f3b7b33e019679ecd3ecdbcee8e27eefd36f0ebddad80aa6ba2f6b1dedd36 "$REF/native-frame-two-cell-host.patch" 97983690bdc39b0f46ee2ac4fd055cbca28bce4d70e0c0ea705b8c6253dfe69d "$REF/native_solver_two_cell.glsl" 8e6fc35936be3cf952610aa4d892d79ff555d4d41896f7e8c27dab002b4c0021 "$REF/conditional_commit_two_cell.glsl" 4733a18ce22c2e981b18d724b65dc04c93f7f660018e15760ec3c7abb9329104 "$REF/audit_native_frame_two_cell.py" ebc0aa5aeaecceb3b748bf6dd9ca7a6b0668a61cf154487bd4104f5fbfc6c3da "$REF/test_global_coupling.py" 2bb290f1455c653f70df33c8c97bc6d39af7aba44d791bd7532c4cacf68b6435 "$REF/native-frame-four-cell-host.patch" d7a645f3c0b52c97112ea83f4ca1f4ae2c37853eb73e9183be35b15d2306f5b7 "$REF/native_solver_four_cell.glsl" 443fff12df839933fbba571cb048130a18b02bbc7910e466dd15a750aa78c5ed "$REF/conditional_commit_four_cell.glsl" 74a7c82765cac0c0f7724c96a832ef94cc110cb0ad01bec5827c04815c0295b0 "$REF/test_augmented_f32.py" a6422cb879852e617c9568834dc8b07a1029c92a5149b1e9534fd810c8e22005 "$REF/audit_native_frame_four_cell.py" > artifacts/source-pins.sha256
+          sha256sum -c artifacts/source-pins.sha256
+          test ! -e "$FRAME"
+          git apply --check "$PATCH"
+          git apply "$PATCH"
+          test "$(git hash-object modules/mathdot/SCsub)" = a55991d547244784d56a092034ecc91bdbafa6e8
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 8939e10e36df1a3f3a83a1f3694b0e15d61d4ae9
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = 656a2091f349ecd764869cb5544377601c6c0894
+          git apply --check "$REF/native-frame-wrapper.patch"
+          git apply "$REF/native-frame-wrapper.patch"
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 8b7a4d01e9721f9a729a0ad6eb091ab43c7f1b38
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = cfc8cb46f703d072b449110a33769cd2d160c3f5
+          test "$(git hash-object modules/mathdot/mathdot_flesh_frame_test.inc)" = 7409590ec04c267944d2c3a5df2c0762d2288a1b
+          test "$(git hash-object "$FRAME/fixture/frame.gd")" = aefb10477099d314739c43486ab2d7f56f642e32
+          test "$(git hash-object "$FRAME/fixture/project.godot")" = 53ca62b4f1f927df3c9776fc4a0da5cdf25fc036
+          git apply --check "$REF/native-frame-v3-host.patch"
+          git apply "$REF/native-frame-v3-host.patch"
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 09e1f2d52b093c9e7d48848b68c0d8047d4d01cb
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = cfc8cb46f703d072b449110a33769cd2d160c3f5
+          test "$(git hash-object modules/mathdot/mathdot_flesh_frame_test.inc)" = 115e642aa23d4dab2953154103bd75eb51cea533
+          test "$(git hash-object "$FRAME/fixture/frame.gd")" = 442e7aa03a0185b6f7d1d71c8bf37d6878519399
+          git apply --check "$REF/native-frame-two-cell-host.patch"
+          git apply "$REF/native-frame-two-cell-host.patch"
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 8da874153ecd3afbf0dfe2e9ca80e3a25dc75651
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = cfc8cb46f703d072b449110a33769cd2d160c3f5
+          test "$(git hash-object modules/mathdot/mathdot_flesh_frame_test.inc)" = d1615703c26e94389609d4e1d6982d2a729f6d6e
+          test "$(git hash-object "$FRAME/fixture/frame.gd")" = 442e7aa03a0185b6f7d1d71c8bf37d6878519399
+          test "$(git hash-object "$FRAME/fixture/frame_two_cell.gd")" = d26adbf83359dd567d2e6bd6e067d616967ab29d
+          test "$(git hash-object "$FRAME/fixture/project.godot")" = 53ca62b4f1f927df3c9776fc4a0da5cdf25fc036
+          git apply --check "$REF/native-frame-four-cell-host.patch"
+          git apply "$REF/native-frame-four-cell-host.patch"
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = dc4ddd9d7e73ba9afbe618a46c36d0790c44e0d1
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = cfc8cb46f703d072b449110a33769cd2d160c3f5
+          test "$(git hash-object modules/mathdot/mathdot_flesh_frame_test.inc)" = 3dc6d67b3c94e738db1963a7d63c926a43e19424
+          test "$(git hash-object "$FRAME/fixture/frame.gd")" = 442e7aa03a0185b6f7d1d71c8bf37d6878519399
+          test "$(git hash-object "$FRAME/fixture/frame_two_cell.gd")" = d26adbf83359dd567d2e6bd6e067d616967ab29d
+          test "$(git hash-object "$FRAME/fixture/frame_four_cell.gd")" = 9ab221c6940ff8047b4c3cd05bfeb6e3135ba15f
+          test "$(git hash-object "$FRAME/fixture/project.godot")" = 53ca62b4f1f927df3c9776fc4a0da5cdf25fc036
+          # Curved integration only after the established five exact patch applications.
+          C="$REF/curved-fixed-cap-fem/native-curved-cpu-prerequisite/linked-first60"
+          R="$REF/curved-fixed-cap-fem/native-curved-cpu-prerequisite/represented-plane/reference"
+          F="$REF/curved-fixed-cap-fem/native-curved-cpu-prerequisite/linked-full252"
+          test "$(git hash-object "$C/native-curved-host.patch")" = d4a069ccc8fa47d1586925eda7b1091a4fcea4aa
+          echo "2046ad85ed471a570af4176762dd0494d4e384fb6e6b851b443ddae80bd1ef0c  $C/native-curved-dedicated-guard.patch" | sha256sum -c -
+          test "$(git hash-object "$C/mathdot_curved_cpu_test_core.cpp")" = fc9618cdf2c0fbc89256b35f16568681e4b863bc
+          test "$(git hash-object "$C/mathdot_curved_cpu_test_core.h")" = a395fea8aa20b012ebd5c9c3bcd9a1a3ea39b169
+          test "$(git hash-object "$C/mathdot_flesh_curved_test.inc")" = 165a8c2bb27d26c4e177bdf3e0d6bb2f62cdba77
+          test "$(git hash-object "$C/curved_core_shim.cpp")" = f35a179f31a081f5dd0d3e455659ed6bd501f427
+          cat <<EOF_CURVED | sha256sum -c -
+          ebf0e9d2f2e4e0e8355a17133bb8ba57762de1ac4f4fe0c3515f5cddb0604729  $C/native-curved-host.patch
+          8e36386394933e979427685ce4f52343a37f63f942aa7003d1a8f7595eff9d82  $C/mathdot_curved_cpu_test_core.cpp
+          c209d7dc2c22c52d405713bd900ea31520d9d2fb4e27418be5b0477cafe454b5  $C/mathdot_curved_cpu_test_core.h
+          2ca460ea0cace431d17f48ac8339ce9428e3e9f33240bd1e76f812008a093060  $C/mathdot_flesh_curved_test.inc
+          7ffbc21409382e2f0046e563dbd6f2673306436e1997924e8dcfefd646a9bb37  $C/curved_core_shim.cpp
+          2aeed44f9c6670134bfc7364a7c15c79fe7b4ef97be70328963a65e3696b333e  $C/project/front_fixture.gd
+          06f33caeb409c1c205657f9a8242fe3c823749a6398baad27dfa59405e67fa8e  $C/project/front_fixture.tscn
+          bf768a32e21a8ff32d2711abb06eb8be31de55c375916dcc175cc4b197d83e10  $C/project/project.godot
+          768cd3b451827af4f3c471f3f837fd6ba82477b509de4c693bb0153c5a14776b  $C/project/native_front60.gd
+          25f25fadfebc6379df791182558380e02d7b86f84a4d9a71633f2252717416d7  $C/project/native_front60.tscn
+          646a53c4e49932c40b6c8bac7a2ef276ee9d40ba3dc1688d08017c11e378ac87  $C/audit_native_front60.py
+          b3d8545a8adc0e452b30bf1820e6462074f1f2e48749ed5b7a166224796d86b5  $R/represented-plane-schedule.json
+          EOF_CURVED
+          test "$(git hash-object "$F/mathdot_curved_cpu_test_core.h")" = fcf7d35f718f4b76e78852e7a5e12a033cbc1216
+          echo "c32eb700649f064518ea12761b485e6d8c22cf797a28d9be6c33b11be291d0d0  $F/mathdot_curved_cpu_test_core.h" | sha256sum -c -
+          test "$(git hash-object "$F/mathdot_curved_cpu_test_core.cpp")" = ddfb3d5fbc6ced0c00a03d813a54225f7816e848
+          echo "cde7b8bf0a36968e9067e498d5a9a50638abd61f7b4d7aa83dfc8dbcc2742359  $F/mathdot_curved_cpu_test_core.cpp" | sha256sum -c -
+          test "$(git hash-object "$F/mathdot_flesh_curved_test.inc")" = 383268cfeeb47dc615e773861162cd35ea960811
+          echo "32f4cb3ecb44ab98ba082720118a112850a4fab5780e1b6a35ea543374eee562  $F/mathdot_flesh_curved_test.inc" | sha256sum -c -
+          test "$(git hash-object "$F/curved_core_shim_full.cpp")" = 14a8a8cdcf26d0c2d6c007060a3f1a95b2681e55
+          echo "c58d3449555e37aa420f1085b7e397bf8a6d285333d733fd49c1b03add37fb16  $F/curved_core_shim_full.cpp" | sha256sum -c -
+          test "$(git hash-object "$F/project/native_front252.gd")" = ddcc0604fea0c4df921824eabd587472741b4e4b
+          echo "eec7e8216d92711ef8c31236a90aa3a1cabacbe79dc1d60b22ba1a745531b966  $F/project/native_front252.gd" | sha256sum -c -
+          test "$(git hash-object "$F/project/native_front252.tscn")" = 6673f7dbf374925dea7e4eb3f61dd19c67faa227
+          echo "ce3c7aec57efaa352e6ba97e24c9842039ebe6a88e37772fea312906baff4f4d  $F/project/native_front252.tscn" | sha256sum -c -
+          test "$(git hash-object "$F/audit_native_front252.py")" = 49031bd828aa8fef1b079b2d2d92c993f3fdffed
+          echo "e5ac27adb72fc1286fbf423a6a25d7b74b2ad8077b967c0c3945a2da07aa827d  $F/audit_native_front252.py" | sha256sum -c -
+          git apply --check "$C/native-curved-host.patch"
+          git apply "$C/native-curved-host.patch"
+          test "$(git hash-object modules/mathdot/SCsub)" = 4612e82443dc1db34f7b6d2ed3ab0f5171972e79
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 85217db21aa10ab996ecfb53240d78ebb476e8f0
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = c6438a6ea4f0c34d10e36be7147b75e361bbcfdf
+          git apply --check "$C/native-curved-dedicated-guard.patch"
+          git apply "$C/native-curved-dedicated-guard.patch"
+          test "$(git hash-object modules/mathdot/SCsub)" = 729adb889b2783496eb2a9ac3ce6c8c933e937c5
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = f5fe0bc2e95b69c6f2a513391c5e602a2a91766e
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = 84742ca3181f4e97708d3e36fde825097eec0b68
+          test ! -e modules/mathdot/mathdot_flesh_curved_test.inc
+          test ! -e modules/mathdot/curved_test
+          mkdir modules/mathdot/curved_test
+          cp "$F/mathdot_flesh_curved_test.inc" modules/mathdot/
+          cp "$F/"{mathdot_curved_cpu_test_core.cpp,mathdot_curved_cpu_test_core.h} modules/mathdot/curved_test/
+          cmp "$F/mathdot_flesh_curved_test.inc" modules/mathdot/mathdot_flesh_curved_test.inc
+          for f in mathdot_curved_cpu_test_core.cpp mathdot_curved_cpu_test_core.h; do cmp "$F/$f" "modules/mathdot/curved_test/$f"; done
+          # Original native body, shader, mass test and renderer are unchanged.
+          git diff --exit-code -- modules/mathdot/mathdot_flesh_body.cpp modules/mathdot/mathdot_flesh_body.h modules/mathdot/mathdot_flesh_mass_test.h modules/mathdot/mathdot_flesh.glsl servers/rendering/rendering_device.cpp
+          cat > artifacts/curved-applied.sha256 <<'EOF_CURVED_APPLIED'
+          32f4cb3ecb44ab98ba082720118a112850a4fab5780e1b6a35ea543374eee562  modules/mathdot/mathdot_flesh_curved_test.inc
+          cde7b8bf0a36968e9067e498d5a9a50638abd61f7b4d7aa83dfc8dbcc2742359  modules/mathdot/curved_test/mathdot_curved_cpu_test_core.cpp
+          c32eb700649f064518ea12761b485e6d8c22cf797a28d9be6c33b11be291d0d0  modules/mathdot/curved_test/mathdot_curved_cpu_test_core.h
+          EOF_CURVED_APPLIED
+          sha256sum -c artifacts/curved-applied.sha256
+      - name: Apply exact isolated midpoint host and stage inputs
+        run: |
+          set -euo pipefail
+          BASE="$PWD/mathdot/checks/soft-flesh/reference/actual-moving-holder-four-rate"
+          MID="$BASE/midpoint-candidate"
+          H="$MID/native-linked-firststep"
+          A="$MID/native-c-api-preflight"
+          P="$MID/native-standalone-preflight"
+          S="$MID/native-seed"
+          cat > artifacts/midpoint-source-pins.sha256 <<EOF
+          9703715a250dba2c4acf31d3ee4ca29b9a669c4efe02b4255399c790792baabf  $A/midpoint_c_api.h
+          539f5b790b600f63b0b4d4a2447410feb4a4be36dfcd72b9dcaaecc22a67bc04  $A/midpoint_c_api.cpp
+          aa4f796d863c047aa109584c2e4f881f6aef8a8d082bcc7e83bd0b7e87e16662  $P/midpoint_firststep.cpp
+          a7c767b50f02048720d56e4f7ef39f79b83cabf0f45b8274c79156b9378688c9  $P/fixture_topology.h
+          40b7224e236afc47de4464afef59d996d6114b9604c4466bc8eb99bc57446c80  $S/neutral-input-f64le.bin
+          c95120154882262887e7aae772f1687577fa400b69f110f4cbbe797ad28c2b23  $S/holder-bounds-f64le.bin
+          e0d6de26574dee6c6cf4b4e7a9bfd85ea8f5389e56135dbcab342212dcb3e373  $S/neutral-firststep60-reference-f64le.bin
+          df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf  $BASE/fixture-4.json
+          2903124d80b42fff79e31dcf983139ff4b466c0ed77b76d05fbd5d8daad61873  $P/actual-firststep.bin
+          038aee12327598fdbe85595af8729e8009ef2bd7b3118b3bf821eb5c7e253746  $H/native-midpoint-host.patch
+          5ae4084e59323b974b6e62030ecc947d4e7266199e8c09d244e20c01d39334a9  $H/mathdot_flesh_midpoint_test.inc
+          1cae92517f8f55cedaeba2f52e593580091c516b8ffbc5e016edbee48c81df1e  $H/project/native_midpoint_firststep.gd
+          88a41e05776fc098f26011faea74bfb7b205e8e560fdc8f1922e89baa64b6941  $H/project/native_midpoint_firststep.tscn
+          e7a93fc4d05d389d5ba5ba3eae7a403a7ff52b1b088b68a8db250827b2122f30  $H/project/project.godot
+          9309bb411d789bb5f383e93e86ac3d7d698e3978f7ee169480395b650f61bd89  $S/acceptance.json
+          87074dca5e3934f270bf6a4c082d5b2ce09cad75c452a1f812748b106bb860c6  $BASE/audit_boundary.js
+          6cde87e0a7c3a7384ae0d699b8c10591bed9e16e727e3113531c5f71e5e4ef6a  $H/audit_linked_midpoint.py
+          EOF
+          sha256sum -c artifacts/midpoint-source-pins.sha256
+          test "$(git hash-object "$BASE/audit_boundary.js")" = 1fe22c3f2a0e3a0fdb0ac9e3f82a04c6e2e307a2
+          git apply --check "$H/native-midpoint-host.patch"
+          git apply "$H/native-midpoint-host.patch"
+          test "$(git hash-object modules/mathdot/SCsub)" = d410cb8f87704a058b2bad7f24c651f72bfb3d22
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 4db5b4f1809313ff77cefc542d5aab41d09145e8
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = f5eb54a269dc77cac3c8987fc7b81b62b44c3679
+          test "$(git hash-object modules/mathdot/mathdot_flesh_curved_test.inc)" = 383268cfeeb47dc615e773861162cd35ea960811
+          test ! -e modules/mathdot/midpoint_test
+          test ! -e modules/mathdot/mathdot_flesh_midpoint_test.inc
+          mkdir modules/mathdot/midpoint_test
+          cp "$A/"{midpoint_c_api.h,midpoint_c_api.cpp} modules/mathdot/midpoint_test/
+          cp "$P/"{midpoint_firststep.cpp,fixture_topology.h} modules/mathdot/midpoint_test/
+          cp "$H/mathdot_flesh_midpoint_test.inc" modules/mathdot/
+          for f in midpoint_c_api.h midpoint_c_api.cpp; do cmp "$A/$f" "modules/mathdot/midpoint_test/$f"; done
+          for f in midpoint_firststep.cpp fixture_topology.h; do cmp "$P/$f" "modules/mathdot/midpoint_test/$f"; done
+          cmp "$H/mathdot_flesh_midpoint_test.inc" modules/mathdot/mathdot_flesh_midpoint_test.inc
+          git diff --exit-code -- modules/mathdot/mathdot_flesh_body.cpp modules/mathdot/mathdot_flesh_body.h modules/mathdot/mathdot_flesh_mass_test.h modules/mathdot/mathdot_flesh.glsl servers/rendering/rendering_device.cpp
+          git diff --stat > artifacts/native-midpoint-patch.diffstat
+          git status --short > artifacts/native-midpoint-patch.status
+          printf '%s\n' "$GITHUB_SHA" > artifacts/checkout-head.txt
+          test ! -e modules/mathdot/tests/test_mathdot_flesh_mass_init.h
+          printf '#include "../mathdot_flesh_mass_test.h"\n' > modules/mathdot/tests/test_mathdot_flesh_mass_init.h
+          W="$(mktemp -d "$RUNNER_TEMP/midpoint-firststep.XXXXXX")"
+          mkdir "$W/project"
+          cp "$H/project/"{project.godot,native_midpoint_firststep.gd,native_midpoint_firststep.tscn} "$W/project/"
+          cp "$BASE/fixture-4.json" "$W/project/"
+          cp "$S/"{neutral-input-f64le.bin,holder-bounds-f64le.bin} "$W/project/"
+          echo "MIDPOINT_STAGE=$W" >> "$GITHUB_ENV"
+      - name: Apply isolated bounded trajectory host and stage exact new sources
+        run: |
+          set -euo pipefail
+          BASE="$PWD/mathdot/checks/soft-flesh/reference/actual-moving-holder-four-rate"
+          MID="$BASE/midpoint-candidate"
+          T="$MID/native-c-api-trace120"
+          J="$MID/native-linked-short120"
+          P="$MID/native-standalone-preflight"
+          H="$MID/native-linked-firststep"
+          S="$MID/native-seed"
+          cat > artifacts/trace120-source-pins.sha256 <<EOF
+          e064740335b73d820cca4e366a72f161ef1773f9de93c7a769f00c7dbede9f01  $T/midpoint120_c_api.h
+          f011469ee04afcde0a633d7b56ac8586fc055dffa2d97ad3f276ba2139212f38  $T/midpoint120_c_api.cpp
+          22f524b87e93dff18a6c07b703d65b2fd1bde7e6fe4a6319be7f7ace641cba42  $T/test_midpoint120.c
+          aaf45aa170806b0320016545152d2dfa34e85ce8ca4547c5554b35f24e172dca  $J/native-midpoint120-host.patch
+          c2fd7a4b195438c388622926179ce5714492c6674168f21a4577840d774d7981  $J/mathdot_flesh_midpoint120_test.inc
+          c2a80c533bb579be1488b06f75bec3b525dcc85d79159645912cbabb8ede0ed3  $J/project/project.godot
+          ae6c2797a9fd9a212e1c27ca2b5fd71cb7ab99103b6416125ab0679659382c29  $J/project/native_midpoint_short120.gd
+          becf5f9fb2387ca59409ddf07402e3e82ef1f98f41b381572b3abe53c4dc6b5c  $J/project/native_midpoint_short120.tscn
+          6782d0b1e31291bec6f3139f60f937d00e4acd77d030a87552c85f534f289533  $J/audit_short120.py
+          886f664099cab726a1444047137c7fcc08713817da3f02c893a00602498871f4  $H/actual-result/audit-signed-resource-id.py
+          EOF
+          sha256sum -c artifacts/trace120-source-pins.sha256
+          git apply --check "$J/native-midpoint120-host.patch"
+          git apply "$J/native-midpoint120-host.patch"
+          test "$(git hash-object modules/mathdot/SCsub)" = 57df422c5650e40652ae508da0b0ed235e79adc2
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.cpp)" = 61426a3a7ad2a86372b1f952b66e16c2292b93a6
+          test "$(git hash-object modules/mathdot/mathdot_flesh_3d.h)" = 5e35d477cdc251832180248e0c3329e2a37b0050
+          test ! -e modules/mathdot/midpoint120_test
+          test ! -e modules/mathdot/mathdot_flesh_midpoint120_test.inc
+          mkdir modules/mathdot/midpoint120_test
+          cp "$T/"{midpoint120_c_api.h,midpoint120_c_api.cpp} modules/mathdot/midpoint120_test/
+          cp "$P/"{midpoint_firststep.cpp,fixture_topology.h} modules/mathdot/midpoint120_test/
+          cp "$J/mathdot_flesh_midpoint120_test.inc" modules/mathdot/
+          for f in midpoint120_c_api.h midpoint120_c_api.cpp; do cmp "$T/$f" "modules/mathdot/midpoint120_test/$f"; done
+          for f in midpoint_firststep.cpp fixture_topology.h; do cmp "$P/$f" "modules/mathdot/midpoint120_test/$f"; done
+          cmp "$J/mathdot_flesh_midpoint120_test.inc" modules/mathdot/mathdot_flesh_midpoint120_test.inc
+          git diff --exit-code -- modules/mathdot/mathdot_flesh_body.cpp modules/mathdot/mathdot_flesh_body.h modules/mathdot/mathdot_flesh_mass_test.h modules/mathdot/mathdot_flesh.glsl servers/rendering/rendering_device.cpp
+          W="$(mktemp -d "$RUNNER_TEMP/midpoint-short120.XXXXXX")"
+          mkdir "$W/project"
+          cp "$J/project/"{project.godot,native_midpoint_short120.gd,native_midpoint_short120.tscn} "$W/project/"
+          cp "$BASE/fixture-4.json" "$W/project/"
+          cp "$S/"{neutral-input-f64le.bin,holder-bounds-f64le.bin} "$W/project/"
+          echo "TRACE120_STAGE=$W" >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/dots-soft-ccache
+          key: dots-soft-body-ubuntu24-non-scu-midpoint120-${{ github.sha }}
+          restore-keys: |
+            dots-soft-body-ubuntu24-non-scu-midpoint-
+            dots-soft-body-ubuntu24-non-scu-curved-
+      - name: Build exact linked private test candidate
+        timeout-minutes: 185
+        run: |
+          set -euo pipefail
+          scons platform=linuxbsd target=editor tests=yes scu_build=no cppdefines=MATHDOT_MIDPOINT120_CPU_CAPTURE_TEST debug_symbols=no linker=lld -j2 2>&1 | tee artifacts/build-candidate.log
+          mapfile -t ENGINES < <(find bin -maxdepth 1 -type f -executable -name 'godot.linuxbsd.editor*')
+          test "${#ENGINES[@]}" = 1
+          ENGINE="${ENGINES[0]}"
+          test -x "$ENGINE"
+          echo "SOFT_ENGINE=$PWD/$ENGINE" >> "$GITHUB_ENV"
+          sha256sum "$ENGINE" > artifacts/candidate-binary.sha256
+          "$ENGINE" --headless --version | tee artifacts/candidate-version.txt
+      - name: Actual linked flesh and conforming regressions
+        id: native_regressions
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/soft-body-data" XDG_CACHE_HOME="$RUNNER_TEMP/soft-body-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/soft-body-config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+          "$SOFT_ENGINE" --headless --test --test-case="*MathdotFlesh*" 2>&1 | tee artifacts/flesh-engine-tests.log
+          grep -Eq 'test cases:[[:space:]]+18 [|][[:space:]]+18 passed' artifacts/flesh-engine-tests.log
+          "$SOFT_ENGINE" --headless --test --test-case="*Soft mass accumulation initializes*,*Repeated native coarse and fine cages*" 2>&1 | tee artifacts/soft-mass-native-tests.log
+          grep -Eq 'test cases:[[:space:]]+2 [|][[:space:]]+2 passed' artifacts/soft-mass-native-tests.log
+          "$SOFT_ENGINE" --headless --test --test-case="*Internal conforming slab*,*Internal Q1 slab*,*Internal slab invalid owner*" 2>&1 | tee artifacts/conforming-native-tests.log
+          grep -Eq 'test cases:[[:space:]]+3 [|][[:space:]]+3 passed' artifacts/conforming-native-tests.log
+          "$SOFT_ENGINE" --headless --path mathdot/checks/soft-flesh/reference/stage2b-native-frame/fixture --script res://frame.gd --check-only 2>&1 | tee artifacts/frame-parser.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/frame-parser.log
+          "$SOFT_ENGINE" --headless --path mathdot/checks/soft-flesh/reference/stage2b-native-frame/fixture --script res://frame_two_cell.gd --check-only 2>&1 | tee artifacts/frame-two-cell-parser.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/frame-two-cell-parser.log
+          "$SOFT_ENGINE" --headless --path mathdot/checks/soft-flesh/reference/stage2b-native-frame/fixture --script res://frame_four_cell.gd --check-only 2>&1 | tee artifacts/frame-four-cell-parser.log
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' artifacts/frame-four-cell-parser.log
+      - name: Actual linked midpoint short120 raw motion capture (offline independent audit follows)
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          BASE="$PWD/mathdot/checks/soft-flesh/reference/actual-moving-holder-four-rate"
+          MID="$BASE/midpoint-candidate"
+          H="$MID/native-linked-firststep"
+          S="$MID/native-seed"
+          W="$TRACE120_STAGE"
+          ART="$PWD/artifacts"
+          mkdir "$ART/capture"
+          test ! -e "$ART/audited"
+          sha256sum -c artifacts/candidate-binary.sha256
+          sha256sum -c artifacts/midpoint-source-pins.sha256
+          sha256sum -c artifacts/trace120-source-pins.sha256
+          "$SOFT_ENGINE" --headless --path "$W/project" --script res://native_midpoint_short120.gd --check-only 2>&1 | tee "$ART/midpoint-linked-parser.log"
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' "$ART/midpoint-linked-parser.log"
+          export XDG_RUNTIME_DIR="$W/xdg-runtime" XDG_DATA_HOME="$W/xdg-data" XDG_CACHE_HOME="$W/xdg-cache" XDG_CONFIG_HOME="$W/xdg-config"
+          mkdir -p "$XDG_RUNTIME_DIR" "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          candidates=()
+          for f in /usr/share/vulkan/icd.d/lvp_icd.x86_64.json /usr/share/vulkan/icd.d/lvp_icd.json; do
+            if [ -r "$f" ]; then candidates+=("$f"); fi
+          done
+          test "${#candidates[@]}" -ge 1
+          icd="${candidates[0]}"
+          python - "$icd" <<'PY'
+          import json,pathlib,sys
+          d=json.loads(pathlib.Path(sys.argv[1]).read_text())
+          assert 'libvulkan_lvp.so' in d['ICD']['library_path'],d
+          PY
+          cp "$icd" "$ART/software-icd.json"
+          export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" LIBGL_ALWAYS_SOFTWARE=1
+          unset VK_ADD_DRIVER_FILES
+          export DOTS_ARTIFACT_DIR="$ART/capture"
+          set +e
+          timeout --signal=TERM --kill-after=15s 1200s xvfb-run -a -s '-screen 0 960x540x24 -nolisten tcp' "$SOFT_ENGINE" --path "$W/project" res://native_midpoint_short120.tscn --display-driver x11 --rendering-driver vulkan --rendering-method forward_plus --audio-driver Dummy --resolution 960x540 --fixed-fps 60 -- native-short120 2>&1 | tee "$ART/native-check.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "$rc" > "$ART/actual-exit-code.txt"
+          test "$rc" = 0
+          grep -Eq '^NATIVE_MIDPOINT_SHORT120 primary=120 sibling=120 rollback=true images=61 checks=[0-9]+ failures=0$' "$ART/native-check.log"
+          ! grep -Eq 'SCRIPT ERROR|^ERROR:' "$ART/native-check.log"
+          # Independent trajectory comparator intentionally stays outside the runtime and
+          # hosted fixture. This receipt is raw linked capture only; offline audit is required.
+          python - "$ART/capture/native-midpoint-short120.json" <<'PY'
+          import json,sys,pathlib,hashlib
+          p=pathlib.Path(sys.argv[1]);j=json.loads(p.read_text())
+          assert j["steps"]==120 and len(j["step_stats"])==len(j["sibling_step_stats"])==120 and len(j["render_frames"])==61
+          assert j["reference_sha256"]=="994fe6e660b4a67f9b332ad185ceb7b9c00d1a31b66231182aa6c6d171d41178"
+          assert j["rollback"]["discarded"] is True
+          for name,r in j["receipts"].items():
+              b=(p.parent/name).read_bytes()
+              assert len(b)==r["bytes"] and hashlib.sha256(b).hexdigest()==r["sha256"],name
+          assert (p.parent/"primary-qvqmid.bin").read_bytes()==(p.parent/"sibling-qvqmid.bin").read_bytes()
+          print("RAW_LINKED_CAPTURE_COMPLETE; independent external comparator and geometry audit pending")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dots-native-midpoint-short120
+          path: artifacts/
+          retention-days: 10
+
+

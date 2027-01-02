@@ -1,0 +1,33 @@
+{
+  "scope": "ACTUAL_STANDALONE_CORE_SHORT120_AUDIT",
+  "result": "PASS",
+  "raw_sha256": "4cb08d3fb31ca9d8983a2a08f724105581bbc27c1b0877da987af46f8605950e",
+  "position_max_m": 1.249000902703301e-16,
+  "velocity_max_m_s": 6.245004513516506e-14,
+  "midpoint_max_m": 9.8879238130678e-17,
+  "max_residual_N": 1.3160658222257107e-06,
+  "max_work_closure_J": 5.51692870980448e-20,
+  "limits": [
+    "Sampled states only; no continuous swept guarantee.",
+    "Neutral simulation and actual software renderer only; no hardware GPU or production performance/visual quality claim.",
+    "PNG bytes do not alone prove geometry, actual engine surface readbacks are independent conjunction."
+  ],
+  "exact_geometry_scope": "actual standalone C++ core only, not linked engine",
+  "samples": 241,
+  "tetrahedra": 370176,
+  "pair_candidates": 31526656,
+  "exact_pairs": 765640,
+  "controls": {
+    "controls": 14,
+    "all_pass": true
+  },
+  "min_endpoint_J": 0.9986388961667372,
+  "max_independent_linear_relative": 7.429921026061817e-11,
+  "full_audit_sha256": "9f3b68b243c47c24aa5a506317fcf1c889684ef64892f573256841b1f8e6a70f",
+  "checks": 148460,
+  "sibling_exact": true,
+  "runtime_scope": "local standalone dense C++ primary+sibling and explicit step60 rollback, not engine/GPU",
+  "wall_seconds": 104.114,
+  "prior_firststep_cabi_checks": 3737,
+  "prior_firststep_actual_packet_equal": true
+}
