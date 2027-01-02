@@ -1,0 +1,46 @@
+{
+  "accepted": true,
+  "completed": 252,
+  "prefix_sampled_exact": 7,
+  "retries": [
+    {
+      "step": 206,
+      "iterations": 11,
+      "backtracks": 0,
+      "blocked": 0,
+      "projected_residual_N": 7.968146954425749e-10,
+      "stationarity_nondim": 2.694217059822738e-10,
+      "complementarity_J": 0.0,
+      "complementarity_nondim": 0.0,
+      "min_J": 0.9506518892045267,
+      "max_J": 1.0238785850988432,
+      "volume_ratio": 0.9933355843324326,
+      "upper_force_N": 4.362796309220921,
+      "lower_force_N": 0.0,
+      "stable_energy_steps": 1,
+      "stable_energy_events": [
+        {
+          "iteration": 8,
+          "alpha": 9.686038154777418e-15,
+          "coordinate_step_m": 6.938893903907228e-18,
+          "direct_difference_J": 3.469446951953614e-18,
+          "stable_difference_J": -6.029196562190188e-19,
+          "reserve_J": 7.614294204571272e-30,
+          "condition_inf": 2.5202271853832223,
+          "inverse_residual_inf": 2.439454888092385e-19,
+          "armijo_rhs_J": -6.029196562190265e-23,
+          "strict_rhs_J": -6.029196562266407e-23
+        }
+      ],
+      "upper_bound_vertices": 21,
+      "upper_loaded_vertices": 21,
+      "stable_line_search_retry": true
+    }
+  ],
+  "max_stationarity_nondim": 7.265155402298326e-07,
+  "min_J": 0.9506518892045267,
+  "max_volume_error": 0.006664415667567369,
+  "max_wrong_side_m": 0.0,
+  "final_disp_m": 2.2626748995280277e-07,
+  "final_speed_m_s": 4.485073633153647e-05
+}
