@@ -1,0 +1,142 @@
+{
+  "mode": "standalone_Cpp_front_early_press_not_engine",
+  "fixture_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "trace_sha256": "345198fc6a761d5513aa8630ab92f9c6bf36f39abaf92f641fbeb58e50efd78a",
+  "controls": [
+    1,
+    36,
+    47,
+    80,
+    123,
+    180,
+    206,
+    252
+  ],
+  "control_stats": [
+    {
+      "residual_N": 3.1590406757407878e-15,
+      "upper_force_N": -0.0,
+      "lower_force_N": 0.0,
+      "comp_J": 0.0,
+      "touch": 0,
+      "loaded": 0,
+      "min_J": 0.999999999999998,
+      "volume_ratio": 0.9999999999999998,
+      "contact_area_m2": 0.0,
+      "area_faces": 0
+    },
+    {
+      "residual_N": 1.8384461083608555e-07,
+      "upper_force_N": 0.029000633292374838,
+      "lower_force_N": 0.0,
+      "comp_J": 0.0,
+      "touch": 1,
+      "loaded": 1,
+      "min_J": 0.9982491547774943,
+      "volume_ratio": 0.9999629965248138,
+      "contact_area_m2": 0.0,
+      "area_faces": 0
+    },
+    {
+      "residual_N": 1.3907498199947077e-12,
+      "upper_force_N": 0.30110039100777214,
+      "lower_force_N": 0.0,
+      "comp_J": 0.0,
+      "touch": 5,
+      "loaded": 5,
+      "min_J": 0.9829613739402138,
+      "volume_ratio": 0.9995382151325246,
+      "contact_area_m2": 0.0,
+      "area_faces": 0
+    },
+    {
+      "residual_N": 7.093126020758398e-11,
+      "upper_force_N": 3.9644026970831487,
+      "lower_force_N": 0.0,
+      "comp_J": 0.0,
+      "touch": 21,
+      "loaded": 21,
+      "min_J": 0.9538553418709533,
+      "volume_ratio": 0.9938543979110365,
+      "contact_area_m2": 0.003170465883997475,
+      "area_faces": 24
+    },
+    {
+      "residual_N": 3.2368010108276326e-09,
+      "upper_force_N": 11.718600721361394,
+      "lower_force_N": 0.0,
+      "comp_J": 0.0,
+      "touch": 45,
+      "loaded": 45,
+      "min_J": 0.9041129966795958,
+      "volume_ratio": 0.9833520881690422,
+      "contact_area_m2": 0.007949130020806942,
+      "area_faces": 64
+    },
+    {
+      "residual_N": 1.6487589612652898e-06,
+      "upper_force_N": 11.718339091182632,
+      "lower_force_N": 0.0,
+      "comp_J": 0.0,
+      "touch": 45,
+      "loaded": 45,
+      "min_J": 0.904112893124078,
+      "volume_ratio": 0.9833525244445561,
+      "contact_area_m2": 0.00794923825061785,
+      "area_faces": 64
+    },
+    {
+      "residual_N": 7.968146951173143e-10,
+      "upper_force_N": 4.36279630922092,
+      "lower_force_N": 0.0,
+      "comp_J": 0.0,
+      "touch": 21,
+      "loaded": 21,
+      "min_J": 0.9506518892045267,
+      "volume_ratio": 0.9933355843324326,
+      "contact_area_m2": 0.003192328960259479,
+      "area_faces": 24
+    },
+    {
+      "residual_N": 1.0385773274978124e-09,
+      "upper_force_N": -0.0,
+      "lower_force_N": 0.0,
+      "comp_J": 0.0,
+      "touch": 0,
+      "loaded": 0,
+      "min_J": 0.9999989246675893,
+      "volume_ratio": 1.0000001818721491,
+      "contact_area_m2": 0.0,
+      "area_faces": 0
+    }
+  ],
+  "packet_bytes": 1092404,
+  "packet_sha256": "9a93537772d3cebc971b64d659151b502ab0abab9e0ac7e22850d0aa6e46015e",
+  "passed": true,
+  "native_controls": {
+    "kind": "front_controls",
+    "passed": true,
+    "frames": 8,
+    "max_gradient_N": 7.507883204027621e-15,
+    "max_HVP_relative": 9.616765698398781e-16,
+    "max_J_error": 6.661338147750939e-16,
+    "max_volume_error": 6.661338147750939e-15,
+    "max_residual_N": 1.648758959854309e-06,
+    "max_reaction_error_N": 3.730349362740526e-14
+  },
+  "trajectory": {
+    "completed": 60,
+    "accepted": true,
+    "max_position_error_m": 3.3839828901280164e-13,
+    "max_velocity_error_m_s": 1.1537454761221825e-11,
+    "max_independent_residual_N": 1.6967369608826918e-06,
+    "max_reaction_error_N": 1.1382950138028036e-11,
+    "max_volume_error": 0.0018687174240334947,
+    "min_J": 0.9747180937249861,
+    "max_area_m2": 0.001091463277533503,
+    "max_loaded_nodes": 9,
+    "total_pcg": 5395
+  },
+  "refusal": "",
+  "raw_sha256": "a06776f9f194e086448642f71e0c93643fe48e0e3bdf8e93b986d297cd55a22f"
+}
