@@ -1,0 +1,69 @@
+{
+  "accepted_views": 0,
+  "both_clear_of_50": 25,
+  "candidate_sha256": "9e4697ddb0cc7497af55549278b09b7c74f96e8ef3a4eae471bc88621da05a23",
+  "candidate_source_engine_commit": "7ab37291e5de3eecb4c771cbba44300bce3488d0",
+  "candidate_source_export_sha256": "f2253d0752bc66451c2b3a3f9d5a068117a5a46d9b0966cf11a6a5bbee0a0737",
+  "candidate_source_historical_report_sha256": "5239b3dfd95939ae8f8ee81dd171d1030548d1806111290491bf09462154540c",
+  "candidate_source_run_id": "53254934181",
+  "case_status": {
+    "blocked_body": 43,
+    "blocked_fit": 168,
+    "blocked_lod": 25,
+    "blocked_unmasked_geometry": 14
+  },
+  "checks": 1116518,
+  "engine_commit": "508d3de3646066200d11ea4398c3c756365c7720",
+  "exact_prior_current_export_payload_equal": true,
+  "export_sha256": "b6202a11687c1540b75e0d6679ae956b7f8cc4685513e475a71ef6fe8cb11898",
+  "failures": [],
+  "finite_view_gate_passed": false,
+  "frozen_valid": 42,
+  "historical_report_sha256": "27b09eefb95f6312cb9f3c5059f1d170a8e66a9af3928df6ebb57a0dcc11c7b3",
+  "limitations": [
+    "ordinary Blender offline diagnostics, no native runtime implementation",
+    "prior successful geometry retained by exact digest, no mask or body changes",
+    "geometry prerequisite only; authored garments, coverage, LOD, visual acceptance pending"
+  ],
+  "method_counts": {
+    "frozen/surface_deform": {
+      "audited": 34,
+      "clear": 32,
+      "refused": 8,
+      "rows": 42
+    },
+    "frozen/surface_deform_smooth_shrink": {
+      "audited": 34,
+      "clear": 34,
+      "refused": 8,
+      "rows": 42
+    },
+    "native/bounded_lbs_smooth_shrink": {
+      "audited": 39,
+      "clear": 25,
+      "refused": 0,
+      "rows": 39
+    },
+    "native/surface_deform": {
+      "audited": 32,
+      "clear": 20,
+      "refused": 7,
+      "rows": 39
+    },
+    "native/surface_deform_smooth_shrink": {
+      "audited": 32,
+      "clear": 20,
+      "refused": 7,
+      "rows": 39
+    }
+  },
+  "native_recovered": 1,
+  "native_valid": 39,
+  "native_withheld_recovered": 0,
+  "prior_successes_bypassed": {
+    "frozen": 42,
+    "native": 24
+  },
+  "schema": "mathdot_ordinary_blender_reused_linked_qa_NOT_FINAL",
+  "shared_payload_canonical_sha256": "d71bd8c6ba454db03769f87e081e1ac64ee0ed87a8117fd411a6200ded83fb79"
+}
