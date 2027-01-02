@@ -1,0 +1,955 @@
+{
+  "source_blob": "ee9a8dee7b104f1fc0e350c7e58e3c6e71552435",
+  "source_sha256": "98d1c016074088e0b453a4c1388fbba346ed11ce0f2d04f08069a49f82cc09d7",
+  "scope": "CPU only, no raw sampled global geometry replay, one BLAS thread per run; same 16s release schedule; records reduced to summary",
+  "prior_60Hz_receipts": [
+    "843aaee72ca0a7a13d5a27ce1d8423e40f48dd93",
+    "a7fbcf83b045a2266625e9bce8ab0ead46979b7e"
+  ],
+  "runs": [
+    {
+      "mode": "cpu_mirrored_pair_consistent_P1_side_press_exploratory_not_native",
+      "cap_matrix_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0,
+            "uniform_damping_N_s_m": 0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 1.3168811744193598e-13,
+            "hessian_directional_relative_error": 2.0886833929090187e-12
+          }
+        ]
+      },
+      "interface_tau_s": 0,
+      "interface_damping_scope": "uncalibrated sensitivity; preserves uniform static stiffness",
+      "reference_sha256": "ed59bace8d546bf7d01460773da7b39c8a7ddf591ccd931cce320dc27c408580",
+      "mesh_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+      "right_owner": 104,
+      "left_owner": "reflected_distinct_owner",
+      "right_local_center_world_x_m": 0.07020000000000001,
+      "left_world_transform": "reflect right represented world x about 0",
+      "nodes_per_pad": 405,
+      "tets_per_pad": 1536,
+      "cap_nodes_per_pad": 81,
+      "rho": 1000,
+      "mu_Pa": 700,
+      "bulk_Pa": 35000,
+      "viscosity_lag_s": 0.012,
+      "anchor": 0.2,
+      "anchor_area_stiffness_N_m3": 2153.846153846154,
+      "cap_area_m2": 0.013178161684550216,
+      "cap_slip_per_axis_m": 0.07150000000000001,
+      "slip_previous_refusal": {
+        "previous_limit_m": 0.0325,
+        "required_outer_m": 0.06760000000000001,
+        "unavoidable_penetration_m": 0.035100000000000006
+      },
+      "plate_y_bounds_m": [
+        -0.125,
+        0.125
+      ],
+      "plate_z_bounds_m": [
+        0,
+        0.125
+      ],
+      "plate_thickness_m": 0.02,
+      "holder_xy_bounds_m": [
+        -0.25,
+        0.25
+      ],
+      "radius_m": 0.065,
+      "dt": 0.03333333333333333,
+      "seconds": 16,
+      "affine_feasible_witness": {
+        "scope": "constructive geometric witness only, not elastic equilibrium",
+        "s_x": 0.52,
+        "s_yz": 1.3867504905630728,
+        "min_J": 0.9999999999999971,
+        "max_J": 1.000000000000003,
+        "volume_ratio": 0.9999999999999998,
+        "wrong_side_m": 0,
+        "all_element_halfspace_witness_count": 1536,
+        "finite_plate_margin_y_m": 0.03486122141967109,
+        "finite_plate_margin_top_m": 0.03486122141967109,
+        "max_cap_slide_m": 0.06759999885559083,
+        "edge_p95": 1.3867387063646364,
+        "edge_max": 1.3867504905630732,
+        "skin_edge_p95": 1.3853136785507172,
+        "skin_edge_max": 1.386750490563073,
+        "visible_dome_edge_p95": 1.385313678550717,
+        "visible_dome_edge_max": 1.386750490563073,
+        "hanging_extent_m": 0.09013877858032891,
+        "outer_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        },
+        "medial_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        }
+      },
+      "elapsed_cpu_s": 64.67963064900005,
+      "total_interface_dissipation_J": 0,
+      "accepted": true,
+      "completed": 480,
+      "rest_after_release_s": 4.033333333333332,
+      "settling_scope": "all later local and COM speeds <1mm/s, COM within1mm terminal, remaining observation >=0.5s",
+      "final_displacement_m": 0.000009918852556270866,
+      "final_speed_m_s": 0,
+      "final_COM_speed_m_s": 0,
+      "safeguarded_retry_frames": 3,
+      "near_bound_retry_frames": 0,
+      "max_volume_error": 0.010440117253469605,
+      "min_J": 0.8765147007098735,
+      "max_stationarity_nondim": 8.889402680455971e-7,
+      "max_complementarity_nondim": 0,
+      "max_wrong_side_m": 0,
+      "max_cap_slide_m": 0.06759999761581421,
+      "max_edge_p95": 1.3023981129961335,
+      "max_skin_edge_p95": 1.2674868174102216,
+      "max_edge": 1.4731460361917261,
+      "max_skin_edge": 1.4386399140516615,
+      "max_visible_dome_edge_p95": 1.2595880133978017,
+      "max_visible_dome_edge": 1.3237125252221698,
+      "visible_dome_p95_gate": true,
+      "visible_dome_max_gate": true,
+      "max_outer_force_N": 6.757579689609494,
+      "max_medial_force_N": 5.758708999659656,
+      "max_anchor_spring_energy_J": 0.021840749802626753,
+      "top5_skin_stretch_p95_gate": true,
+      "strict_skin_edge_max_gate": false,
+      "max_outer_projected_area_m2": 0.003892540506722995,
+      "max_medial_projected_area_m2": 0.004110253165820593,
+      "positive_neighbor_area_frames": 80,
+      "retry_records": [
+        {
+          "step": 38,
+          "time_s": 1.2666666666666666,
+          "near_bound_retry": null,
+          "safeguarded_retry": true,
+          "stationarity_nondim": 7.982471830017145e-11,
+          "iterations": 6
+        },
+        {
+          "step": 44,
+          "time_s": 1.4666666666666666,
+          "near_bound_retry": null,
+          "safeguarded_retry": true,
+          "stationarity_nondim": 2.2497512576361602e-7,
+          "iterations": 6
+        },
+        {
+          "step": 51,
+          "time_s": 1.7,
+          "near_bound_retry": null,
+          "safeguarded_retry": true,
+          "stationarity_nondim": 1.5174894366822237e-11,
+          "iterations": 7
+        }
+      ],
+      "last_frame": {
+        "step": 480,
+        "time_s": 16,
+        "plate_side_m": 0.13720000000000002,
+        "COM_local_m": [
+          0.00000928759194981331,
+          -8.624247400436313e-17,
+          0.024248699818162283
+        ],
+        "COM_speed_m_s": 0,
+        "outer_plate_right_x_interval_m": [
+          0.13720000000000002,
+          0.1572
+        ],
+        "outer_plate_left_x_interval_m": [
+          -0.1572,
+          -0.13720000000000002
+        ],
+        "max_displacement_m": 0.000009918852556270866,
+        "max_speed_m_s": 0,
+        "iterations": 0,
+        "backtracks": 0,
+        "blocked": 0,
+        "projected_residual_N": 0.000002311440325273634,
+        "stationarity_nondim": 7.815520964576952e-7,
+        "complementarity_J": 0,
+        "complementarity_nondim": 0,
+        "min_J": 0.9999983016526115,
+        "max_J": 1.0000016983494076,
+        "volume_ratio": 1.0000000000006726,
+        "anchor_spring_energy_J": 1.1000622705480326e-9,
+        "interface_dissipation_step_J": 0,
+        "outer_force_N": 0,
+        "medial_force_N": 0,
+        "holder_floor_force_N": 0,
+        "outer_bound_vertices": 0,
+        "medial_bound_vertices": 0,
+        "outer_loaded_vertices": 0,
+        "medial_loaded_vertices": 0,
+        "slide_bound_dofs": 0,
+        "wrong_side_m": 0,
+        "all_element_halfspace_witness_count": 1536,
+        "finite_plate_margin_y_m": 0.0600000023851823,
+        "finite_plate_margin_top_m": 0.06000000238614167,
+        "max_cap_slide_m": 0.000008952785217647419,
+        "edge_p95": 1.0000066735560516,
+        "edge_max": 1.0000118610850366,
+        "skin_edge_p95": 1.000006192974578,
+        "skin_edge_max": 1.0000118610850366,
+        "visible_dome_edge_p95": 1.0000072694171498,
+        "visible_dome_edge_max": 1.0000118610850366,
+        "hanging_extent_m": 0.06499999761385833,
+        "outer_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        },
+        "medial_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        }
+      },
+      "peak_prefix": {
+        "min_J": 0.8765147007098735,
+        "stationarity_nondim": 8.889402680455971e-7,
+        "visible_dome_edge_max": 1.3237125252221698,
+        "skin_edge_max": 1.4386399140516615,
+        "wrong_side_m": 0
+      }
+    },
+    {
+      "mode": "cpu_mirrored_pair_consistent_P1_side_press_exploratory_not_native",
+      "cap_matrix_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0,
+            "uniform_damping_N_s_m": 0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 1.3168811744193598e-13,
+            "hessian_directional_relative_error": 2.0886833929090187e-12
+          }
+        ]
+      },
+      "interface_tau_s": 0.012,
+      "interface_damping_scope": "uncalibrated sensitivity; preserves uniform static stiffness",
+      "reference_sha256": "ed59bace8d546bf7d01460773da7b39c8a7ddf591ccd931cce320dc27c408580",
+      "mesh_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+      "right_owner": 104,
+      "left_owner": "reflected_distinct_owner",
+      "right_local_center_world_x_m": 0.07020000000000001,
+      "left_world_transform": "reflect right represented world x about 0",
+      "nodes_per_pad": 405,
+      "tets_per_pad": 1536,
+      "cap_nodes_per_pad": 81,
+      "rho": 1000,
+      "mu_Pa": 700,
+      "bulk_Pa": 35000,
+      "viscosity_lag_s": 0.012,
+      "anchor": 0.2,
+      "anchor_area_stiffness_N_m3": 2153.846153846154,
+      "cap_area_m2": 0.013178161684550216,
+      "cap_slip_per_axis_m": 0.07150000000000001,
+      "slip_previous_refusal": {
+        "previous_limit_m": 0.0325,
+        "required_outer_m": 0.06760000000000001,
+        "unavoidable_penetration_m": 0.035100000000000006
+      },
+      "plate_y_bounds_m": [
+        -0.125,
+        0.125
+      ],
+      "plate_z_bounds_m": [
+        0,
+        0.125
+      ],
+      "plate_thickness_m": 0.02,
+      "holder_xy_bounds_m": [
+        -0.25,
+        0.25
+      ],
+      "radius_m": 0.065,
+      "dt": 0.03333333333333333,
+      "seconds": 16,
+      "affine_feasible_witness": {
+        "scope": "constructive geometric witness only, not elastic equilibrium",
+        "s_x": 0.52,
+        "s_yz": 1.3867504905630728,
+        "min_J": 0.9999999999999971,
+        "max_J": 1.000000000000003,
+        "volume_ratio": 0.9999999999999998,
+        "wrong_side_m": 0,
+        "all_element_halfspace_witness_count": 1536,
+        "finite_plate_margin_y_m": 0.03486122141967109,
+        "finite_plate_margin_top_m": 0.03486122141967109,
+        "max_cap_slide_m": 0.06759999885559083,
+        "edge_p95": 1.3867387063646364,
+        "edge_max": 1.3867504905630732,
+        "skin_edge_p95": 1.3853136785507172,
+        "skin_edge_max": 1.386750490563073,
+        "visible_dome_edge_p95": 1.385313678550717,
+        "visible_dome_edge_max": 1.386750490563073,
+        "hanging_extent_m": 0.09013877858032891,
+        "outer_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        },
+        "medial_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        }
+      },
+      "elapsed_cpu_s": 58.70732903399994,
+      "total_interface_dissipation_J": 0.0010468177752047006,
+      "accepted": true,
+      "completed": 480,
+      "rest_after_release_s": 3.0666666666666664,
+      "settling_scope": "all later local and COM speeds <1mm/s, COM within1mm terminal, remaining observation >=0.5s",
+      "final_displacement_m": 0.000009276752822738871,
+      "final_speed_m_s": 0,
+      "final_COM_speed_m_s": 0,
+      "safeguarded_retry_frames": 2,
+      "near_bound_retry_frames": 0,
+      "max_volume_error": 0.01044011617488505,
+      "min_J": 0.8765148268434977,
+      "max_stationarity_nondim": 9.846368732154304e-7,
+      "max_complementarity_nondim": 0,
+      "max_wrong_side_m": 0,
+      "max_cap_slide_m": 0.06759999761581421,
+      "max_edge_p95": 1.3023992350152376,
+      "max_skin_edge_p95": 1.2674900781529004,
+      "max_edge": 1.4731460738585618,
+      "max_skin_edge": 1.4386400187838828,
+      "max_visible_dome_edge_p95": 1.2595868869332785,
+      "max_visible_dome_edge": 1.3237090769086202,
+      "visible_dome_p95_gate": true,
+      "visible_dome_max_gate": true,
+      "max_outer_force_N": 6.757555405683775,
+      "max_medial_force_N": 5.758660844259802,
+      "max_anchor_spring_energy_J": 0.021840015267320007,
+      "top5_skin_stretch_p95_gate": true,
+      "strict_skin_edge_max_gate": false,
+      "max_outer_projected_area_m2": 0.003892613828727891,
+      "max_medial_projected_area_m2": 0.00411022594253967,
+      "positive_neighbor_area_frames": 80,
+      "retry_records": [
+        {
+          "step": 38,
+          "time_s": 1.2666666666666666,
+          "near_bound_retry": null,
+          "safeguarded_retry": true,
+          "stationarity_nondim": 8.075479793186744e-11,
+          "iterations": 7
+        },
+        {
+          "step": 44,
+          "time_s": 1.4666666666666666,
+          "near_bound_retry": null,
+          "safeguarded_retry": true,
+          "stationarity_nondim": 2.129470260489982e-7,
+          "iterations": 6
+        }
+      ],
+      "last_frame": {
+        "step": 480,
+        "time_s": 16,
+        "plate_side_m": 0.13720000000000002,
+        "COM_local_m": [
+          0.000008661038989214147,
+          -5.661951405894596e-15,
+          0.024248699818190732
+        ],
+        "COM_speed_m_s": 0,
+        "outer_plate_right_x_interval_m": [
+          0.13720000000000002,
+          0.1572
+        ],
+        "outer_plate_left_x_interval_m": [
+          -0.1572,
+          -0.13720000000000002
+        ],
+        "max_displacement_m": 0.000009276752822738871,
+        "max_speed_m_s": 0,
+        "iterations": 0,
+        "backtracks": 0,
+        "blocked": 0,
+        "projected_residual_N": 0.000002254365878231444,
+        "stationarity_nondim": 7.622538895118998e-7,
+        "complementarity_J": 0,
+        "complementarity_nondim": 0,
+        "min_J": 0.9999983475382065,
+        "max_J": 1.0000016524637718,
+        "volume_ratio": 1.0000000000005165,
+        "anchor_spring_energy_J": 9.51962599119186e-10,
+        "interface_dissipation_step_J": 0,
+        "outer_force_N": 0,
+        "medial_force_N": 0,
+        "holder_floor_force_N": 0,
+        "outer_bound_vertices": 0,
+        "medial_bound_vertices": 0,
+        "outer_loaded_vertices": 0,
+        "medial_loaded_vertices": 0,
+        "slide_bound_dofs": 0,
+        "wrong_side_m": 0,
+        "all_element_halfspace_witness_count": 1536,
+        "finite_plate_margin_y_m": 0.060000002385143025,
+        "finite_plate_margin_top_m": 0.06000000238603195,
+        "max_cap_slide_m": 0.000008334787093000617,
+        "edge_p95": 1.000006498164391,
+        "edge_max": 1.0000115411350587,
+        "skin_edge_p95": 1.000006040007667,
+        "skin_edge_max": 1.0000115411350587,
+        "visible_dome_edge_p95": 1.0000070818980542,
+        "visible_dome_edge_max": 1.0000115411350587,
+        "hanging_extent_m": 0.06499999761396805,
+        "outer_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        },
+        "medial_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        }
+      },
+      "peak_prefix": {
+        "min_J": 0.8765148268434977,
+        "stationarity_nondim": 9.846368732154304e-7,
+        "visible_dome_edge_max": 1.3237090769086202,
+        "skin_edge_max": 1.4386400187838828,
+        "wrong_side_m": 0
+      }
+    },
+    {
+      "mode": "cpu_mirrored_pair_consistent_P1_side_press_exploratory_not_native",
+      "cap_matrix_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0,
+            "uniform_damping_N_s_m": 0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 2.9178319916473017e-13,
+            "hessian_directional_relative_error": 3.7311334577516675e-12
+          }
+        ]
+      },
+      "interface_tau_s": 0,
+      "interface_damping_scope": "uncalibrated sensitivity; preserves uniform static stiffness",
+      "reference_sha256": "ed59bace8d546bf7d01460773da7b39c8a7ddf591ccd931cce320dc27c408580",
+      "mesh_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+      "right_owner": 104,
+      "left_owner": "reflected_distinct_owner",
+      "right_local_center_world_x_m": 0.07020000000000001,
+      "left_world_transform": "reflect right represented world x about 0",
+      "nodes_per_pad": 405,
+      "tets_per_pad": 1536,
+      "cap_nodes_per_pad": 81,
+      "rho": 1000,
+      "mu_Pa": 700,
+      "bulk_Pa": 35000,
+      "viscosity_lag_s": 0.012,
+      "anchor": 0.2,
+      "anchor_area_stiffness_N_m3": 2153.846153846154,
+      "cap_area_m2": 0.013178161684550216,
+      "cap_slip_per_axis_m": 0.07150000000000001,
+      "slip_previous_refusal": {
+        "previous_limit_m": 0.0325,
+        "required_outer_m": 0.06760000000000001,
+        "unavoidable_penetration_m": 0.035100000000000006
+      },
+      "plate_y_bounds_m": [
+        -0.125,
+        0.125
+      ],
+      "plate_z_bounds_m": [
+        0,
+        0.125
+      ],
+      "plate_thickness_m": 0.02,
+      "holder_xy_bounds_m": [
+        -0.25,
+        0.25
+      ],
+      "radius_m": 0.065,
+      "dt": 0.008333333333333333,
+      "seconds": 16,
+      "affine_feasible_witness": {
+        "scope": "constructive geometric witness only, not elastic equilibrium",
+        "s_x": 0.52,
+        "s_yz": 1.3867504905630728,
+        "min_J": 0.9999999999999971,
+        "max_J": 1.000000000000003,
+        "volume_ratio": 0.9999999999999998,
+        "wrong_side_m": 0,
+        "all_element_halfspace_witness_count": 1536,
+        "finite_plate_margin_y_m": 0.03486122141967109,
+        "finite_plate_margin_top_m": 0.03486122141967109,
+        "max_cap_slide_m": 0.06759999885559083,
+        "edge_p95": 1.3867387063646364,
+        "edge_max": 1.3867504905630732,
+        "skin_edge_p95": 1.3853136785507172,
+        "skin_edge_max": 1.386750490563073,
+        "visible_dome_edge_p95": 1.385313678550717,
+        "visible_dome_edge_max": 1.386750490563073,
+        "hanging_extent_m": 0.09013877858032891,
+        "outer_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        },
+        "medial_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        }
+      },
+      "elapsed_cpu_s": 219.30650807400002,
+      "total_interface_dissipation_J": 0,
+      "accepted": true,
+      "completed": 1920,
+      "rest_after_release_s": null,
+      "settling_scope": "all later local and COM speeds <1mm/s, COM within1mm terminal, remaining observation >=0.5s",
+      "final_displacement_m": 0.0003215798730242821,
+      "final_speed_m_s": 0.00023626171118783546,
+      "final_COM_speed_m_s": 0.00023204215922704242,
+      "safeguarded_retry_frames": 0,
+      "near_bound_retry_frames": 3,
+      "max_volume_error": 0.010443152267644584,
+      "min_J": 0.87649618825718,
+      "max_stationarity_nondim": 9.301569850247361e-7,
+      "max_complementarity_nondim": 0,
+      "max_wrong_side_m": 0,
+      "max_cap_slide_m": 0.06759999761581421,
+      "max_edge_p95": 1.30247462192537,
+      "max_skin_edge_p95": 1.2674340948320368,
+      "max_edge": 1.4731466053456261,
+      "max_skin_edge": 1.4386444003150283,
+      "max_visible_dome_edge_p95": 1.2596265906703075,
+      "max_visible_dome_edge": 1.3237428726942988,
+      "visible_dome_p95_gate": true,
+      "visible_dome_max_gate": true,
+      "max_outer_force_N": 6.759727725557316,
+      "max_medial_force_N": 5.755963689522615,
+      "max_anchor_spring_energy_J": 0.021841592119793175,
+      "top5_skin_stretch_p95_gate": true,
+      "strict_skin_edge_max_gate": false,
+      "max_outer_projected_area_m2": 0.0038924994261875616,
+      "max_medial_projected_area_m2": 0.00411007603503161,
+      "positive_neighbor_area_frames": 319,
+      "retry_records": [
+        {
+          "step": 381,
+          "time_s": 3.175,
+          "near_bound_retry": true,
+          "safeguarded_retry": null,
+          "stationarity_nondim": 4.4426400144624874e-10,
+          "iterations": 25
+        },
+        {
+          "step": 402,
+          "time_s": 3.35,
+          "near_bound_retry": true,
+          "safeguarded_retry": null,
+          "stationarity_nondim": 9.140915554099608e-10,
+          "iterations": 17
+        },
+        {
+          "step": 434,
+          "time_s": 3.6166666666666667,
+          "near_bound_retry": true,
+          "safeguarded_retry": null,
+          "stationarity_nondim": 1.6160677514663618e-9,
+          "iterations": 9
+        }
+      ],
+      "last_frame": {
+        "step": 1920,
+        "time_s": 16,
+        "plate_side_m": 0.13720000000000002,
+        "COM_local_m": [
+          0.0003001629838705544,
+          1.322078745124429e-17,
+          0.024248699594182
+        ],
+        "COM_speed_m_s": 0.00023204215922704242,
+        "outer_plate_right_x_interval_m": [
+          0.13720000000000002,
+          0.1572
+        ],
+        "outer_plate_left_x_interval_m": [
+          -0.1572,
+          -0.13720000000000002
+        ],
+        "max_displacement_m": 0.0003215798730242821,
+        "max_speed_m_s": 0.00023626171118783546,
+        "iterations": 1,
+        "backtracks": 0,
+        "blocked": 0,
+        "projected_residual_N": 2.633923284492478e-12,
+        "stationarity_nondim": 8.905911359230693e-13,
+        "complementarity_J": 0,
+        "complementarity_nondim": 0,
+        "min_J": 0.9999431908907197,
+        "max_J": 1.0000568125371612,
+        "volume_ratio": 1.0000000000853564,
+        "anchor_spring_energy_J": 0.0000011431551036451661,
+        "interface_dissipation_step_J": 0,
+        "outer_force_N": 0,
+        "medial_force_N": 0,
+        "holder_floor_force_N": 0,
+        "outer_bound_vertices": 0,
+        "medial_bound_vertices": 0,
+        "outer_loaded_vertices": 0,
+        "medial_loaded_vertices": 0,
+        "slide_bound_dofs": 0,
+        "wrong_side_m": 0,
+        "all_element_halfspace_witness_count": 1536,
+        "finite_plate_margin_y_m": 0.060000003893072223,
+        "finite_plate_margin_top_m": 0.06000000424891812,
+        "max_cap_slide_m": 0.00028883788696464074,
+        "edge_p95": 1.0002255675803886,
+        "edge_max": 1.000401241603541,
+        "skin_edge_p95": 1.0002100861331886,
+        "skin_edge_max": 1.000401241603541,
+        "visible_dome_edge_p95": 1.0002461482335543,
+        "visible_dome_edge_max": 1.000401241603541,
+        "hanging_extent_m": 0.06499999575108188,
+        "outer_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        },
+        "medial_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        }
+      },
+      "peak_prefix": {
+        "min_J": 0.87649618825718,
+        "stationarity_nondim": 9.301569850247361e-7,
+        "visible_dome_edge_max": 1.3237428726942988,
+        "skin_edge_max": 1.4386444003150283,
+        "wrong_side_m": 0,
+        "complementarity_nondim": 0,
+        "skin_edge_p95": 1.2674340948320368,
+        "visible_dome_edge_p95": 1.2596265906703075,
+        "outer_force_N": 6.759727725557316,
+        "medial_force_N": 5.755963689522615,
+        "max_volume_error": 0.010443152267644584,
+        "max_outer_area": 0.0038924994261875616,
+        "max_medial_area": 0.00411007603503161
+      }
+    },
+    {
+      "mode": "cpu_mirrored_pair_consistent_P1_side_press_exploratory_not_native",
+      "cap_matrix_controls": {
+        "cap_matrix": "consistent_P1",
+        "row_sum_max_error_m2": 2.710505431213761e-20,
+        "relative_eig_min": 0.25000000000000006,
+        "relative_eig_max": 0.9999999999999987,
+        "uniform_stiffness_N_m": 28.383732859031234,
+        "expected_uniform_stiffness_N_m": 28.383732859031234,
+        "derivative_controls": [
+          {
+            "tau_s": 0,
+            "uniform_damping_N_s_m": 0,
+            "energy_directional_error": 1.0091054511093822e-13,
+            "hessian_directional_relative_error": 1.3277087762553208e-12
+          },
+          {
+            "tau_s": 0.012,
+            "uniform_damping_N_s_m": 0.3406047943083748,
+            "energy_directional_error": 2.9178319916473017e-13,
+            "hessian_directional_relative_error": 3.7311334577516675e-12
+          }
+        ]
+      },
+      "interface_tau_s": 0.012,
+      "interface_damping_scope": "uncalibrated sensitivity; preserves uniform static stiffness",
+      "reference_sha256": "ed59bace8d546bf7d01460773da7b39c8a7ddf591ccd931cce320dc27c408580",
+      "mesh_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+      "right_owner": 104,
+      "left_owner": "reflected_distinct_owner",
+      "right_local_center_world_x_m": 0.07020000000000001,
+      "left_world_transform": "reflect right represented world x about 0",
+      "nodes_per_pad": 405,
+      "tets_per_pad": 1536,
+      "cap_nodes_per_pad": 81,
+      "rho": 1000,
+      "mu_Pa": 700,
+      "bulk_Pa": 35000,
+      "viscosity_lag_s": 0.012,
+      "anchor": 0.2,
+      "anchor_area_stiffness_N_m3": 2153.846153846154,
+      "cap_area_m2": 0.013178161684550216,
+      "cap_slip_per_axis_m": 0.07150000000000001,
+      "slip_previous_refusal": {
+        "previous_limit_m": 0.0325,
+        "required_outer_m": 0.06760000000000001,
+        "unavoidable_penetration_m": 0.035100000000000006
+      },
+      "plate_y_bounds_m": [
+        -0.125,
+        0.125
+      ],
+      "plate_z_bounds_m": [
+        0,
+        0.125
+      ],
+      "plate_thickness_m": 0.02,
+      "holder_xy_bounds_m": [
+        -0.25,
+        0.25
+      ],
+      "radius_m": 0.065,
+      "dt": 0.008333333333333333,
+      "seconds": 16,
+      "affine_feasible_witness": {
+        "scope": "constructive geometric witness only, not elastic equilibrium",
+        "s_x": 0.52,
+        "s_yz": 1.3867504905630728,
+        "min_J": 0.9999999999999971,
+        "max_J": 1.000000000000003,
+        "volume_ratio": 0.9999999999999998,
+        "wrong_side_m": 0,
+        "all_element_halfspace_witness_count": 1536,
+        "finite_plate_margin_y_m": 0.03486122141967109,
+        "finite_plate_margin_top_m": 0.03486122141967109,
+        "max_cap_slide_m": 0.06759999885559083,
+        "edge_p95": 1.3867387063646364,
+        "edge_max": 1.3867504905630732,
+        "skin_edge_p95": 1.3853136785507172,
+        "skin_edge_max": 1.386750490563073,
+        "visible_dome_edge_p95": 1.385313678550717,
+        "visible_dome_edge_max": 1.386750490563073,
+        "hanging_extent_m": 0.09013877858032891,
+        "outer_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        },
+        "medial_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        }
+      },
+      "elapsed_cpu_s": 214.921676812,
+      "total_interface_dissipation_J": 0.001141027611393322,
+      "accepted": true,
+      "completed": 1920,
+      "rest_after_release_s": 6.6916666666666655,
+      "settling_scope": "all later local and COM speeds <1mm/s, COM within1mm terminal, remaining observation >=0.5s",
+      "final_displacement_m": 0.000011328278586434565,
+      "final_speed_m_s": 0.0000512421426212053,
+      "final_COM_speed_m_s": 0.00004782683335233305,
+      "safeguarded_retry_frames": 0,
+      "near_bound_retry_frames": 2,
+      "max_volume_error": 0.010443140408513352,
+      "min_J": 0.8764968740283022,
+      "max_stationarity_nondim": 9.719204420816618e-7,
+      "max_complementarity_nondim": 0,
+      "max_wrong_side_m": 0,
+      "max_cap_slide_m": 0.06759999761581421,
+      "max_edge_p95": 1.302476565050117,
+      "max_skin_edge_p95": 1.2674370655475828,
+      "max_edge": 1.4731467137989613,
+      "max_skin_edge": 1.43864455358814,
+      "max_visible_dome_edge_p95": 1.2596232266956697,
+      "max_visible_dome_edge": 1.3237353801611356,
+      "visible_dome_p95_gate": true,
+      "visible_dome_max_gate": true,
+      "max_outer_force_N": 6.759673337530043,
+      "max_medial_force_N": 5.755931126451524,
+      "max_anchor_spring_energy_J": 0.021841177773989865,
+      "top5_skin_stretch_p95_gate": true,
+      "strict_skin_edge_max_gate": false,
+      "max_outer_projected_area_m2": 0.003892485821693183,
+      "max_medial_projected_area_m2": 0.0041100666905437835,
+      "positive_neighbor_area_frames": 319,
+      "retry_records": [
+        {
+          "step": 367,
+          "time_s": 3.058333333333333,
+          "near_bound_retry": true,
+          "safeguarded_retry": null,
+          "stationarity_nondim": 4.9932328006457685e-12,
+          "iterations": 26
+        },
+        {
+          "step": 413,
+          "time_s": 3.4416666666666664,
+          "near_bound_retry": true,
+          "safeguarded_retry": null,
+          "stationarity_nondim": 4.293648439549228e-9,
+          "iterations": 13
+        }
+      ],
+      "last_frame": {
+        "step": 1920,
+        "time_s": 16,
+        "plate_side_m": 0.13720000000000002,
+        "COM_local_m": [
+          0.000010576626438900082,
+          -1.18714215285725e-17,
+          0.024248699817917357
+        ],
+        "COM_speed_m_s": 0.00004782683335233305,
+        "outer_plate_right_x_interval_m": [
+          0.13720000000000002,
+          0.1572
+        ],
+        "outer_plate_left_x_interval_m": [
+          -0.1572,
+          -0.13720000000000002
+        ],
+        "max_displacement_m": 0.000011328278586434565,
+        "max_speed_m_s": 0.0000512421426212053,
+        "iterations": 1,
+        "backtracks": 0,
+        "blocked": 0,
+        "projected_residual_N": 1.3613688776245702e-12,
+        "stationarity_nondim": 4.603106940404294e-13,
+        "complementarity_J": 0,
+        "complementarity_nondim": 0,
+        "min_J": 0.9999979760297006,
+        "max_J": 1.0000020239727985,
+        "volume_ratio": 1.000000000000053,
+        "anchor_spring_energy_J": 1.4195902634009276e-9,
+        "interface_dissipation_step_J": 5.8077574972116404e-12,
+        "outer_force_N": 0,
+        "medial_force_N": 0,
+        "holder_floor_force_N": 0,
+        "outer_bound_vertices": 0,
+        "medial_bound_vertices": 0,
+        "outer_loaded_vertices": 0,
+        "medial_loaded_vertices": 0,
+        "slide_bound_dofs": 0,
+        "wrong_side_m": 0,
+        "all_element_halfspace_witness_count": 1536,
+        "finite_plate_margin_y_m": 0.06000000238545773,
+        "finite_plate_margin_top_m": 0.060000002387187196,
+        "max_cap_slide_m": 0.000010178117859596658,
+        "edge_p95": 1.0000079382261813,
+        "edge_max": 1.0000140932161763,
+        "skin_edge_p95": 1.0000073745939604,
+        "skin_edge_max": 1.0000140932161763,
+        "visible_dome_edge_p95": 1.0000086486346467,
+        "visible_dome_edge_max": 1.0000140932161763,
+        "hanging_extent_m": 0.0649999976128128,
+        "outer_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        },
+        "medial_contact": {
+          "projected_area_m2": 0,
+          "nonzero_area_faces": 0,
+          "extent_yz_m": [
+            0,
+            0
+          ]
+        }
+      },
+      "peak_prefix": {
+        "min_J": 0.8764968740283022,
+        "stationarity_nondim": 9.719204420816618e-7,
+        "visible_dome_edge_max": 1.3237353801611356,
+        "skin_edge_max": 1.43864455358814,
+        "wrong_side_m": 0,
+        "complementarity_nondim": 0,
+        "skin_edge_p95": 1.2674370655475828,
+        "visible_dome_edge_p95": 1.2596232266956697,
+        "outer_force_N": 6.759673337530043,
+        "medial_force_N": 5.755931126451524,
+        "max_volume_error": 0.010443140408513352,
+        "max_outer_area": 0.003892485821693183,
+        "max_medial_area": 0.0041100666905437835
+      }
+    }
+  ]
+}
