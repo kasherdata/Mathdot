@@ -1,0 +1,120 @@
+{
+  "status": "HOLD, source geometry refuses",
+  "source_blob": "d5142752a9cda5e23baceecb0d06c8d0ab44349c",
+  "geometry_blob": "8e73082009e66668ec6ab8624d70f8bf3dfb3cce",
+  "exact_auditor_blob": "7be740b7e31abae3d433a65148a6f0061520c031",
+  "exact_intersection_wrapper": "\nconst q=JSON.parse(require(\"node:fs\").readFileSync(0,\"utf8\")), g=q.geometry;\nconst V=g.source_v, F=g.faces_ccw, B=g.source_body,G=g.body_faces, combined=V.concat(B), ex=integers(combined), bodyFaces=G.map(f=>f.map(i=>i+V.length));\nlet bx=F.map(f=>box(combined,f)), by=bodyFaces.map(f=>box(combined,f)), self={tests:0,contacts:0,pruned:0},body={tests:0,contacts:0,pruned:0},hits=[];\nfor(let i=0;i<F.length;i++) for(let j=i+1;j<F.length;j++){if(separated(bx[i],bx[j])){self.pruned++;continue};self.tests++;if(!pair(ex,F[i],F[j])){self.contacts++;if(hits.length<8)hits.push({type:\"self\",a:i,b:j})}}\nfor(let i=0;i<F.length;i++)for(let j=0;j<G.length;j++){if(separated(bx[i],by[j])){body.pruned++;continue};body.tests++;if(!pair(ex,F[i],bodyFaces[j])){body.contacts++;if(hits.length<16)hits.push({type:\"body\",a:i,b:j})}}\nconsole.log(JSON.stringify({report:q.report,exact_intersections:{self,body,first:hits},controls:controls()}));\n",
+  "report": {
+    "scope": "one freeze-authored neutral pattern; diagnostic only, no native LBS palette or collision acceptance",
+    "input_sha256": "b6202a11687c1540b75e0d6679ae956b7f8cc4685513e475a71ef6fe8cb11898",
+    "pattern": {
+      "v": 304,
+      "f": 528,
+      "e": 834,
+      "boundary_loops": 4,
+      "components": 1,
+      "euler": -2
+    },
+    "panels": {
+      "torso": 312,
+      "sleeve_R": 108,
+      "sleeve_L": 108
+    },
+    "seam_vertices": [
+      18,
+      18
+    ],
+    "anchor_refused": 97,
+    "chart_offsets": [
+      0.008946881629526615,
+      0.20359431207180023
+    ],
+    "bodies": [
+      {
+        "body": "A_base",
+        "rest_fit_all_charted": false,
+        "max_discarded_mass": 0.00003109252988683017
+      },
+      {
+        "body": "B_tall_lean",
+        "rest_fit_all_charted": false,
+        "max_discarded_mass": 0.00004822728452129332
+      },
+      {
+        "body": "C_short_broad",
+        "rest_fit_all_charted": false,
+        "max_discarded_mass": 0.00021990348005773708
+      },
+      {
+        "body": "D_upper_broad",
+        "rest_fit_all_charted": false,
+        "max_discarded_mass": 0.00000541349521786535
+      },
+      {
+        "body": "E_fuller_mid",
+        "rest_fit_all_charted": false,
+        "max_discarded_mass": 0.0001827947041778688
+      }
+    ]
+  },
+  "exact_intersections": {
+    "self": {
+      "tests": 3406,
+      "contacts": 10,
+      "pruned": 135722
+    },
+    "body": {
+      "tests": 1877,
+      "contacts": 0,
+      "pruned": 3816619
+    },
+    "first": [
+      {
+        "type": "self",
+        "a": 144,
+        "b": 340
+      },
+      {
+        "type": "self",
+        "a": 144,
+        "b": 341
+      },
+      {
+        "type": "self",
+        "a": 144,
+        "b": 376
+      },
+      {
+        "type": "self",
+        "a": 167,
+        "b": 449
+      },
+      {
+        "type": "self",
+        "a": 167,
+        "b": 484
+      },
+      {
+        "type": "self",
+        "a": 168,
+        "b": 448
+      },
+      {
+        "type": "self",
+        "a": 168,
+        "b": 449
+      },
+      {
+        "type": "self",
+        "a": 168,
+        "b": 484
+      }
+    ]
+  },
+  "controls": {
+    "controls": 14,
+    "all_pass": true
+  },
+  "denominator_preserved": "Existing historical 250 rows and 25 successful diagnostic shell geometries remain unchanged; authored prototype tested separately, does not replace anything",
+  "limits": "10 exact self-intersections in source rest: refuse before binding. No body triangle intersects source shirt, but absolute five-mm body gap/exterior not certified. 97/304 anchors refused and remaining anchors could have large unsuitable offsets, so no legitimate all-vertex rest fit. No training or held pose output, no tuning. Pattern parameters frozen once."
+}
