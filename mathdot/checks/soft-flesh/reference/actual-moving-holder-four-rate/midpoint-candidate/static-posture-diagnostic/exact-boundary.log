@@ -1,0 +1,76 @@
+{
+  "mode": "represented_geometry_only",
+  "controls": {
+    "controls": 14,
+    "all_pass": true
+  },
+  "frames": [
+    {
+      "label": "q-2-0",
+      "tets": 1536,
+      "boundary_faces": 512,
+      "pruned": 127552,
+      "exact_pairs": 3264,
+      "adjacent_exact_pairs": 3056,
+      "exact_positive_tets": true,
+      "exact_volume_closed": true,
+      "embedded_boundary": true,
+      "global_pl_injective_by_Lipman_Theorem1": true
+    },
+    {
+      "label": "q-80--45",
+      "tets": 1536,
+      "boundary_faces": 512,
+      "pruned": 127642,
+      "exact_pairs": 3174,
+      "adjacent_exact_pairs": 3056,
+      "exact_positive_tets": true,
+      "exact_volume_closed": true,
+      "embedded_boundary": true,
+      "global_pl_injective_by_Lipman_Theorem1": true
+    },
+    {
+      "label": "q-80-0",
+      "tets": 1536,
+      "boundary_faces": 512,
+      "pruned": 127552,
+      "exact_pairs": 3264,
+      "adjacent_exact_pairs": 3056,
+      "exact_positive_tets": true,
+      "exact_volume_closed": true,
+      "embedded_boundary": true,
+      "global_pl_injective_by_Lipman_Theorem1": true
+    },
+    {
+      "label": "q-80-75",
+      "tets": 1536,
+      "boundary_faces": 512,
+      "pruned": 127618,
+      "exact_pairs": 3198,
+      "adjacent_exact_pairs": 3056,
+      "exact_positive_tets": true,
+      "exact_volume_closed": true,
+      "embedded_boundary": true,
+      "global_pl_injective_by_Lipman_Theorem1": true
+    },
+    {
+      "label": "q-80-90",
+      "tets": 1536,
+      "boundary_faces": 512,
+      "pruned": 127604,
+      "exact_pairs": 3212,
+      "adjacent_exact_pairs": 3056,
+      "exact_positive_tets": true,
+      "exact_volume_closed": true,
+      "embedded_boundary": true,
+      "global_pl_injective_by_Lipman_Theorem1": true
+    }
+  ],
+  "limits": [
+    "Only sampled frame states, no continuous swept collision or physics validity",
+    "Solver input and output fixture hashes must match expected provenance, no tuning/no shape modification; holder bounds and cap tangential slide independently audited by wrapper",
+    "Global PL injectivity by orientation-preserving nondegenerate map of original compact manifold with bijective boundary (Lipman Theorem 1, https://epubs.siam.org/doi/10.1137/130939754)"
+  ],
+  "base_sha256": "df1929a5fda06764ca6d08925e980d49ce97b2242d17bb4fb4786031f022a1bf",
+  "frames_sha256": "7e2caad3b2d305891fbb008c813b8adc97f248e61bb34fc774acecefcfcf0882"
+}
